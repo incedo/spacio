@@ -1,0 +1,1443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Ponovno dajte pristup aplikaciji %1$s</string>
+    <string name="access.already">Ako je %1$s već ondje, preskočite ovaj korak.</string>
+    <string name="access.done">Gotovo. %1$s to sama primijeti i po potrebi se ponovno otvori.</string>
+    <string name="access.drag">Povucite ikonu iz malog prozora na popis.</string>
+    <string name="access.drag_this">Povucite ovu ikonu na popis</string>
+    <string name="access.icon">%1$s, povucite ovo na popis</string>
+    <string name="access.lost">Zbog nove verzije istekao je pristup vašem disku. Začas ćete ga ponovno postaviti.</string>
+    <string name="access.no_drag">Povlačenje ne radi? Prikaži u Finderu</string>
+    <string name="access.once">Dajte pristup jednom i nema više pitanja</string>
+    <string name="access.promise">Ni s pristupom %1$s ne čisti ništa bez vašeg odobrenja i ništa ne odlazi na internet. Ako ovo preskočite, sve radi, ali macOS pita za svaku mapu. To možete učiniti i poslije u Postavkama.</string>
+    <string name="access.remove_old">Kliknite staru stavku %1$s na popisu i uklonite je tipkom minus.</string>
+    <string name="access.stuck">Prekidač je uključen, a ništa se ne događa?</string>
+    <string name="access.switch">Uključite prekidač pokraj stavke %1$s. macOS traži lozinku ili otisak prsta.</string>
+    <string name="access.then_switch">Zatim uključite prekidač pokraj stavke %1$s.</string>
+    <string name="access.turn_on">Uključite %1$s na popisu</string>
+    <string name="access.usage">%1$s ovdje gleda koliko prostora zauzimaju vaše datoteke. Ništa se ne mijenja bez vašeg odobrenja.</string>
+    <string name="access.why">Inače macOS za svaku mapu pita smije li %1$s pogledati u nju. Samo vi to možete uključiti, nijedna aplikacija to ne može sama.</string>
+    <string name="access.window">Dajte pristup aplikaciji %1$s</string>
+
+    <string name="advice.app_fills">Aplikacija sama upisuje prave nazive. Model ih ne vidi.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Već identično na NAS-u i nepromijenjeno %1$s dan.</item>
+        <item quantity="few">Već identično na NAS-u i nepromijenjeno %1$s dana.</item>
+        <item quantity="other">Već identično na NAS-u i nepromijenjeno %1$s dana.</item>
+    </plurals>
+    <string name="advice.ask">Postavite pitanje o svojim datotekama, na primjer:</string>
+    <string name="advice.collecting">Prikupljanje podataka</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Nepromijenjeno %1$s dan, ali kopija na NAS-u nije potvrđena.</item>
+        <item quantity="few">Nepromijenjeno %1$s dana, ali kopija na NAS-u nije potvrđena.</item>
+        <item quantity="other">Nepromijenjeno %1$s dana, ali kopija na NAS-u nije potvrđena.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Kopija na NAS-u još nije potvrđena.</string>
+    <string name="advice.copy_first_title">Prvo kopirati</string>
+    <string name="advice.example">Želim osloboditi 30 GB. Koji videozapisi mogu na NAS?</string>
+    <string name="advice.example_installers">Koje instalacijske datoteke mogu otići s mog Maca?</string>
+    <string name="advice.facts">Korišteni podaci</string>
+    <string name="advice.ignored">Zanemareno</string>
+    <string name="advice.keep">Ne zadovoljava pravila arhiviranja.</string>
+    <string name="advice.local">Lokalni model</string>
+    <string name="advice.model_failed">Lokalni model javio je grešku (%1$s).</string>
+    <string name="advice.model_sees">Model dobiva samo privremeni kod. Ne može mijenjati datoteke.</string>
+    <string name="advice.on_nas">Već na NAS-u</string>
+    <string name="advice.on_nas.why">Sadržaj je identičan. Nakon provjere sigurnosne kopije lokalna kopija može otići.</string>
+    <string name="advice.placeholder">Postavite pitanje o svojim datotekama</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s prijedlog ih nije zadovoljio i izostavljen je.</item>
+        <item quantity="few">%1$s prijedloga ih nisu zadovoljila i izostavljena su.</item>
+        <item quantity="other">%1$s prijedloga ih nije zadovoljilo i izostavljeno je.</item>
+    </plurals>
+    <string name="advice.scan_first">Prvo skenirajte mapu.</string>
+    <string name="advice.show_model">Prikaži što model vidi</string>
+    <string name="advice.show_names">Prikaži prave nazive</string>
+    <string name="advice.source">Izvor: %1$s. Aplikacija svaki prijedlog provjerava prema čvrstim pravilima.</string>
+    <string name="advice.source.model">lokalni model %1$s</string>
+    <string name="advice.source.rules">čvrsta pravila</string>
+    <string name="advice.stays">Ostaje na Macu</string>
+    <string name="advice.stays.why">Prikvačeno, u upotrebi ili izvan početnog filtra.</string>
+    <string name="advice.subtitle">Aplikacija prikuplja podatke, AI razvrstava i objašnjava.</string>
+    <string name="advice.summary.none">Nijedna od ovih datoteka trenutačno nije pogodna za NAS.</string>
+    <string name="advice.summary.not_on_nas">Pogodno je %1$s. Kopija na NAS-u još nije potvrđena.</string>
+    <string name="advice.summary.on_nas">Od %1$s pogodnog, %2$s je i na NAS-u.</string>
+    <string name="advice.summary.short">Tražili ste %1$s. Pogodno je %2$s, pa to nije dovoljno.</string>
+    <string name="advice.title">Pitaj AI za savjet</string>
+    <string name="advice.uncertain">Nesigurno.</string>
+    <string name="advice.unusable">Lokalni model nije dao upotrebljiv odgovor. Ovaj savjet dolazi od čvrstih pravila.</string>
+    <string name="advice.waiting">Čeka se %1$s</string>
+    <string name="advice.words.archive">instalacija, instalacijski program, zip, dmg</string>
+    <string name="advice.words.audio">zvuk, glazba, audio</string>
+    <string name="advice.words.document">dokument</string>
+    <string name="advice.words.photo">fotografija, slika</string>
+    <string name="advice.words.video">video, film, izvoz</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">prije %1$s dan</item>
+        <item quantity="few">prije %1$s dana</item>
+        <item quantity="other">prije %1$s dana</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">prije %1$s mjesec</item>
+        <item quantity="few">prije %1$s mjeseca</item>
+        <item quantity="other">prije %1$s mjeseci</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">prije %1$s godinu</item>
+        <item quantity="few">prije %1$s godine</item>
+        <item quantity="other">prije %1$s godina</item>
+    </plurals>
+
+    <string name="already_there">Na mjestu %1$s već postoji datoteka.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s i još %2$s</item>
+        <item quantity="few">%1$s i još %2$s</item>
+        <item quantity="other">%1$s i još %2$s</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio ponovno izrađuje indeks.</string>
+    <string name="android_studio.what">Indeks Android Studija.</string>
+
+    <string name="apps.cache_of">Predmemorija vaših aplikacija</string>
+    <string name="apps.can_take_off">Aplikaciju i njezine podatke sada možete ukloniti s Maca.</string>
+    <string name="apps.cannot_park">Ne može se odložiti: %1$s</string>
+    <string name="apps.changes_nothing">Ovo ništa ne mijenja.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">Odabrana %1$s aplikacija, ukupno %2$s.</item>
+        <item quantity="few">Odabrane %1$s aplikacije, ukupno %2$s.</item>
+        <item quantity="other">Odabrano %1$s aplikacija, ukupno %2$s.</item>
+    </plurals>
+    <string name="apps.counting">Zbrajanje vaših aplikacija</string>
+    <string name="apps.counting_button">Brojanje…</string>
+    <string name="apps.data_of">Podaci aplikacija</string>
+    <string name="apps.data_of_yours">Podaci vaših aplikacija</string>
+    <string name="apps.delete.again">Može se ponovno instalirati.</string>
+    <string name="apps.delete.data">Podaci i postavke</string>
+    <string name="apps.delete.data.why">Ovdje mogu biti projekti, poruke ili licencije. Ako ovo ne označite, nova instalacija opet će sve pronaći.</string>
+    <string name="apps.delete.footer">Ukupno %1$s. Prostor se oslobađa kad ispraznite smeće.</string>
+    <string name="apps.delete.open">Prvo zatvorite aplikaciju, inače će ostati.</string>
+    <string name="apps.delete.why">Sve označeno ide u smeće. Dok ga ne ispraznite, ovdje to možete vratiti jednim klikom. Mape koje aplikacija dijeli s drugim aplikacijama ostaju.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Ukloniti %1$s aplikaciju?</item>
+        <item quantity="few">Ukloniti %1$s aplikacije?</item>
+        <item quantity="other">Ukloniti %1$s aplikacija?</item>
+    </plurals>
+    <string name="apps.delete_one">Ukloniti %1$s?</string>
+    <string name="apps.failed">Brojanje nije uspjelo</string>
+    <string name="apps.failed.why">Ništa nije promijenjeno. Pokušajte ponovno.</string>
+    <string name="apps.in_trash">U smeću, %1$s</string>
+    <string name="apps.in_trash.why">Prostor se oslobađa kad ispraznite smeće. Dotad se sve može vratiti.</string>
+    <string name="apps.largest">Najveće</string>
+    <string name="apps.last_changed">Zadnja promjena: %1$s</string>
+    <string name="apps.least_used">Najmanje korištene</string>
+    <string name="apps.library">Pregledavanje vaše mape Medijateka</string>
+    <string name="apps.library_folder">Vaša mapa Medijateka</string>
+    <string name="apps.name_open">%1$s, sada otvorena</string>
+    <string name="apps.no_date">macOS za ove nije spremio datum. To ne znači da ih nikad ne koristite.</string>
+    <string name="apps.no_delete">Ovdje se ne može ukloniti</string>
+    <string name="apps.no_park">Ova se aplikacija ne može odložiti</string>
+    <string name="apps.open_now">Sada otvorena</string>
+    <string name="apps.package_checked">Provjereni paket je na vašem NAS-u</string>
+    <string name="apps.package_checked_twice">Provjereni paket je na vašem NAS-u, s drugom kopijom</string>
+    <string name="apps.package_on_nas">Paket je na vašem NAS-u</string>
+    <string name="apps.park.goes">Ovo ide s njom: aplikacija, njezini podaci i postavke</string>
+    <string name="apps.park.not">Ovo ne ide s njom: predmemorija, lozinke u privjesku ključeva i mape koje dijeli s drugim aplikacijama. Nakon vraćanja možda ćete se morati ponovno prijaviti ili unijeti licenciju. Zasad ništa ne odlazi s vašeg Maca.</string>
+    <string name="apps.park.offer">Neko vrijeme je ne trebate? Odložite je na NAS</string>
+    <string name="apps.park.offer.why">Aplikacija i njezini podaci idu zajedno u jedan paket. Poslije sve vraćate jednim klikom.</string>
+    <string name="apps.park_needs_nas">Aplikacije ćete moći odložiti čim odaberete NAS mapu. Uklanjanje već radi.</string>
+    <string name="apps.parked">Odloženo na vaš NAS, %1$s</string>
+    <string name="apps.parked_at">%1$s, u %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">u %1$s aplikaciji koju rijetko koristite</item>
+        <item quantity="few">u %1$s aplikacije koje rijetko koristite</item>
+        <item quantity="other">u %1$s aplikacija koje rijetko koristite</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Nema znakova korištenja najmanje %1$s dan.</item>
+        <item quantity="few">Nema znakova korištenja najmanje %1$s dana.</item>
+        <item quantity="other">Nema znakova korištenja najmanje %1$s dana.</item>
+    </plurals>
+    <string name="apps.removed">Uklonjeno: %1$s</string>
+    <string name="apps.searching">Traženje vaših aplikacija</string>
+    <string name="apps.second_copy_first">Ako sadrži podatke koje ne smijete izgubiti, prvo napravite drugu kopiju na drugom mediju.</string>
+    <string name="apps.subtitle">Koliko zauzimaju vaše aplikacije, sa svime što spremaju u pozadini.</string>
+    <string name="apps.tab">Aplikacije, %1$s</string>
+    <string name="apps.tab_library">Medijateka</string>
+    <string name="apps.take_off">Ukloniti %1$s s Maca?</string>
+    <string name="apps.take_off.only_nas">Ako ga ispraznite, NAS je jedino mjesto na kojem ovo još postoji.</string>
+    <string name="apps.take_off.second">Druga kopija nalazi se i na disku za sigurnosne kopije.</string>
+    <string name="apps.take_off.why">Spacio prvo ponovno pročita paket. Zatim aplikacija, njezini podaci i predmemorija idu u smeće.</string>
+    <string name="apps.title">Aplikacije i Medijateka</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">macOS nije dopustio Spaciju da pogleda u %1$s mapu. Njezin sadržaj se ne broji.</item>
+        <item quantity="few">macOS nije dopustio Spaciju da pogleda u %1$s mape. Njihov sadržaj se ne broji.</item>
+        <item quantity="other">macOS nije dopustio Spaciju da pogleda u %1$s mapa. Njihov sadržaj se ne broji.</item>
+    </plurals>
+    <string name="apps.users">Od %1$s</string>
+
+    <string name="archive.attribute_missing">Kopiji na NAS-u nedostaje atribut Findera (%1$s).</string>
+    <string name="archive.checking_backup">Provjera sigurnosne kopije</string>
+    <string name="archive.checking_copy">Provjera kopije na NAS-u</string>
+    <string name="archive.checking_destination">Provjera odredišta</string>
+    <string name="archive.choose_nas">Prvo odaberite NAS mapu.</string>
+    <string name="archive.connection_lost">Veza ili čitanje je prekinuto. Izvornik je i dalje na Macu.</string>
+    <string name="archive.copy_changed">Kopija na NAS-u se promijenila.</string>
+    <string name="archive.copy_unreachable">Kopija na NAS-u trenutačno nije dostupna.</string>
+    <string name="archive.copying">Kopiranje na NAS</string>
+    <string name="archive.date_differs">Datum izmjene kopije na NAS-u razlikuje se od izvornika.</string>
+    <string name="archive.hash_mismatch">Kopija na NAS-u ne odgovara spremljenom otisku sadržaja.</string>
+    <string name="archive.interrupted">Prekinuto. Izvornik je i dalje na Macu.</string>
+    <string name="archive.nas_full">Na NAS-u nema dovoljno slobodnog prostora.</string>
+    <string name="archive.nas_unreachable">NAS mapa nije dostupna.</string>
+    <string name="archive.no_copy">Za ovu datoteku nije poznata nijedna kopija na NAS-u.</string>
+    <string name="archive.not_checked">Provjere još nisu gotove.</string>
+    <string name="archive.other_file">Na NAS-u već postoji druga datoteka na ovom putu. Aplikacija je neće prebrisati.</string>
+    <string name="archive.other_nas">Ovo nije NAS mapa koju ste prije povezali.</string>
+    <string name="archive.overlap">NAS mapa i mapa na Macu se preklapaju.</string>
+    <string name="archive.pinned">Ova je mapa u međuvremenu prikvačena.</string>
+    <string name="archive.read_back_differs">Ponovno pročitana kopija razlikuje se od izvornika.</string>
+    <string name="archive.same_disk">NAS mapa je na istom disku kao i mapa na Macu.</string>
+    <string name="archive.source_changed">Izvornik se promijenio.</string>
+    <string name="archive.source_changed_rescan">Izvornik se promijenio. Skenirajte ponovno.</string>
+    <string name="archive.source_gone">Izvornik više nije na ovom putu.</string>
+    <string name="archive.trash_failed">macOS nije mogao premjestiti datoteku u smeće.</string>
+
+    <string name="archiving.agree">Ova mi datoteka ne treba na putu</string>
+    <string name="archiving.choose_nas">Prvo odaberite mapu na svom NAS-u.</string>
+    <string name="archiving.compared_again">Neposredno prije premještanja sve se kopije uspoređuju još jednom.</string>
+    <string name="archiving.different">Ako se sadržaj razlikuje, kopija dobiva vlastiti naziv. Ništa se ne prebrisuje.</string>
+    <string name="archiving.footer">Odabrano %1$s, još za kopiranje: %2$s. Datoteke na Macu ostaju dok ih ne potvrdite jednu po jednu.</string>
+    <string name="archiving.goes_to_trash">Ide u smeće</string>
+    <string name="archiving.no_copy">Još nema kopije</string>
+    <string name="archiving.no_tasks">Nema otvorenih zadataka</string>
+    <string name="archiving.no_tasks.why">Datoteke koje kopirate na NAS dolaze ovamo na provjeru i potvrdu.</string>
+    <string name="archiving.none">Još ništa nije odabrano</string>
+    <string name="archiving.none.why">Prijedlog pokazuje što vam na Macu vjerojatno neće nedostajati. Možete i sami birati u odjeljku Prostor na disku.</string>
+    <string name="archiving.not_found">Još nije pronađeno</string>
+    <string name="archiving.second_copy">Druga kopija</string>
+    <string name="archiving.stays_on_nas">Ostaje na NAS-u</string>
+    <string name="archiving.subtitle">Kopirajte, provjerite, pregledajte sigurnosnu kopiju i tek onda očistite.</string>
+    <string name="archiving.tab_confirm">2. Provjeri i potvrdi, %1$s</string>
+    <string name="archiving.tab_copy">1. Kopiraj na NAS</string>
+    <string name="archiving.unreachable">%1$s, nedostupan tijekom skeniranja</string>
+
+    <string name="backup.choose">Odaberite mapu za sigurnosne kopije da bi se ova verzija mogla potvrditi.</string>
+    <string name="backup.none_yet">Još nije pronađena sigurnosna kopija s točno ovom verzijom.</string>
+    <string name="backup.overlap">Mapa za sigurnosne kopije preklapa se s mapom na Macu ili NAS-u, pa se ne računa kao sigurnosna kopija.</string>
+    <string name="backup.same_storage">Sigurnosna kopija je na istom mediju kao i NAS mapa, pa nije neovisna.</string>
+    <string name="backup.unreachable">Mapa za sigurnosne kopije nije dostupna.</string>
+
+    <string name="build_result">Rezultat izgradnje: %1$s</string>
+    <string name="build_result.what">Sve što je izgradio %1$s.</string>
+
+    <string name="built.title">rezultat izgradnje (%1$s)</string>
+    <string name="built.what">Međurezultati koji nastaju sami pri pokretanju ili izgradnji.</string>
+
+    <string name="busy">Zauzeto</string>
+
+    <string name="button.arrange_access">Riješi to jednom zauvijek</string>
+    <string name="button.ask">Pitaj</string>
+    <string name="button.back">Natrag</string>
+    <string name="button.bring_back">Vrati na Mac</string>
+    <string name="button.cancel">Odustani</string>
+    <string name="button.change">Promijeni</string>
+    <string name="button.check_proposal">Provjeri ovaj prijedlog</string>
+    <string name="button.choose_all">Odaberi sve, %1$s</string>
+    <string name="button.choose_backup">Odaberi mapu za sigurnosne kopije</string>
+    <string name="button.choose_duplicates">Odaberi među duplikatima</string>
+    <string name="button.choose_folder">Odaberi mapu</string>
+    <string name="button.choose_suggested">Svugdje odaberi preporuku</string>
+    <string name="button.clear_choice">Poništi odabir</string>
+    <string name="button.clear_choices">Poništi odabire</string>
+    <string name="button.clear_filters">Poništi filtre</string>
+    <string name="button.clear_selection">Odznači sve</string>
+    <string name="button.close">Zatvori</string>
+    <string name="button.connect">Poveži</string>
+    <string name="button.connect_nas">Poveži svoj NAS</string>
+    <string name="button.continue">Nastavi</string>
+    <string name="button.continue_with">Nastavi s: %1$s</string>
+    <string name="button.copy">Kopiraj</string>
+    <string name="button.copy_to_nas">Kopiraj na NAS</string>
+    <string name="button.count_apps">Zbroji moje aplikacije</string>
+    <string name="button.count_files">Zbroji moje datoteke</string>
+    <string name="button.delete">Ukloni</string>
+    <string name="button.delete_dots">Ukloni…</string>
+    <string name="button.find">Pogledaj što može otići</string>
+    <string name="button.find_duplicates">Pronađi duplikate</string>
+    <string name="button.find_first">Prvo pogledaj što može otići</string>
+    <string name="button.give_access">Daj pristup</string>
+    <string name="button.ignore">Zanemari</string>
+    <string name="button.in_finder">U Finderu</string>
+    <string name="button.make_package">Napravi paket</string>
+    <string name="button.move_to_trash">Premjesti u smeće</string>
+    <string name="button.never">Nikad ne čisti</string>
+    <string name="button.not_now">Ne sada</string>
+    <string name="button.open_in_space">Otvori u Prostoru na disku</string>
+    <string name="button.open_page">Otvori pravu stranicu</string>
+    <string name="button.open_terminal">Otvori Terminal</string>
+    <string name="button.open_trash">Otvori smeće</string>
+    <string name="button.park">Odloži na NAS</string>
+    <string name="button.pin">Prikvači</string>
+    <string name="button.prepare_archive">Pripremi arhiviranje</string>
+    <string name="button.prepare_clean">Pripremi čišćenje</string>
+    <string name="button.prepare_copy">Pripremi kopiranje</string>
+    <string name="button.preview">Pretpregled</string>
+    <string name="button.put_all_back">Vrati sve</string>
+    <string name="button.put_back">Vrati</string>
+    <string name="button.recheck">Ponovno provjeri sve</string>
+    <string name="button.reconnect">Ponovno poveži</string>
+    <string name="button.recount">Ponovno zbroji</string>
+    <string name="button.remove_task">Ukloni s popisa</string>
+    <string name="button.reopen">Ponovno otvori %1$s</string>
+    <string name="button.rescan">Ponovno skeniraj</string>
+    <string name="button.review_clean">Pregledaj i očisti</string>
+    <string name="button.scan">Skeniraj</string>
+    <string name="button.scan_files">Skeniraj moje datoteke</string>
+    <string name="button.search_again">Ponovno traži</string>
+    <string name="button.second_copy">Napravi drugu kopiju</string>
+    <string name="button.share">Podijeli ovaj rezultat</string>
+    <string name="button.share_space">Zadrži sve, dijeli prostor</string>
+    <string name="button.show">Prikaži</string>
+    <string name="button.show_in_finder">Prikaži u Finderu</string>
+    <string name="button.show_on_map">Prikaži na karti</string>
+    <string name="button.stays_on_mac">Ostaje na Macu</string>
+    <string name="button.stop">Zaustavi</string>
+    <string name="button.take_off">Ukloni s Maca</string>
+    <string name="button.to_overview">Natrag na pregled</string>
+    <string name="button.to_settings">Idi u Postavke</string>
+    <string name="button.to_space">Idi u Prostor na disku</string>
+    <string name="button.trash_this">Premjesti ovo u smeće</string>
+    <string name="button.unpin">Otkvači</string>
+    <string name="button.use_this">Koristi ovu</string>
+    <string name="button.verify_copies">Provjeri kopije</string>
+    <string name="button.view">Pogledaj</string>
+    <string name="button.view_app">Pogledaj aplikaciju</string>
+    <string name="button.view_in_cleanup">Pogledaj u Čišćenju</string>
+    <string name="button.view_per_app">Pogledaj po aplikaciji</string>
+    <string name="button.view_proposal">Pogledaj prijedlog</string>
+    <string name="button.view_selection">Pogledaj odabir</string>
+
+    <string name="cache.effect">Aplikacija sve ponovno preuzima. Zatvorite je prije nego što ovo očistite.</string>
+    <string name="cache.title">Predmemorija: %1$s</string>
+    <string name="cache.what">Privremene datoteke ove aplikacije, poput već učitanih slika i stranica.</string>
+
+    <string name="changed_during_check">%1$s: došlo je do promjene tijekom provjere.</string>
+
+    <string name="changed_since_scan">%1$s: došlo je do promjene nakon skeniranja.</string>
+
+    <string name="changed_since_scan_rescan">%1$s: došlo je do promjene nakon skeniranja. Skenirajte ponovno.</string>
+
+    <string name="checking">Provjera…</string>
+
+    <string name="choose_item">Odaberi %1$s</string>
+
+    <string name="clean.changed">%1$s: došlo je do promjene nakon traženja. Tražite ponovno.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s stavka se promijenila od prošlog puta i ostaje. Prvo je ponovno pogledajte.</item>
+        <item quantity="few">%1$s stavke su se promijenile od prošlog puta i ostaju. Prvo ih ponovno pogledajte.</item>
+        <item quantity="other">%1$s stavki se promijenilo od prošlog puta i ostaje. Prvo ih ponovno pogledajte.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Ovo se vraća samo kad ponovno pokrenete ili izgradite projekt. Taj put traje dulje.</string>
+    <string name="clean.effect.packages">Projekt se pokreće tek kad ponovno preuzmete pakete.</string>
+    <string name="clean.effect.rebuild">Ovo morate sami ponovno izgraditi.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">Provjerena %1$s mapa</item>
+        <item quantity="few">Provjerene %1$s mape</item>
+        <item quantity="other">Provjereno %1$s mapa</item>
+    </plurals>
+    <string name="clean.linked">Ovu mapu preko poveznice koristi i projekt %1$s.</string>
+    <string name="clean.no_longer_safe">Više nije sigurno da %1$s može otići bez rizika. Tražite ponovno.</string>
+    <string name="clean.no_package_list">Popis paketa nije pronađen, pa poslije možda nećete znati što je ovdje bilo.</string>
+    <string name="clean.no_versions">Nigdje ne piše koje su točno verzije ovdje. Poslije ćete možda dobiti novije, zbog kojih stari projekt može prestati raditi.</string>
+    <string name="clean.now_synced">%1$s je u mapi koja se nakon traženja počela sinkronizirati s drugim mjestom. Tražite ponovno.</string>
+    <string name="clean.outside_home">%1$s je izvan vaše početne mape.</string>
+    <string name="clean.partly_unreadable">Aplikacija nije smjela pročitati jedan dio, pa nije sve provjereno.</string>
+    <string name="clean.pinned">%1$s: prikvačeno.</string>
+    <string name="clean.quit_first">Prvo zatvorite %1$s. Nakon toga može otići %2$s.</string>
+    <string name="clean.rechecking">Provjera je li sve još u redu</string>
+    <string name="clean.release">Ovdje je verzija vaše aplikacije spremna za objavu. Zadržite je ako vam još treba.</string>
+    <string name="clean.searching">Traženje onoga što može otići</string>
+    <string name="clean.tracked">Ova je mapa spremljena u gitu, pa može biti više od rezultata izgradnje.</string>
+    <string name="clean.use_tool">Očistite %1$s samim programom.</string>
+
+    <string name="cleanup.choose_safe">Odaberi sve sigurno</string>
+    <string name="cleanup.choose_safe_in">Odaberi sve sigurno u %1$s</string>
+    <string name="cleanup.confirm">Sve ide u smeće. Ako se predomislite, jedan klik to vraća.</string>
+    <string name="cleanup.denied">Nije sve provjereno</string>
+    <string name="cleanup.denied.one">macOS nije dopustio aplikaciji da svugdje pogleda, na primjer u %1$s. Ondje može biti još toga.</string>
+    <string name="cleanup.goes">Ovo ide u smeće</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s stavka, ukupno oko %2$s. Poništite oznaku da biste je zadržali.</item>
+        <item quantity="few">%1$s stavke, ukupno oko %2$s. Poništite oznaku da biste nešto zadržali.</item>
+        <item quantity="other">%1$s stavki, ukupno oko %2$s. Poništite oznaku da biste nešto zadržali.</item>
+    </plurals>
+    <string name="cleanup.move">Premjesti %1$s u smeće</string>
+    <string name="cleanup.not_yet">Još se nije tražilo</string>
+    <string name="cleanup.not_yet.why">Aplikacija gleda na poznatim mjestima i u vašim projektima. Gledanje ništa ne mijenja.</string>
+    <string name="cleanup.nothing.why">Na poznatim mjestima nema ničega velikog. Ovdje je vaš Mac već čist.</string>
+    <string name="cleanup.subtitle">Što su programi spremili i projekti na kojima više ne radite.</string>
+
+    <string name="column.file">Datoteka</string>
+    <string name="column.freed">Oslobađa se</string>
+    <string name="column.name">Naziv</string>
+    <string name="column.nas_copy">Kopija na NAS-u</string>
+    <string name="column.project">Projekt</string>
+    <string name="column.share">Udio</string>
+    <string name="column.size">Veličina</string>
+    <string name="column.type">Vrsta</string>
+    <string name="column.unchanged">Nepromijenjeno</string>
+    <string name="column.which_stays">Koja kopija ostaje?</string>
+
+    <string name="compare.photos">Traženje sličnih fotografija: %1$s od %2$s, kod %3$s</string>
+    <string name="compare.progress">%1$s, %2$s od %3$s datoteka, kod %4$s</string>
+    <string name="compare.quick">Brza usporedba</string>
+    <string name="compare.quick_nas">Brza usporedba s NAS-om</string>
+    <string name="compare.read">Uspoređeno %1$s od %2$s</string>
+    <string name="compare.videos">Traženje sličnih videozapisa: %1$s od %2$s, kod %3$s</string>
+
+    <string name="connection_lost">Veza ili čitanje je prekinuto. Pokušajte ponovno.</string>
+
+    <string name="copied">Kopirano</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s dan</item>
+        <item quantity="few">%1$s dana</item>
+        <item quantity="other">%1$s dana</item>
+    </plurals>
+
+    <string name="derived_data.what">Međurezultati Xcodea.</string>
+
+    <string name="device_support.effect">Xcode ovo ponovno preuzima kad povežete uređaj s ovom verzijom.</string>
+    <string name="device_support.title">Podrška za %1$s</string>
+    <string name="device_support.version">Podrška za %1$s %2$s</string>
+    <string name="device_support.what">Pomoćne datoteke za traženje grešaka na povezanom uređaju, za svaku verziju sustava.</string>
+
+    <string name="disk.free">Slobodno</string>
+    <string name="disk.label">Disk: %1$s</string>
+    <string name="disk.other">Ostalo zauzeto</string>
+    <string name="disk.safe">Može otići</string>
+    <string name="disk.used">Zauzeto</string>
+
+    <string name="docker.effect">Ne bacajte ovu datoteku sami jer biste izgubili i baze podataka. Naredba uklanja zaustavljene kontejnere i nekorištene slike i prvo vas pita.</string>
+    <string name="docker.what">Sve što Docker čuva: slike, kontejneri i podaci poput baza podataka.</string>
+
+    <string name="duplicate.not_equal">Datoteke više nisu identične.</string>
+    <string name="duplicate.one_gone">Jedna od dviju datoteka više ne postoji.</string>
+    <string name="duplicate.only_apfs">Dijeljenje prostora radi samo unutar istog diska na Macu (APFS).</string>
+    <string name="duplicate.same_file">Oba puta vode do iste datoteke.</string>
+
+    <string name="duplicates.all_stay">Sve datoteke ostaju</string>
+    <string name="duplicates.always_stays">Uvijek ostaje: %1$s</string>
+    <string name="duplicates.busy.why">Gore vidite dokle je aplikacija stigla. Karta u Prostoru na disku je spremna.</string>
+    <string name="duplicates.can_free">Može se osloboditi oko %1$s ako zadržite po jednu kopiju iz svake grupe.</string>
+    <string name="duplicates.choose">Za svaku grupu odaberite koja kopija ostaje.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">Odabrana %1$s datoteka za čišćenje, ukupno %2$s.</item>
+        <item quantity="few">Odabrane %1$s datoteke za čišćenje, ukupno %2$s.</item>
+        <item quantity="other">Odabrano %1$s datoteka za čišćenje, ukupno %2$s.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Svaki se par prvo još jednom uspoređuje. Stara kopija ide u smeće.</string>
+    <string name="duplicates.confirm_trash">Svaki se par ponovno uspoređuje neposredno prije premještanja. Aplikacija ne prazni smeće.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s kopija od %2$s</item>
+        <item quantity="few">%1$s kopije od %2$s</item>
+        <item quantity="other">%1$s kopija od %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Je li to točno?</string>
+    <string name="duplicates.none">Nema duplikata</string>
+    <string name="duplicates.none.why">Nisu pronađene datoteke s potpuno istim sadržajem.</string>
+    <string name="duplicates.none_cost">Nema duplikata koji zauzimaju prostor.</string>
+    <string name="duplicates.not_all">Još nije sve uspoređeno</string>
+    <string name="duplicates.not_all.why">Aplikacija traži kopije s potpuno istim sadržajem. Ono što je već uspoređeno ostaje spremljeno.</string>
+    <string name="duplicates.review">Procijenite sami, %1$s</string>
+    <string name="duplicates.share.why">macOS može sadržaj identičnih datoteka spremiti samo jednom. Nećete ništa primijetiti: ako poslije promijenite jednu, druga se ne mijenja.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Neka %1$s datoteka dijeli prostor</item>
+        <item quantity="few">Neka %1$s datoteke dijele prostor</item>
+        <item quantity="other">Neka %1$s datoteka dijeli prostor</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">Postoji %1$s grupa s istim sadržajem, ali već dijeli prostor na disku. Čišćenje ne donosi ništa.</item>
+        <item quantity="few">Postoje %1$s grupe s istim sadržajem, ali već dijele prostor na disku. Čišćenje ne donosi ništa.</item>
+        <item quantity="other">Postoji %1$s grupa s istim sadržajem, ali već dijele prostor na disku. Čišćenje ne donosi ništa.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Još %1$s grupa već dijeli prostor i nije ovdje navedena.</item>
+        <item quantity="few">Još %1$s grupe već dijele prostor i nisu ovdje navedene.</item>
+        <item quantity="other">Još %1$s grupa već dijeli prostor i nisu ovdje navedene.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Dijeli prostor s</string>
+    <string name="duplicates.similar_stopped">Ovo su sve točne kopije. Traženje sličnih fotografija i videozapisa je zaustavljeno.</string>
+    <string name="duplicates.still_similar">Ovo su sve točne kopije. Aplikacija još traži slične fotografije i videozapise. Nije potrebno? Kliknite gore na Zaustavi i odmah možete nastaviti ovdje.</string>
+    <string name="duplicates.subtitle">Pronađite kopije s potpuno istim sadržajem.</string>
+    <string name="duplicates.suggestion">Preporuka: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Potpuno iste, %1$s grupa</item>
+        <item quantity="few">Potpuno iste, %1$s grupe</item>
+        <item quantity="other">Potpuno iste, %1$s grupa</item>
+    </plurals>
+    <string name="duplicates.title">Duplikati datoteka</string>
+    <string name="duplicates.trash.why">Lijevo je ono što ide u smeće, desno ono što ostaje.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Premjesti %1$s datoteku u smeće</item>
+        <item quantity="few">Premjesti %1$s datoteke u smeće</item>
+        <item quantity="other">Premjesti %1$s datoteka u smeće</item>
+    </plurals>
+    <string name="duplicates.unfinished">Aplikacija još uspoređuje ili je prestala.</string>
+    <string name="duplicates.up_to">do %1$s</string>
+
+    <string name="editor.cache">%1$s, predmemorija</string>
+    <string name="editor.code">%1$s, spremljeni kod</string>
+    <string name="editor.code_cache">%1$s, predmemorija koda</string>
+    <string name="editor.effect">%1$s ovo ponovno izrađuje i jednom se sporije pokreće.</string>
+    <string name="editor.extensions">%1$s, proširenja</string>
+    <string name="editor.what">Privremene datoteke aplikacije %1$s. Vaše postavke i razgovori su drugdje.</string>
+
+    <string name="emulator.effect">Telefon i sve na njemu nestaje. Novi možete napraviti u Android Studiju.</string>
+    <string name="emulator.name">Android telefon %1$s</string>
+    <string name="emulator.title">Android emulator</string>
+    <string name="emulator.what">Simulirani Android telefon, s aplikacijama i podacima koje ste na njega stavili.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s datoteka</item>
+        <item quantity="few">%1$s datoteke</item>
+        <item quantity="other">%1$s datoteka</item>
+    </plurals>
+
+    <string name="filter.any_age">Bilo koja starost</string>
+    <string name="filter.any_nas">Bilo koji status NAS-a</string>
+    <string name="filter.any_size">Bilo koja veličina</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Od %1$s dana</item>
+        <item quantity="few">Od %1$s dana</item>
+        <item quantity="other">Od %1$s dana</item>
+    </plurals>
+    <string name="filter.from_size">Od %1$s</string>
+    <string name="filter.name">Traži po nazivu</string>
+    <string name="filter.one_year">Od 1 godine</string>
+    <string name="filter.sort">Vrsta: %1$s</string>
+
+    <string name="folder.build">Često rezultat izgradnje aplikacije.</string>
+    <string name="folder.cache">Privremene datoteke programa u Terminalu, poput AI modela s Hugging Facea.</string>
+    <string name="folder.cargo">Paketi i alati za Rust.</string>
+    <string name="folder.claude">Razgovori i postavke za Claude Code.</string>
+    <string name="folder.codex">Razgovori i postavke za Codex.</string>
+    <string name="folder.cursor">Proširenja i postavke za Cursor.</string>
+    <string name="folder.deriveddata">Međurezultati Xcodea. Xcode ih ponovno izrađuje.</string>
+    <string name="folder.dist">Često izgrađena verzija aplikacije ili web-stranice.</string>
+    <string name="folder.docker">Postavke Dockera. Slike su drugdje.</string>
+    <string name="folder.downloads">Sve što ste ikad preuzeli. Ovdje je često mnogo toga što vam je trebalo samo jednom.</string>
+    <string name="folder.ds_store">Finder time pamti kako mapa izgleda.</string>
+    <string name="folder.git">Povijest projekta. Ako uklonite ovu mapu, gubite sve stare verzije.</string>
+    <string name="folder.gradle">Preuzimanja i međurezultati Gradlea, koji izgrađuje Android i Kotlin aplikacije.</string>
+    <string name="folder.library">Ovdje vaše aplikacije spremaju podatke, postavke i predmemorije. Bolje je birati u Čišćenju nego sami ulaziti u ovu mapu.</string>
+    <string name="folder.library_android">Android SDK, potreban za izgradnju Android aplikacija.</string>
+    <string name="folder.library_application_support">Podaci vaših aplikacija, poput baza podataka, razgovora i projekata. Ne dirajte to.</string>
+    <string name="folder.library_caches">Privremene datoteke aplikacija. Zaslon Čišćenje pokazuje što može otići.</string>
+    <string name="folder.library_cloudstorage">Vaše datoteke, na primjer na Google Driveu, Dropboxu ili OneDriveu.</string>
+    <string name="folder.library_containers">Zaštićeni podaci pojedinih aplikacija. Ne dirajte to.</string>
+    <string name="folder.library_developer">Sve iz Xcodea: simulatori, rezultati izgradnje i pomoćne datoteke.</string>
+    <string name="folder.library_group_containers">Podaci koje aplikacije istog proizvođača međusobno dijele. Ne dirajte to.</string>
+    <string name="folder.library_mail">Vaša e-pošta sa svim privitcima.</string>
+    <string name="folder.library_messages">Vaše poruke sa svim fotografijama i videozapisima koje ste primili.</string>
+    <string name="folder.library_mobile_documents">Vaše datoteke na iCloud Driveu. Što ovdje bacite, nestaje i s vaših drugih uređaja.</string>
+    <string name="folder.library_photos">Pomoćne datoteke aplikacije Foto.</string>
+    <string name="folder.lmstudio">AI modeli i razgovori iz LM Studija.</string>
+    <string name="folder.m2">Biblioteke za Java i Kotlin projekte.</string>
+    <string name="folder.next">Međurezultati Next.js web-stranice.</string>
+    <string name="folder.node_modules">Tuđi paketi na kojima se temelji JavaScript projekt. Možete ih ponovno preuzeti naredbom npm install.</string>
+    <string name="folder.npm">Preuzimanja koja čuva npm.</string>
+    <string name="folder.nvm">Instalirane verzije Node.js-a.</string>
+    <string name="folder.ollama">AI modeli koje ste preuzeli s Ollamom.</string>
+    <string name="folder.pods">Tuđi paketi za iPhone aplikaciju.</string>
+    <string name="folder.rustup">Instalirane verzije Rusta.</string>
+    <string name="folder.ssh">Vaši ključevi za prijavu na poslužitelje i GitHub. Nikad ih ne dirajte.</string>
+    <string name="folder.target">Često rezultat izgradnje Rust ili Java projekta.</string>
+    <string name="folder.trash">Smeće. Prostor se oslobađa kad ga ispraznite.</string>
+    <string name="folder.venv">Zaseban Python s paketima za jedan projekt.</string>
+    <string name="folder.vscode">Proširenja za Visual Studio Code.</string>
+
+    <string name="folder_name.backup">Mapa za sigurnosne kopije</string>
+    <string name="folder_name.choose.backup">Odaberite mapu za sigurnosne kopije</string>
+    <string name="folder_name.choose.mac">Odaberite mapu na Macu</string>
+    <string name="folder_name.choose.nas">Odaberite NAS mapu</string>
+    <string name="folder_name.mac">Mapa na Macu</string>
+    <string name="folder_name.nas">NAS mapa</string>
+
+    <string name="goal.clean">Očisti što sigurno može otići</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Očistite, a zatim %1$s datoteka, ukupno %2$s</item>
+        <item quantity="few">Očistite, a zatim %1$s datoteke, ukupno %2$s</item>
+        <item quantity="other">Očistite, a zatim %1$s datoteka, ukupno %2$s</item>
+    </plurals>
+    <string name="goal.easy">To postižete bez diranja vlastitih datoteka</string>
+    <plurals name="goal.enough">
+        <item quantity="one">%1$s datoteka je dovoljna, ukupno %2$s</item>
+        <item quantity="few">%1$s datoteke su dovoljne, ukupno %2$s</item>
+        <item quantity="other">%1$s datoteka je dovoljno, ukupno %2$s</item>
+    </plurals>
+    <string name="goal.footer">Ovo je prijedlog. Ništa nije označeno ni premješteno. Stvarna ušteda može biti manja.</string>
+    <string name="goal.label">Cilj</string>
+    <string name="goal.max">%1$s je najviše za ovo skeniranje</string>
+    <string name="goal.maybe">Možda nećete morati dirati vlastite datoteke.</string>
+    <string name="goal.none">Nema prijedloga</string>
+    <string name="goal.none.why">Nema duplikata ni datoteka koje odgovaraju početnom filtru. Filtar možete proširiti u Postavkama.</string>
+    <string name="goal.not_needed">nije potrebno</string>
+    <string name="goal.order">Redoslijed: prvo ono što programi sami ponovno izrađuju, zatim ono što je već na NAS-u, zatim ono što treba kopirati, a na kraju duplikati.</string>
+    <string name="goal.subtitle">Aplikacija razvrstava datoteke. Vi odlučujete.</string>
+    <string name="goal.title">Koliko prostora želite osloboditi?</string>
+
+    <string name="gone">%1$s više ne postoji.</string>
+
+    <string name="group.ai_models">AI modeli</string>
+    <string name="group.ai_models.why">Modeli koji rade lokalno, često po nekoliko gigabajta. Poslije ih možete ponovno preuzeti.</string>
+    <string name="group.app_building">Izrada aplikacija</string>
+    <string name="group.app_building.why">Datoteke iz Xcodea i Android Studija, poput rezultata izgradnje i simuliranih telefona.</string>
+    <string name="group.caches">Privremene datoteke aplikacija</string>
+    <string name="group.caches.why">Zovu se i predmemorije. Aplikacija ih sama ponovno izrađuje.</string>
+    <string name="group.containers">Docker i virtualna računala</string>
+    <string name="group.containers.why">Jedna velika datoteka u kojoj Docker čuva sve: slike, kontejnere i baze podataka.</string>
+    <string name="group.editors">Uređivači i AI pomoćnici</string>
+    <string name="group.editors.why">Privremene datoteke programa u kojima pišete kod.</string>
+    <string name="group.installers">Instalacijske datoteke</string>
+    <string name="group.installers.why">Slike diska i instalacijski programi u Preuzimanjima. Obično više nisu potrebni kad je aplikacija instalirana.</string>
+    <string name="group.packages">Preuzimanja za npm, pip i druge</string>
+    <string name="group.packages.why">Prije preuzeti paketi. Ubrzavaju sljedeću instalaciju i ne služe ničemu drugom.</string>
+    <string name="group.projects">Paketi i rezultati izgradnje</string>
+    <string name="group.projects.why">Tuđi kod i međurezultati koji nastaju pri izgradnji. Vaš vlastiti kod nije ovdje.</string>
+    <string name="group.quiet">Uspavani projekti</string>
+    <string name="group.quiet.why">Projekti koje mjesecima niste dirali. Aplikacija provjerava je li vaš rad i na internetu, na primjer na GitHubu.</string>
+    <string name="group.worktrees">Dodatni git worktree</string>
+    <string name="group.worktrees.why">Kopije projekta u kojima ste vi ili AI pomoćnik radili na zasebnom zadatku.</string>
+
+    <string name="history.app_all">Aplikacija s podacima i predmemorijom</string>
+    <string name="history.app_gone">Više nije na Macu</string>
+    <string name="history.app_new">Novo na Macu</string>
+    <string name="history.comparing">Usporedba mjerenja</string>
+    <string name="history.elsewhere">Drugdje u %1$s</string>
+    <string name="history.first">Ovo je prvo mjerenje</string>
+    <string name="history.first.why">Od sada Spacio svaki dan pamti koliko je što veliko. Nakon sljedećeg skeniranja ovdje ćete vidjeti što je dodano ili nestalo.</string>
+    <string name="history.folders">Mape</string>
+    <string name="history.from_to">S %1$s na %2$s.</string>
+    <string name="history.gone">Više ne postoji.</string>
+    <string name="history.in_folder">u %1$s</string>
+    <string name="history.in_home">u vašoj početnoj mapi</string>
+    <string name="history.larger">Naraslo</string>
+    <string name="history.loose">Pojedinačne datoteke i male mape</string>
+    <plurals name="history.more">
+        <item quantity="one">I %1$s manja, ukupno %2$s.</item>
+        <item quantity="few">I %1$s manje, ukupno %2$s.</item>
+        <item quantity="other">I %1$s manjih, ukupno %2$s.</item>
+    </plurals>
+    <string name="history.new">Novo</string>
+    <string name="history.no_app">Nijedna aplikacija nije osjetno narasla ni smanjena.</string>
+    <string name="history.no_apps_then">Vaše aplikacije tada nisu zbrojene. Pojavit će se ovdje pri kasnijoj usporedbi.</string>
+    <string name="history.no_folder">Nijedna mapa nije osjetno narasla ni smanjena.</string>
+    <string name="history.no_sort">Nijedna vrsta nije osjetno narasla ni smanjena.</string>
+    <string name="history.no_sorts_then">Za ovo skeniranje nije spremljena podjela po vrsti.</string>
+    <string name="history.only_top">Za ovo skeniranje spremljena je samo veličina glavnih mapa. Od sada Spacio pamti i što je u njima.</string>
+    <string name="history.outside">izvan skenirane mape</string>
+    <string name="history.outside.unknown">Pri prethodnom mjerenju nije spremljen slobodni prostor.</string>
+    <string name="history.outside.why">Spacio ovo ne može dalje podijeliti. Riječ je o samom macOS-u, ažuriranjima, sigurnosnim kopijama Time Machinea i drugim korisnicima.</string>
+    <string name="history.same">isto</string>
+    <string name="history.since">Od %1$s</string>
+    <string name="history.smaller">Smanjeno</string>
+    <string name="history.sorts">Vrste</string>
+    <string name="history.subtitle">Pogledajte koje su mape, aplikacije i datoteke narasle ili se smanjile.</string>
+    <string name="history.title">Odakle dolazi rast?</string>
+    <string name="history.was">Bilo %1$s</string>
+
+    <string name="home_folder">Početna mapa</string>
+
+    <string name="huggingface.what">Model ili skup podataka koji je preuzeo Python program.</string>
+
+    <string name="in_use_by">%1$s koristi %2$s. Prvo zatvorite taj program.</string>
+
+    <string name="in_use_now">%1$s upravo koristi %2$s. Prvo ga zaustavite.</string>
+
+    <string name="installer.effect">Već instalirana aplikacija i dalje normalno radi.</string>
+    <string name="installer.what">Datoteka za instalaciju aplikacije ili sustava.</string>
+
+    <string name="is_link">%1$s je poveznica na drugo mjesto.</string>
+
+    <string name="item.ask">Kopiraj pitanje za svog AI pomoćnika</string>
+    <string name="item.caution">Pozor</string>
+    <string name="item.changed">Zadnja promjena</string>
+    <string name="item.come_back">Ovako to poslije vraćate:</string>
+    <string name="item.come_back_project">Ovako to vraćate, u mapi projekta:</string>
+    <string name="item.comeback_short">Kako vratiti: %1$s</string>
+    <string name="item.command">Zalijepite ovu naredbu u aplikaciju Terminal i pritisnite Return:</string>
+    <string name="item.copied">Kopirano, zalijepite to na primjer u Claude Code</string>
+    <string name="item.effect">Što ćete primijetiti?</string>
+    <string name="item.project_changed">Projekt se promijenio</string>
+    <string name="item.recent">Sigurno, ali nedavno korišteno</string>
+    <string name="item.what">Što je ovo?</string>
+    <string name="item.where">Gdje je?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s stavka</item>
+        <item quantity="few">%1$s stavke</item>
+        <item quantity="other">%1$s stavki</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">Odabrana %1$s stavka, ukupno oko %2$s.</item>
+        <item quantity="few">Odabrane %1$s stavke, ukupno oko %2$s.</item>
+        <item quantity="other">Odabrano %1$s stavki, ukupno oko %2$s.</item>
+    </plurals>
+    <string name="items.safe">%1$s, od toga %2$s može sigurno otići</string>
+
+    <string name="jetbrains.effect">Program ponovno izrađuje indeks, što traje nekoliko minuta. Nestaje i lokalna povijest vaših datoteka.</string>
+    <string name="jetbrains.name">Indeks: %1$s</string>
+    <string name="jetbrains.what">Indeks pomoću kojeg JetBrainsov program brzo pretražuje vaš kod.</string>
+
+    <string name="keep.duplicate">Duplikat</string>
+    <string name="keep.mac">Zadrži na Macu</string>
+    <string name="keep.nas">Na NAS?</string>
+
+    <string name="keep_item">Zadrži %1$s</string>
+
+    <string name="kind.archive">Arhiva</string>
+    <string name="kind.document">Dokument</string>
+    <string name="kind.other">Ostalo</string>
+    <string name="kind.photo">Fotografija</string>
+
+    <string name="konan.effect">Ponovno se preuzima pri sljedećoj izgradnji.</string>
+    <string name="konan.what">Prevoditelji i biblioteke za Kotlin aplikacije na iPhoneu i Macu.</string>
+
+    <string name="library.leftover">Vjerojatno ostaci</string>
+    <string name="library.leftover.why">Čini se da pripadaju aplikacijama kojih više nema na Macu i nisu se mijenjali najmanje 180 dana. Pogledajte u njih prije nego što išta uklonite.</string>
+    <string name="library.shared">Zajedničko aplikacijama</string>
+    <string name="library.shared.why">Ovu mapu koristi više aplikacija. Zato se ne pribraja nijednoj od njih.</string>
+    <string name="library.system">macOS i alati</string>
+    <string name="library.system.why">Ne dirajte to. Ono što ipak može otići nalazi se u Čišćenju.</string>
+    <string name="library.unknown">Nepoznato</string>
+    <string name="library.unknown.why">Spacio ne zna sigurno kojem programu ovo pripada. Može biti dio dodatka, pozadinskog programa ili naredbe Terminala.</string>
+
+    <string name="limit.app_store">putem App Storea</string>
+    <string name="limit.app_store.why">Ovu je aplikaciju instalirao App Store ili administrator. Spacio je ne smije premjestiti.</string>
+    <string name="limit.apple">od Applea</string>
+    <string name="limit.apple.why">Ova je aplikacija od Applea i vezana je uz macOS. Bolje ju je poslije ponovno nabaviti iz App Storea.</string>
+    <string name="limit.finder">putem Findera</string>
+    <string name="limit.finder.why">Ovu je aplikaciju instalirao App Store ili administrator. Uklonite je u Finderu jer macOS za to traži vašu lozinku.</string>
+    <string name="limit.finder_apple.why">Ova je aplikacija od Applea. Uklonite je u Finderu ako vam zaista ne treba.</string>
+    <string name="limit.maker">putem proizvođača</string>
+    <string name="limit.maker.why">Ova aplikacija ima dijelove izvan sebe, poput VPN-a ili antivirusa. Upotrijebite proizvođačev program za deinstalaciju, inače nešto nastavlja raditi.</string>
+    <string name="limit.place">drugo mjesto</string>
+    <string name="limit.place.why">Ova aplikacija nije na uobičajenom mjestu.</string>
+    <string name="limit.self">ovo je Spacio</string>
+    <string name="limit.self.why">Spacio ne može ukloniti sam sebe.</string>
+    <string name="limit.service">pozadinska usluga</string>
+    <string name="limit.service.why">Proizvođač ove aplikacije instalirao je pozadinsku uslugu izvan aplikacije. Ona ne ulazi u paket.</string>
+    <string name="limit.shielded">zaštićena</string>
+    <string name="limit.shielded.why">macOS štiti podatke ove aplikacije. Tada vraćanje nije sigurno, pa ga Spacio ne nudi.</string>
+    <string name="limit.sync_app">sinkronizira mape</string>
+    <string name="limit.sync_app.why">Ova aplikacija sinkronizira mape s drugim mjestom. Prvo to isključite u samoj aplikaciji, a zatim je uklonite u Finderu.</string>
+    <string name="limit.synced">sinkronizira se</string>
+    <string name="limit.synced.why">Dio ove aplikacije je u mapi koja se sinkronizira s drugim mjestom.</string>
+    <string name="limit.system">duboko u macOS-u</string>
+    <string name="limit.system.why">Ova aplikacija ima dio koji je duboko u macOS-u, poput VPN-a, antivirusa ili veze s diskom. Taj dio ne ide s njom i ne može se jednostavno vratiti.</string>
+    <string name="limit.unknown">nije se moglo provjeriti</string>
+    <string name="limit.unknown.why">Spacio nije mogao provjeriti ovu aplikaciju, pa je ne dira.</string>
+
+    <string name="link.address">Naziv ili IP adresa vašeg NAS-a</string>
+    <string name="link.connected">Povezano. Aplikacija ondje stvara mapu %1$s.</string>
+    <string name="link.example">na primjer 192.168.1.20</string>
+    <string name="link.lost">Vaš NAS nije povezan</string>
+    <string name="link.lost.why">%1$s trenutačno nije moguće pronaći. Je li NAS uključen i jeste li na istoj mreži?</string>
+    <string name="link.no_folder">Na %1$s nije moguće stvoriti mapu. Provjerite smijete li ondje pisati.</string>
+    <string name="link.other">Druga mapa</string>
+    <string name="link.password">macOS traži vaše ime i lozinku i može ih spremiti u privjesak ključeva. %1$s ih ne vidi. Mapa iz Qsynca nije pogodna jer ostaje i na Macu.</string>
+    <string name="link.share">%1$s na %2$s</string>
+    <string name="link.why">Ovo radi preko dijeljene mape. Nakon toga datoteka je samo na NAS-u, pa Mac zaista dobiva prostor natrag.</string>
+
+    <string name="lmstudio.what">AI model koji ste preuzeli u LM Studiju.</string>
+
+    <string name="maven.effect">Ponovno se preuzima. Biblioteke koje ste sami napravili naredbom „mvn install” morate ponovno izgraditi.</string>
+    <string name="maven.what">Biblioteke za Java i Kotlin projekte.</string>
+
+    <string name="menu.free_of">%1$s slobodno od %2$s</string>
+    <string name="menu.full">Vaš se disk puni</string>
+    <string name="menu.full.why">Slobodno je %1$s. Otvorite %2$s da vidite što može otići.</string>
+    <string name="menu.open">Otvori %1$s</string>
+    <string name="menu.quit">Zatvori %1$s</string>
+
+    <string name="model.effect">Ako ovaj model želite ponovno koristiti, opet ga preuzimate. Model koji ste sami obučili ne vraća se.</string>
+
+    <string name="moment.date">%1$s u %2$s</string>
+    <string name="moment.today">danas u %1$s</string>
+    <string name="moment.yesterday">jučer u %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s mjesec</item>
+        <item quantity="few">%1$s mjeseca</item>
+        <item quantity="other">%1$s mjeseci</item>
+    </plurals>
+
+    <string name="move.archives">Zip datoteke</string>
+    <string name="move.archives.why">Komprimiranu datoteku ponovno trebate tek kad je raspakirate.</string>
+    <string name="move.documents">Veliki dokumenti</string>
+    <string name="move.documents.why">Možete ih otvoriti i izravno s NAS-a.</string>
+    <string name="move.exports">Izvozi</string>
+    <string name="move.exports.why">Ovo je gotov rezultat. Trebat će vam samo kad ga želite ponovno pogledati ili podijeliti.</string>
+    <string name="move.installers.why">Već instalirane aplikacije i dalje rade. Često ove datoteke možete i ponovno preuzeti, pa je dovoljno čišćenje.</string>
+    <string name="move.media">Velike fotografije i zvuk</string>
+    <string name="move.media.why">Pojedinačne datoteke izvan vaših medijateka Foto i Glazba.</string>
+    <string name="move.other">Ove pogledajte sami</string>
+    <string name="move.other.why">Aplikacija ne prepoznaje ovu vrstu datoteke. Premjestite je samo ako znate da je nijedan program ne treba.</string>
+    <string name="move.videos">Stari videozapisi i snimke</string>
+    <string name="move.videos.why">Možete ih gledati izravno s NAS-a. Ako neki još koristite u montaži, ostavite ga ovdje.</string>
+
+    <string name="nas.checking">NAS: provjera…</string>
+    <string name="nas.copy">Također na NAS-u</string>
+    <string name="nas.free">NAS: %1$s slobodno</string>
+    <string name="nas.no_copy">Nije na NAS-u</string>
+    <string name="nas.not_connected">NAS: sada nije povezan</string>
+    <string name="nas.unknown">NAS nije provjeren</string>
+
+    <string name="nas_no_answer">NAS ili disk za sigurnosne kopije više ne odgovara. Izvornik je i dalje na Macu. Provjerite vezu i pokušajte ponovno.</string>
+
+    <string name="never_clean">%1$s je na popisu Nikad ne čisti.</string>
+
+    <string name="no_access">Nema pristupa: %1$s.</string>
+
+    <string name="no_answer">%1$s nije odgovorio.</string>
+
+    <string name="node.effect">Projekti koji koriste ovu verziju pokreću se tek nakon nove instalacije.</string>
+    <string name="node.what">Verzija Node.js-a koju ste instalirali s nvm-om, s pripadajućim alatima.</string>
+
+    <string name="node_modules.what">Svi tuđi paketi na kojima se temelji ovaj projekt.</string>
+
+    <string name="not_chosen">Još nije odabrano</string>
+
+    <string name="nothing_chosen">Još ništa nije odabrano.</string>
+
+    <string name="nothing_found">Ništa nije pronađeno</string>
+
+    <string name="ollama.effect">Poslije ga vraćate naredbom „ollama pull %1$s”.</string>
+    <string name="ollama.what">AI model koji ste preuzeli s Ollamom.</string>
+
+    <string name="only_in_cloud">%1$s je samo na iCloudu, a ne na ovom Macu.</string>
+
+    <string name="only_in_cloud_download">%1$s je samo na iCloudu. Prvo to preuzmite u Finderu.</string>
+
+    <string name="open_files.unknown">macOS nije mogao reći koje su datoteke u upotrebi. Pokušajte ponovno za trenutak.</string>
+
+    <string name="opening.title">Otvaranje vašeg zadnjeg rezultata</string>
+
+    <string name="overview.can_remake">Sve se ovo može ponovno izraditi ili preuzeti.</string>
+    <string name="overview.cleaned">Odlično, očišćeno %1$s</string>
+    <string name="overview.cleaned.why">Sve što je moglo sigurno otići je otišlo. Ispod je ono što još možete sami pogledati.</string>
+    <string name="overview.disk_after">Popunjenost diska tada ide s %1$s % na %2$s %.</string>
+    <string name="overview.found_so_far">pronađeno dosad</string>
+    <string name="overview.full">Vaš je disk %1$s % pun. Čime?</string>
+    <string name="overview.intro">%1$s otkriva što je na vašem Macu, jednostavnim riječima objašnjava što je to i čisti ono što sigurno može otići. Često to nisu vaše vlastite datoteke, nego ostaci programa, projekata i AI modela.</string>
+    <string name="overview.just_found">Upravo pronađeno: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Gledanje ništa ne mijenja.</string>
+    <string name="overview.nothing">Nije pronađeno ništa za čišćenje. Odaberite Karta, Prstenovi ili Popis da vidite kamo odlazi vaš prostor.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">To je prostor za oko %1$s fotografiju s telefona.</item>
+        <item quantity="few">To je prostor za oko %1$s fotografije s telefona.</item>
+        <item quantity="other">To je prostor za oko %1$s fotografija s telefona.</item>
+    </plurals>
+    <string name="overview.places">Ovdje aplikacija traži</string>
+    <string name="overview.review_first">Prvo vidite točno što će otići.</string>
+    <string name="overview.safe">može sigurno otići</string>
+    <string name="overview.searching">Aplikacija pregledava mjesta ispod.</string>
+    <string name="overview.soon">Uskoro za svaku stavku vidite što je i može li sigurno otići. Još ništa nije promijenjeno.</string>
+    <string name="overview.tidy">Ovdje je vaš Mac već uredan</string>
+    <string name="overview.tidy.why">Nema ničega što može otići bez razmišljanja. Ispod je ono što možete sami pogledati.</string>
+    <string name="overview.what">Što zauzima taj prostor?</string>
+    <string name="overview.where">Kamo je otišao prostor na disku?</string>
+
+    <string name="own_files.duplicates">u duplikatima datoteka</string>
+    <string name="own_files.duplicates.why">Datoteke s potpuno istim sadržajem.</string>
+    <string name="own_files.grown">više u %1$s</string>
+    <string name="own_files.grown.why">Najviše je naraslo od %1$s.</string>
+    <string name="own_files.map">na karti</string>
+    <string name="own_files.map.why">Prođite kroz svoje mape i pogledajte što je veliko.</string>
+    <string name="own_files.nas">može na vaš NAS</string>
+    <string name="own_files.nas.why">Dugo nije korišteno i vjerojatno vam neće nedostajati.</string>
+    <string name="own_files.search">Traži sada</string>
+    <string name="own_files.title">A vaše vlastite datoteke?</string>
+    <string name="own_files.why">Pronađite duplikate i velike datoteke koje dugo niste mijenjali. To traje dulje, često nekoliko minuta.</string>
+
+    <string name="packages.built">%1$s, rezultati izgradnje</string>
+    <string name="packages.dart">Dart i Flutter</string>
+    <string name="packages.effect">Sljedeća instalacija ovo ponovno preuzima, pa traje nešto dulje.</string>
+    <string name="packages.modules">Moduli: %1$s</string>
+    <string name="packages.shared">Projekti dijele datoteke s ovim spremištem, pa se često oslobodi manje prostora nego što ovdje piše.</string>
+    <string name="packages.unpacked">%1$s, raspakirano</string>
+    <string name="packages.versions">Verzije: %1$s</string>
+    <string name="packages.what">Kopije paketa koje je jednom preuzeo %1$s.</string>
+
+    <string name="park.already_gone">%1$s već više nije na Macu.</string>
+    <string name="park.backup_full">Na disku za sigurnosne kopije nema dovoljno slobodnog prostora za drugu kopiju.</string>
+    <string name="park.backup_same_name">Na disku za sigurnosne kopije već postoji paket s ovim nazivom.</string>
+    <string name="park.changed">%1$s: došlo je do promjene nakon odlaganja. Ponovno odložite aplikaciju.</string>
+    <string name="park.changed_while_packing">%1$s: došlo je do promjene tijekom pakiranja. Zatvorite aplikaciju i pokušajte ponovno.</string>
+    <string name="park.checking">Provjera: %1$s, dio %2$s od %3$s</string>
+    <string name="park.checking_package">Provjera paketa: %1$s</string>
+    <string name="park.differs">Paket se razlikuje od izvornika. Na vašem se Macu ništa nije promijenilo.</string>
+    <string name="park.failed">Pakiranje nije uspjelo. Spacio možda ne smije pročitati sve iz ove aplikacije.</string>
+    <string name="park.incomplete">U paketu nije sve iz ove aplikacije. Na vašem se Macu ništa nije promijenilo.</string>
+    <string name="park.looking">Provjera: %1$s</string>
+    <string name="park.odd_name">Mapa u %1$s ima naziv koji Spacio ne može sigurno zapakirati.</string>
+    <string name="park.other_nas">Paket za %1$s nije u vašoj trenutačnoj NAS mapi. Ponovno odaberite tu mapu ili ponovno odložite aplikaciju.</string>
+    <string name="park.package_changed">Paket se promijenio. %1$s ostaje na Macu.</string>
+    <string name="park.packing">Pakiranje: %1$s, dio %2$s od %3$s</string>
+    <string name="park.same_name">Već postoji paket s ovim nazivom. Pokušajte ponovno za minutu.</string>
+    <string name="park.second_copy">Izrada druge kopije</string>
+    <string name="park.second_copy_of">Izrada druge kopije: %1$s</string>
+    <string name="park.second_copy_wrong">Druga kopija nije ispravna.</string>
+    <string name="park.unreadable">Paket se ne može ispravno ponovno pročitati.</string>
+
+    <string name="part.app">Sama aplikacija</string>
+    <string name="part.app.why">Može se ponovno instalirati.</string>
+    <string name="part.cache">Predmemorija</string>
+    <string name="part.cache.why">Obično može otići jer je aplikacija ponovno izrađuje.</string>
+    <string name="part.data">Podaci</string>
+    <string name="part.data.why">Prvo provjerite. Ovdje mogu biti postavke, projekti ili poruke.</string>
+
+    <string name="partly_in_cloud">Dio ovoga je samo na iCloudu. Uklanjanje može prvo pokrenuti preuzimanje.</string>
+
+    <string name="place.can_go">može otići</string>
+    <string name="place.chosen">odabrano</string>
+    <string name="place.mac">Vaš Mac</string>
+    <string name="place.mac.free">%1$s slobodno, uskoro %2$s</string>
+    <string name="place.nas">Vaš NAS</string>
+    <string name="place.nas.fits">%1$s slobodno, pa stane</string>
+    <string name="place.nas.none">Još nije povezan</string>
+    <string name="place.nas.offline">Sada nije povezan</string>
+    <string name="place.nas.too_small">%1$s slobodno, ne stane odjednom</string>
+
+    <string name="plan.copy_first">Prvo kopiraj i provjeri</string>
+    <string name="plan.duplicate">Duplikat, vi birate koji ostaje</string>
+    <string name="plan.on_nas">Već na NAS-u</string>
+
+    <string name="pods.what">Tuđi paketi za iPhone aplikaciju.</string>
+
+    <string name="project.active">Aktivan</string>
+    <string name="project.inactive">Nije aktivan</string>
+    <string name="project.pinned">Prikvačeno</string>
+
+    <string name="project_cache">%1$s predmemorija projekta</string>
+    <string name="project_cache.what">Privremene datoteke: %1$s.</string>
+
+    <string name="promise.local">Sve ostaje na vašem Macu</string>
+    <string name="promise.local.why">Aplikacija čita mape i ništa ne šalje na internet.</string>
+    <string name="promise.plain">Objašnjeno jednostavnim riječima</string>
+    <string name="promise.plain.why">Za svaku stavku možete pročitati što je i što ćete primijetiti kad je više nema.</string>
+    <string name="promise.undo">Uvijek možete vratiti</string>
+    <string name="promise.undo.why">Sve ide u smeće. Ako se predomislite, jedan klik to vraća.</string>
+
+    <string name="proposal.backup">Potrebno je još jedno: druga kopija</string>
+    <string name="proposal.backup.why">Kopiranje na NAS već radi. Izvornik smije otići tek kad postoji i kopija na drugom mediju, poput vanjskog diska. Tako ništa ne gubite ako se NAS pokvari.</string>
+    <string name="proposal.can_go">Ovo može otići</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">Odabrana %1$s datoteka, %2$s. Izvornik odlazi tek kad je kopija provjerena i kad odobrite svaku datoteku.</item>
+        <item quantity="few">Odabrane %1$s datoteke, %2$s. Izvornik odlazi tek kad je kopija provjerena i kad odobrite svaku datoteku.</item>
+        <item quantity="other">Odabrano %1$s datoteka, %2$s. Izvornik odlazi tek kad je kopija provjerena i kad odobrite svaku datoteku.</item>
+    </plurals>
+    <string name="proposal.none">Trenutačno nema prijedloga</string>
+    <string name="proposal.none.why">Sve je nedavno korišteno, premalo da bi se isplatilo ili mu je bolje na Macu.</string>
+    <string name="proposal.nothing_chosen">Još ništa nije odabrano. Ništa se ne premješta bez vašeg odobrenja.</string>
+    <string name="proposal.on_nas">Već na vašem NAS-u</string>
+    <string name="proposal.quiet">Uspavani projekti, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s projekt koji mjesecima niste dirali. Aplikacija još ne može premjestiti cijeli projekt. Čišćenje za svaki projekt pokazuje je li vaš rad i na internetu.</item>
+        <item quantity="few">%1$s projekta koja mjesecima niste dirali. Aplikacija još ne može premjestiti cijeli projekt. Čišćenje za svaki projekt pokazuje je li vaš rad i na internetu.</item>
+        <item quantity="other">%1$s projekata koje mjesecima niste dirali. Aplikacija još ne može premjestiti cijeli projekt. Čišćenje za svaki projekt pokazuje je li vaš rad i na internetu.</item>
+    </plurals>
+    <string name="proposal.searching">Aplikacija otkriva što dugo niste otvorili.</string>
+    <string name="proposal.stays">Ovo ostavljamo na Macu</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Veliko, nekorišteno najmanje %1$s dan i vjerojatno vam neće nedostajati.</item>
+        <item quantity="few">Veliko, nekorišteno najmanje %1$s dana i vjerojatno vam neće nedostajati.</item>
+        <item quantity="other">Veliko, nekorišteno najmanje %1$s dana i vjerojatno vam neće nedostajati.</item>
+    </plurals>
+    <string name="proposal.title">Što može na vaš NAS?</string>
+
+    <string name="protection.cloud">Samo je u oblaku</string>
+    <string name="protection.hidden">Nevidljiva datoteka ili mapa programa</string>
+    <string name="protection.library">Pripada aplikaciji ili upravljanoj medijateci</string>
+    <string name="protection.project">Pripada unutarnjim datotekama projekta</string>
+    <string name="protection.synced">U sinkroniziranoj je mapi</string>
+    <string name="protection.system">Pripada macOS-u ili podacima vaših aplikacija</string>
+
+    <string name="python.title">Python paketi</string>
+    <string name="python.what">Zaseban Python sa svim paketima za ovaj projekt.</string>
+
+    <string name="question.ask">Zasad samo pogledaj i ništa ne uklanjaj. Objasni jednostavnim riječima što je ovo, koristim li to još, što prestaje raditi kad toga nema i bi li to ti očistio.</string>
+    <string name="question.caution">- Pozor: %1$s</string>
+    <string name="question.come_back">- Kako vratiti: %1$s</string>
+    <string name="question.command">- Predložena naredba: %1$s</string>
+    <string name="question.explanation">- Objašnjenje moje aplikacije za čišćenje: %1$s %2$s</string>
+    <string name="question.intro">Želim osloboditi prostor na Macu i nisam siguran može li ovo otići:</string>
+    <string name="question.what">- Što: %1$s (%2$s)</string>
+    <string name="question.where">- Gdje: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="few">%1$s commita</item>
+        <item quantity="other">%1$s commitova</item>
+    </plurals>
+    <string name="quiet.effect.online">Projekt poslije možete ponovno preuzeti. Ovo se temelji na zadnjem kontaktu gita s internetom, pa sami provjerite je li još ondje.</string>
+    <string name="quiet.effect.only_here">Ne bacajte ovo bez kopije. AI pomoćnik može vam pomoći da to prvo stavite na internet.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s nova ili izmijenjena datoteka</item>
+        <item quantity="few">%1$s nove ili izmijenjene datoteke</item>
+        <item quantity="other">%1$s novih ili izmijenjenih datoteka</item>
+    </plurals>
+    <string name="quiet.here">Samo na ovom Macu: %1$s.</string>
+    <string name="quiet.ignored">Git ne sprema ove datoteke, pa ih sami sačuvajte: %1$s.</string>
+    <string name="quiet.not_all_online">Ovdje ima rada kojeg još nema na %1$s.</string>
+    <string name="quiet.online">Vaš commitani rad je i na %1$s.</string>
+    <string name="quiet.only_here">Ovaj je projekt samo na ovom Macu.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s promjena ostavljena sa strane (stash)</item>
+        <item quantity="few">%1$s promjene ostavljene sa strane (stash)</item>
+        <item quantity="other">%1$s promjena ostavljenih sa strane (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Ovaj projekt sadrži druge projekte (podmodule). Sami provjerite jesu li i oni na internetu.</string>
+    <string name="quiet.unknown">Git nije mogao reći je li vaš rad i na internetu.</string>
+
+    <string name="quit_first">Prvo zatvorite %1$s.</string>
+
+    <string name="readme.name">Pročitaj me</string>
+    <string name="readme.part">%1$s\n  pripada u: %2$s\n  raspakiravanje: aa extract -i "%1$s" -d "prazna mapa"</string>
+    <string name="readme.text">%1$s, odloženo sa Spaciom.\nVratite ovaj paket u Spaciju, pod Aplikacije. Bez Spacija to možete učiniti u Terminalu:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Ažuriranje…</string>
+    <string name="refresh.last">Zadnje ažurirano</string>
+    <string name="refresh.now">Ažuriraj sada</string>
+
+    <string name="restore.no_space">Nema dovoljno slobodnog prostora za vraćanje: %1$s. Prvo oslobodite %2$s.</string>
+
+    <string name="restoring.archived_on">Arhivirano: %1$s</string>
+    <string name="restoring.choose">Odaberite datoteku lijevo.</string>
+    <string name="restoring.choose_folder">Sami odaberite mapu</string>
+    <string name="restoring.choose_target">Odaberite mapu u koju se vraća</string>
+    <string name="restoring.nas_copy">Kopija na NAS-u</string>
+    <string name="restoring.none">Još ništa nije arhivirano</string>
+    <string name="restoring.none.why">Ovdje možete vratiti datoteke koje ste očistili putem Arhive.</string>
+    <string name="restoring.not_found">Ništa nije pronađeno.</string>
+    <string name="restoring.original">Izvorna mapa</string>
+    <string name="restoring.other">Druga mapa</string>
+    <string name="restoring.search">Traži u arhivi</string>
+    <string name="restoring.steps">1. Aplikacija pronalazi kopiju na NAS-u.\n2. Kopija na Macu dobiva privremeni naziv i provjerava se.\n3. Tek tada datoteka dobiva vlastiti naziv. Postojeća datoteka se ne prebrisuje.</string>
+    <string name="restoring.subtitle">Vratite arhiviranu datoteku na Mac. Kopija na NAS-u ostaje.</string>
+    <string name="restoring.was_in">Bilo u %1$s</string>
+    <string name="restoring.where">Kamo treba ići?</string>
+
+    <string name="review.no_picture">Slika nije dostupna</string>
+    <string name="review.no_suggestion">Aplikacija ništa ne predlaže dok datoteka nije potpuno uspoređena.</string>
+    <string name="review.none">Nema ničega za procjenu</string>
+    <string name="review.none.why">Nisu pronađene slične fotografije ni videozapisi, a sve su se datoteke mogle usporediti.</string>
+    <string name="review.none_yet">Dosad ništa nije pronađeno.</string>
+    <string name="review.not_comparable">Ne može se usporediti</string>
+    <string name="review.photos">Ove su fotografije slične</string>
+    <string name="review.photos.why">Sadržaj nije potpuno isti. Sami ih pogledajte prije odabira.</string>
+    <string name="review.resembles">Slično kao %1$s</string>
+    <string name="review.videos">Ovi su videozapisi slični</string>
+    <string name="review.videos.why">Jednako su dugi i u pet trenutaka prikazuju istu sliku. Zvuk nije uspoređen. Sami ih pogledajte prije odabira.</string>
+    <string name="review.why">Zašto je ovo nesigurno?</string>
+
+    <string name="rule.active_project">Pripada projektu na kojem ste nedavno radili.</string>
+    <string name="rule.hard_link">Čvrsta poveznica na drugu datoteku.</string>
+    <string name="rule.pinned">Prikvačeno za izvanmrežnu upotrebu.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Nepromijenjeno manje od %1$s dan.</item>
+        <item quantity="few">Nepromijenjeno manje od %1$s dana.</item>
+        <item quantity="other">Nepromijenjeno manje od %1$s dana.</item>
+    </plurals>
+    <string name="rule.too_small">Manje od početnog filtra %1$s.</string>
+
+    <string name="rust.title">Rezultat izgradnje Rusta</string>
+    <string name="rust.what">Sve što je Rust izgradio, uključujući stare verzije.</string>
+
+    <string name="safety.check">Prvo provjeriti</string>
+    <string name="safety.safe">Može otići</string>
+    <string name="safety.tool">Putem samog programa</string>
+
+    <string name="scan.busy">Trenutak</string>
+    <string name="scan.busy.why">Gore vidite dokle je aplikacija stigla. U međuvremenu možete gledati druge zaslone.</string>
+    <string name="scan.choose_folder">Prvo odaberite mapu</string>
+    <string name="scan.choose_folder.why">Aplikacija zatim čita koje datoteke ondje zauzimaju prostor. Skeniranje ništa ne mijenja.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">Pročitana %1$s datoteka</item>
+        <item quantity="few">Pročitane %1$s datoteke</item>
+        <item quantity="other">Pročitano %1$s datoteka</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Mapa na Macu nije dostupna.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Izrada karte: pročitana %1$s datoteka</item>
+        <item quantity="few">Izrada karte: pročitane %1$s datoteke</item>
+        <item quantity="other">Izrada karte: pročitano %1$s datoteka</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: pročitana %1$s datoteka</item>
+        <item quantity="few">NAS: pročitane %1$s datoteke</item>
+        <item quantity="other">NAS: pročitano %1$s datoteka</item>
+    </plurals>
+    <string name="scan.nas_unreachable">Vaš NAS nije bio dostupan i nije uspoređen. Ostalo je gotovo.</string>
+    <string name="scan.need_mac">Prvo odaberite mapu na Macu.</string>
+    <string name="scan.none">Još nije skenirano</string>
+    <string name="scan.none.why">Skeniranje samo čita i ništa ne mijenja u vašim datotekama.</string>
+    <string name="scan.progress">Skeniranje</string>
+
+    <string name="screen.advice">AI savjet</string>
+    <string name="screen.apps">Aplikacije</string>
+    <string name="screen.archive">Arhiva</string>
+    <string name="screen.cleanup">Čišćenje</string>
+    <string name="screen.duplicates">Duplikati</string>
+    <string name="screen.goal">Što ostaje</string>
+    <string name="screen.history">Povijest</string>
+    <string name="screen.overview">Pregled</string>
+    <string name="screen.proposal">Prijedlog</string>
+    <string name="screen.restore">Vraćanje</string>
+    <string name="screen.settings">Postavke</string>
+    <string name="screen.space">Prostor na disku</string>
+
+    <string name="section.free">Oslobodi prostor</string>
+    <string name="section.look">Istraži</string>
+    <string name="section.nas">Na vaš NAS</string>
+
+    <string name="select_item">Označi %1$s</string>
+
+    <string name="selection.check">Provjeri odabir</string>
+    <string name="selection.check.why">Poništite oznaku da biste izbacili datoteku iz odabira. Još ništa nije premješteno.</string>
+    <string name="selection.copy_found">Kopija pronađena</string>
+    <string name="selection.from">S Maca</string>
+    <string name="selection.keep">Zadrži %1$s u odabiru</string>
+    <string name="selection.no_nas">Prvo odaberite NAS mapu</string>
+    <string name="selection.to">Na NAS</string>
+    <string name="selection.to_copy">Još za kopiranje</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Pristup vašem disku</string>
+    <string name="settings.access.full">%1$s smije svugdje gledati. To isključujete u Postavkama sustava, pod Privatnost i sigurnost, a zatim Puni pristup disku.</string>
+    <string name="settings.access.per_folder">Sada macOS za svaku mapu pita smije li %1$s pogledati u nju. Bez pristupa mapa se ne broji.</string>
+    <string name="settings.always_skip">Uvijek preskočeno</string>
+    <string name="settings.always_skip.why">Kod arhiviranja i duplikata uvijek ostaju datoteke sustava, aplikacije, podaci aplikacija, medijateke fotografija i nevidljive mape. To ne možete isključiti. Čišćenje gleda samo mjesta za koja se zna što sadrže.</string>
+    <string name="settings.backup.why">Druga kopija NAS-a na drugom mediju. Bez ove mape ništa se ne čisti nakon arhiviranja.</string>
+    <string name="settings.days">dana nepromijenjeno</string>
+    <string name="settings.filter">Početni filtar za arhiviranje</string>
+    <string name="settings.filter.why">U odjeljku Što ostaje aplikacija predlaže datoteke najmanje ove veličine i starosti. Prijedlog za NAS koristi istu starost, ali počinje od 100 MB.</string>
+    <string name="settings.full_disk">Pun disk</string>
+    <string name="settings.gb_and">GB i</string>
+    <string name="settings.language">Jezik</string>
+    <string name="settings.language.system">Jezik ovog Maca (%1$s)</string>
+    <string name="settings.language.why">Nije još sve prijevode pročitao izvorni govornik. Ako neki tekst nedostaje, vidjet ćete engleski.</string>
+    <string name="settings.local_model">Lokalni model putem Ollame</string>
+    <string name="settings.local_model.why">Nazivi datoteka i sadržaj nikad ne idu modelu. Ako nema modela, vrijede čvrsta pravila.</string>
+    <string name="settings.locations">Lokacije</string>
+    <string name="settings.mac.why">Mapa koju aplikacija skenira, na primjer vaša početna mapa.</string>
+    <string name="settings.min_days">Najmanji broj dana nepromijenjeno</string>
+    <string name="settings.min_size">Najmanja veličina u GB</string>
+    <string name="settings.nas.why">Dijeljena mapa na NAS-u. Kopije idu ovamo. Ne može se koristiti mapa Qsynca ni druge aplikacije za sinkronizaciju.</string>
+    <string name="settings.no_ai">Bez AI-ja</string>
+    <string name="settings.no_ai.why">Samo čvrsta pravila aplikacije.</string>
+    <string name="settings.no_pins">Ništa nije prikvačeno. U Prostoru na disku možete prikvačiti datoteke i mape.</string>
+    <string name="settings.small_files.why">Datoteke manje od %1$s ubrajaju se u veličinu svoje mape, ali se ne prikazuju ni ne uspoređuju zasebno. Za fotografije je ta granica niža.</string>
+    <string name="settings.subtitle">%1$s %2$s. Sve ostaje na ovom Macu.</string>
+    <string name="settings.trash_only">Aplikacija samo premješta stvari u smeće i nikad ga ne prazni. Prostor se oslobađa tek kad vi ispraznite smeće.</string>
+    <string name="settings.watch">Pazi na moj slobodni prostor</string>
+    <string name="settings.watch.why">%1$s ostaje u traci s izbornicima i upozorava vas kad je slobodno manje od 10 %, i kad je prozor zatvoren.</string>
+
+    <string name="share.cleaned">Na svom Macu očišćeno mi je %1$s uz %2$s.</string>
+    <string name="share.copied">Kopirano, zalijepite to u poruku</string>
+    <string name="share.found">Na mom Macu može sigurno otići %1$s, kaže %2$s.</string>
+    <string name="share.largest">Najveća mjesta: %1$s.</string>
+
+    <string name="side.different">Različit sadržaj</string>
+    <string name="side.only_mac">Samo na Macu</string>
+    <string name="side.only_nas">Samo na NAS-u</string>
+
+    <string name="simulator_cache.effect">Simulator se prvi put sporije pokreće.</string>
+    <string name="simulator_cache.title">Predmemorija simulatora</string>
+    <string name="simulator_cache.what">Privremene datoteke simuliranih iPhonea i iPada.</string>
+
+    <string name="simulators.effect">Naredba uklanja samo simulatore čije verzije iOS-a više nema na Macu.</string>
+    <string name="simulators.title">iPhone simulatori</string>
+    <string name="simulators.what">Simulirani iPhonei i iPadi, s aplikacijama i podacima koje ste na njih stavili.</string>
+
+    <string name="small_files">Male datoteke</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s datoteka premala za zaseban prikaz</item>
+        <item quantity="few">%1$s datoteke, svaka premala za zaseban prikaz</item>
+        <item quantity="other">%1$s datoteka, svaka premala za zaseban prikaz</item>
+    </plurals>
+    <string name="small_files.locked">Premalo za zaseban prikaz.</string>
+
+    <string name="sort.app_data">Podaci aplikacija i macOS-a</string>
+    <string name="sort.archive">Arhive i instalacijske datoteke</string>
+    <string name="sort.audio">Zvuk</string>
+    <string name="sort.by_name">Po nazivu</string>
+    <string name="sort.by_size">Po veličini</string>
+    <string name="sort.document">Dokumenti</string>
+    <string name="sort.other">Druge datoteke</string>
+    <string name="sort.photo">Fotografije</string>
+    <string name="sort.project">Dijelovi projekata</string>
+    <string name="sort.video">Video</string>
+
+    <string name="space.click">Kliknite mapu da pogledate u nju ili datoteku da je odaberete.</string>
+    <string name="space.drawing">Crtanje vaše karte</string>
+    <string name="space.free">%1$s slobodno</string>
+    <string name="space.in_trash">%1$s u smeću</string>
+    <string name="space.of">od %1$s</string>
+    <string name="space.purgeable">Od slobodnog prostora macOS sada sam koristi %1$s. To se po potrebi samo oslobađa.</string>
+    <plurals name="space.selected">
+        <item quantity="one">Označena %1$s datoteka, %2$s. To je procjena.</item>
+        <item quantity="few">Označene %1$s datoteke, %2$s. To je procjena.</item>
+        <item quantity="other">Označeno %1$s datoteka, %2$s. To je procjena.</item>
+    </plurals>
+    <string name="space.stays">Ostaje</string>
+    <string name="space.stays_mixed">Ostaje, iz različitih razloga</string>
+    <string name="space.subtitle">Pogledajte što zauzima najviše prostora.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s datoteka. Slobodno na ovom disku: %3$s.</item>
+        <item quantity="few">%1$s, %2$s datoteke. Slobodno na ovom disku: %3$s.</item>
+        <item quantity="other">%1$s, %2$s datoteka. Slobodno na ovom disku: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Slobodno na ovom disku: %1$s, %2$s manje nego pri prethodnom mjerenju.</string>
+    <string name="space.subtitle.more">Slobodno na ovom disku: %1$s, %2$s više nego pri prethodnom mjerenju.</string>
+    <string name="space.trash_not_free">%1$s u smeću još nije slobodno.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">%1$s mapa ili datoteka nije se mogla pročitati i ne broji se.</item>
+        <item quantity="few">%1$s mape ili datoteke nisu se mogle pročitati i ne broje se.</item>
+        <item quantity="other">%1$s mapa ili datoteka nije se moglo pročitati i ne broje se.</item>
+    </plurals>
+    <string name="space.visible">%1$s vidljivo</string>
+
+    <string name="stay.databases">Baze podataka, virtualna računala i AI modeli</string>
+    <string name="stay.databases.why">Programi ih očekuju na stalnom i brzom mjestu.</string>
+    <string name="stay.libraries">Aplikacije i njihove medijateke, poput Foto i Glazba</string>
+    <string name="stay.libraries.why">Prestaju ispravno raditi kad iz njih nestanu datoteke.</string>
+    <string name="stay.projects">Datoteke u projektima</string>
+    <string name="stay.projects.why">Projekt se pokvari kad iz njega nestane i jedna datoteka. Pakete poput node_modules i predmemorije bolje je ponovno izraditi.</string>
+    <string name="stay.synced">Mape koje se sinkroniziraju s vašim NAS-om ili oblakom</string>
+    <string name="stay.synced.why">Što ovdje uklonite može nestati i na drugoj strani. Oslobodite prostor u samoj aplikaciji, poput Qsynca ili iClouda.</string>
+
+    <string name="stays">%1$s ostaje gdje jest. %2$s</string>
+    <string name="stays.sure">%1$s ostaje gdje jest. %2$s Uklonite to sami ako ste sigurni.</string>
+
+    <string name="step.backup">Sigurnosna kopija</string>
+    <string name="step.backup.why">Druga kopija je na drugom mediju.</string>
+    <string name="step.confirm">Potvrda</string>
+    <string name="step.confirm.why">Dajete odobrenje za ovu datoteku.</string>
+    <string name="step.copy">Kopija</string>
+    <string name="step.copy.why">Na NAS-u je potpuna kopija.</string>
+    <string name="step.destination">Odredište</string>
+    <string name="step.destination.why">NAS je dostupan i ima dovoljno mjesta.</string>
+    <string name="step.not_yet">Još ne</string>
+    <string name="step.ok">U redu</string>
+    <string name="step.verify">Provjera</string>
+    <string name="step.verify.why">Sadržaj kopije je potpuno isti.</string>
+
+    <string name="still_in_use">%1$s još koristi %2$s. Prvo zatvorite taj program.</string>
+
+    <string name="store.failed">%1$s ne može spremiti svoje podatke. Obično je tada disk potpuno pun.\nIspraznite smeće ili obrišite veliku datoteku i pokušajte ponovno.</string>
+
+    <string name="suggest.active_project">Ova kopija pripada aktivnom projektu. Inače bi neka referenca mogla prestati raditi.</string>
+    <string name="suggest.download">Druga kopija je u Preuzimanjima.</string>
+    <string name="suggest.pinned">Ova je mapa prikvačena. Inače bi referenca iz projekta mogla prestati raditi.</string>
+    <string name="suggest.shortest">Ova kopija ima najkraći put. Druga razlika nije pronađena.</string>
+
+    <string name="sync.devices">%1$s sinkronizira ovu mapu s vašim drugim uređajima. Ako je uklonite na Macu, može nestati i ondje.</string>
+    <string name="sync.nas">%1$s sinkronizira ovu mapu s vašim NAS-om. Ako je uklonite na Macu, može nestati i ondje.</string>
+    <string name="sync.not_a_copy">Ova se mapa sinkronizira s vašim NAS-om ili oblakom. Takva se mapa ne računa kao sigurna kopija jer ono što uklonite na jednoj strani može nestati i na drugoj.</string>
+    <string name="sync.other">Drugi program sinkronizira ovu mapu s drugim mjestom. Ako je uklonite na Macu, može nestati i ondje.</string>
+    <string name="sync.qsync_target">Qsync sinkronizira ovu mapu na NAS-u s Macom, pa bi se datoteke vratile na Mac. Odaberite drugu dijeljenu mapu.</string>
+    <string name="sync.server">%1$s sinkronizira ovu mapu s vašim poslužiteljem. Ako je uklonite na Macu, može nestati i ondje.</string>
+
+    <string name="system_images.effect">Simulirani telefoni pokreću se tek kad ponovno preuzmete verziju.</string>
+    <string name="system_images.title">Slike sustava Android</string>
+    <string name="system_images.what">Verzije Androida na kojima rade simulirani telefoni.</string>
+
+    <string name="task.back_in_place">%1$s je opet na svom mjestu.</string>
+    <string name="task.bring_back">Vraćanje: %1$s</string>
+    <string name="task.brought_back">Vraćeno i provjereno: %1$s</string>
+    <string name="task.check">Provjera: %1$s</string>
+    <string name="task.compare_again">Ponovna usporedba: %1$s</string>
+    <string name="task.compare_copies">Ponovna usporedba kopija</string>
+    <string name="task.done">U smeću</string>
+    <string name="task.duplicates_done">Gotovo. Odabrane kopije su u smeću. Još ih možete vratiti.</string>
+    <string name="task.failed">Zaustavljeno</string>
+    <string name="task.failed_with">Nije uspjelo: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s aplikacija je u smeću. Prostor se oslobađa kad ga ispraznite.</item>
+        <item quantity="few">%1$s aplikacije su u smeću. Prostor se oslobađa kad ga ispraznite.</item>
+        <item quantity="other">%1$s aplikacija je u smeću. Prostor se oslobađa kad ga ispraznite.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s je u smeću. Prostor se oslobađa kad ga ispraznite.</string>
+    <string name="task.last_check">Zadnja provjera: %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">I još %1$s.</item>
+        <item quantity="few">I još %1$s.</item>
+        <item quantity="other">I još %1$s.</item>
+    </plurals>
+    <string name="task.nas_lost">Veza s vašim NAS-om je prekinuta. Svi su izvornici i dalje na Macu. Ponovno se povežite i odaberite Ponovno provjeri sve.</string>
+    <string name="task.one_failed">Jedna stavka nije uspjela: %1$s.</string>
+    <string name="task.other_gone">%1$s ostaje jer druga verzija više ne postoji.</string>
+    <string name="task.park">Odlaganje: %1$s</string>
+    <string name="task.parked">%1$s je na vašem NAS-u kao provjereni paket. I dalje je i na Macu.</string>
+    <string name="task.parked_twice">%1$s je na vašem NAS-u kao provjereni paket, s drugom kopijom. Sada aplikaciju možete ukloniti s Maca.</string>
+    <string name="task.put_back">Vraćanje: %1$s</string>
+    <string name="task.ready">Spremno za potvrdu</string>
+    <string name="task.recheck">Ponovna provjera</string>
+    <string name="task.running">U tijeku</string>
+    <string name="task.second_copy">Izrada druge kopije: %1$s</string>
+    <string name="task.share_one">Provjera i dijeljenje: %1$s</string>
+    <string name="task.shared">Gotovo. Sve su datoteke i dalje na svom mjestu i sada dijele prostor. Stare kopije su u smeću.</string>
+    <string name="task.sharing">Dijeljenje prostora</string>
+    <string name="task.stopped">Zaustavljeno. Što je već u smeću može se vratiti. Ostalo je i dalje na svom mjestu.</string>
+    <string name="task.take_off">Uklanjanje s Maca: %1$s</string>
+    <string name="task.taken_off">%1$s: odloženo. Aplikacija i njezini podaci su u smeću, a prostor se oslobađa kad ga ispraznite.</string>
+    <string name="task.unparked">%1$s je opet na svom mjestu, sa svojim podacima. Paket ostaje na vašem NAS-u.</string>
+    <string name="task.waiting">Čeka provjeru</string>
+    <string name="task.waiting_for_backup">Čeka sigurnosnu kopiju</string>
+
+    <string name="to_trash">%1$s u smeće</string>
+
+    <string name="to_trash_label">U smeće</string>
+
+    <string name="today">Danas</string>
+
+    <string name="together">ukupno %1$s</string>
+
+    <string name="torch.effect">Program koji ih treba ponovno ih preuzima. Vaši vlastiti modeli se ne vraćaju.</string>
+    <string name="torch.what">Modeli koje je preuzeo PyTorch.</string>
+
+    <string name="trash.disk_full">%1$s ostaje gdje jest. Vaš je disk toliko pun da macOS ne može ništa premjestiti u smeće. Prvo ispraznite smeće u Finderu.</string>
+    <string name="trash.no_register">%1$s ostaje gdje jest. Nema dovoljno slobodnog prostora da se zabilježi što je očišćeno.</string>
+    <string name="trash.put_back_yourself">%1$s je u smeću, ali aplikacija to ne može sama vratiti. Kliknite to u smeću desnom tipkom i odaberite „Vrati”.</string>
+    <string name="trash.refused">macOS nije mogao premjestiti %1$s u smeće. Možda aplikacija nema pristup ovoj mapi ili je stavka zaključana.</string>
+    <string name="trash.waiting">%1$s čeka u smeću</string>
+    <string name="trash.waiting.why">Prostor se oslobađa tek kad ispraznite smeće. Dotad možete sve vratiti.</string>
+
+    <string name="uncertain.changed">Promijenjeno tijekom skeniranja</string>
+    <string name="uncertain.no_answer">Preskočeno jer datoteka predugo nije odgovarala</string>
+    <string name="uncertain.unreadable">Nečitljivo tijekom skeniranja</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Nepromijenjeno %1$s dan</item>
+        <item quantity="few">Nepromijenjeno %1$s dana</item>
+        <item quantity="other">Nepromijenjeno %1$s dana</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Nepromijenjeno %1$s mjesec</item>
+        <item quantity="few">Nepromijenjeno %1$s mjeseca</item>
+        <item quantity="other">Nepromijenjeno %1$s mjeseci</item>
+    </plurals>
+    <string name="unchanged.today">Promijenjeno danas</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Nepromijenjeno %1$s godinu</item>
+        <item quantity="few">Nepromijenjeno %1$s godine</item>
+        <item quantity="other">Nepromijenjeno %1$s godina</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Dio stavke %1$s više nije u smeću. Ostatak vratite iz Findera.</string>
+    <string name="undelete.occupied">Na mjestu %1$s opet nešto postoji. %2$s ostaje u smeću.</string>
+    <string name="undelete.refused">macOS nije dopustio vraćanje: %1$s. Otvorite smeće i ondje odaberite „Vrati”.</string>
+
+    <string name="undo.done">Vraćeno na staro mjesto.</string>
+    <string name="undo.gone">%1$s više nije u smeću.</string>
+    <string name="undo.occupied">Na starom mjestu opet nešto postoji. %1$s ostaje u smeću.</string>
+    <string name="undo.progress">Vraćanje</string>
+    <string name="undo.refused">macOS nije dopustio da se ovo vrati. Otvorite smeće, desnom tipkom kliknite %1$s i odaberite „Vrati”.</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s bajt</item>
+        <item quantity="few">%1$s bajta</item>
+        <item quantity="other">%1$s bajtova</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Nepoznato</string>
+
+    <string name="unpark.damaged">Paket za %1$s je oštećen. Ništa nije vraćeno.</string>
+    <string name="unpark.mismatch">Vraćene datoteke ne odgovaraju paketu. Ništa nije vraćeno.</string>
+    <string name="unpark.no_space">Nema dovoljno slobodnog prostora za vraćanje: %1$s. Prvo oslobodite %2$s.</string>
+    <string name="unpark.occupied">Na mjestu %1$s već nešto postoji. Spacio to neće prebrisati. Prvo to sami premjestite i pokušajte ponovno.</string>
+    <string name="unpark.occupied_now">Na mjestu %1$s sada nešto postoji. Ništa nije vraćeno.</string>
+    <string name="unpark.progress">Vraćanje: %1$s, dio %2$s od %3$s</string>
+    <string name="unpark.signature">Potpis za %1$s više nije valjan. Ništa nije vraćeno.</string>
+    <string name="unpark.unreachable">Vaš NAS trenutačno nije dostupan. Povežite ga i pokušajte ponovno.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Nekorišteno %1$s dan</item>
+        <item quantity="few">Nekorišteno %1$s dana</item>
+        <item quantity="other">Nekorišteno %1$s dana</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Nekorišteno %1$s mjesec</item>
+        <item quantity="few">Nekorišteno %1$s mjeseca</item>
+        <item quantity="other">Nekorišteno %1$s mjeseci</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Nekorišteno %1$s godinu</item>
+        <item quantity="few">Nekorišteno %1$s godine</item>
+        <item quantity="other">Nekorišteno %1$s godina</item>
+    </plurals>
+
+    <string name="use.rare">Rijetko korišteno</string>
+    <string name="use.regular">Nedavno korišteno</string>
+    <string name="use.unknown">Zadnje korištenje nepoznato</string>
+
+    <string name="verification.identical">Identično</string>
+    <string name="verification.missing">Nedostaje</string>
+    <string name="verification.unknown">Nije provjereno</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">Odabrana %1$s datoteka, pogledajte u Prostoru na disku</item>
+        <item quantity="few">Odabrane %1$s datoteke, pogledajte u Prostoru na disku</item>
+        <item quantity="other">Odabrano %1$s datoteka, pogledajte u Prostoru na disku</item>
+    </plurals>
+    <string name="view.count_first">Za ovo aplikacija prvo mora zbrojiti vaše datoteke. To ništa ne mijenja.</string>
+    <string name="view.folder">Mapa %1$s, %2$s</string>
+    <string name="view.items">Stavke</string>
+    <string name="view.list">Popis</string>
+    <string name="view.map">Karta</string>
+    <string name="view.map.hint">Što je površina veća, to zauzima više prostora. Kliknite da pogledate unutra.</string>
+    <string name="view.map.label">Karta vašeg diska</string>
+    <string name="view.no_match">Ništa ne odgovara ovim filtrima.</string>
+    <string name="view.other">Ostalo</string>
+    <string name="view.other_folders">Druge mape, %1$s</string>
+    <string name="view.own_folders">%1$s u vašim vlastitim mapama i mapama vaših aplikacija</string>
+    <string name="view.rings">Prstenovi</string>
+    <string name="view.rings.hint">Iznutra prema van svaki je prsten jedna mapa dublje. Kliknite da pogledate unutra.</string>
+    <string name="view.rings.label">Prstenovi: %1$s, %2$s</string>
+    <string name="view.up">↑ mapa više</string>
+    <string name="view.wait">Ovo se pojavljuje ovdje čim se vaše datoteke zbroje.</string>
+
+    <string name="waiting.why">Slobodno nastavite klikati.</string>
+
+    <string name="whisper.effect">Whisper ponovno preuzima model čim ga upotrijebite.</string>
+    <string name="whisper.what">Modeli koji govor pretvaraju u tekst.</string>
+
+    <string name="worktree.effect">Git mapu uklanja odmah, bez smeća. Ako je u njoj još rada bez commita, git to odbija.</string>
+    <string name="worktree.ignored">Datoteke koje git zanemaruje, poput .env, nestaju bez upozorenja.</string>
+    <string name="worktree.no_branch">Ovaj worktree ne pripada nijednoj grani. Gubite commitove koji postoje samo ovdje.</string>
+    <string name="worktree.what">Dodatni worktree za %1$s. AI pomoćnici često stvaraju po jedan za svaki zadatak.</string>
+
+    <string name="xcode.effect">Sljedeća izgradnja traje dulje.</string>
+    <string name="xcode.title">Xcode datoteke izgradnje</string>
+    <string name="xcode.what">Međurezultati koje Xcode stvara dok izgrađuje aplikaciju.</string>
+
+    <string name="xcode_archives.effect">Više ne možete čitati izvješća o rušenju za te verzije. Ovo se ne može ponovno izraditi.</string>
+    <string name="xcode_archives.title">Xcode arhive</string>
+    <string name="xcode_archives.what">Verzije vaših aplikacija koje ste objavili ili pripremili za objavu.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s godina</item>
+        <item quantity="few">%1$s godine</item>
+        <item quantity="other">%1$s godina</item>
+    </plurals>
+</resources>

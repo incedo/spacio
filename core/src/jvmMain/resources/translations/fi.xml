@@ -1,0 +1,1386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Anna käyttöoikeus uudelleen: %1$s</string>
+    <string name="access.already">Jos %1$s on jo luettelossa, ohita tämä vaihe.</string>
+    <string name="access.done">Valmis. %1$s huomaa sen itse ja avautuu tarvittaessa uudelleen.</string>
+    <string name="access.drag">Vedä symboli pienestä ikkunasta luetteloon.</string>
+    <string name="access.drag_this">Vedä tämä symboli luetteloon</string>
+    <string name="access.icon">%1$s, vedä tämä luetteloon</string>
+    <string name="access.lost">Uuden version takia levyn käyttöoikeus on vanhentunut. Saat sen takaisin hetkessä.</string>
+    <string name="access.no_drag">Eikö vetäminen onnistu? Näytä Finderissa</string>
+    <string name="access.once">Anna käyttöoikeus kerran, niin kysymykset loppuvat</string>
+    <string name="access.promise">Käyttöoikeudenkaan kanssa %1$s ei siivoa mitään ilman lupaasi, eikä mitään lähetetä internetiin. Jos ohitat tämän, kaikki toimii, mutta macOS kysyy jokaisesta kansiosta erikseen. Voit tehdä tämän myöhemmin Asetuksissa.</string>
+    <string name="access.remove_old">Osoita vanhaa kohdetta %1$s luettelossa ja poista se miinuspainikkeella.</string>
+    <string name="access.stuck">Onko kytkin päällä, mutta mitään ei tapahdu?</string>
+    <string name="access.switch">Laita kohteen %1$s vieressä oleva kytkin päälle. macOS pyytää salasanan tai sormenjäljen.</string>
+    <string name="access.then_switch">Laita sitten kohteen %1$s vieressä oleva kytkin päälle.</string>
+    <string name="access.turn_on">Laita %1$s päälle luettelossa</string>
+    <string name="access.usage">%1$s katsoo tästä, paljonko tilaa tiedostosi vievät. Mikään ei muutu ilman lupaasi.</string>
+    <string name="access.why">Muuten macOS kysyy jokaisesta kansiosta, saako %1$s katsoa siihen. Vain sinä voit laittaa tämän päälle, mikään ohjelma ei voi tehdä sitä itse.</string>
+    <string name="access.window">Anna käyttöoikeus: %1$s</string>
+
+    <string name="advice.app_fills">Ohjelma täyttää oikeat nimet itse. Malli ei näe niitä.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Jo identtinen NASissa ja muuttumaton %1$s päivän.</item>
+        <item quantity="other">Jo identtinen NASissa ja muuttumaton %1$s päivää.</item>
+    </plurals>
+    <string name="advice.ask">Kysy tiedostoistasi, esimerkiksi:</string>
+    <string name="advice.collecting">Kerätään tietoja</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Muuttumaton %1$s päivän, mutta kopiota NASissa ei ole vahvistettu.</item>
+        <item quantity="other">Muuttumaton %1$s päivää, mutta kopiota NASissa ei ole vahvistettu.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Kopiota NASissa ei ole vielä vahvistettu.</string>
+    <string name="advice.copy_first_title">Kopioi ensin</string>
+    <string name="advice.example">Haluan vapauttaa 30 Gt. Mitkä videot voi siirtää NASiin?</string>
+    <string name="advice.example_installers">Mitkä asennustiedostot voi poistaa Macistani?</string>
+    <string name="advice.facts">Käytetyt tiedot</string>
+    <string name="advice.ignored">Ohitettu</string>
+    <string name="advice.keep">Ei täytä arkistointisääntöjä.</string>
+    <string name="advice.local">Paikallinen malli</string>
+    <string name="advice.model_failed">Paikallinen malli antoi virheen (%1$s).</string>
+    <string name="advice.model_sees">Malli saa vain väliaikaisen koodin. Se ei voi muuttaa tiedostoja.</string>
+    <string name="advice.on_nas">Jo NASissa</string>
+    <string name="advice.on_nas.why">Sisältö on identtinen. Kun varmuuskopio on tarkistettu, paikallinen kopio voi lähteä.</string>
+    <string name="advice.placeholder">Kysy tiedostoistasi</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s ehdotus ei täyttänyt niitä ja jätettiin pois.</item>
+        <item quantity="other">%1$s ehdotusta ei täyttänyt niitä ja jätettiin pois.</item>
+    </plurals>
+    <string name="advice.scan_first">Skannaa ensin kansio.</string>
+    <string name="advice.show_model">Näytä, mitä malli näkee</string>
+    <string name="advice.show_names">Näytä oikeat nimet</string>
+    <string name="advice.source">Lähde: %1$s. Ohjelma tarkistaa jokaisen ehdotuksen kiinteillä säännöillä.</string>
+    <string name="advice.source.model">paikallinen malli %1$s</string>
+    <string name="advice.source.rules">kiinteät säännöt</string>
+    <string name="advice.stays">Jää Maciin</string>
+    <string name="advice.stays.why">Kiinnitetty, käytössä tai alkusuodattimen ulkopuolella.</string>
+    <string name="advice.subtitle">Ohjelma kerää tiedot, tekoäly järjestää ja selittää.</string>
+    <string name="advice.summary.none">Mikään näistä tiedostoista ei juuri nyt sovi NASiin.</string>
+    <string name="advice.summary.not_on_nas">Sopivia on %1$s. Kopiota NASissa ei ole vielä vahvistettu.</string>
+    <string name="advice.summary.on_nas">Sopivia on %1$s, ja niistä %2$s on myös NASissa.</string>
+    <string name="advice.summary.short">Pyysit %1$s. Sopivia on %2$s, joten se ei riitä.</string>
+    <string name="advice.title">Kysy neuvoa tekoälyltä</string>
+    <string name="advice.uncertain">Epävarma.</string>
+    <string name="advice.unusable">Paikallinen malli ei antanut käyttökelpoista vastausta. Tämä neuvo tulee kiinteistä säännöistä.</string>
+    <string name="advice.waiting">Odotetaan: %1$s</string>
+    <string name="advice.words.archive">asennusohjelma, asennus, zip, dmg</string>
+    <string name="advice.words.audio">ääni, musiikki, audio</string>
+    <string name="advice.words.document">dokumentti, asiakirja</string>
+    <string name="advice.words.photo">kuva, valokuva</string>
+    <string name="advice.words.video">video, elokuva, vienti</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">%1$s päivä sitten</item>
+        <item quantity="other">%1$s päivää sitten</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">%1$s kuukausi sitten</item>
+        <item quantity="other">%1$s kuukautta sitten</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">%1$s vuosi sitten</item>
+        <item quantity="other">%1$s vuotta sitten</item>
+    </plurals>
+
+    <string name="already_there">Sijainnissa %1$s on jo tiedosto.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s ja %2$s muu</item>
+        <item quantity="other">%1$s ja %2$s muuta</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio rakentaa hakemiston uudelleen.</string>
+    <string name="android_studio.what">Android Studion hakemisto.</string>
+
+    <string name="apps.cache_of">Ohjelmiesi välimuisti</string>
+    <string name="apps.can_take_off">Voit nyt poistaa ohjelman ja sen tiedot Macista.</string>
+    <string name="apps.cannot_park">Ei voi pysäköidä: %1$s</string>
+    <string name="apps.changes_nothing">Tämä ei muuta mitään.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">%1$s ohjelma valittu, yhteensä %2$s.</item>
+        <item quantity="other">%1$s ohjelmaa valittu, yhteensä %2$s.</item>
+    </plurals>
+    <string name="apps.counting">Lasketaan ohjelmiasi</string>
+    <string name="apps.counting_button">Lasketaan…</string>
+    <string name="apps.data_of">Ohjelmien tiedot</string>
+    <string name="apps.data_of_yours">Ohjelmiesi tiedot</string>
+    <string name="apps.delete.again">Voi asentaa uudelleen.</string>
+    <string name="apps.delete.data">Tiedot ja asetukset</string>
+    <string name="apps.delete.data.why">Täällä voi olla projekteja, viestejä tai lisenssejä. Jos jätät tämän valitsematta, uusi asennus löytää kaiken taas.</string>
+    <string name="apps.delete.footer">Yhteensä %1$s. Tila vapautuu, kun tyhjennät roskakorin.</string>
+    <string name="apps.delete.open">Lopeta ohjelma ensin, muuten se jää paikalleen.</string>
+    <string name="apps.delete.why">Kaikki valittu menee roskakoriin. Niin kauan kuin et tyhjennä sitä, voit laittaa sen takaisin täältä yhdellä osoituksella. Kansiot, jotka ohjelma jakaa muiden ohjelmien kanssa, jäävät.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Poistetaanko %1$s ohjelma?</item>
+        <item quantity="other">Poistetaanko %1$s ohjelmaa?</item>
+    </plurals>
+    <string name="apps.delete_one">Poistetaanko %1$s?</string>
+    <string name="apps.failed">Laskeminen epäonnistui</string>
+    <string name="apps.failed.why">Mitään ei ole muutettu. Yritä uudelleen.</string>
+    <string name="apps.in_trash">Roskakorissa, %1$s</string>
+    <string name="apps.in_trash.why">Tila vapautuu, kun tyhjennät roskakorin. Siihen asti kaiken voi laittaa takaisin.</string>
+    <string name="apps.largest">Suurimmat</string>
+    <string name="apps.last_changed">Muutettu viimeksi: %1$s</string>
+    <string name="apps.least_used">Vähiten käytetyt</string>
+    <string name="apps.library">Käydään läpi Kirjasto-kansiotasi</string>
+    <string name="apps.library_folder">Kirjasto-kansiosi</string>
+    <string name="apps.name_open">%1$s, nyt auki</string>
+    <string name="apps.no_date">macOS ei ole tallentanut näille päivämäärää. Se ei tarkoita, ettet koskaan käytä niitä.</string>
+    <string name="apps.no_delete">Ei voi poistaa täällä</string>
+    <string name="apps.no_park">Tätä ohjelmaa ei voi pysäköidä</string>
+    <string name="apps.open_now">Nyt auki</string>
+    <string name="apps.package_checked">Tarkistettu paketti on NASissasi</string>
+    <string name="apps.package_checked_twice">Tarkistettu paketti on NASissasi, ja siitä on toinen kopio</string>
+    <string name="apps.package_on_nas">Paketti on NASissasi</string>
+    <string name="apps.park.goes">Tämä lähtee mukaan: ohjelma, sen tiedot ja asetukset</string>
+    <string name="apps.park.not">Tämä ei lähde mukaan: välimuisti, avainnipun salasanat ja muiden ohjelmien kanssa jaetut kansiot. Takaisin laittamisen jälkeen voit joutua kirjautumaan uudelleen tai antamaan lisenssin. Mitään ei vielä poistu Macista.</string>
+    <string name="apps.park.offer">Etkö tarvitse sitä vähään aikaan? Pysäköi se NASiin</string>
+    <string name="apps.park.offer.why">Ohjelma ja sen tiedot menevät yhteen pakettiin. Myöhemmin laitat kaiken takaisin yhdellä osoituksella.</string>
+    <string name="apps.park_needs_nas">Voit pysäköidä ohjelmia heti, kun olet valinnut NAS-kansion. Poistaminen toimii jo.</string>
+    <string name="apps.parked">Pysäköity NASiin, %1$s</string>
+    <string name="apps.parked_at">%1$s, kansiossa %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">%1$s ohjelmassa, jota käytät harvoin</item>
+        <item quantity="other">%1$s ohjelmassa, joita käytät harvoin</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Ei merkkejä käytöstä vähintään %1$s päivään.</item>
+        <item quantity="other">Ei merkkejä käytöstä vähintään %1$s päivään.</item>
+    </plurals>
+    <string name="apps.removed">Poistettu: %1$s</string>
+    <string name="apps.searching">Etsitään ohjelmiasi</string>
+    <string name="apps.second_copy_first">Jos siinä on tietoja, joita et voi menettää, tee ensin toinen kopio toiselle tallennusvälineelle.</string>
+    <string name="apps.subtitle">Mitä ohjelmasi vievät, mukaan lukien kaikki, mitä ne tallentavat taustalla.</string>
+    <string name="apps.tab">Ohjelmat, %1$s</string>
+    <string name="apps.tab_library">Kirjasto</string>
+    <string name="apps.take_off">Poistetaanko %1$s Macista?</string>
+    <string name="apps.take_off.only_nas">Jos tyhjennät sen, NAS on ainoa paikka, jossa tämä on vielä tallessa.</string>
+    <string name="apps.take_off.second">Myös varmuuskopiolevylläsi on toinen kopio.</string>
+    <string name="apps.take_off.why">Spacio lukee ensin paketin takaisin. Sitten ohjelma, sen tiedot ja sen välimuisti menevät roskakoriin.</string>
+    <string name="apps.title">Ohjelmat ja Kirjasto</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">macOS ei antanut Spacion katsoa %1$s kansioon. Sen sisältöä ei lasketa.</item>
+        <item quantity="other">macOS ei antanut Spacion katsoa %1$s kansioon. Niiden sisältöä ei lasketa.</item>
+    </plurals>
+    <string name="apps.users">Kokonaismäärä %1$s</string>
+
+    <string name="archive.attribute_missing">NASin kopiosta puuttuu Finderin määrite (%1$s).</string>
+    <string name="archive.checking_backup">Tarkistetaan varmuuskopiota</string>
+    <string name="archive.checking_copy">Tarkistetaan NASin kopiota</string>
+    <string name="archive.checking_destination">Tarkistetaan kohdetta</string>
+    <string name="archive.choose_nas">Valitse ensin NAS-kansio.</string>
+    <string name="archive.connection_lost">Yhteys tai lukeminen katkesi. Alkuperäinen on yhä Macissa.</string>
+    <string name="archive.copy_changed">NASin kopio on muuttunut.</string>
+    <string name="archive.copy_unreachable">NASin kopioon ei juuri nyt saada yhteyttä.</string>
+    <string name="archive.copying">Kopioidaan NASiin</string>
+    <string name="archive.date_differs">NASin kopion muokkauspäivä on eri kuin alkuperäisen.</string>
+    <string name="archive.hash_mismatch">NASin kopio ei vastaa sisällön tallennettua sormenjälkeä.</string>
+    <string name="archive.interrupted">Keskeytetty. Alkuperäinen on yhä Macissa.</string>
+    <string name="archive.nas_full">NASissa ei ole tarpeeksi vapaata tilaa.</string>
+    <string name="archive.nas_unreachable">NAS-kansioon ei saada yhteyttä.</string>
+    <string name="archive.no_copy">Tästä tiedostosta ei tiedetä olevan kopiota NASissa.</string>
+    <string name="archive.not_checked">Tarkistukset eivät ole vielä valmiit.</string>
+    <string name="archive.other_file">NASissa on jo toinen tiedosto tässä polussa. Ohjelma ei korvaa sitä.</string>
+    <string name="archive.other_nas">Tämä ei ole NAS-kansio, johon yhdistit aiemmin.</string>
+    <string name="archive.overlap">NAS-kansio ja Mac-kansio ovat päällekkäin.</string>
+    <string name="archive.pinned">Kansio on tällä välin kiinnitetty.</string>
+    <string name="archive.read_back_differs">Takaisin luettu kopio on erilainen kuin alkuperäinen.</string>
+    <string name="archive.same_disk">NAS-kansio on samalla levyllä kuin Mac-kansio.</string>
+    <string name="archive.source_changed">Alkuperäinen on muuttunut.</string>
+    <string name="archive.source_changed_rescan">Alkuperäinen on muuttunut. Skannaa uudelleen.</string>
+    <string name="archive.source_gone">Alkuperäinen ei ole enää tässä polussa.</string>
+    <string name="archive.trash_failed">macOS ei voinut siirtää tiedostoa roskakoriin.</string>
+
+    <string name="archiving.agree">En tarvitse tätä tiedostoa matkalla</string>
+    <string name="archiving.choose_nas">Valitse ensin kansio NASistasi.</string>
+    <string name="archiving.compared_again">Juuri ennen siirtoa kaikki kopiot verrataan vielä kerran.</string>
+    <string name="archiving.different">Jos sisältö on erilainen, kopio saa oman nimen. Mitään ei korvata.</string>
+    <string name="archiving.footer">%1$s valittu, vielä kopioitavaa %2$s. Macin tiedostot jäävät, kunnes vahvistat ne yksitellen.</string>
+    <string name="archiving.goes_to_trash">Menee roskakoriin</string>
+    <string name="archiving.no_copy">Ei vielä kopiota</string>
+    <string name="archiving.no_tasks">Ei avoimia tehtäviä</string>
+    <string name="archiving.no_tasks.why">NASiin kopioimasi tiedostot tulevat tänne tarkistettaviksi ja vahvistettaviksi.</string>
+    <string name="archiving.none">Mitään ei ole vielä valittu</string>
+    <string name="archiving.none.why">Ehdotus näyttää, mitä et luultavasti kaipaa Macissa. Voit myös valita itse Levytilassa.</string>
+    <string name="archiving.not_found">Ei vielä löytynyt</string>
+    <string name="archiving.second_copy">Toinen kopio</string>
+    <string name="archiving.stays_on_nas">Jää NASiin</string>
+    <string name="archiving.subtitle">Kopioi, tarkista, varmista varmuuskopio ja siivoa vasta sitten.</string>
+    <string name="archiving.tab_confirm">2. Tarkista ja vahvista, %1$s</string>
+    <string name="archiving.tab_copy">1. Kopioi NASiin</string>
+    <string name="archiving.unreachable">%1$s, ei yhteyttä skannauksen aikana</string>
+
+    <string name="backup.choose">Valitse varmuuskopiokansio, jotta tämän version voi vahvistaa.</string>
+    <string name="backup.none_yet">Täsmälleen tämän version varmuuskopiota ei ole vielä löytynyt.</string>
+    <string name="backup.overlap">Varmuuskopiokansio on päällekkäin Mac- tai NAS-kansion kanssa, joten sitä ei lasketa varmuuskopioksi.</string>
+    <string name="backup.same_storage">Varmuuskopio on samalla tallennusvälineellä kuin NAS-kansio, joten se ei ole riippumaton.</string>
+    <string name="backup.unreachable">Varmuuskopiokansioon ei saada yhteyttä.</string>
+
+    <string name="build_result">Käännöstulos: %1$s</string>
+    <string name="build_result.what">Kaikki, minkä %1$s on kääntänyt.</string>
+
+    <string name="built.title">käännöstulos (%1$s)</string>
+    <string name="built.what">Välitulokset, jotka syntyvät itsestään käynnistettäessä tai käännettäessä.</string>
+
+    <string name="busy">Kesken</string>
+
+    <string name="button.arrange_access">Hoida asia kerralla kuntoon</string>
+    <string name="button.ask">Kysy</string>
+    <string name="button.back">Takaisin</string>
+    <string name="button.bring_back">Tuo takaisin Maciin</string>
+    <string name="button.cancel">Kumoa</string>
+    <string name="button.change">Muuta</string>
+    <string name="button.check_proposal">Tarkista tämä ehdotus</string>
+    <string name="button.choose_all">Valitse kaikki, %1$s</string>
+    <string name="button.choose_backup">Valitse varmuuskopiokansio</string>
+    <string name="button.choose_duplicates">Valitse kaksoiskappaleista</string>
+    <string name="button.choose_folder">Valitse kansio</string>
+    <string name="button.choose_suggested">Valitse kaikkialla ehdotus</string>
+    <string name="button.clear_choice">Tyhjennä valinta</string>
+    <string name="button.clear_choices">Tyhjennä valinnat</string>
+    <string name="button.clear_filters">Tyhjennä suodattimet</string>
+    <string name="button.clear_selection">Poista kaikki valinnat</string>
+    <string name="button.close">Sulje</string>
+    <string name="button.connect">Yhdistä</string>
+    <string name="button.connect_nas">Yhdistä NAS</string>
+    <string name="button.continue">Jatka</string>
+    <string name="button.continue_with">Jatka: %1$s</string>
+    <string name="button.copy">Kopioi</string>
+    <string name="button.copy_to_nas">Kopioi NASiin</string>
+    <string name="button.count_apps">Laske ohjelmani</string>
+    <string name="button.count_files">Laske tiedostoni</string>
+    <string name="button.delete">Poista</string>
+    <string name="button.delete_dots">Poista…</string>
+    <string name="button.find">Katso, mikä voi lähteä</string>
+    <string name="button.find_duplicates">Etsi kaksoiskappaleet</string>
+    <string name="button.find_first">Katso ensin, mikä voi lähteä</string>
+    <string name="button.give_access">Anna käyttöoikeus</string>
+    <string name="button.ignore">Ohita</string>
+    <string name="button.in_finder">Finderissa</string>
+    <string name="button.make_package">Tee paketti</string>
+    <string name="button.move_to_trash">Siirrä roskakoriin</string>
+    <string name="button.never">Älä koskaan siivoa</string>
+    <string name="button.not_now">Ei nyt</string>
+    <string name="button.open_in_space">Avaa Levytilassa</string>
+    <string name="button.open_page">Avaa oikea sivu</string>
+    <string name="button.open_terminal">Avaa Pääte</string>
+    <string name="button.open_trash">Avaa roskakori</string>
+    <string name="button.park">Pysäköi NASiin</string>
+    <string name="button.pin">Kiinnitä</string>
+    <string name="button.prepare_archive">Valmistele arkistointi</string>
+    <string name="button.prepare_clean">Valmistele siivous</string>
+    <string name="button.prepare_copy">Valmistele kopiointi</string>
+    <string name="button.preview">Esikatsele</string>
+    <string name="button.put_all_back">Laita kaikki takaisin</string>
+    <string name="button.put_back">Laita takaisin</string>
+    <string name="button.recheck">Tarkista kaikki uudelleen</string>
+    <string name="button.reconnect">Yhdistä uudelleen</string>
+    <string name="button.recount">Laske uudelleen</string>
+    <string name="button.remove_task">Poista luettelosta</string>
+    <string name="button.reopen">Avaa %1$s uudelleen</string>
+    <string name="button.rescan">Skannaa uudelleen</string>
+    <string name="button.review_clean">Katso läpi ja siivoa</string>
+    <string name="button.scan">Skannaa</string>
+    <string name="button.scan_files">Skannaa tiedostoni</string>
+    <string name="button.search_again">Etsi uudelleen</string>
+    <string name="button.second_copy">Tee toinen kopio</string>
+    <string name="button.share">Jaa tämä tulos</string>
+    <string name="button.share_space">Säilytä kaikki, jaa tila</string>
+    <string name="button.show">Näytä</string>
+    <string name="button.show_in_finder">Näytä Finderissa</string>
+    <string name="button.show_on_map">Näytä kartalla</string>
+    <string name="button.stays_on_mac">Jää Maciin</string>
+    <string name="button.stop">Lopeta</string>
+    <string name="button.take_off">Poista Macista</string>
+    <string name="button.to_overview">Takaisin yleiskatsaukseen</string>
+    <string name="button.to_settings">Siirry Asetuksiin</string>
+    <string name="button.to_space">Siirry Levytilaan</string>
+    <string name="button.trash_this">Siirrä tämä roskakoriin</string>
+    <string name="button.unpin">Irrota</string>
+    <string name="button.use_this">Käytä tätä</string>
+    <string name="button.verify_copies">Tarkista kopiot</string>
+    <string name="button.view">Katso</string>
+    <string name="button.view_app">Katso ohjelma</string>
+    <string name="button.view_in_cleanup">Katso Siivouksessa</string>
+    <string name="button.view_per_app">Katso ohjelmittain</string>
+    <string name="button.view_proposal">Katso ehdotus</string>
+    <string name="button.view_selection">Katso valinta</string>
+
+    <string name="cache.effect">Ohjelma lataa kaiken uudelleen. Lopeta ohjelma ennen kuin siivoat tämän.</string>
+    <string name="cache.title">Välimuisti: %1$s</string>
+    <string name="cache.what">Tämän ohjelman väliaikaiset tiedostot, kuten jo ladatut kuvat ja sivut.</string>
+
+    <string name="changed_during_check">%1$s muuttui tarkistuksen aikana.</string>
+
+    <string name="changed_since_scan">%1$s on muuttunut skannauksen jälkeen.</string>
+
+    <string name="changed_since_scan_rescan">%1$s on muuttunut skannauksen jälkeen. Skannaa uudelleen.</string>
+
+    <string name="checking">Tarkistetaan…</string>
+
+    <string name="choose_item">Valitse %1$s</string>
+
+    <string name="clean.changed">%1$s on muuttunut etsinnän jälkeen. Etsi uudelleen.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s kohde on muuttunut viime kerrasta ja jää. Katso sitä ensin uudelleen.</item>
+        <item quantity="other">%1$s kohdetta on muuttunut viime kerrasta ja jää. Katso niitä ensin uudelleen.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Tämä palaa itsestään, kun käynnistät tai käännät projektin uudelleen. Se kestää kerran pidempään.</string>
+    <string name="clean.effect.packages">Projekti käynnistyy vasta, kun olet ladannut paketit uudelleen.</string>
+    <string name="clean.effect.rebuild">Sinun on käännettävä tämä itse uudelleen.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">%1$s kansio tarkistettu</item>
+        <item quantity="other">%1$s kansiota tarkistettu</item>
+    </plurals>
+    <string name="clean.linked">Myös projekti %1$s käyttää tätä kansiota linkin kautta.</string>
+    <string name="clean.no_longer_safe">Ei ole enää varmaa, että %1$s voi lähteä turvallisesti. Etsi uudelleen.</string>
+    <string name="clean.no_package_list">Pakettiluetteloa ei löytynyt, joten et ehkä myöhemmin tiedä, mitä täällä oli.</string>
+    <string name="clean.no_versions">Missään ei lue, mitkä tarkat versiot täällä ovat. Myöhemmin voit saada uudempia, ja vanha projekti voi lakata toimimasta niiden takia.</string>
+    <string name="clean.now_synced">%1$s on kansiossa, joka alkoi synkronoitua toisen paikan kanssa etsinnän jälkeen. Etsi uudelleen.</string>
+    <string name="clean.outside_home">%1$s on kotikansiosi ulkopuolella.</string>
+    <string name="clean.partly_unreadable">Ohjelma ei saanut lukea osaa tästä, joten kaikkea ei ole tarkistettu.</string>
+    <string name="clean.pinned">%1$s on kiinnitetty.</string>
+    <string name="clean.quit_first">Lopeta ensin %1$s. Sen jälkeen %2$s voi lähteä.</string>
+    <string name="clean.rechecking">Tarkistetaan, että kaikki pitää yhä paikkansa</string>
+    <string name="clean.release">Täällä on julkaisuvalmis versio ohjelmastasi. Säilytä se, jos tarvitset sitä vielä.</string>
+    <string name="clean.searching">Etsitään, mikä voi lähteä</string>
+    <string name="clean.tracked">Tämä kansio on tallennettu gitiin, joten se voi olla muutakin kuin käännöstulos.</string>
+    <string name="clean.use_tool">Siivoa %1$s ohjelman omalla toiminnolla.</string>
+
+    <string name="cleanup.choose_safe">Valitse kaikki turvallinen</string>
+    <string name="cleanup.choose_safe_in">Valitse kaikki turvallinen: %1$s</string>
+    <string name="cleanup.confirm">Kaikki menee roskakoriin. Jos kadut, yksi osoitus laittaa sen takaisin.</string>
+    <string name="cleanup.denied">Kaikkea ei ole tarkistettu</string>
+    <string name="cleanup.denied.one">macOS ei antanut ohjelman katsoa kaikkialle, esimerkiksi: %1$s. Siellä voi olla lisää.</string>
+    <string name="cleanup.goes">Tämä menee roskakoriin</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s kohde, yhteensä noin %2$s. Poista valinta, jos haluat säilyttää sen.</item>
+        <item quantity="other">%1$s kohdetta, yhteensä noin %2$s. Poista valinta, jos haluat säilyttää jotain.</item>
+    </plurals>
+    <string name="cleanup.move">Siirrä %1$s roskakoriin</string>
+    <string name="cleanup.not_yet">Ei vielä etsitty</string>
+    <string name="cleanup.not_yet.why">Ohjelma katsoo tunnettuihin paikkoihin ja projekteihisi. Katsominen ei muuta mitään.</string>
+    <string name="cleanup.nothing.why">Tunnetuissa paikoissa ei ole mitään suurta. Täällä Macisi on jo siisti.</string>
+    <string name="cleanup.subtitle">Mitä ohjelmat ovat tallentaneet, ja projektit, joiden parissa et enää työskentele.</string>
+
+    <string name="column.file">Tiedosto</string>
+    <string name="column.freed">Vapautuu</string>
+    <string name="column.name">Nimi</string>
+    <string name="column.nas_copy">NAS-kopio</string>
+    <string name="column.project">Projekti</string>
+    <string name="column.share">Osuus</string>
+    <string name="column.size">Koko</string>
+    <string name="column.type">Tyyppi</string>
+    <string name="column.unchanged">Muuttumaton</string>
+    <string name="column.which_stays">Mikä kopio jää?</string>
+
+    <string name="compare.photos">Etsitään samankaltaisia kuvia: %1$s/%2$s, kohdassa %3$s</string>
+    <string name="compare.progress">%1$s, %2$s/%3$s tiedostoa, kohdassa %4$s</string>
+    <string name="compare.quick">Pikavertailu</string>
+    <string name="compare.quick_nas">Verrataan nopeasti NASiin</string>
+    <string name="compare.read">%1$s/%2$s verrattu</string>
+    <string name="compare.videos">Etsitään samankaltaisia videoita: %1$s/%2$s, kohdassa %3$s</string>
+
+    <string name="connection_lost">Yhteys tai lukeminen katkesi. Yritä uudelleen.</string>
+
+    <string name="copied">Kopioitu</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s päivä</item>
+        <item quantity="other">%1$s päivää</item>
+    </plurals>
+
+    <string name="derived_data.what">Xcoden välituloksia.</string>
+
+    <string name="device_support.effect">Xcode lataa tämän uudelleen, kun yhdistät laitteen, jossa on tämä versio.</string>
+    <string name="device_support.title">Tuki: %1$s</string>
+    <string name="device_support.version">Tuki: %1$s %2$s</string>
+    <string name="device_support.what">Aputiedostoja virheiden etsimiseen yhdistetystä laitteesta, järjestelmäversioittain.</string>
+
+    <string name="disk.free">Vapaana</string>
+    <string name="disk.label">Levy: %1$s</string>
+    <string name="disk.other">Muu käytössä</string>
+    <string name="disk.safe">Voi lähteä</string>
+    <string name="disk.used">Käytössä</string>
+
+    <string name="docker.effect">Älä poista tätä tiedostoa itse, sillä menettäisit myös tietokannat. Komento poistaa pysäytetyt kontit ja käyttämättömät levykuvat ja kysyy sinulta ensin.</string>
+    <string name="docker.what">Kaikki, mitä Docker säilyttää: levykuvat, kontit ja tiedot, kuten tietokannat.</string>
+
+    <string name="duplicate.not_equal">Tiedostot eivät ole enää identtiset.</string>
+    <string name="duplicate.one_gone">Toista tiedostoista ei enää ole.</string>
+    <string name="duplicate.only_apfs">Tilan jakaminen toimii vain saman Macin levyn sisällä (APFS).</string>
+    <string name="duplicate.same_file">Molemmat polut johtavat samaan tiedostoon.</string>
+
+    <string name="duplicates.all_stay">Kaikki tiedostot jäävät</string>
+    <string name="duplicates.always_stays">Jää aina: %1$s</string>
+    <string name="duplicates.busy.why">Ylhäältä näet, miten pitkällä ohjelma on. Levytilan kartta on valmis.</string>
+    <string name="duplicates.can_free">Noin %1$s voi vapautua, jos säilytät yhden kopion kustakin ryhmästä.</string>
+    <string name="duplicates.choose">Valitse jokaisesta ryhmästä, mikä kopio jää.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">%1$s tiedosto valittu siivottavaksi, yhteensä %2$s.</item>
+        <item quantity="other">%1$s tiedostoa valittu siivottavaksi, yhteensä %2$s.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Jokainen pari verrataan ensin vielä kerran. Vanha kopio menee roskakoriin.</string>
+    <string name="duplicates.confirm_trash">Jokainen pari verrataan uudelleen juuri ennen siirtoa. Ohjelma ei tyhjennä roskakoria.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s kopio, koko %2$s</item>
+        <item quantity="other">%1$s kopiota, koko %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Pitääkö tämä paikkansa?</string>
+    <string name="duplicates.none">Ei kaksoiskappaleita</string>
+    <string name="duplicates.none.why">Täsmälleen samansisältöisiä tiedostoja ei löytynyt.</string>
+    <string name="duplicates.none_cost">Tilaa vieviä kaksoiskappaleita ei ole.</string>
+    <string name="duplicates.not_all">Kaikkea ei ole vielä verrattu</string>
+    <string name="duplicates.not_all.why">Ohjelma etsii kopioita, joiden sisältö on täsmälleen sama. Jo verratut pysyvät tallessa.</string>
+    <string name="duplicates.review">Arvioi itse, %1$s</string>
+    <string name="duplicates.share.why">macOS voi tallentaa identtisten tiedostojen sisällön vain kerran. Et huomaa mitään: jos myöhemmin muutat toista, toinen ei muutu.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Anna %1$s tiedoston jakaa tilaa</item>
+        <item quantity="other">Anna %1$s tiedoston jakaa tilaa</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">On %1$s ryhmä, jolla on sama sisältö, mutta se jakaa jo tilansa levyllä. Siivoaminen ei auta.</item>
+        <item quantity="other">On %1$s ryhmää, joilla on sama sisältö, mutta ne jakavat jo tilansa levyllä. Siivoaminen ei auta.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Lisäksi %1$s ryhmä jakaa jo tilansa, eikä sitä näytetä tässä.</item>
+        <item quantity="other">Lisäksi %1$s ryhmää jakaa jo tilansa, eikä niitä näytetä tässä.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Jakaa tilan:</string>
+    <string name="duplicates.similar_stopped">Nämä ovat kaikki täsmälliset kopiot. Samankaltaisten kuvien ja videoiden etsintä lopetettiin.</string>
+    <string name="duplicates.still_similar">Nämä ovat kaikki täsmälliset kopiot. Ohjelma etsii vielä samankaltaisia kuvia ja videoita. Eikö tarpeen? Osoita ylhäältä Lopeta, niin voit jatkaa tässä heti.</string>
+    <string name="duplicates.subtitle">Etsi kopiot, joiden sisältö on täsmälleen sama.</string>
+    <string name="duplicates.suggestion">Ehdotus: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Täsmälleen samat, %1$s ryhmä</item>
+        <item quantity="other">Täsmälleen samat, %1$s ryhmää</item>
+    </plurals>
+    <string name="duplicates.title">Kaksoiskappaleet</string>
+    <string name="duplicates.trash.why">Vasemmalla on roskakoriin menevä, oikealla se, mikä jää.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Siirrä %1$s tiedosto roskakoriin</item>
+        <item quantity="other">Siirrä %1$s tiedostoa roskakoriin</item>
+    </plurals>
+    <string name="duplicates.unfinished">Ohjelma vertaa vielä tai on lopettanut sen.</string>
+    <string name="duplicates.up_to">enintään %1$s</string>
+
+    <string name="editor.cache">%1$s, välimuisti</string>
+    <string name="editor.code">%1$s, tallennettu koodi</string>
+    <string name="editor.code_cache">%1$s, koodin välimuisti</string>
+    <string name="editor.effect">%1$s tekee tämän uudelleen ja käynnistyy kerran hitaammin.</string>
+    <string name="editor.extensions">%1$s, laajennukset</string>
+    <string name="editor.what">Väliaikaisia tiedostoja: %1$s. Asetuksesi ja keskustelusi ovat muualla.</string>
+
+    <string name="emulator.effect">Puhelin ja kaikki siinä oleva katoaa. Voit tehdä uuden Android Studiossa.</string>
+    <string name="emulator.name">Android-puhelin %1$s</string>
+    <string name="emulator.title">Android-emulaattori</string>
+    <string name="emulator.what">Simuloitu Android-puhelin sekä siihen laittamasi ohjelmat ja tiedot.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s tiedosto</item>
+        <item quantity="other">%1$s tiedostoa</item>
+    </plurals>
+
+    <string name="filter.any_age">Mikä tahansa ikä</string>
+    <string name="filter.any_nas">Mikä tahansa NAS-tila</string>
+    <string name="filter.any_size">Mikä tahansa koko</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Vähintään %1$s päivä</item>
+        <item quantity="other">Vähintään %1$s päivää</item>
+    </plurals>
+    <string name="filter.from_size">Vähintään %1$s</string>
+    <string name="filter.name">Etsi nimellä</string>
+    <string name="filter.one_year">Vähintään 1 vuosi</string>
+    <string name="filter.sort">Tyyppi: %1$s</string>
+
+    <string name="folder.build">Usein ohjelman kääntämisen tulos.</string>
+    <string name="folder.cache">Päätteen ohjelmien väliaikaisia tiedostoja, kuten Hugging Facen tekoälymalleja.</string>
+    <string name="folder.cargo">Rustin paketteja ja työkaluja.</string>
+    <string name="folder.claude">Claude Coden keskustelut ja asetukset.</string>
+    <string name="folder.codex">Codexin keskustelut ja asetukset.</string>
+    <string name="folder.cursor">Cursorin laajennukset ja asetukset.</string>
+    <string name="folder.deriveddata">Xcoden välituloksia. Xcode tekee ne uudelleen.</string>
+    <string name="folder.dist">Usein ohjelman tai verkkosivuston käännetty versio.</string>
+    <string name="folder.docker">Dockerin asetukset. Levykuvat ovat muualla.</string>
+    <string name="folder.downloads">Kaikki, mitä olet joskus ladannut. Täällä on usein paljon sellaista, mitä tarvitsit vain kerran.</string>
+    <string name="folder.ds_store">Finder käyttää tätä muistaakseen, miltä kansio näyttää.</string>
+    <string name="folder.git">Projektin historia. Jos poistat tämän kansion, menetät kaikki vanhat versiot.</string>
+    <string name="folder.gradle">Gradlen latauksia ja välituloksia. Gradle kääntää Android- ja Kotlin-ohjelmia.</string>
+    <string name="folder.library">Täällä ohjelmasi säilyttävät tietonsa, asetuksensa ja välimuistinsa. On parempi valita Siivouksessa kuin mennä itse tähän kansioon.</string>
+    <string name="folder.library_android">Android SDK, jota tarvitset Android-ohjelmien kääntämiseen.</string>
+    <string name="folder.library_application_support">Ohjelmiesi tiedot, kuten tietokannat, keskustelut ja projektit. Älä koske tähän.</string>
+    <string name="folder.library_caches">Ohjelmien väliaikaisia tiedostoja. Siivous-näyttö kertoo, mikä voi lähteä.</string>
+    <string name="folder.library_cloudstorage">Tiedostosi esimerkiksi Google Drivessa, Dropboxissa tai OneDrivessa.</string>
+    <string name="folder.library_containers">Ohjelmien suojattuja tietoja. Älä koske tähän.</string>
+    <string name="folder.library_developer">Kaikki Xcodesta: simulaattorit, käännöstulokset ja aputiedostot.</string>
+    <string name="folder.library_group_containers">Tietoja, joita saman valmistajan ohjelmat jakavat keskenään. Älä koske tähän.</string>
+    <string name="folder.library_mail">Sähköpostisi kaikkine liitteineen.</string>
+    <string name="folder.library_messages">Viestisi sekä kaikki saamasi kuvat ja videot.</string>
+    <string name="folder.library_mobile_documents">Tiedostosi iCloud Drivessa. Täältä poistamasi katoaa myös muista laitteistasi.</string>
+    <string name="folder.library_photos">Kuvat-ohjelman aputiedostoja.</string>
+    <string name="folder.lmstudio">LM Studion tekoälymalleja ja keskusteluja.</string>
+    <string name="folder.m2">Java- ja Kotlin-projektien kirjastoja.</string>
+    <string name="folder.next">Next.js-sivuston välituloksia.</string>
+    <string name="folder.node_modules">Muiden tekemiä paketteja, joihin JavaScript-projekti perustuu. Voit ladata ne uudelleen komennolla npm install.</string>
+    <string name="folder.npm">Latauksia, jotka npm säilyttää.</string>
+    <string name="folder.nvm">Asennettuja Node.js-versioita.</string>
+    <string name="folder.ollama">Tekoälymalleja, jotka olet ladannut Ollamalla.</string>
+    <string name="folder.pods">Muiden tekemiä paketteja iPhone-ohjelmaan.</string>
+    <string name="folder.rustup">Asennettuja Rust-versioita.</string>
+    <string name="folder.ssh">Avaimesi palvelimille ja GitHubiin kirjautumiseen. Älä koskaan koske tähän.</string>
+    <string name="folder.target">Usein Rust- tai Java-projektin käännöstulos.</string>
+    <string name="folder.trash">Roskakori. Tila vapautuu, kun tyhjennät sen.</string>
+    <string name="folder.venv">Erillinen Python, jossa on yhden projektin paketit.</string>
+    <string name="folder.vscode">Visual Studio Coden laajennuksia.</string>
+
+    <string name="folder_name.backup">Varmuuskopiokansio</string>
+    <string name="folder_name.choose.backup">Valitse varmuuskopiokansio</string>
+    <string name="folder_name.choose.mac">Valitse Mac-kansio</string>
+    <string name="folder_name.choose.nas">Valitse NAS-kansio</string>
+    <string name="folder_name.mac">Mac-kansio</string>
+    <string name="folder_name.nas">NAS-kansio</string>
+
+    <string name="goal.clean">Siivoa se, mikä voi turvallisesti lähteä</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Siivoa ja sitten %1$s tiedosto, yhteensä %2$s</item>
+        <item quantity="other">Siivoa ja sitten %1$s tiedostoa, yhteensä %2$s</item>
+    </plurals>
+    <string name="goal.easy">Pääset tähän koskematta omiin tiedostoihisi</string>
+    <plurals name="goal.enough">
+        <item quantity="one">%1$s tiedosto riittää, yhteensä %2$s</item>
+        <item quantity="other">%1$s tiedostoa riittää, yhteensä %2$s</item>
+    </plurals>
+    <string name="goal.footer">Tämä on ehdotus. Mitään ei ole valittu tai siirretty. Todellinen hyöty voi olla pienempi.</string>
+    <string name="goal.label">Tavoite</string>
+    <string name="goal.max">%1$s on tämän skannauksen enimmäismäärä</string>
+    <string name="goal.maybe">Omiin tiedostoihisi ei ehkä tarvitse koskea.</string>
+    <string name="goal.none">Ei ehdotettavaa</string>
+    <string name="goal.none.why">Kaksoiskappaleita tai alkusuodatinta vastaavia tiedostoja ei ole. Voit laajentaa suodatinta Asetuksissa.</string>
+    <string name="goal.not_needed">ei tarpeen</string>
+    <string name="goal.order">Järjestys: ensin se, minkä ohjelmat tekevät itse uudelleen, sitten jo NASissa oleva, sitten kopioitava ja lopuksi kaksoiskappaleet.</string>
+    <string name="goal.subtitle">Ohjelma järjestää tiedostot. Sinä päätät.</string>
+    <string name="goal.title">Paljonko tilaa haluat vapauttaa?</string>
+
+    <string name="gone">%1$s ei ole enää olemassa.</string>
+
+    <string name="group.ai_models">Tekoälymallit</string>
+    <string name="group.ai_models.why">Paikallisesti toimivia malleja, usein useita gigatavuja kukin. Voit ladata ne myöhemmin uudelleen.</string>
+    <string name="group.app_building">Ohjelmien kehitys</string>
+    <string name="group.app_building.why">Xcoden ja Android Studion tiedostoja, kuten käännöstuloksia ja simuloituja puhelimia.</string>
+    <string name="group.caches">Ohjelmien väliaikaiset tiedostot</string>
+    <string name="group.caches.why">Kutsutaan myös välimuisteiksi. Ohjelma tekee ne itse uudelleen.</string>
+    <string name="group.containers">Docker ja virtuaalikoneet</string>
+    <string name="group.containers.why">Yksi suuri tiedosto, jossa Docker säilyttää kaiken: levykuvat, kontit ja tietokannat.</string>
+    <string name="group.editors">Editorit ja tekoälyavustajat</string>
+    <string name="group.editors.why">Väliaikaisia tiedostoja ohjelmista, joilla kirjoitat koodia.</string>
+    <string name="group.installers">Asennustiedostot</string>
+    <string name="group.installers.why">Levykuvia ja asennusohjelmia Lataukset-kansiossa. Niitä ei yleensä enää tarvita, kun ohjelma on asennettu.</string>
+    <string name="group.packages">npm:n, pipin ja muiden lataukset</string>
+    <string name="group.packages.why">Aiemmin ladattuja paketteja. Ne nopeuttavat seuraavaa asennusta eivätkä tee muuta.</string>
+    <string name="group.projects">Paketit ja käännöstulokset</string>
+    <string name="group.projects.why">Muiden koodia ja kääntämisessä syntyviä välituloksia. Oma koodisi ei ole täällä.</string>
+    <string name="group.quiet">Lepäävät projektit</string>
+    <string name="group.quiet.why">Projekteja, joihin et ole koskenut kuukausiin. Ohjelma tarkistaa, onko työsi myös verkossa, esimerkiksi GitHubissa.</string>
+    <string name="group.worktrees">Ylimääräiset git-worktreet</string>
+    <string name="group.worktrees.why">Projektin kopioita, joissa sinä tai tekoälyavustaja työskentelitte erillisen tehtävän parissa.</string>
+
+    <string name="history.app_all">Ohjelma tietoineen ja välimuisteineen</string>
+    <string name="history.app_gone">Ei enää Macissa</string>
+    <string name="history.app_new">Uusi Macissa</string>
+    <string name="history.comparing">Verrataan mittauksia</string>
+    <string name="history.elsewhere">Muualla: %1$s</string>
+    <string name="history.first">Tämä on ensimmäinen mittaus</string>
+    <string name="history.first.why">Tästä lähtien Spacio muistaa joka päivä, miten suuria asiat ovat. Seuraavan skannauksen jälkeen näet täällä, mitä on tullut lisää tai kadonnut.</string>
+    <string name="history.folders">Kansiot</string>
+    <string name="history.from_to">Muutos: %1$s → %2$s.</string>
+    <string name="history.gone">Ei enää olemassa.</string>
+    <string name="history.in_folder">kohteessa %1$s</string>
+    <string name="history.in_home">kotikansiossasi</string>
+    <string name="history.larger">Kasvanut</string>
+    <string name="history.loose">Yksittäiset tiedostot ja pienet kansiot</string>
+    <plurals name="history.more">
+        <item quantity="one">Ja %1$s pienempi, yhteensä %2$s.</item>
+        <item quantity="other">Ja %1$s pienempää, yhteensä %2$s.</item>
+    </plurals>
+    <string name="history.new">Uusi</string>
+    <string name="history.no_app">Mikään ohjelma ei ole kasvanut tai pienentynyt huomattavasti.</string>
+    <string name="history.no_apps_then">Ohjelmiasi ei silloin laskettu. Ne näkyvät täällä myöhemmässä vertailussa.</string>
+    <string name="history.no_folder">Mikään kansio ei ole kasvanut tai pienentynyt huomattavasti.</string>
+    <string name="history.no_sort">Mikään tyyppi ei ole kasvanut tai pienentynyt huomattavasti.</string>
+    <string name="history.no_sorts_then">Tästä skannauksesta ei tallennettu jakoa tyypeittäin.</string>
+    <string name="history.only_top">Tästä skannauksesta tallennettiin vain pääkansioiden koot. Tästä lähtien Spacio muistaa myös, mitä niissä on.</string>
+    <string name="history.outside">skannatun kansion ulkopuolella</string>
+    <string name="history.outside.unknown">Edellisessä mittauksessa vapaata tilaa ei tallennettu.</string>
+    <string name="history.outside.why">Spacio ei voi eritellä tätä tarkemmin. Kyse voi olla itse macOS:stä, päivityksistä, Time Machine -kopioista ja muista käyttäjistä.</string>
+    <string name="history.same">sama</string>
+    <string name="history.since">Alkaen %1$s</string>
+    <string name="history.smaller">Pienentynyt</string>
+    <string name="history.sorts">Tyypit</string>
+    <string name="history.subtitle">Katso, mitkä kansiot, ohjelmat ja tiedostot ovat kasvaneet tai pienentyneet.</string>
+    <string name="history.title">Mistä kasvu johtuu?</string>
+    <string name="history.was">Oli %1$s</string>
+
+    <string name="home_folder">Kotikansio</string>
+
+    <string name="huggingface.what">Python-ohjelman lataama malli tai tietojoukko.</string>
+
+    <string name="in_use_by">%1$s on käytössä: %2$s. Lopeta se ensin.</string>
+
+    <string name="in_use_now">%1$s on juuri nyt käytössä: %2$s. Pysäytä se ensin.</string>
+
+    <string name="installer.effect">Jo asennettu ohjelma toimii edelleen.</string>
+    <string name="installer.what">Tiedosto ohjelman tai järjestelmän asentamiseen.</string>
+
+    <string name="is_link">%1$s on linkki toiseen paikkaan.</string>
+
+    <string name="item.ask">Kopioi kysymys tekoälyavustajallesi</string>
+    <string name="item.caution">Huomaa</string>
+    <string name="item.changed">Muutettu viimeksi</string>
+    <string name="item.come_back">Näin saat sen myöhemmin takaisin:</string>
+    <string name="item.come_back_project">Näin saat sen takaisin projektin kansiossa:</string>
+    <string name="item.comeback_short">Takaisin saaminen: %1$s</string>
+    <string name="item.command">Sijoita tämä komento Pääte-ohjelmaan ja paina rivinvaihtoa:</string>
+    <string name="item.copied">Kopioitu, sijoita se esimerkiksi Claude Codeen</string>
+    <string name="item.effect">Mitä huomaat?</string>
+    <string name="item.project_changed">Projekti on muuttunut</string>
+    <string name="item.recent">Turvallinen, mutta äskettäin käytetty</string>
+    <string name="item.what">Mikä tämä on?</string>
+    <string name="item.where">Missä se on?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s kohde</item>
+        <item quantity="other">%1$s kohdetta</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">%1$s kohde valittu, yhteensä noin %2$s.</item>
+        <item quantity="other">%1$s kohdetta valittu, yhteensä noin %2$s.</item>
+    </plurals>
+    <string name="items.safe">%1$s, josta %2$s voi turvallisesti lähteä</string>
+
+    <string name="jetbrains.effect">Ohjelma rakentaa hakemiston uudelleen, mikä kestää muutaman minuutin. Myös tiedostojesi paikallinen historia katoaa.</string>
+    <string name="jetbrains.name">Hakemisto: %1$s</string>
+    <string name="jetbrains.what">Hakemisto, jonka avulla JetBrains-ohjelma hakee koodistasi nopeasti.</string>
+
+    <string name="keep.duplicate">Kaksoiskappale</string>
+    <string name="keep.mac">Säilytä Macissa</string>
+    <string name="keep.nas">NASiin?</string>
+
+    <string name="keep_item">Säilytä %1$s</string>
+
+    <string name="kind.archive">Arkisto</string>
+    <string name="kind.document">Dokumentti</string>
+    <string name="kind.other">Muu</string>
+    <string name="kind.photo">Kuva</string>
+
+    <string name="konan.effect">Ladataan uudelleen, kun seuraavan kerran käännät.</string>
+    <string name="konan.what">Kääntäjiä ja kirjastoja iPhonen ja Macin Kotlin-ohjelmiin.</string>
+
+    <string name="library.leftover">Luultavasti jäänteitä</string>
+    <string name="library.leftover.why">Nämä näyttävät kuuluvan ohjelmiin, joita Macissa ei enää ole, eivätkä ne ole muuttuneet vähintään 180 päivään. Katso niihin ennen kuin poistat mitään.</string>
+    <string name="library.shared">Ohjelmien yhteiset</string>
+    <string name="library.shared.why">Useat ohjelmat käyttävät tätä kansiota. Siksi sitä ei lasketa minkään niistä osuuteen.</string>
+    <string name="library.system">macOS ja työkalut</string>
+    <string name="library.system.why">Älä koske tähän. Se, mikä silti voi lähteä, on Siivouksessa.</string>
+    <string name="library.unknown">Tuntematon</string>
+    <string name="library.unknown.why">Spacio ei tiedä varmasti, mihin ohjelmaan tämä kuuluu. Se voi olla osa liitännäistä, taustaohjelmaa tai Päätteen komentoa.</string>
+
+    <string name="limit.app_store">App Storen kautta</string>
+    <string name="limit.app_store.why">Tämän ohjelman asensi App Store tai ylläpitäjä. Spacio ei saa siirtää sitä.</string>
+    <string name="limit.apple">Applen ohjelma</string>
+    <string name="limit.apple.why">Tämä ohjelma on Applen ja sidottu macOS:ään. On parempi hankkia se myöhemmin uudelleen App Storesta.</string>
+    <string name="limit.finder">Finderin kautta</string>
+    <string name="limit.finder.why">Tämän ohjelman asensi App Store tai ylläpitäjä. Poista se Finderissa, sillä macOS haluaa siihen salasanasi.</string>
+    <string name="limit.finder_apple.why">Tämä ohjelma on Applen. Poista se Finderissa, jos et todella tarvitse sitä.</string>
+    <string name="limit.maker">valmistajan kautta</string>
+    <string name="limit.maker.why">Tällä ohjelmalla on osia itsensä ulkopuolella, kuten VPN:llä tai virustorjunnalla. Käytä valmistajan poisto-ohjelmaa, muuten jotain jää käyntiin.</string>
+    <string name="limit.place">muu paikka</string>
+    <string name="limit.place.why">Tämä ohjelma ei ole tavallisessa paikassa.</string>
+    <string name="limit.self">tämä on Spacio</string>
+    <string name="limit.self.why">Spacio ei voi poistaa itseään.</string>
+    <string name="limit.service">taustapalvelu</string>
+    <string name="limit.service.why">Tämän ohjelman valmistaja on asentanut taustapalvelun ohjelman ulkopuolelle. Se ei tule mukaan pakettiin.</string>
+    <string name="limit.shielded">suojattu</string>
+    <string name="limit.shielded.why">macOS suojaa tämän ohjelman tiedot. Silloin takaisin laittaminen ei ole varmaa, joten Spacio ei tarjoa sitä.</string>
+    <string name="limit.sync_app">synkronoi kansioita</string>
+    <string name="limit.sync_app.why">Tämä ohjelma synkronoi kansioita toisen paikan kanssa. Laita se ensin pois päältä itse ohjelmassa ja poista ohjelma sitten Finderissa.</string>
+    <string name="limit.synced">synkronoidaan</string>
+    <string name="limit.synced.why">Osa tästä ohjelmasta on kansiossa, joka synkronoituu toisen paikan kanssa.</string>
+    <string name="limit.system">syvällä macOS:ssä</string>
+    <string name="limit.system.why">Osa tästä ohjelmasta on syvällä macOS:ssä, kuten VPN, virustorjunta tai levy-yhteys. Se osa ei lähde mukaan, eikä sitä voi vain laittaa takaisin.</string>
+    <string name="limit.unknown">ei voitu tarkistaa</string>
+    <string name="limit.unknown.why">Spacio ei voinut tarkistaa tätä ohjelmaa, joten se jättää sen rauhaan.</string>
+
+    <string name="link.address">NASin nimi tai IP-osoite</string>
+    <string name="link.connected">Yhdistetty. Ohjelma tekee sinne kansion %1$s.</string>
+    <string name="link.example">esimerkiksi 192.168.1.20</string>
+    <string name="link.lost">NASiin ei ole yhteyttä</string>
+    <string name="link.lost.why">Kohdetta %1$s ei löydy juuri nyt. Onko NAS päällä ja oletko samassa verkossa?</string>
+    <string name="link.no_folder">Kohteeseen %1$s ei voi luoda kansiota. Tarkista, saatko kirjoittaa sinne.</string>
+    <string name="link.other">Toinen kansio</string>
+    <string name="link.password">macOS kysyy nimeä ja salasanaa ja voi tallentaa ne avainnippuun. %1$s ei näe niitä. Qsyncin kansio ei sovi, koska se jää myös Maciin.</string>
+    <string name="link.share">%1$s palvelimella %2$s</string>
+    <string name="link.why">Tämä toimii jaetun kansion kautta. Sen jälkeen tiedosto on vain NASissa, joten Mac saa todella tilaa takaisin.</string>
+
+    <string name="lmstudio.what">Tekoälymalli, jonka olet ladannut LM Studiossa.</string>
+
+    <string name="maven.effect">Ladataan uudelleen. Itse komennolla ”mvn install” tekemäsi kirjastot on käännettävä uudelleen.</string>
+    <string name="maven.what">Java- ja Kotlin-projektien kirjastoja.</string>
+
+    <string name="menu.free_of">%1$s vapaana, kaikkiaan %2$s</string>
+    <string name="menu.full">Levysi alkaa täyttyä</string>
+    <string name="menu.full.why">Vapaana on %1$s. Avaa %2$s ja katso, mikä voi lähteä.</string>
+    <string name="menu.open">Avaa %1$s</string>
+    <string name="menu.quit">Lopeta %1$s</string>
+
+    <string name="model.effect">Jos haluat käyttää mallia taas, lataat sen uudelleen. Itse kouluttamasi malli ei palaa.</string>
+
+    <string name="moment.date">%1$s klo %2$s</string>
+    <string name="moment.today">tänään klo %1$s</string>
+    <string name="moment.yesterday">eilen klo %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s kuukausi</item>
+        <item quantity="other">%1$s kuukautta</item>
+    </plurals>
+
+    <string name="move.archives">Zip-tiedostot</string>
+    <string name="move.archives.why">Pakattua tiedostoa käytät vasta, kun purat sen.</string>
+    <string name="move.documents">Suuret dokumentit</string>
+    <string name="move.documents.why">Voit avata ne myös suoraan NASista.</string>
+    <string name="move.exports">Viennit</string>
+    <string name="move.exports.why">Tämä on valmis tulos. Tarvitset sitä vain, kun haluat katsoa tai jakaa sen uudelleen.</string>
+    <string name="move.installers.why">Jo asennetut ohjelmat toimivat edelleen. Usein voit myös ladata nämä uudelleen, ja silloin siivoaminen riittää.</string>
+    <string name="move.media">Suuret kuvat ja äänet</string>
+    <string name="move.media.why">Yksittäisiä tiedostoja Kuvien ja Musiikin kirjastojesi ulkopuolella.</string>
+    <string name="move.other">Katso nämä itse</string>
+    <string name="move.other.why">Ohjelma ei tunne tätä tiedostotyyppiä. Siirrä se vain, jos tiedät, ettei mikään ohjelma tarvitse sitä.</string>
+    <string name="move.videos">Vanhat videot ja tallenteet</string>
+    <string name="move.videos.why">Voit katsoa niitä suoraan NASista. Jos käytät jotakin vielä leikkauksessa, jätä se tänne.</string>
+
+    <string name="nas.checking">NAS: tarkistetaan…</string>
+    <string name="nas.copy">Myös NASissa</string>
+    <string name="nas.free">NAS: %1$s vapaana</string>
+    <string name="nas.no_copy">Ei NASissa</string>
+    <string name="nas.not_connected">NAS: ei nyt yhteyttä</string>
+    <string name="nas.unknown">NASia ei tarkistettu</string>
+
+    <string name="nas_no_answer">NAS tai varmuuskopiolevy ei enää vastaa. Alkuperäinen on yhä Macissa. Tarkista yhteys ja yritä uudelleen.</string>
+
+    <string name="never_clean">%1$s on luettelossa Älä koskaan siivoa.</string>
+
+    <string name="no_access">Ei käyttöoikeutta: %1$s.</string>
+
+    <string name="no_answer">%1$s ei vastannut.</string>
+
+    <string name="node.effect">Tätä versiota käyttävät projektit käynnistyvät vasta uuden asennuksen jälkeen.</string>
+    <string name="node.what">Node.js-versio, jonka olet asentanut nvm:llä, sekä siihen kuuluvat työkalut.</string>
+
+    <string name="node_modules.what">Kaikki muiden tekemät paketit, joihin tämä projekti perustuu.</string>
+
+    <string name="not_chosen">Ei vielä valittu</string>
+
+    <string name="nothing_chosen">Mitään ei ole vielä valittu.</string>
+
+    <string name="nothing_found">Mitään ei löytynyt</string>
+
+    <string name="ollama.effect">Saat sen myöhemmin takaisin komennolla ”ollama pull %1$s”.</string>
+    <string name="ollama.what">Tekoälymalli, jonka olet ladannut Ollamalla.</string>
+
+    <string name="only_in_cloud">%1$s on vain iCloudissa eikä tässä Macissa.</string>
+
+    <string name="only_in_cloud_download">%1$s on vain iCloudissa. Lataa se ensin Finderissa.</string>
+
+    <string name="open_files.unknown">macOS ei osannut sanoa, mitkä tiedostot ovat käytössä. Yritä hetken kuluttua uudelleen.</string>
+
+    <string name="opening.title">Avataan viimeisintä tulostasi</string>
+
+    <string name="overview.can_remake">Kaiken tämän voi tehdä tai ladata uudelleen.</string>
+    <string name="overview.cleaned">Hienoa, %1$s siivottu</string>
+    <string name="overview.cleaned.why">Kaikki turvallisesti poistettava on poissa. Alla on se, mitä voit vielä katsoa itse.</string>
+    <string name="overview.disk_after">Levysi täyttöaste muuttuu silloin näin: %1$s % → %2$s %.</string>
+    <string name="overview.found_so_far">löydetty tähän mennessä</string>
+    <string name="overview.full">Levysi on %1$s % täynnä. Mitä siellä on?</string>
+    <string name="overview.intro">%1$s selvittää, mitä Macissasi on, kertoo selkokielellä, mitä se on, ja siivoaa sen, mikä voi turvallisesti lähteä. Usein kyse ei ole omista tiedostoistasi vaan ohjelmien, projektien ja tekoälymallien jäänteistä.</string>
+    <string name="overview.just_found">Juuri löytyi: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Katsominen ei muuta mitään.</string>
+    <string name="overview.nothing">Siivottavaa ei löytynyt. Valitse Kartta, Renkaat tai Luettelo, niin näet, mihin tilasi menee.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">Se vastaa noin %1$s puhelinkuvaa.</item>
+        <item quantity="other">Se vastaa noin %1$s puhelinkuvaa.</item>
+    </plurals>
+    <string name="overview.places">Täältä ohjelma etsii</string>
+    <string name="overview.review_first">Näet ensin tarkasti, mitä poistetaan.</string>
+    <string name="overview.safe">voi turvallisesti lähteä</string>
+    <string name="overview.searching">Ohjelma käy läpi alla olevat paikat.</string>
+    <string name="overview.soon">Kohta näet jokaisesta kohteesta, mikä se on ja voiko se turvallisesti lähteä. Mitään ei ole vielä muutettu.</string>
+    <string name="overview.tidy">Täällä Macisi on jo siisti</string>
+    <string name="overview.tidy.why">Mitään ei voi poistaa miettimättä. Alla on se, mitä voit katsoa itse.</string>
+    <string name="overview.what">Mikä vie sen tilan?</string>
+    <string name="overview.where">Mihin levytilasi katosi?</string>
+
+    <string name="own_files.duplicates">kaksoiskappaleissa</string>
+    <string name="own_files.duplicates.why">Tiedostoja, joiden sisältö on täsmälleen sama.</string>
+    <string name="own_files.grown">lisää: %1$s</string>
+    <string name="own_files.grown.why">Kasvanut eniten: alkaen %1$s.</string>
+    <string name="own_files.map">kartalla</string>
+    <string name="own_files.map.why">Käy kansiosi läpi ja katso, mikä on suurta.</string>
+    <string name="own_files.nas">voi siirtää NASiin</string>
+    <string name="own_files.nas.why">Pitkään käyttämättä, etkä luultavasti kaipaa sitä.</string>
+    <string name="own_files.search">Etsi nyt</string>
+    <string name="own_files.title">Entä omat tiedostosi?</string>
+    <string name="own_files.why">Etsi kaksoiskappaleet ja suuret tiedostot, joita et ole muuttanut pitkään aikaan. Se kestää kauemmin, usein useita minuutteja.</string>
+
+    <string name="packages.built">%1$s, käännöstulokset</string>
+    <string name="packages.dart">Dart ja Flutter</string>
+    <string name="packages.effect">Seuraava asennus lataa tämän uudelleen, joten se kestää hieman kauemmin.</string>
+    <string name="packages.modules">Moduulit: %1$s</string>
+    <string name="packages.shared">Projektit jakavat tiedostoja tämän varaston kanssa, joten tilaa vapautuu usein vähemmän kuin tässä lukee.</string>
+    <string name="packages.unpacked">%1$s, purettu</string>
+    <string name="packages.versions">Versiot: %1$s</string>
+    <string name="packages.what">Kopioita paketeista, jotka %1$s on joskus ladannut.</string>
+
+    <string name="park.already_gone">%1$s on jo poissa Macista.</string>
+    <string name="park.backup_full">Varmuuskopiolevyllä ei ole tarpeeksi vapaata tilaa toiselle kopiolle.</string>
+    <string name="park.backup_same_name">Varmuuskopiolevyllä on jo tämänniminen paketti.</string>
+    <string name="park.changed">%1$s on muuttunut pysäköinnin jälkeen. Pysäköi se uudelleen.</string>
+    <string name="park.changed_while_packing">%1$s muuttui pakkaamisen aikana. Lopeta ohjelma ja yritä uudelleen.</string>
+    <string name="park.checking">Tarkistetaan %1$s, osa %2$s/%3$s</string>
+    <string name="park.checking_package">Tarkistetaan pakettia: %1$s</string>
+    <string name="park.differs">Paketti on erilainen kuin alkuperäinen. Macissa ei muuttunut mitään.</string>
+    <string name="park.failed">Pakkaaminen epäonnistui. Spacio ei ehkä saa lukea kaikkea tästä ohjelmasta.</string>
+    <string name="park.incomplete">Kaikki tästä ohjelmasta ei ole paketissa. Macissa ei muuttunut mitään.</string>
+    <string name="park.looking">Tarkistetaan %1$s</string>
+    <string name="park.odd_name">Kohteessa %1$s on kansio, jonka nimeä Spacio ei voi pakata turvallisesti.</string>
+    <string name="park.other_nas">Ohjelman %1$s paketti ei ole nykyisessä NAS-kansiossasi. Valitse se kansio uudelleen tai pysäköi ohjelma uudelleen.</string>
+    <string name="park.package_changed">Paketti on muuttunut. %1$s jää Maciin.</string>
+    <string name="park.packing">Pakataan %1$s, osa %2$s/%3$s</string>
+    <string name="park.same_name">Tämänniminen paketti on jo olemassa. Yritä minuutin kuluttua uudelleen.</string>
+    <string name="park.second_copy">Tehdään toinen kopio</string>
+    <string name="park.second_copy_of">Tehdään toinen kopio: %1$s</string>
+    <string name="park.second_copy_wrong">Toinen kopio ei ole kunnossa.</string>
+    <string name="park.unreadable">Pakettia ei voi lukea takaisin oikein.</string>
+
+    <string name="part.app">Itse ohjelma</string>
+    <string name="part.app.why">Voi asentaa uudelleen.</string>
+    <string name="part.cache">Välimuisti</string>
+    <string name="part.cache.why">Voi yleensä lähteä, koska ohjelma tekee sen uudelleen.</string>
+    <string name="part.data">Tiedot</string>
+    <string name="part.data.why">Tarkista ensin. Täällä voi olla asetuksia, projekteja tai viestejä.</string>
+
+    <string name="partly_in_cloud">Osa tästä on vain iCloudissa. Poistaminen voi ensin käynnistää latauksen.</string>
+
+    <string name="place.can_go">voi lähteä</string>
+    <string name="place.chosen">valittu</string>
+    <string name="place.mac">Macisi</string>
+    <string name="place.mac.free">%1$s vapaana, pian %2$s</string>
+    <string name="place.nas">NASisi</string>
+    <string name="place.nas.fits">%1$s vapaana, joten se mahtuu</string>
+    <string name="place.nas.none">Ei vielä yhdistetty</string>
+    <string name="place.nas.offline">Ei nyt yhteyttä</string>
+    <string name="place.nas.too_small">%1$s vapaana, ei mahdu yhdellä kertaa</string>
+
+    <string name="plan.copy_first">Kopioi ja tarkista ensin</string>
+    <string name="plan.duplicate">Kaksoiskappale, valitset itse, mikä jää</string>
+    <string name="plan.on_nas">Jo NASissa</string>
+
+    <string name="pods.what">Muiden tekemiä paketteja iPhone-ohjelmaan.</string>
+
+    <string name="project.active">Aktiivinen</string>
+    <string name="project.inactive">Ei aktiivinen</string>
+    <string name="project.pinned">Kiinnitetty</string>
+
+    <string name="project_cache">Projektin %1$s-välimuisti</string>
+    <string name="project_cache.what">Väliaikaisia tiedostoja: %1$s.</string>
+
+    <string name="promise.local">Kaikki pysyy Macissasi</string>
+    <string name="promise.local.why">Ohjelma lukee kansioita eikä lähetä mitään internetiin.</string>
+    <string name="promise.plain">Selitetty selkokielellä</string>
+    <string name="promise.plain.why">Jokaisesta kohteesta voit lukea, mikä se on ja mitä huomaat, kun se on poissa.</string>
+    <string name="promise.undo">Voit aina laittaa takaisin</string>
+    <string name="promise.undo.why">Kaikki menee roskakoriin. Jos kadut, yksi osoitus laittaa sen takaisin.</string>
+
+    <string name="proposal.backup">Vielä yksi asia tarvitaan: toinen kopio</string>
+    <string name="proposal.backup.why">Kopiointi NASiin toimii jo. Alkuperäinen voi lähteä vasta, kun kopio on myös toisella tallennusvälineellä, kuten ulkoisella levyllä. Näin et menetä mitään, jos NAS hajoaa.</string>
+    <string name="proposal.can_go">Tämä voi lähteä</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">%1$s tiedosto valittu, %2$s. Alkuperäinen poistetaan vasta, kun kopio on tarkistettu ja olet hyväksynyt jokaisen tiedoston.</item>
+        <item quantity="other">%1$s tiedostoa valittu, %2$s. Alkuperäinen poistetaan vasta, kun kopio on tarkistettu ja olet hyväksynyt jokaisen tiedoston.</item>
+    </plurals>
+    <string name="proposal.none">Juuri nyt ei ole ehdotettavaa</string>
+    <string name="proposal.none.why">Kaikki on äskettäin käytettyä, liian pientä ollakseen vaivan arvoista tai paremmassa paikassa Macissa.</string>
+    <string name="proposal.nothing_chosen">Mitään ei ole vielä valittu. Mitään ei siirretä ilman lupaasi.</string>
+    <string name="proposal.on_nas">Jo NASissasi</string>
+    <string name="proposal.quiet">Lepäävät projektit, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s projekti, johon et ole koskenut kuukausiin. Ohjelma ei osaa vielä siirtää kokonaista projektia. Siivous näyttää jokaisesta projektista, onko työsi myös verkossa.</item>
+        <item quantity="other">%1$s projektia, joihin et ole koskenut kuukausiin. Ohjelma ei osaa vielä siirtää kokonaista projektia. Siivous näyttää jokaisesta projektista, onko työsi myös verkossa.</item>
+    </plurals>
+    <string name="proposal.searching">Ohjelma selvittää, mitä et ole avannut pitkään aikaan.</string>
+    <string name="proposal.stays">Tämän jätämme Maciin</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Suuri, käyttämättä vähintään %1$s päivän, etkä luultavasti kaipaa sitä.</item>
+        <item quantity="other">Suuri, käyttämättä vähintään %1$s päivää, etkä luultavasti kaipaa sitä.</item>
+    </plurals>
+    <string name="proposal.title">Mitä voi siirtää NASiin?</string>
+
+    <string name="protection.cloud">Vain pilvessä</string>
+    <string name="protection.hidden">Ohjelman näkymätön tiedosto tai kansio</string>
+    <string name="protection.library">Kuuluu ohjelmaan tai hallittuun kirjastoon</string>
+    <string name="protection.project">Kuuluu projektin sisäisiin tiedostoihin</string>
+    <string name="protection.synced">Synkronoidussa kansiossa</string>
+    <string name="protection.system">Kuuluu macOS:ään tai ohjelmiesi tietoihin</string>
+
+    <string name="python.title">Python-paketit</string>
+    <string name="python.what">Erillinen Python, jossa on kaikki tämän projektin paketit.</string>
+
+    <string name="question.ask">Katso ensin vain, äläkä poista mitään. Selitä selkokielellä, mikä tämä on, käytänkö sitä vielä, mikä lakkaa toimimasta, kun se on poissa, ja siivoaisitko sinä sen.</string>
+    <string name="question.caution">- Huomaa: %1$s</string>
+    <string name="question.come_back">- Takaisin saaminen: %1$s</string>
+    <string name="question.command">- Ehdotettu komento: %1$s</string>
+    <string name="question.explanation">- Siivousohjelmani selitys: %1$s %2$s</string>
+    <string name="question.intro">Haluan vapauttaa tilaa Macissani enkä ole varma, voiko tämä lähteä:</string>
+    <string name="question.what">- Mikä: %1$s (%2$s)</string>
+    <string name="question.where">- Missä: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="other">%1$s commitia</item>
+    </plurals>
+    <string name="quiet.effect.online">Voit ladata projektin myöhemmin uudelleen. Tämä perustuu siihen, milloin git oli viimeksi yhteydessä internetiin, joten tarkista itse, että se on siellä yhä.</string>
+    <string name="quiet.effect.only_here">Älä poista tätä ilman kopiota. Tekoälyavustajasi voi auttaa viemään sen ensin verkkoon.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s uusi tai muutettu tiedosto</item>
+        <item quantity="other">%1$s uutta tai muutettua tiedostoa</item>
+    </plurals>
+    <string name="quiet.here">Vain tässä Macissa: %1$s.</string>
+    <string name="quiet.ignored">Git ei tallenna näitä tiedostoja, joten pane ne itse talteen: %1$s.</string>
+    <string name="quiet.not_all_online">Täällä on työtä, jota ei vielä ole kohteessa %1$s.</string>
+    <string name="quiet.online">Commitattu työsi on myös kohteessa %1$s.</string>
+    <string name="quiet.only_here">Tämä projekti on vain tässä Macissa.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s syrjään pantu muutos (stash)</item>
+        <item quantity="other">%1$s syrjään pantua muutosta (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Tämä projekti sisältää muita projekteja (alimoduuleja). Tarkista itse, ovatko nekin verkossa.</string>
+    <string name="quiet.unknown">Git ei osannut sanoa, onko työsi myös verkossa.</string>
+
+    <string name="quit_first">Lopeta ensin %1$s.</string>
+
+    <string name="readme.name">Lue minut</string>
+    <string name="readme.part">%1$s\n  oikea paikka: %2$s\n  pura: aa extract -i "%1$s" -d "tyhjä kansio"</string>
+    <string name="readme.text">%1$s, pysäköity Spaciolla.\nLaita tämä paketti takaisin Spaciossa kohdassa Ohjelmat. Ilman Spaciota se onnistuu Päätteellä:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Päivitetään…</string>
+    <string name="refresh.last">Viimeksi päivitetty</string>
+    <string name="refresh.now">Päivitä nyt</string>
+
+    <string name="restore.no_space">Vapaata tilaa ei ole tarpeeksi, jotta %1$s voitaisiin tuoda takaisin. Vapauta ensin %2$s.</string>
+
+    <string name="restoring.archived_on">Arkistoitu: %1$s</string>
+    <string name="restoring.choose">Valitse tiedosto vasemmalta.</string>
+    <string name="restoring.choose_folder">Valitse kansio itse</string>
+    <string name="restoring.choose_target">Valitse kansio, johon se tuodaan takaisin</string>
+    <string name="restoring.nas_copy">Kopio NASissa</string>
+    <string name="restoring.none">Mitään ei ole vielä arkistoitu</string>
+    <string name="restoring.none.why">Täällä voit tuoda takaisin tiedostoja, jotka siivosit Arkiston kautta.</string>
+    <string name="restoring.not_found">Mitään ei löytynyt.</string>
+    <string name="restoring.original">Alkuperäinen kansio</string>
+    <string name="restoring.other">Toinen kansio</string>
+    <string name="restoring.search">Etsi arkistosta</string>
+    <string name="restoring.steps">1. Ohjelma etsii kopion NASista.\n2. Kopio saa Macissa väliaikaisen nimen ja se tarkistetaan.\n3. Vasta sitten tiedosto saa oman nimensä. Olemassa olevaa tiedostoa ei korvata.</string>
+    <string name="restoring.subtitle">Tuo arkistoitu tiedosto takaisin Maciin. NASin kopio jää.</string>
+    <string name="restoring.was_in">Oli kansiossa %1$s</string>
+    <string name="restoring.where">Mihin se laitetaan?</string>
+
+    <string name="review.no_picture">Kuvaa ei ole saatavilla</string>
+    <string name="review.no_suggestion">Ohjelma ei ehdota mitään, ennen kuin tiedosto on verrattu kokonaan.</string>
+    <string name="review.none">Ei arvioitavaa</string>
+    <string name="review.none.why">Samankaltaisia kuvia tai videoita ei löytynyt, ja kaikki tiedostot pystyttiin vertaamaan.</string>
+    <string name="review.none_yet">Toistaiseksi mitään ei ole löytynyt.</string>
+    <string name="review.not_comparable">Ei voi verrata</string>
+    <string name="review.photos">Nämä kuvat muistuttavat toisiaan</string>
+    <string name="review.photos.why">Sisältö ei ole täsmälleen sama. Katso ne itse ennen kuin valitset.</string>
+    <string name="review.resembles">Muistuttaa: %1$s</string>
+    <string name="review.videos">Nämä videot muistuttavat toisiaan</string>
+    <string name="review.videos.why">Ne ovat yhtä pitkiä ja näyttävät saman kuvan viidessä kohdassa. Ääntä ei ole verrattu. Katso ne itse ennen kuin valitset.</string>
+    <string name="review.why">Miksi tämä on epävarmaa?</string>
+
+    <string name="rule.active_project">Kuuluu projektiin, jonka parissa työskentelit äskettäin.</string>
+    <string name="rule.hard_link">Kova linkki toiseen tiedostoon.</string>
+    <string name="rule.pinned">Kiinnitetty offline-käyttöä varten.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Muuttumaton alle %1$s päivän.</item>
+        <item quantity="other">Muuttumaton alle %1$s päivää.</item>
+    </plurals>
+    <string name="rule.too_small">Pienempi kuin alkusuodatin %1$s.</string>
+
+    <string name="rust.title">Rustin käännöstulos</string>
+    <string name="rust.what">Kaikki, minkä Rust on kääntänyt, myös vanhat versiot.</string>
+
+    <string name="safety.check">Tarkista ensin</string>
+    <string name="safety.safe">Voi lähteä</string>
+    <string name="safety.tool">Ohjelman omalla toiminnolla</string>
+
+    <string name="scan.busy">Hetkinen</string>
+    <string name="scan.busy.why">Ylhäältä näet, miten pitkällä ohjelma on. Sillä välin voit katsoa muita näyttöjä.</string>
+    <string name="scan.choose_folder">Valitse ensin kansio</string>
+    <string name="scan.choose_folder.why">Sitten ohjelma lukee, mitkä tiedostot vievät siellä tilaa. Skannaus ei muuta mitään.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">%1$s tiedosto luettu</item>
+        <item quantity="other">%1$s tiedostoa luettu</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Mac-kansioon ei saada yhteyttä.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Tehdään karttaa: %1$s tiedosto luettu</item>
+        <item quantity="other">Tehdään karttaa: %1$s tiedostoa luettu</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: %1$s tiedosto luettu</item>
+        <item quantity="other">NAS: %1$s tiedostoa luettu</item>
+    </plurals>
+    <string name="scan.nas_unreachable">NASiin ei saatu yhteyttä, eikä sitä verrattu. Muu on valmista.</string>
+    <string name="scan.need_mac">Valitse ensin Mac-kansio.</string>
+    <string name="scan.none">Ei vielä skannattu</string>
+    <string name="scan.none.why">Skannaus vain lukee eikä muuta tiedostoissasi mitään.</string>
+    <string name="scan.progress">Skannataan</string>
+
+    <string name="screen.advice">Tekoälyn neuvo</string>
+    <string name="screen.apps">Ohjelmat</string>
+    <string name="screen.archive">Arkisto</string>
+    <string name="screen.cleanup">Siivous</string>
+    <string name="screen.duplicates">Kaksoiskappaleet</string>
+    <string name="screen.goal">Mikä jää</string>
+    <string name="screen.history">Historia</string>
+    <string name="screen.overview">Yleiskatsaus</string>
+    <string name="screen.proposal">Ehdotus</string>
+    <string name="screen.restore">Tuo takaisin</string>
+    <string name="screen.settings">Asetukset</string>
+    <string name="screen.space">Levytila</string>
+
+    <string name="section.free">Vapauta tilaa</string>
+    <string name="section.look">Tutki</string>
+    <string name="section.nas">NASiin</string>
+
+    <string name="select_item">Valitse %1$s</string>
+
+    <string name="selection.check">Tarkista valinta</string>
+    <string name="selection.check.why">Poista valinta, jos haluat jättää tiedoston pois. Mitään ei ole vielä siirretty.</string>
+    <string name="selection.copy_found">Kopio löytyi</string>
+    <string name="selection.from">Macista</string>
+    <string name="selection.keep">Pidä %1$s valinnassa</string>
+    <string name="selection.no_nas">Valitse ensin NAS-kansio</string>
+    <string name="selection.to">NASiin</string>
+    <string name="selection.to_copy">Vielä kopioitavaa</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Levysi käyttöoikeus</string>
+    <string name="settings.access.full">%1$s saa katsoa kaikkialle. Voit laittaa sen pois päältä Järjestelmäasetuksissa kohdassa Tietosuoja ja suojaus ja sitten Koko levyn käyttö.</string>
+    <string name="settings.access.per_folder">Nyt macOS kysyy jokaisesta kansiosta, saako %1$s katsoa siihen. Ilman käyttöoikeutta kansiota ei lasketa.</string>
+    <string name="settings.always_skip">Aina ohitettavat</string>
+    <string name="settings.always_skip.why">Arkistoinnissa ja kaksoiskappaleissa järjestelmätiedostot, ohjelmat, ohjelmien tiedot, kuvakirjastot ja näkymättömät kansiot jäävät aina. Sitä ei voi ottaa pois käytöstä. Siivous katsoo vain paikkoihin, joiden sisältö tunnetaan.</string>
+    <string name="settings.backup.why">NASin toinen kopio toisella tallennusvälineellä. Ilman tätä kansiota mitään ei siivota arkistoinnin jälkeen.</string>
+    <string name="settings.days">päivää muuttumattomana</string>
+    <string name="settings.filter">Arkistoinnin alkusuodatin</string>
+    <string name="settings.filter.why">Mikä jää -näytössä ohjelma ehdottaa vähintään näin suuria ja vanhoja tiedostoja. NAS-ehdotus käyttää samaa ikää, mutta alkaa 100 megatavusta.</string>
+    <string name="settings.full_disk">Täysi levy</string>
+    <string name="settings.gb_and">Gt ja</string>
+    <string name="settings.language">Kieli</string>
+    <string name="settings.language.system">Tämän Macin kieli (%1$s)</string>
+    <string name="settings.language.why">Kaikkia käännöksiä ei ole vielä lukenut äidinkielinen puhuja. Jos teksti puuttuu, näet sen englanniksi.</string>
+    <string name="settings.local_model">Paikallinen malli Ollaman kautta</string>
+    <string name="settings.local_model.why">Tiedostojen nimet ja sisältö eivät koskaan päädy mallille. Jos mallia ei ole, käytetään kiinteitä sääntöjä.</string>
+    <string name="settings.locations">Sijainnit</string>
+    <string name="settings.mac.why">Kansio, jonka ohjelma skannaa, esimerkiksi kotikansiosi.</string>
+    <string name="settings.min_days">Vähimmäismäärä päiviä muuttumattomana</string>
+    <string name="settings.min_size">Vähimmäiskoko gigatavuina</string>
+    <string name="settings.nas.why">Jaettu kansio NASissa. Kopiot tulevat tänne. Qsyncin tai muun synkronointiohjelman kansiota ei voi käyttää.</string>
+    <string name="settings.no_ai">Ei tekoälyä</string>
+    <string name="settings.no_ai.why">Vain ohjelman kiinteät säännöt.</string>
+    <string name="settings.no_pins">Mitään ei ole kiinnitetty. Levytilassa voit kiinnittää tiedostoja ja kansioita.</string>
+    <string name="settings.small_files.why">Alle %1$s tiedostot lasketaan kansionsa kokoon, mutta niitä ei näytetä tai verrata erikseen. Kuvissa raja on alempi.</string>
+    <string name="settings.subtitle">%1$s %2$s. Kaikki pysyy tässä Macissa.</string>
+    <string name="settings.trash_only">Ohjelma vain siirtää kohteita roskakoriin eikä koskaan tyhjennä sitä. Tila vapautuu vasta, kun tyhjennät roskakorin.</string>
+    <string name="settings.watch">Vahdi vapaata tilaani</string>
+    <string name="settings.watch.why">%1$s pysyy valikkorivillä ja varoittaa, kun vapaana on alle 10 %, myös ikkunan ollessa kiinni.</string>
+
+    <string name="share.cleaned">Siivosin Macistani %1$s ohjelmalla %2$s.</string>
+    <string name="share.copied">Kopioitu, sijoita se viestiin</string>
+    <string name="share.found">Macistani voi turvallisesti lähteä %1$s, sanoo %2$s.</string>
+    <string name="share.largest">Suurimmat paikat: %1$s.</string>
+
+    <string name="side.different">Eri sisältö</string>
+    <string name="side.only_mac">Vain Macissa</string>
+    <string name="side.only_nas">Vain NASissa</string>
+
+    <string name="simulator_cache.effect">Simulaattori käynnistyy ensimmäisellä kerralla hitaammin.</string>
+    <string name="simulator_cache.title">Simulaattorin välimuisti</string>
+    <string name="simulator_cache.what">Simuloitujen iPhonejen ja iPadien väliaikaisia tiedostoja.</string>
+
+    <string name="simulators.effect">Komento poistaa vain simulaattorit, joiden iOS-versiota Macissa ei enää ole.</string>
+    <string name="simulators.title">iPhone-simulaattorit</string>
+    <string name="simulators.what">Simuloituja iPhoneja ja iPadeja sekä niihin laittamasi ohjelmat ja tiedot.</string>
+
+    <string name="small_files">Pienet tiedostot</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s tiedosto, liian pieni näytettäväksi erikseen</item>
+        <item quantity="other">%1$s tiedostoa, kukin liian pieni näytettäväksi erikseen</item>
+    </plurals>
+    <string name="small_files.locked">Liian pieni näytettäväksi erikseen.</string>
+
+    <string name="sort.app_data">Ohjelmien ja macOS:n tiedot</string>
+    <string name="sort.archive">Arkistot ja asennustiedostot</string>
+    <string name="sort.audio">Ääni</string>
+    <string name="sort.by_name">Nimen mukaan</string>
+    <string name="sort.by_size">Koon mukaan</string>
+    <string name="sort.document">Dokumentit</string>
+    <string name="sort.other">Muut tiedostot</string>
+    <string name="sort.photo">Kuvat</string>
+    <string name="sort.project">Projektien osat</string>
+    <string name="sort.video">Video</string>
+
+    <string name="space.click">Osoita kansiota katsoaksesi siihen tai tiedostoa valitaksesi sen.</string>
+    <string name="space.drawing">Piirretään karttaasi</string>
+    <string name="space.free">%1$s vapaana</string>
+    <string name="space.in_trash">%1$s roskakorissa</string>
+    <string name="space.of">/ %1$s</string>
+    <string name="space.purgeable">Vapaasta tilasta macOS käyttää nyt itse %1$s. Se vapautuu tarvittaessa itsestään.</string>
+    <plurals name="space.selected">
+        <item quantity="one">%1$s tiedosto valittu, %2$s. Se on arvio.</item>
+        <item quantity="other">%1$s tiedostoa valittu, %2$s. Se on arvio.</item>
+    </plurals>
+    <string name="space.stays">Jää</string>
+    <string name="space.stays_mixed">Jää eri syistä</string>
+    <string name="space.subtitle">Katso, mikä vie eniten tilaa.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s tiedosto. Vapaana tällä levyllä: %3$s.</item>
+        <item quantity="other">%1$s, %2$s tiedostoa. Vapaana tällä levyllä: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Vapaana tällä levyllä: %1$s, %2$s vähemmän kuin edellisessä mittauksessa.</string>
+    <string name="space.subtitle.more">Vapaana tällä levyllä: %1$s, %2$s enemmän kuin edellisessä mittauksessa.</string>
+    <string name="space.trash_not_free">Roskakorissa oleva %1$s ei ole vielä vapautunut.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">%1$s kansiota tai tiedostoa ei voitu lukea, eikä sitä lasketa.</item>
+        <item quantity="other">%1$s kansiota tai tiedostoa ei voitu lukea, eikä niitä lasketa.</item>
+    </plurals>
+    <string name="space.visible">%1$s näkyvissä</string>
+
+    <string name="stay.databases">Tietokannat, virtuaalikoneet ja tekoälymallit</string>
+    <string name="stay.databases.why">Ohjelmat odottavat niiden olevan kiinteässä, nopeassa paikassa.</string>
+    <string name="stay.libraries">Ohjelmat ja niiden kirjastot, kuten Kuvat ja Musiikki</string>
+    <string name="stay.libraries.why">Ne lakkaavat toimimasta kunnolla, kun niistä katoaa tiedostoja.</string>
+    <string name="stay.projects">Projektien tiedostot</string>
+    <string name="stay.projects.why">Projekti menee rikki, kun siitä katoaa yksikin tiedosto. Paketit, kuten node_modules, ja välimuistit on parempi tehdä uudelleen.</string>
+    <string name="stay.synced">NASin tai pilven kanssa synkronoituvat kansiot</string>
+    <string name="stay.synced.why">Täältä poistamasi voi kadota myös toiselta puolelta. Vapauta tilaa itse ohjelmassa, kuten Qsyncissä tai iCloudissa.</string>
+
+    <string name="stays">%1$s jää paikalleen. %2$s</string>
+    <string name="stays.sure">%1$s jää paikalleen. %2$s Poista se itse, jos olet varma.</string>
+
+    <string name="step.backup">Varmuuskopio</string>
+    <string name="step.backup.why">Toinen kopio on toisella tallennusvälineellä.</string>
+    <string name="step.confirm">Vahvistus</string>
+    <string name="step.confirm.why">Annat luvan tälle tiedostolle.</string>
+    <string name="step.copy">Kopio</string>
+    <string name="step.copy.why">NASissa on täydellinen kopio.</string>
+    <string name="step.destination">Kohde</string>
+    <string name="step.destination.why">NASiin saadaan yhteys ja tilaa on tarpeeksi.</string>
+    <string name="step.not_yet">Ei vielä</string>
+    <string name="step.ok">Kunnossa</string>
+    <string name="step.verify">Tarkistus</string>
+    <string name="step.verify.why">Kopion sisältö on täsmälleen sama.</string>
+
+    <string name="still_in_use">%1$s on yhä käytössä: %2$s. Lopeta se ensin.</string>
+
+    <string name="store.failed">%1$s ei voi tallentaa tietojaan. Yleensä levy on silloin aivan täynnä.\nTyhjennä roskakori tai poista suuri tiedosto ja yritä uudelleen.</string>
+
+    <string name="suggest.active_project">Tämä kopio kuuluu aktiiviseen projektiin. Muuten viittaus voisi mennä rikki.</string>
+    <string name="suggest.download">Toinen kopio on Lataukset-kansiossa.</string>
+    <string name="suggest.pinned">Tämä kansio on kiinnitetty. Muuten projektin viittaus voisi mennä rikki.</string>
+    <string name="suggest.shortest">Tällä kopiolla on lyhin polku. Muuta eroa ei löytynyt.</string>
+
+    <string name="sync.devices">%1$s synkronoi tämän kansion muiden laitteidesi kanssa. Jos poistat sen Macista, se voi kadota myös niistä.</string>
+    <string name="sync.nas">%1$s synkronoi tämän kansion NASisi kanssa. Jos poistat sen Macista, se voi kadota myös sieltä.</string>
+    <string name="sync.not_a_copy">Tämä kansio synkronoituu NASisi tai pilven kanssa. Sellaista kansiota ei lasketa turvalliseksi kopioksi, koska toiselta puolelta poistamasi voi kadota myös toiselta.</string>
+    <string name="sync.other">Toinen ohjelma synkronoi tämän kansion toisen paikan kanssa. Jos poistat sen Macista, se voi kadota myös sieltä.</string>
+    <string name="sync.qsync_target">Qsync synkronoi tämän NASin kansion Macin kanssa, joten tiedostot palaisivat Maciin. Valitse toinen jaettu kansio.</string>
+    <string name="sync.server">%1$s synkronoi tämän kansion palvelimesi kanssa. Jos poistat sen Macista, se voi kadota myös sieltä.</string>
+
+    <string name="system_images.effect">Simuloidut puhelimet käynnistyvät vasta, kun olet ladannut version uudelleen.</string>
+    <string name="system_images.title">Android-järjestelmäkuvat</string>
+    <string name="system_images.what">Android-versiot, joilla simuloidut puhelimet toimivat.</string>
+
+    <string name="task.back_in_place">%1$s on taas paikallaan.</string>
+    <string name="task.bring_back">Tuodaan takaisin: %1$s</string>
+    <string name="task.brought_back">Tuotu takaisin ja tarkistettu: %1$s</string>
+    <string name="task.check">Tarkistetaan %1$s</string>
+    <string name="task.compare_again">Verrataan uudelleen: %1$s</string>
+    <string name="task.compare_copies">Verrataan kopioita uudelleen</string>
+    <string name="task.done">Roskakorissa</string>
+    <string name="task.duplicates_done">Valmis. Valitut kopiot ovat roskakorissa. Voit vielä laittaa ne takaisin.</string>
+    <string name="task.failed">Lopetettu</string>
+    <string name="task.failed_with">Ei onnistunut: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s ohjelma on roskakorissa. Tila vapautuu, kun tyhjennät sen.</item>
+        <item quantity="other">%1$s ohjelmaa on roskakorissa. Tila vapautuu, kun tyhjennät sen.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s on roskakorissa. Tila vapautuu, kun tyhjennät sen.</string>
+    <string name="task.last_check">Viimeinen tarkistus: %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">Ja %1$s muu.</item>
+        <item quantity="other">Ja %1$s muuta.</item>
+    </plurals>
+    <string name="task.nas_lost">Yhteys NASiin katkesi. Kaikki alkuperäiset ovat yhä Macissa. Yhdistä uudelleen ja valitse Tarkista kaikki uudelleen.</string>
+    <string name="task.one_failed">Yksi kohde epäonnistui: %1$s.</string>
+    <string name="task.other_gone">%1$s jää, koska toista versiota ei enää ole.</string>
+    <string name="task.park">Pysäköidään %1$s</string>
+    <string name="task.parked">%1$s on NASissasi tarkistettuna pakettina. Se on myös yhä Macissa.</string>
+    <string name="task.parked_twice">%1$s on NASissasi tarkistettuna pakettina, ja siitä on toinen kopio. Voit nyt poistaa sen Macista.</string>
+    <string name="task.put_back">Laitetaan takaisin: %1$s</string>
+    <string name="task.ready">Valmis vahvistettavaksi</string>
+    <string name="task.recheck">Tarkistetaan uudelleen</string>
+    <string name="task.running">Käynnissä</string>
+    <string name="task.second_copy">Tehdään toinen kopio: %1$s</string>
+    <string name="task.share_one">Tarkistetaan ja jaetaan: %1$s</string>
+    <string name="task.shared">Valmis. Kaikki tiedostot ovat yhä paikoillaan ja jakavat nyt tilaa. Vanhat kopiot ovat roskakorissa.</string>
+    <string name="task.sharing">Jaetaan tilaa</string>
+    <string name="task.stopped">Lopetettu. Jo roskakorissa olevan voi laittaa takaisin. Loput ovat yhä paikoillaan.</string>
+    <string name="task.take_off">Poistetaan Macista: %1$s</string>
+    <string name="task.taken_off">%1$s on pysäköity. Ohjelma ja sen tiedot ovat roskakorissa, ja tila vapautuu, kun tyhjennät sen.</string>
+    <string name="task.unparked">%1$s on taas paikallaan tietoineen. Paketti jää NASiisi.</string>
+    <string name="task.waiting">Odottaa tarkistusta</string>
+    <string name="task.waiting_for_backup">Odottaa varmuuskopiota</string>
+
+    <string name="to_trash">%1$s roskakoriin</string>
+
+    <string name="to_trash_label">Roskakoriin</string>
+
+    <string name="today">Tänään</string>
+
+    <string name="together">yhteensä %1$s</string>
+
+    <string name="torch.effect">Niitä tarvitseva ohjelma lataa ne uudelleen. Omat mallisi eivät palaa.</string>
+    <string name="torch.what">PyTorchin lataamia malleja.</string>
+
+    <string name="trash.disk_full">%1$s jää paikalleen. Levysi on niin täynnä, ettei macOS voi siirtää mitään roskakoriin. Tyhjennä ensin roskakori Finderissa.</string>
+    <string name="trash.no_register">%1$s jää paikalleen. Vapaata tilaa ei ole tarpeeksi, jotta siivottu voitaisiin kirjata muistiin.</string>
+    <string name="trash.put_back_yourself">%1$s on roskakorissa, mutta ohjelma ei voi laittaa sitä itse takaisin. Osoita sitä roskakorissa hiiren oikealla painikkeella ja valitse ”Laita takaisin”.</string>
+    <string name="trash.refused">macOS ei voinut siirtää kohdetta %1$s roskakoriin. Ohjelmalla ei ehkä ole käyttöoikeutta tähän kansioon, tai kohde on lukittu.</string>
+    <string name="trash.waiting">%1$s odottaa roskakorissa</string>
+    <string name="trash.waiting.why">Tila vapautuu vasta, kun tyhjennät roskakorin. Siihen asti voit laittaa kaiken takaisin.</string>
+
+    <string name="uncertain.changed">Muuttunut skannauksen aikana</string>
+    <string name="uncertain.no_answer">Ohitettu, koska tiedosto ei vastannut liian pitkään aikaan</string>
+    <string name="uncertain.unreadable">Ei luettavissa skannauksen aikana</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Muuttumaton %1$s päivän</item>
+        <item quantity="other">Muuttumaton %1$s päivää</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Muuttumaton %1$s kuukauden</item>
+        <item quantity="other">Muuttumaton %1$s kuukautta</item>
+    </plurals>
+    <string name="unchanged.today">Muuttunut tänään</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Muuttumaton %1$s vuoden</item>
+        <item quantity="other">Muuttumaton %1$s vuotta</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Osa kohteesta %1$s ei ole enää roskakorissa. Laita loput takaisin Finderista.</string>
+    <string name="undelete.occupied">Sijainnissa %1$s on taas jotain. %2$s jää roskakoriin.</string>
+    <string name="undelete.refused">macOS ei sallinut laittaa kohdetta %1$s takaisin. Avaa roskakori ja valitse siellä ”Laita takaisin”.</string>
+
+    <string name="undo.done">Laitettu takaisin vanhalle paikalle.</string>
+    <string name="undo.gone">%1$s ei ole enää roskakorissa.</string>
+    <string name="undo.occupied">Vanhalla paikalla on taas jotain. %1$s jää roskakoriin.</string>
+    <string name="undo.progress">Laitetaan takaisin</string>
+    <string name="undo.refused">macOS ei sallinut laittaa tätä takaisin. Avaa roskakori, osoita kohdetta %1$s hiiren oikealla painikkeella ja valitse ”Laita takaisin”.</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s tavu</item>
+        <item quantity="other">%1$s tavua</item>
+    </plurals>
+    <string name="unit.gb">%1$s Gt</string>
+    <string name="unit.kb">%1$s kt</string>
+    <string name="unit.mb">%1$s Mt</string>
+    <string name="unit.tb">%1$s Tt</string>
+
+    <string name="unknown">Tuntematon</string>
+
+    <string name="unpark.damaged">Ohjelman %1$s paketti on vioittunut. Mitään ei laitettu takaisin.</string>
+    <string name="unpark.mismatch">Takaisin laitetut tiedostot eivät vastaa pakettia. Mitään ei laitettu takaisin.</string>
+    <string name="unpark.no_space">Vapaata tilaa ei ole tarpeeksi, jotta %1$s voitaisiin laittaa takaisin. Vapauta ensin %2$s.</string>
+    <string name="unpark.occupied">Sijainnissa %1$s on jo jotain. Spacio ei korvaa sitä. Siirrä se ensin itse ja yritä uudelleen.</string>
+    <string name="unpark.occupied_now">Sijainnissa %1$s on nyt jotain. Mitään ei laitettu takaisin.</string>
+    <string name="unpark.progress">Laitetaan takaisin %1$s, osa %2$s/%3$s</string>
+    <string name="unpark.signature">Kohteen %1$s allekirjoitus ei ole enää voimassa. Mitään ei laitettu takaisin.</string>
+    <string name="unpark.unreachable">NASiin ei juuri nyt saada yhteyttä. Yhdistä se ja yritä uudelleen.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Käyttämättä %1$s päivän</item>
+        <item quantity="other">Käyttämättä %1$s päivää</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Käyttämättä %1$s kuukauden</item>
+        <item quantity="other">Käyttämättä %1$s kuukautta</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Käyttämättä %1$s vuoden</item>
+        <item quantity="other">Käyttämättä %1$s vuotta</item>
+    </plurals>
+
+    <string name="use.rare">Harvoin käytetyt</string>
+    <string name="use.regular">Äskettäin käytetyt</string>
+    <string name="use.unknown">Viimeinen käyttö tuntematon</string>
+
+    <string name="verification.identical">Identtinen</string>
+    <string name="verification.missing">Puuttuu</string>
+    <string name="verification.unknown">Ei tarkistettu</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">%1$s tiedosto valittu, katso Levytilassa</item>
+        <item quantity="other">%1$s tiedostoa valittu, katso Levytilassa</item>
+    </plurals>
+    <string name="view.count_first">Tätä varten ohjelman on ensin laskettava tiedostosi. Se ei muuta mitään.</string>
+    <string name="view.folder">Kansio %1$s, %2$s</string>
+    <string name="view.items">Kohteet</string>
+    <string name="view.list">Luettelo</string>
+    <string name="view.map">Kartta</string>
+    <string name="view.map.hint">Mitä suurempi alue, sitä enemmän tilaa. Osoita katsoaksesi sisään.</string>
+    <string name="view.map.label">Levysi kartta</string>
+    <string name="view.no_match">Mikään ei vastaa näitä suodattimia.</string>
+    <string name="view.other">Muut</string>
+    <string name="view.other_folders">Muut kansiot, %1$s</string>
+    <string name="view.own_folders">%1$s omissa kansioissasi ja ohjelmiesi kansioissa</string>
+    <string name="view.rings">Renkaat</string>
+    <string name="view.rings.hint">Sisältä ulospäin jokainen rengas on yhtä kansiota syvemmällä. Osoita katsoaksesi sisään.</string>
+    <string name="view.rings.label">Renkaat: %1$s, %2$s</string>
+    <string name="view.up">↑ kansio ylöspäin</string>
+    <string name="view.wait">Tämä näkyy täällä heti, kun tiedostosi on laskettu.</string>
+
+    <string name="waiting.why">Voit vain jatkaa osoittamista.</string>
+
+    <string name="whisper.effect">Whisper lataa mallin uudelleen heti, kun käytät sitä.</string>
+    <string name="whisper.what">Malleja, jotka muuttavat puheen tekstiksi.</string>
+
+    <string name="worktree.effect">Git poistaa kansion heti, ilman roskakoria. Jos siinä on vielä commitoimatonta työtä, git kieltäytyy.</string>
+    <string name="worktree.ignored">Tiedostot, jotka git ohittaa, kuten .env, katoavat varoittamatta.</string>
+    <string name="worktree.no_branch">Tämä worktree ei kuulu mihinkään haaraan. Menetät commitit, jotka ovat vain täällä.</string>
+    <string name="worktree.what">Ylimääräinen worktree projektille %1$s. Tekoälyavustajat tekevät usein yhden joka tehtävää varten.</string>
+
+    <string name="xcode.effect">Seuraava kääntäminen kestää kauemmin.</string>
+    <string name="xcode.title">Xcoden käännöstiedostot</string>
+    <string name="xcode.what">Välituloksia, joita Xcode tekee ohjelmaa kääntäessään.</string>
+
+    <string name="xcode_archives.effect">Et voi enää lukea näiden versioiden kaatumisraportteja. Tätä ei voi tehdä uudelleen.</string>
+    <string name="xcode_archives.title">Xcode-arkistot</string>
+    <string name="xcode_archives.what">Ohjelmiesi versiot, jotka olet julkaissut tai valmistellut julkaistaviksi.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s vuosi</item>
+        <item quantity="other">%1$s vuotta</item>
+    </plurals>
+</resources>
