@@ -15,7 +15,10 @@ class DiskAccessTest {
 
     @AfterTest
     fun cleanUp() {
-        home.toFile().walkTopDown().forEach { it.setReadable(true); it.setExecutable(true) }
+        home.toFile().walkTopDown().forEach {
+            it.setReadable(true)
+            it.setExecutable(true)
+        }
         home.deleteTree()
     }
 

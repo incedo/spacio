@@ -7,9 +7,10 @@ import java.sql.DriverManager
 import java.sql.PreparedStatement
 import java.sql.ResultSet
 
-
 /** De lokale index in SQLite: instellingen, vastgezette mappen, inhoudshashes en het archiefregister. */
-class Store(file: Path) : HashCache, AutoCloseable {
+class Store(file: Path) :
+    HashCache,
+    AutoCloseable {
     private val db: Connection
 
     init {
@@ -19,10 +20,18 @@ class Store(file: Path) : HashCache, AutoCloseable {
             it.execute("PRAGMA journal_mode=WAL")
             it.execute("CREATE TABLE IF NOT EXISTS setting (name TEXT PRIMARY KEY, value TEXT NOT NULL)")
             it.execute("CREATE TABLE IF NOT EXISTS pin (path TEXT PRIMARY KEY)")
-            it.execute("CREATE TABLE IF NOT EXISTS frozen (id TEXT PRIMARY KEY, at INTEGER NOT NULL, content TEXT NOT NULL)")
-            it.execute("CREATE TABLE IF NOT EXISTS hash (path TEXT PRIMARY KEY, size INTEGER, modified INTEGER, file_id TEXT, hash TEXT)")
-            it.execute("CREATE TABLE IF NOT EXISTS snapshot (root TEXT, at INTEGER, folder TEXT, bytes INTEGER, PRIMARY KEY (root, at, folder))")
-            it.execute("CREATE TABLE IF NOT EXISTS sizes (root TEXT, at INTEGER, content BLOB NOT NULL, PRIMARY KEY (root, at))")
+            it.execute(
+                "CREATE TABLE IF NOT EXISTS frozen (id TEXT PRIMARY KEY, at INTEGER NOT NULL, content TEXT NOT NULL)",
+            )
+            it.execute(
+                "CREATE TABLE IF NOT EXISTS hash (path TEXT PRIMARY KEY, size INTEGER, modified INTEGER, file_id TEXT, hash TEXT)",
+            )
+            it.execute(
+                "CREATE TABLE IF NOT EXISTS snapshot (root TEXT, at INTEGER, folder TEXT, bytes INTEGER, PRIMARY KEY (root, at, folder))",
+            )
+            it.execute(
+                "CREATE TABLE IF NOT EXISTS sizes (root TEXT, at INTEGER, content BLOB NOT NULL, PRIMARY KEY (root, at))",
+            )
             it.execute(
                 """CREATE TABLE IF NOT EXISTS removal (
                     id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, path TEXT NOT NULL, trashed TEXT NOT NULL,
@@ -40,11 +49,17 @@ class Store(file: Path) : HashCache, AutoCloseable {
     init {
         // Stopte de app midden in een kopie, dan begint die taak straks gewoon opnieuw. De bron is nooit aangeraakt.
         ifPossible {
-            update("UPDATE task SET state = ?, steps = 0, message = ? WHERE state = ?", TaskState.Waiting.name, MessageFormat.write(msg("archive.interrupted")), TaskState.Running.name)
+            update(
+                "UPDATE task SET state = ?, steps = 0, message = ? WHERE state = ?",
+                TaskState.Waiting.name,
+                MessageFormat.write(msg("archive.interrupted")),
+                TaskState.Running.name,
+            )
         }
     }
 
-    fun setting(name: String): String? = query("SELECT value FROM setting WHERE name = ?", name) { it.getString(1) }.firstOrNull()
+    fun setting(name: String): String? =
+        query("SELECT value FROM setting WHERE name = ?", name) { it.getString(1) }.firstOrNull()
 
     fun saveSetting(name: String, value: String) =
         update("INSERT INTO setting VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET value = excluded.value", name, value)
@@ -61,7 +76,8 @@ class Store(file: Path) : HashCache, AutoCloseable {
         update(
             """DELETE FROM sizes WHERE root = ?1 AND (at < ?2 - 366 * 86400000 OR at < ?2 - 2 * 86400000
                AND at NOT IN (SELECT MAX(at) FROM sizes WHERE root = ?1 GROUP BY at / 86400000))""",
-            root, sizes.atMillis,
+            root,
+            sizes.atMillis,
         )
     }
 
@@ -73,20 +89,36 @@ class Store(file: Path) : HashCache, AutoCloseable {
     }
 
     /** Wanneer deze map gemeten is, nieuwste eerst. Van oude scans staat alleen het bovenste niveau in snapshot. */
-    fun measuredAt(root: String): List<Long> =
-        query("SELECT at FROM sizes WHERE root = ? UNION SELECT at FROM snapshot WHERE root = ? ORDER BY at DESC", root, root) { it.getLong(1) }
+    fun measuredAt(root: String): List<Long> = query(
+        "SELECT at FROM sizes WHERE root = ? UNION SELECT at FROM snapshot WHERE root = ? ORDER BY at DESC",
+        root,
+        root,
+    ) { it.getLong(1) }
 
     fun sizes(root: String, at: Long): Sizes? =
-        query("SELECT content FROM sizes WHERE root = ? AND at = ?", root, at) { it.getBytes(1) }.firstOrNull()?.let { runCatching { SizesFile.read(it) }.getOrNull() }
-            ?: query("SELECT folder, bytes FROM snapshot WHERE root = ? AND at = ?", root, at) { it.getString(1) to it.getLong(2) }.takeIf { it.isNotEmpty() }?.let { rows ->
+        query("SELECT content FROM sizes WHERE root = ? AND at = ?", root, at) { it.getBytes(1) }.firstOrNull()?.let {
+            runCatching {
+                SizesFile.read(
+                    it,
+                )
+            }.getOrNull()
+        }
+            ?: query("SELECT folder, bytes FROM snapshot WHERE root = ? AND at = ?", root, at) {
+                it.getString(1) to
+                    it.getLong(
+                        2,
+                    )
+            }.takeIf { it.isNotEmpty() }?.let { rows ->
                 Sizes(at, rows.toMap() - "Losse bestanden" + ("" to rows.sumOf { it.second }), onlyTop = true)
             }
 
-    override fun find(path: String, fingerprint: Fingerprint): String? =
-        query(
-            "SELECT hash FROM hash WHERE path = ? AND size = ? AND modified = ? AND file_id = ?",
-            path, fingerprint.size, fingerprint.modifiedNanos, fingerprint.fileId,
-        ) { it.getString(1) }.firstOrNull()
+    override fun find(path: String, fingerprint: Fingerprint): String? = query(
+        "SELECT hash FROM hash WHERE path = ? AND size = ? AND modified = ? AND file_id = ?",
+        path,
+        fingerprint.size,
+        fingerprint.modifiedNanos,
+        fingerprint.fileId,
+    ) { it.getString(1) }.firstOrNull()
 
     private val unsaved = ArrayList<Array<Any?>>()
 
@@ -103,7 +135,10 @@ class Store(file: Path) : HashCache, AutoCloseable {
             db.autoCommit = false
             try {
                 db.prepareStatement("INSERT OR REPLACE INTO hash VALUES (?, ?, ?, ?, ?)").use { statement ->
-                    for (row in unsaved) { statement.bind(row); statement.addBatch() }
+                    for (row in unsaved) {
+                        statement.bind(row)
+                        statement.addBatch()
+                    }
                     statement.executeBatch()
                 }
                 db.commit()
@@ -121,11 +156,20 @@ class Store(file: Path) : HashCache, AutoCloseable {
 
     /** Voegt een taak toe. Staat het pad al in de wachtrij, dan blijft die taak staan. */
     fun addTask(source: String, fingerprint: Fingerprint): Unit = synchronized(db) {
-        val open = query("SELECT * FROM task WHERE source = ? AND state <> ?", source, TaskState.Done.name, read = ::readTask)
+        val open = query(
+            "SELECT * FROM task WHERE source = ? AND state <> ?",
+            source,
+            TaskState.Done.name,
+            read = ::readTask,
+        )
         if (open.isEmpty()) {
             update(
                 "INSERT INTO task (source, size, modified, file_id, steps, state, message) VALUES (?, ?, ?, ?, 0, ?, '')",
-                source, fingerprint.size, fingerprint.modifiedNanos, fingerprint.fileId, TaskState.Waiting.name,
+                source,
+                fingerprint.size,
+                fingerprint.modifiedNanos,
+                fingerprint.fileId,
+                TaskState.Waiting.name,
             )
         }
     }
@@ -140,8 +184,14 @@ class Store(file: Path) : HashCache, AutoCloseable {
     /** Haalt een taak uit de wachtrij. Afgeronde taken blijven, want die vormen het register voor terughalen. */
     fun removeTask(id: Long) = update("DELETE FROM task WHERE id = ? AND state <> ?", id, TaskState.Done.name)
 
-    fun addRemoval(title: Message, path: String, trashed: String, bytes: Long, atMillis: Long) =
-        update("INSERT INTO removal (title, path, trashed, bytes, at) VALUES (?, ?, ?, ?, ?)", MessageFormat.write(title), path, trashed, bytes, atMillis)
+    fun addRemoval(title: Message, path: String, trashed: String, bytes: Long, atMillis: Long) = update(
+        "INSERT INTO removal (title, path, trashed, bytes, at) VALUES (?, ?, ?, ?, ?)",
+        MessageFormat.write(title),
+        path,
+        trashed,
+        bytes,
+        atMillis,
+    )
 
     /** Verplaatst naar de prullenmand en onthoudt waar het ligt. Lukt onthouden niet, bijvoorbeeld op een volle schijf, dan gaat het meteen terug. */
     fun moveToTrash(trash: Trash, title: Message, path: java.nio.file.Path, bytes: Long, atMillis: Long): Removal {
@@ -158,26 +208,47 @@ class Store(file: Path) : HashCache, AutoCloseable {
         } catch (_: java.sql.SQLException) {
             val back = runCatching { java.nio.file.Files.move(trashed, path) }.isSuccess
             throw CheckFailed(
-                if (back) msg("trash.no_register", title)
-                else msg("trash.put_back_yourself", title),
+                if (back) {
+                    msg("trash.no_register", title)
+                } else {
+                    msg("trash.put_back_yourself", title)
+                },
             )
         }
     }
 
     /** Wat de app naar de prullenmand verplaatste, nieuwste eerst. */
     fun removals(): List<Removal> = query("SELECT * FROM removal ORDER BY id DESC") {
-        Removal(it.getLong("id"), MessageFormat.read(it.getString("title")), it.getString("path"), it.getString("trashed"), it.getLong("bytes"), it.getLong("at"))
+        Removal(
+            it.getLong("id"),
+            MessageFormat.read(it.getString("title")),
+            it.getString("path"),
+            it.getString("trashed"),
+            it.getLong("bytes"),
+            it.getLong("at"),
+        )
     }
 
-    fun saveFrozen(app: FrozenApp) =
-        update("INSERT INTO frozen VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET content = excluded.content", app.key, app.atMillis, Freezer.toJson(app).toString())
+    fun saveFrozen(app: FrozenApp) = update(
+        "INSERT INTO frozen VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET content = excluded.content",
+        app.key,
+        app.atMillis,
+        Freezer.toJson(app).toString(),
+    )
 
     /** De apps die op de NAS geparkeerd zijn, nieuwste eerst. */
-    fun frozen(): List<FrozenApp> = query("SELECT content FROM frozen ORDER BY at DESC") { Freezer.fromJson(it.getString(1)) }
+    fun frozen(): List<FrozenApp> = query("SELECT content FROM frozen ORDER BY at DESC") {
+        Freezer.fromJson(
+            it.getString(1),
+        )
+    }
 
     fun deleteRemoval(id: Long) = update("DELETE FROM removal WHERE id = ?", id)
 
-    override fun close() = synchronized(db) { flush(); db.close() }
+    override fun close() = synchronized(db) {
+        flush()
+        db.close()
+    }
 
     private fun readTask(row: ResultSet) = ArchiveTask(
         id = row.getLong("id"),
@@ -212,5 +283,10 @@ class Store(file: Path) : HashCache, AutoCloseable {
         }
     }
 
-    private fun PreparedStatement.bind(values: Array<out Any?>) = values.forEachIndexed { i, value -> setObject(i + 1, value) }
+    private fun PreparedStatement.bind(values: Array<out Any?>) = values.forEachIndexed { i, value ->
+        setObject(
+            i + 1,
+            value,
+        )
+    }
 }

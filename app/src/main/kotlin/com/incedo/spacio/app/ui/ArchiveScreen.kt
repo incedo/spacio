@@ -71,16 +71,45 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
         }
     }
     val rows = remember(files, model.comparison, nas) { SideBySide.rows(files, scan, model.comparison, nas) }
-    Row(Modifier.fillMaxWidth().background(Palette.panel).padding(horizontal = 24.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Column(Modifier.weight(1f)) { Strong("Mac"); Small(shortPath(scan.root), maxLines = 1) }
+    Row(
+        Modifier.fillMaxWidth().background(Palette.panel).padding(horizontal = 24.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Strong("Mac")
+            Small(shortPath(scan.root), maxLines = 1)
+        }
         Box(Modifier.width(150.dp))
-        Column(Modifier.weight(1f)) { Strong("NAS"); Small(if (nas == null) tr("not_chosen") else if (!model.comparison.nasChecked) tr("archiving.unreachable", shortPath(nas)) else shortPath(nas), maxLines = 1) }
+        Column(Modifier.weight(1f)) {
+            Strong("NAS")
+            Small(
+                if (nas == null) {
+                    tr("not_chosen")
+                } else if (!model.comparison.nasChecked) {
+                    tr(
+                        "archiving.unreachable",
+                        shortPath(nas),
+                    )
+                } else {
+                    shortPath(nas)
+                },
+                maxLines = 1,
+            )
+        }
     }
     HorizontalDivider(color = Palette.line)
     LazyColumn(Modifier.weight(1f)) {
         items(rows, key = { (it.mac?.path ?: "") + "|" + (it.nas?.path ?: "") }) { row ->
-            Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(horizontal = 24.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Cell(row.mac?.name, row.mac?.let { "${shortPath(it.parent)}, ${formatBytes(it.size)}" }, Modifier.weight(1f))
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(horizontal = 24.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Cell(
+                    row.mac?.name,
+                    row.mac?.let { "${shortPath(it.parent)}, ${formatBytes(it.size)}" },
+                    Modifier.weight(1f),
+                )
                 val color = when (row.state) {
                     SideState.Identical -> Palette.green
                     SideState.Different -> Palette.red
@@ -91,7 +120,11 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
                     Strong(row.state.sign, color = color, size = 20)
                     Small(text(row.state.label), color = color)
                 }
-                Cell(row.nas?.name, row.nas?.let { "${shortPath(it.parent)}, ${formatBytes(it.size)}" }, Modifier.weight(1f))
+                Cell(
+                    row.nas?.name,
+                    row.nas?.let { "${shortPath(it.parent)}, ${formatBytes(it.size)}" },
+                    Modifier.weight(1f),
+                )
             }
             HorizontalDivider(color = Palette.track)
         }
@@ -101,7 +134,10 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
         if (rows.any { it.state == SideState.Different }) " " + tr("archiving.different") else ""
     Footer(if (nas == null) tr("archiving.choose_nas") else about) {
         if (nas == null) PlainButton(tr("button.connect_nas")) { ui.screen = Screen.Proposal }
-        PrimaryButton(if (copy > 0) tr("button.copy_to_nas") else tr("button.verify_copies"), enabled = nas != null && !model.isBusy) {
+        PrimaryButton(
+            if (copy > 0) tr("button.copy_to_nas") else tr("button.verify_copies"),
+            enabled = nas != null && !model.isBusy,
+        ) {
             model.prepareArchive(files.map { it.path })
             ui.archiveTab = 1
         }
@@ -110,7 +146,9 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
 
 @Composable
 private fun Cell(name: String?, info: String?, modifier: Modifier) = Column(modifier) {
-    if (name == null) Text(tr("verification.missing"), color = Palette.muted) else {
+    if (name == null) {
+        Text(tr("verification.missing"), color = Palette.muted)
+    } else {
         Strong(name, maxLines = 1)
         Small(info.orEmpty(), maxLines = 1)
     }
@@ -126,35 +164,95 @@ private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
             LazyColumn(Modifier.weight(1f).padding(8.dp)) {
                 items(open, key = { it.id }) { item ->
                     Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(if (item.id == task.id) Palette.selected else Palette.surface).clickable { chosen = item.id }.padding(12.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(
+                            if (item.id == task.id) Palette.selected else Palette.surface,
+                        ).clickable { chosen = item.id }.padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
-                        Row { Strong(item.name, Modifier.weight(1f), maxLines = 1); Small(formatBytes(item.size)) }
-                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                            repeat(5) { i -> Box(Modifier.weight(1f).height(5.dp).background(stepColor(item, i), RoundedCornerShape(3.dp))) }
+                        Row {
+                            Strong(item.name, Modifier.weight(1f), maxLines = 1)
+                            Small(formatBytes(item.size))
                         }
-                        Small(text(item.state.label), color = if (item.state == TaskState.Failed) Palette.red else Palette.muted)
+                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                            repeat(5) { i ->
+                                Box(
+                                    Modifier.weight(1f).height(5.dp).background(
+                                        stepColor(item, i),
+                                        RoundedCornerShape(3.dp),
+                                    ),
+                                )
+                            }
+                        }
+                        Small(
+                            text(item.state.label),
+                            color = if (item.state == TaskState.Failed) Palette.red else Palette.muted,
+                        )
                     }
                 }
             }
-            Box(Modifier.padding(16.dp)) { PlainButton(tr("button.recheck"), enabled = !model.isBusy) { model.recheckArchive() } }
+            Box(Modifier.padding(16.dp)) {
+                PlainButton(tr("button.recheck"), enabled = !model.isBusy) { model.recheckArchive() }
+            }
         }
         VerticalDivider(color = Palette.line)
         // Het vinkje hoort bij precies deze taak en deze toestand. Verandert er iets, dan is opnieuw akkoord nodig.
         var agreed by remember(task.id, task.state, task.hash) { mutableStateOf(false) }
         Column(Modifier.weight(1f).fillMaxHeight()) {
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Column { Strong(task.name, size = 20); Text("${formatBytes(task.size)} · ${text(task.state.label)}", color = Palette.muted) }
-                task.message?.let { Panel(color = if (task.state == TaskState.Failed) Palette.redSoft else Palette.panel) { Text(text(it)) } }
+            Column(
+                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Column {
+                    Strong(task.name, size = 20)
+                    Text(
+                        "${formatBytes(task.size)} · ${text(task.state.label)}",
+                        color = Palette.muted,
+                    )
+                }
+                task.message?.let {
+                    Panel(
+                        color = if (task.state == TaskState.Failed) Palette.redSoft else Palette.panel,
+                    ) { Text(text(it)) }
+                }
                 Column(Modifier.border(1.dp, Palette.line, RoundedCornerShape(10.dp))) {
                     ArchiveStep.entries.forEachIndexed { i, step ->
-                        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        Row(
+                            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        ) {
                             val done = i < task.stepsDone
-                            Box(Modifier.size(28.dp).background(stepColor(task, i), CircleShape), contentAlignment = Alignment.Center) {
-                                Text(if (done) "✓" else "${i + 1}", color = if (done || stepColor(task, i) == Palette.red) Palette.surface else Palette.text, textAlign = TextAlign.Center)
+                            Box(
+                                Modifier.size(28.dp).background(stepColor(task, i), CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    if (done) "✓" else "${i + 1}",
+                                    color = if (done ||
+                                        stepColor(task, i) == Palette.red
+                                    ) {
+                                        Palette.surface
+                                    } else {
+                                        Palette.text
+                                    },
+                                    textAlign = TextAlign.Center,
+                                )
                             }
-                            Column(Modifier.weight(1f)) { Strong(text(step.title)); Small(explain(step)) }
-                            Small(if (done) tr("step.ok") else if (i == task.stepsDone) text(task.state.label) else tr("step.not_yet"))
+                            Column(Modifier.weight(1f)) {
+                                Strong(text(step.title))
+                                Small(explain(step))
+                            }
+                            Small(
+                                if (done) {
+                                    tr("step.ok")
+                                } else if (i == task.stepsDone) {
+                                    text(task.state.label)
+                                } else {
+                                    tr(
+                                        "step.not_yet",
+                                    )
+                                },
+                            )
                         }
                         if (i < 4) HorizontalDivider(color = Palette.track)
                     }
@@ -162,10 +260,18 @@ private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     PathBox(tr("archiving.goes_to_trash"), task.source, Modifier.weight(1f))
                     PathBox(tr("archiving.stays_on_nas"), task.nasPath ?: tr("archiving.no_copy"), Modifier.weight(1f))
-                    PathBox(tr("archiving.second_copy"), task.backupPath ?: tr("archiving.not_found"), Modifier.weight(1f))
+                    PathBox(
+                        tr("archiving.second_copy"),
+                        task.backupPath ?: tr("archiving.not_found"),
+                        Modifier.weight(1f),
+                    )
                 }
                 if (task.state == TaskState.Ready) {
-                    Row(Modifier.toggleable(agreed, role = Role.Checkbox) { agreed = it }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        Modifier.toggleable(agreed, role = Role.Checkbox) { agreed = it }.padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
                         Checkbox(agreed, null)
                         Text(tr("archiving.agree"))
                     }
@@ -173,7 +279,10 @@ private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
             }
             Footer(tr("archiving.compared_again")) {
                 PlainButton(tr("button.remove_task"), enabled = !model.isBusy) { model.removeTask(task) }
-                PrimaryButton(tr("button.move_to_trash"), enabled = agreed && task.state == TaskState.Ready && !model.isBusy) { model.confirmArchive(task) }
+                PrimaryButton(
+                    tr("button.move_to_trash"),
+                    enabled = agreed && task.state == TaskState.Ready && !model.isBusy,
+                ) { model.confirmArchive(task) }
             }
         }
     }
@@ -196,7 +305,9 @@ private fun explain(step: ArchiveStep) = when (step) {
 }
 
 @Composable
-private fun PathBox(title: String, path: String, modifier: Modifier) = Column(modifier.background(Palette.panel, RoundedCornerShape(8.dp)).padding(12.dp)) {
+private fun PathBox(title: String, path: String, modifier: Modifier) = Column(
+    modifier.background(Palette.panel, RoundedCornerShape(8.dp)).padding(12.dp),
+) {
     Small(title)
     Text(shortPath(path))
 }

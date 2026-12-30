@@ -36,6 +36,12 @@ import com.incedo.spacio.core.Store
 import com.incedo.spacio.core.Translations
 import com.incedo.spacio.core.Trash
 import com.incedo.spacio.core.deleteTree
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
@@ -48,12 +54,6 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeoutOrNull
 
 /** Toont elk scherm in elke taal in het kleinste venster dat de app toestaat, en zoekt teksten die niet passen. */
 @OptIn(ExperimentalTestApi::class)
@@ -102,7 +102,16 @@ class LanguagesTest {
         fun visit(node: SemanticsNode) {
             val layouts = ArrayList<TextLayoutResult>()
             node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
-            if (layouts.any { it.multiParagraph.didExceedMaxLines || it.getLineEnd(it.lineCount - 1) < it.layoutInput.text.length || (0 until it.lineCount).any(it::isLineEllipsized) }) found += node.config[SemanticsProperties.Text].joinToString("")
+            if (layouts.any {
+                    it.multiParagraph.didExceedMaxLines ||
+                        it.getLineEnd(it.lineCount - 1) < it.layoutInput.text.length ||
+                        (0 until it.lineCount).any(
+                            it::isLineEllipsized,
+                        )
+                }
+            ) {
+                found += node.config[SemanticsProperties.Text].joinToString("")
+            }
             node.children.forEach(::visit)
         }
         visit(onRoot(useUnmergedTree = true).fetchSemanticsNode())
@@ -119,21 +128,44 @@ class LanguagesTest {
         file("code/webshop/package-lock.json", "{}")
         file("code/webshop/node_modules/x.js", "bundel".repeat(1_000_000))
         file("Applications/Filmmaker.app/Contents/MacOS/Filmmaker", "programma".repeat(1_000_000))
-        file("Applications/Filmmaker.app/Contents/Info.plist", """<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>nl.film.maker</string></dict></plist>""")
+        file(
+            "Applications/Filmmaker.app/Contents/Info.plist",
+            """<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>nl.film.maker</string></dict></plist>""",
+        )
         file("Library/Caches/nl.film.maker/x", "cache".repeat(500_000))
         lateinit var model: AppModel
         val ui = UiState()
         runOnIdle {
             model = AppModel(
-                store, CoroutineScope(work + Dispatchers.Main), Archiver(store, Trash { null }), Scanner(home = home.toString(), smallFileBytes = 0),
+                store, CoroutineScope(work + Dispatchers.Main), Archiver(store, Trash { null }),
+                Scanner(
+                    home = home.toString(),
+                    smallFileBytes = 0,
+                ),
                 cleaner = Cleaner(store, home, Trash { null }, runningApps = { emptySet() }), findModel = { null },
-                homeFolder = home.toString(), nasLink = NasModel(store, home.toString()) { emptyList() }, appFinder = AppFinder(home, listOf(home.resolve("Applications")), facts),
+                homeFolder = home.toString(), nasLink = NasModel(store, home.toString()) { emptyList() },
+                appFinder = AppFinder(
+                    home,
+                    listOf(home.resolve("Applications")),
+                    facts,
+                ),
             )
             model.changeFilter(ArchiveFilter(minBytes = 1, minAgeDays = 180))
         }
         var shown by mutableStateOf(model)
         var helping by mutableStateOf(false)
-        setContent { if (helping) Box(Modifier.size(420.dp, 170.dp)) { AccessHelper(File("/Applications/Spacio.app"), false) {} } else AppScreen(shown, actions, ui, false) }
+        setContent {
+            if (helping) {
+                Box(Modifier.size(420.dp, 170.dp)) {
+                    AccessHelper(
+                        File("/Applications/Spacio.app"),
+                        false,
+                    ) {}
+                }
+            } else {
+                AppScreen(shown, actions, ui, false)
+            }
+        }
         for (start in listOf({ model.startScan() }, { model.findCleanup() })) {
             runOnIdle(start)
             waitUntil(timeoutMillis = 30_000) { !model.isBusy }
@@ -144,24 +176,59 @@ class LanguagesTest {
 
         // Een meting van drie dagen terug, zodat Historie iets te vertellen heeft.
         val scan = model.scan!!
-        store.saveSizes(home.toString(), Sizes.of(scan, model.apps).let { it.copy(atMillis = it.atMillis - 3 * DAY_MILLIS) })
+        store.saveSizes(
+            home.toString(),
+            Sizes.of(scan, model.apps).let { it.copy(atMillis = it.atMillis - 3 * DAY_MILLIS) },
+        )
         file("Downloads/nieuw.mov", "nieuw".repeat(3_000_000))
         runOnIdle { model.startScan() }
         waitUntil(timeoutMillis = 30_000) { !model.isBusy && model.growth != null }
 
         val app = model.apps!!.apps.single().path
-        val asking = AppModel(store, CoroutineScope(work + Dispatchers.Main), homeFolder = home.toString(), findModel = { null }, access = AccessModel(store, { false }, { false }))
+        val asking = AppModel(
+            store,
+            CoroutineScope(work + Dispatchers.Main),
+            homeFolder = home.toString(),
+            findModel = { null },
+            access = AccessModel(store, { false }, { false }),
+        )
         val views = Screen.entries.map { it.name to { ui.screen = it } } + listOf<Pair<String, () -> Unit>>(
-            "Lijst" to { ui.screen = Screen.Space; ui.view = DiskView.Tree },
+            "Lijst" to {
+                ui.screen = Screen.Space
+                ui.view = DiskView.Tree
+            },
             "Ringen" to { ui.view = DiskView.Rings },
-            "Zelf beoordelen" to { ui.screen = Screen.Duplicates; ui.duplicateTab = 1 },
-            "Historie van apps" to { ui.screen = Screen.History; ui.historyTab = 1 },
+            "Zelf beoordelen" to {
+                ui.screen = Screen.Duplicates
+                ui.duplicateTab = 1
+            },
+            "Historie van apps" to {
+                ui.screen = Screen.History
+                ui.historyTab = 1
+            },
             "Historie per soort" to { ui.historyTab = 2 },
-            "Bevestigen" to { ui.screen = Screen.Archive; ui.archiveTab = 1 },
-            "Eén app" to { ui.screen = Screen.Apps; ui.openApps = setOf(app); ui.chosenApps = setOf(app) },
+            "Bevestigen" to {
+                ui.screen = Screen.Archive
+                ui.archiveTab = 1
+            },
+            "Eén app" to {
+                ui.screen = Screen.Apps
+                ui.openApps = setOf(app)
+                ui.chosenApps = setOf(app)
+            },
             "App weghalen" to { ui.deleting = listOf(app) },
-            "Bibliotheek" to { ui.deleting = null; ui.appsTab = 1 },
-            "Opruimen bevestigen" to { ui.screen = Screen.Cleanup; model.chooseCleanup(model.cleanup!!.items.map { it.id }, true); ui.cleanupConfirm = true },
+            "Bibliotheek" to {
+                ui.deleting = null
+                ui.appsTab = 1
+            },
+            "Opruimen bevestigen" to {
+                ui.screen = Screen.Cleanup
+                model.chooseCleanup(
+                    model.cleanup!!.items.map { it.id },
+                    true,
+                )
+                ui.cleanupConfirm = true
+            },
             "Toegang" to { shown = asking },
             "Hulpvenster" to { helping = true },
         )
@@ -170,14 +237,28 @@ class LanguagesTest {
             runOnIdle {
                 model.dismissMessage()
                 Language.show(language)
-                shown = model; helping = false
-                ui.view = DiskView.Map; ui.duplicateTab = 0; ui.historyTab = 0; ui.archiveTab = 0; ui.appsTab = 0
-                ui.openApps = emptySet(); ui.chosenApps = emptySet(); ui.cleanupConfirm = false
+                shown = model
+                helping = false
+                ui.view = DiskView.Map
+                ui.duplicateTab = 0
+                ui.historyTab = 0
+                ui.archiveTab = 0
+                ui.appsTab = 0
+                ui.openApps = emptySet()
+                ui.chosenApps = emptySet()
+                ui.cleanupConfirm = false
             }
             return views.withIndex().associate { (i, view) ->
                 runOnIdle(view.second)
                 waitForIdle()
-                shots?.let { it.mkdirs(); ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", it.resolve("$language-$i-${view.first}.png")) }
+                shots?.let {
+                    it.mkdirs()
+                    ImageIO.write(
+                        onRoot().captureToImage().toAwtImage(),
+                        "png",
+                        it.resolve("$language-$i-${view.first}.png"),
+                    )
+                }
                 view.first to cutOff()
             }
         }

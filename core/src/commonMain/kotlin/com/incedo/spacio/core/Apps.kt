@@ -49,13 +49,32 @@ enum class LibraryKind(val label: Message, val explanation: Message) {
 }
 
 /** Een map in Bibliotheek die niet bij precies één app hoort. */
-data class LibraryFolder(val path: String, val kind: LibraryKind, val bytes: Long, val changedMillis: Long?, val users: List<String> = emptyList()) {
+data class LibraryFolder(
+    val path: String,
+    val kind: LibraryKind,
+    val bytes: Long,
+    val changedMillis: Long?,
+    val users: List<String> = emptyList(),
+) {
     val name: String get() = path.substringAfterLast('/')
 }
 
-data class AppsResult(val apps: List<InstalledApp>, val folders: List<LibraryFolder>, val library: String, val atMillis: Long, val unreadable: List<String> = emptyList()) {
+data class AppsResult(
+    val apps: List<InstalledApp>,
+    val folders: List<LibraryFolder>,
+    val library: String,
+    val atMillis: Long,
+    val unreadable: List<String> = emptyList(),
+) {
     /** Hoeveel [kind] er in Bibliotheek staat. Wat een app ergens anders bewaart telt hier niet mee. */
-    fun libraryBytes(kind: PartKind): Long = apps.sumOf { app -> app.parts.filter { it.kind == kind && isWithin(it.path, library) }.sumOf { it.bytes } }
+    fun libraryBytes(kind: PartKind): Long = apps.sumOf { app ->
+        app.parts.filter {
+            it.kind == kind && isWithin(
+                it.path,
+                library,
+            )
+        }.sumOf { it.bytes }
+    }
     fun libraryBytes(kind: LibraryKind): Long = folders.filter { it.kind == kind }.sumOf { it.bytes }
     val libraryBytes: Long get() = PartKind.entries.sumOf(::libraryBytes) + LibraryKind.entries.sumOf(::libraryBytes)
     fun apps(use: AppUse): List<InstalledApp> = apps.filter { it.use(atMillis) == use }
@@ -69,13 +88,26 @@ class AppNames(private val known: List<Known>) {
     fun owners(folder: String, parent: String, vendor: String? = null): List<Known> {
         val group = parent == "Group Containers"
         val team = if (group) TEAM.find(folder)?.groupValues?.get(1) else null
-        val id = folder.removePrefix("$team.").removePrefix("group.").removeSuffix(".savedState").removeSuffix(".binarycookies")
+        val id = folder.removePrefix("$team.").removePrefix("group.").removeSuffix(".savedState").removeSuffix(
+            ".binarycookies",
+        )
         val byId = known.filter { id.equals(it.id, ignoreCase = true) || id.startsWith(it.id + ".", ignoreCase = true) }
-        if (byId.isNotEmpty()) return byId.maxOf { it.id.length }.let { longest -> byId.filter { it.id.length == longest } }
+        if (byId.isNotEmpty()) {
+            return byId.maxOf { it.id.length }.let { longest ->
+                byId.filter { it.id.length == longest }
+            }
+        }
         if (group) return if (team == null) emptyList() else known.filter { it.team == team }
         if (parent == "Containers") return emptyList()
         // Zonder versienummer, want JetBrains maakt per versie een map.
-        val names = if (vendor == null) setOf(plain(folder)) else setOf(plain(vendor + folder), plain(folder.trimEnd { it.isDigit() || it == '.' }))
+        val names = if (vendor == null) {
+            setOf(plain(folder))
+        } else {
+            setOf(
+                plain(vendor + folder),
+                plain(folder.trimEnd { it.isDigit() || it == '.' }),
+            )
+        }
         return known.filter { app -> app.names.any { it in names } }
     }
 

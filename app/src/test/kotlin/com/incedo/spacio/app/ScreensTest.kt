@@ -2,9 +2,6 @@
 
 package com.incedo.spacio.app
 
-import com.incedo.spacio.core.deleteTree
-import com.incedo.spacio.core.SimilarVideos
-import com.incedo.spacio.core.Comparer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -14,7 +11,6 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
-import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -25,6 +21,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.runDesktopComposeUiTest
@@ -34,14 +31,23 @@ import com.incedo.spacio.app.ui.Screen
 import com.incedo.spacio.app.ui.UiState
 import com.incedo.spacio.core.ArchiveFilter
 import com.incedo.spacio.core.Archiver
-import com.incedo.spacio.core.Cleaner
 import com.incedo.spacio.core.CleanGroup
+import com.incedo.spacio.core.Cleaner
+import com.incedo.spacio.core.Comparer
 import com.incedo.spacio.core.DAY_MILLIS
 import com.incedo.spacio.core.NasShare
 import com.incedo.spacio.core.Scanner
+import com.incedo.spacio.core.SimilarVideos
 import com.incedo.spacio.core.Store
 import com.incedo.spacio.core.TaskState
 import com.incedo.spacio.core.Trash
+import com.incedo.spacio.core.deleteTree
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
@@ -57,12 +63,6 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Loopt met echte klikken door alle schermen.
@@ -116,19 +116,38 @@ class ScreensTest {
             else -> null
         }
 
-        override fun preview(path: String) { opened += path }
-        override fun reveal(path: String) { opened += path }
-        override fun copy(text: String) { opened += text }
-        override fun openTrash() { opened += "prullenmand" }
-        override fun openTerminal() { opened += "terminal" }
-        override fun connect(address: String) { opened += address }
-        override fun openDiskAccess() { opened += "toegang" }
-        override fun restart() { opened += "opnieuw" }
+        override fun preview(path: String) {
+            opened += path
+        }
+        override fun reveal(path: String) {
+            opened += path
+        }
+        override fun copy(text: String) {
+            opened += text
+        }
+        override fun openTrash() {
+            opened += "prullenmand"
+        }
+        override fun openTerminal() {
+            opened += "terminal"
+        }
+        override fun connect(address: String) {
+            opened += address
+        }
+        override fun openDiskAccess() {
+            opened += "toegang"
+        }
+        override fun restart() {
+            opened += "opnieuw"
+        }
     }
 
     private fun DesktopComposeUiTest.shot(name: String) {
         waitForIdle()
-        shots?.let { it.mkdirs(); ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", it.resolve("$name.png")) }
+        shots?.let {
+            it.mkdirs()
+            ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", it.resolve("$name.png"))
+        }
     }
 
     private fun DesktopComposeUiTest.press(text: String) = onAllNodesWithText(text).onLast().performClick()
@@ -143,7 +162,10 @@ class ScreensTest {
         // Werk op de achtergrond mag de index niet meer nodig hebben als die dichtgaat.
         runBlocking { withTimeoutOrNull(5_000) { work.cancelAndJoin() } }
         store.close()
-        Files.setPosixFilePermissions(base.resolve("mac/Afgeschermd"), java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"))
+        Files.setPosixFilePermissions(
+            base.resolve("mac/Afgeschermd"),
+            java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"),
+        )
         base.deleteTree()
     }
 
@@ -154,9 +176,17 @@ class ScreensTest {
         val ui = UiState()
         runOnIdle {
             model = AppModel(
-                store, CoroutineScope(work + Dispatchers.Main), archiver, Scanner(home = base.resolve("mac").toString(), smallFileBytes = if (demo != null) Scanner.SMALL_FILE_BYTES else 0),
-                cleaner = Cleaner(store, base.resolve("mac"), bin, runningApps = { emptySet() }), findModel = { null },
-                homeFolder = null, nasLink = NasModel(store, base.resolve("mac").toString()) { emptyList() },
+                store,
+                CoroutineScope(work + Dispatchers.Main),
+                archiver,
+                Scanner(
+                    home = base.resolve("mac").toString(),
+                    smallFileBytes = if (demo != null) Scanner.SMALL_FILE_BYTES else 0,
+                ),
+                cleaner = Cleaner(store, base.resolve("mac"), bin, runningApps = { emptySet() }),
+                findModel = { null },
+                homeFolder = null,
+                nasLink = NasModel(store, base.resolve("mac").toString()) { emptyList() },
             )
         }
         var dark by mutableStateOf(false)
@@ -166,15 +196,33 @@ class ScreensTest {
         shot("30-donker-start")
         dark = false
         press("Instellingen")
-        repeat(3) { onAllNodesWithText("Kies map").onFirst().performClick(); waitForIdle() }
-        runOnIdle { model.changeFilter(ArchiveFilter(minBytes = if (demo != null) 30_000_000 else 1, minAgeDays = 180)) }
+        repeat(3) {
+            onAllNodesWithText("Kies map").onFirst().performClick()
+            waitForIdle()
+        }
+        runOnIdle {
+            model.changeFilter(
+                ArchiveFilter(
+                    minBytes = if (demo !=
+                        null
+                    ) {
+                        30_000_000
+                    } else {
+                        1
+                    },
+                    minAgeDays = 180,
+                ),
+            )
+        }
         shot("02-instellingen")
 
         press("Schijfruimte")
         press("Scannen")
         await(model)
         assertEquals(null, model.message)
-        waitUntil(timeoutMillis = 10_000) { onAllNodesWithContentDescription("Selecteer Movies").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 10_000) {
+            onAllNodesWithContentDescription("Selecteer Movies").fetchSemanticsNodes().isNotEmpty()
+        }
         shot("03-kaart")
         onNodeWithContentDescription("Selecteer Movies").performClick()
         waitForIdle()
@@ -190,7 +238,12 @@ class ScreensTest {
         onNodeWithContentDescription("Zoek op naam").performTextInput("noorwegen")
         waitForIdle()
         press("Kaart")
-        if (demo != null) repeat(4) { Thread.sleep(100); waitForIdle() }
+        if (demo != null) {
+            repeat(4) {
+            Thread.sleep(100)
+            waitForIdle()
+        }
+        }
         shot("06-filter")
         press("Wis filters")
 
@@ -199,7 +252,9 @@ class ScreensTest {
         assertTrue(model.selection.isEmpty(), "Het voorstel mag niets aanvinken")
 
         press("AI-advies")
-        onNodeWithContentDescription("Stel een vraag over je bestanden").performTextInput("Welke video's kunnen naar de NAS?")
+        onNodeWithContentDescription("Stel een vraag over je bestanden").performTextInput(
+            "Welke video's kunnen naar de NAS?",
+        )
         press("Vraag")
         await(model)
         shot("08-advies")
@@ -216,7 +271,12 @@ class ScreensTest {
         press("Annuleren")
         press("Wis keuzes")
         press("Zelf beoordelen, ${model.comparison.similar.size + model.comparison.uncertain.size}")
-        if (demo != null) repeat(10) { Thread.sleep(100); waitForIdle() }
+        if (demo != null) {
+            repeat(10) {
+            Thread.sleep(100)
+            waitForIdle()
+        }
+        }
         shot("11-beoordelen")
 
         val old = base.resolve("mac/Movies/Exports/vakantie-noorwegen-definitief.mov")
@@ -242,7 +302,9 @@ class ScreensTest {
         await(model)
         assertTrue(old.exists())
 
-        base.resolve("mac/Downloads/model").createDirectory().resolve("nieuwe-download.bin").writeText("x".repeat(24_000_000))
+        base.resolve("mac/Downloads/model").createDirectory().resolve("nieuwe-download.bin").writeText(
+            "x".repeat(24_000_000),
+        )
         press("Historie")
         press("Opnieuw scannen")
         await(model)
@@ -266,7 +328,9 @@ class ScreensTest {
         // De gewone weergave staat voorop, de andere zijn een klik verder.
         assertEquals(0, onAllNodesWithContentDescription("Kaart van je schijf").fetchSemanticsNodes().size)
         press("Kaart")
-        waitUntil(timeoutMillis = 10_000) { onAllNodesWithContentDescription("Kaart van je schijf").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 10_000) {
+            onAllNodesWithContentDescription("Kaart van je schijf").fetchSemanticsNodes().isNotEmpty()
+        }
         onNodeWithContentDescription("Kaart van je schijf").performScrollTo()
         waitForIdle()
         shot("35-overzicht-kaart")
@@ -277,7 +341,9 @@ class ScreensTest {
         onNode(hasText("Movies ›") and hasClickAction()).performScrollTo().performClick()
         waitForIdle()
         press("Schijfruimte")
-        waitUntil(timeoutMillis = 10_000) { onAllNodesWithContentDescription("Ringen van Movies", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 10_000) {
+            onAllNodesWithContentDescription("Ringen van Movies", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
         shot("43-ringen-map")
         dark = true
         shot("44-donker-ringen")
@@ -286,7 +352,9 @@ class ScreensTest {
         waitForIdle()
         assertEquals(null, ui.folder, "Een klik in het midden gaat een map terug")
         press("Overzicht")
-        waitUntil(timeoutMillis = 10_000) { onAllNodesWithContentDescription("Ringen van", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 10_000) {
+            onAllNodesWithContentDescription("Ringen van", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
         press("Lijst")
         shot("45-overzicht-lijst")
         assertEquals("Tree", store.setting("view.overview"), "De app onthoudt de laatste weergave")
@@ -347,7 +415,9 @@ class ScreensTest {
         assertTrue(modules.exists() && model.removals.isEmpty())
 
         press("Dubbel")
-        press("Exact gelijk, ${model.comparison.duplicates.size} ${if (model.comparison.duplicates.size == 1) "groep" else "groepen"}")
+        press(
+            "Exact gelijk, ${model.comparison.duplicates.size} ${if (model.comparison.duplicates.size == 1) "groep" else "groepen"}",
+        )
         press("Kies overal het voorstel")
         press("Houd alles, deel de ruimte")
         shot("20-delen")
@@ -364,14 +434,33 @@ class ScreensTest {
         var afterRestart = false
         fun access() = AccessModel(store, { granted }, { afterRestart })
         fun model(access: AccessModel) = AppModel(
-            store, CoroutineScope(work + Dispatchers.Main), scanner = Scanner(home = base.resolve("mac").toString()),
-            cleaner = Cleaner(store, base.resolve("mac"), bin, runningApps = { emptySet() }), findModel = { null }, access = access,
+            store,
+            CoroutineScope(work + Dispatchers.Main),
+            scanner = Scanner(home = base.resolve("mac").toString()),
+            cleaner = Cleaner(store, base.resolve("mac"), bin, runningApps = { emptySet() }),
+            findModel = { null },
+            access = access,
         )
         var model by mutableStateOf(model(access()))
         var help by mutableStateOf(false)
         val ui = UiState()
-        setContent { if (help) AccessHelper(File("/Applications/Spacio.app"), false) {} else AppScreen(model, actions, ui, false) }
-        assertEquals(0, onAllNodesWithText("Kijk wat er weg kan").fetchSemanticsNodes().size, "Eerst de uitleg, dan pas zoeken")
+        setContent {
+            if (help) {
+                AccessHelper(File("/Applications/Spacio.app"), false) {}
+            } else {
+                AppScreen(
+                    model,
+                    actions,
+                    ui,
+                    false,
+                )
+            }
+        }
+        assertEquals(
+            0,
+            onAllNodesWithText("Kijk wat er weg kan").fetchSemanticsNodes().size,
+            "Eerst de uitleg, dan pas zoeken",
+        )
         press("Open de juiste pagina")
         assertEquals("toegang", opened.last())
         assertTrue(model.access.isHelping)
@@ -380,7 +469,15 @@ class ScreensTest {
         shot("32-toegang-hulpvenster")
         help = false
         // Toegang die de draaiende app nog niet merkt, vraagt om opnieuw openen.
-        kotlinx.coroutines.runBlocking { assertEquals(false, model.access.refresh()); afterRestart = true; assertEquals(true, model.access.refresh()); afterRestart = false }
+        kotlinx.coroutines.runBlocking {
+            assertEquals(false, model.access.refresh())
+            afterRestart = true
+            assertEquals(
+                true,
+                model.access.refresh(),
+            )
+            afterRestart = false
+        }
         waitForIdle()
 
         press("Nu niet")
@@ -412,15 +509,26 @@ class ScreensTest {
     fun exacteKopieenStaanErVoorGelijkendeVideos() = runDesktopComposeUiTest(width = 1280, height = 820) {
         val asked = java.util.concurrent.CountDownLatch(1)
         val stuck = object : SimilarVideos.Answer {
-            override fun seconds(path: String): Double? { asked.countDown(); while (true) try { Thread.sleep(60_000) } catch (_: InterruptedException) { } }
+            override fun seconds(path: String): Double? {
+                asked.countDown()
+                while (true) {
+                    try {
+                    Thread.sleep(60_000)
+                } catch (_: InterruptedException) { }
+                }
+            }
             override fun frames(path: String): List<Long?>? = null
         }
         lateinit var model: AppModel
         val ui = UiState(Screen.Duplicates)
         runOnIdle {
             model = AppModel(
-                store, CoroutineScope(work + Dispatchers.Main), scanner = Scanner(home = base.resolve("mac").toString()),
-                cleaner = Cleaner(store, base.resolve("mac"), bin, runningApps = { emptySet() }), findModel = { null }, homeFolder = base.resolve("mac").toString(),
+                store,
+                CoroutineScope(work + Dispatchers.Main),
+                scanner = Scanner(home = base.resolve("mac").toString()),
+                cleaner = Cleaner(store, base.resolve("mac"), bin, runningApps = { emptySet() }),
+                findModel = { null },
+                homeFolder = base.resolve("mac").toString(),
                 comparer = { Comparer(it, videos = stuck) },
             )
         }
@@ -447,15 +555,25 @@ class ScreensTest {
             """<plist version="1.0"><array><string>$home/Documents/klant</string><string>/werk</string></array></plist>""",
         )
         val share = NasShare("nas.local", "Archief", base.resolve("nas").toString(), "smb://nas.local/Archief")
-        val synced = NasShare("nas.local", "werk", base.resolve("werk").createDirectory().toString(), "smb://nas.local/werk")
+        val synced = NasShare(
+            "nas.local",
+            "werk",
+            base.resolve("werk").createDirectory().toString(),
+            "smb://nas.local/werk",
+        )
         var connected by mutableStateOf(emptyList<NasShare>())
         val archiver = Archiver(store, bin, storageOf = { base.relativize(it).getName(0).toString() })
         lateinit var model: AppModel
         val ui = UiState()
         runOnIdle {
             model = AppModel(
-                store, CoroutineScope(work + Dispatchers.Main), archiver, Scanner(home.toString(), if (demo != null) Scanner.SMALL_FILE_BYTES else 0),
-                cleaner = Cleaner(store, home, bin, runningApps = { emptySet() }), findModel = { null }, homeFolder = home.toString(),
+                store,
+                CoroutineScope(work + Dispatchers.Main),
+                archiver,
+                Scanner(home.toString(), if (demo != null) Scanner.SMALL_FILE_BYTES else 0),
+                cleaner = Cleaner(store, home, bin, runningApps = { emptySet() }),
+                findModel = { null },
+                homeFolder = home.toString(),
                 nasLink = NasModel(store, home.toString()) { connected },
             )
             model.changeFilter(ArchiveFilter(minBytes = if (demo != null) 20_000_000 else 1, minAgeDays = 180))
@@ -472,7 +590,9 @@ class ScreensTest {
         // De kaart komt er vanzelf bij, zonder dat er al iets vergeleken is.
         waitUntil(timeoutMillis = 10_000) { model.proposal != null }
         press("Kaart")
-        waitUntil(timeoutMillis = 10_000) { onAllNodesWithContentDescription("Kaart van je schijf").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 10_000) {
+            onAllNodesWithContentDescription("Kaart van je schijf").fetchSemanticsNodes().isNotEmpty()
+        }
         press("Voorstel")
         assertTrue(model.selection.isEmpty())
         assertTrue(model.proposal!!.items.isNotEmpty() && model.proposal!!.items.none { it.file.name == "opname.mov" })
@@ -484,7 +604,11 @@ class ScreensTest {
         connected = listOf(synced, share)
         mainClock.advanceTimeBy(5_000)
         waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("Gebruik deze").fetchSemanticsNodes().isNotEmpty() }
-        assertEquals(1, onAllNodesWithText("Gebruik deze").fetchSemanticsNodes().size, "Een map die Qsync gelijk houdt is niet te kiezen")
+        assertEquals(
+            1,
+            onAllNodesWithText("Gebruik deze").fetchSemanticsNodes().size,
+            "Een map die Qsync gelijk houdt is niet te kiezen",
+        )
         shot("37-nas-koppelen")
         press("Gebruik deze")
         waitUntil(timeoutMillis = 10_000) { model.folders[Folder.Nas] != null && model.nasLink.reachable == true }
@@ -498,7 +622,9 @@ class ScreensTest {
         dark = true
         shot("39-donker-voorstel")
         press("Overzicht")
-        waitUntil(timeoutMillis = 10_000) { onAllNodesWithContentDescription("Kaart van je schijf").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 10_000) {
+            onAllNodesWithContentDescription("Kaart van je schijf").fetchSemanticsNodes().isNotEmpty()
+        }
         onNodeWithContentDescription("Kaart van je schijf").performScrollTo()
         shot("40-donker-overzicht-kaart")
         dark = false
@@ -508,7 +634,10 @@ class ScreensTest {
         press("Kopieer naar NAS")
         await(model)
         assertTrue(base.resolve("nas/Spacio archive/Movies/Exports/verjaardag-opa-1080p.mp4").exists())
-        assertTrue(home.resolve("Movies/Exports/verjaardag-opa-1080p.mp4").exists() && model.tasks.none { it.state == TaskState.Done })
+        assertTrue(
+            home.resolve("Movies/Exports/verjaardag-opa-1080p.mp4").exists() &&
+                model.tasks.none { it.state == TaskState.Done },
+        )
 
         base.resolve("nas/Spacio archive").toFile().renameTo(base.resolve("weg").toFile())
         press("Voorstel")
@@ -526,18 +655,47 @@ class ScreensTest {
         val now = System.currentTimeMillis()
         fun put(path: String, megabytes: Int, days: Long) = home.resolve(path).also { target ->
             target.parent.createDirectories()
-            java.io.RandomAccessFile(target.toFile(), "rw").use { out -> repeat(megabytes) { out.write(ByteArray(1_000_000) { 7 }) } }
+            java.io.RandomAccessFile(target.toFile(), "rw").use { out ->
+                repeat(megabytes) {
+                    out.write(
+                        ByteArray(1_000_000) { 7 },
+                    )
+                }
+            }
             Files.setLastModifiedTime(target, FileTime.fromMillis(now - days * DAY_MILLIS))
         }
         fun app(name: String, id: String, megabytes: Int) {
             put("Applications/$name.app/Contents/MacOS/$name", megabytes, 1)
-            home.resolve("Applications/$name.app/Contents/Info.plist").writeText("<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>CFBundleIdentifier</key><string>$id</string></dict></plist>")
+            home.resolve("Applications/$name.app/Contents/Info.plist").writeText(
+                "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>CFBundleIdentifier</key><string>$id</string></dict></plist>",
+            )
         }
-        app("Filmmaker", "nl.film.maker", 24); app("Notities", "nl.kladblok.notities", 6); app("Muziekstudio", "nl.klank.studio", 18); app("Codehulp", "nl.code.hulp", 12); app("Kaartlezer", "nl.kaart.lezer", 5)
-        put("Library/Application Support/Filmmaker/Projecten/a", 15, 420); put("Library/Caches/nl.film.maker/x", 9, 410)
-        put("Library/Application Support/Muziekstudio/Klanken/a", 21, 250); put("Library/Containers/nl.kladblok.notities/Data/Documents/a", 3, 2)
-        put("Library/Application Support/Codehulp/CachedData/x", 11, 0); put("Library/Caches/nl.weg.oud/x", 13, 600); put("Library/Application Support/Raadsel/x", 4, 90)
-        put("Library/Mail/V10/x", 8, 1); put("Library/Group Containers/ABCDEFGHIJ.Samen/x", 6, 4)
+        app("Filmmaker", "nl.film.maker", 24)
+        app("Notities", "nl.kladblok.notities", 6)
+        app(
+            "Muziekstudio",
+            "nl.klank.studio",
+            18,
+        )
+        app("Codehulp", "nl.code.hulp", 12)
+        app("Kaartlezer", "nl.kaart.lezer", 5)
+        put("Library/Application Support/Filmmaker/Projecten/a", 15, 420)
+        put("Library/Caches/nl.film.maker/x", 9, 410)
+        put("Library/Application Support/Muziekstudio/Klanken/a", 21, 250)
+        put(
+            "Library/Containers/nl.kladblok.notities/Data/Documents/a",
+            3,
+            2,
+        )
+        put("Library/Application Support/Codehulp/CachedData/x", 11, 0)
+        put("Library/Caches/nl.weg.oud/x", 13, 600)
+        put(
+            "Library/Application Support/Raadsel/x",
+            4,
+            90,
+        )
+        put("Library/Mail/V10/x", 8, 1)
+        put("Library/Group Containers/ABCDEFGHIJ.Samen/x", 6, 4)
         val facts = object : com.incedo.spacio.core.AppFacts {
             override fun lastOpened(apps: List<String>) = emptyMap<String, Long>()
             override fun team(app: String) = "ABCDEFGHIJ".takeIf { "Notities" in app || "Codehulp" in app }
@@ -547,12 +705,31 @@ class ScreensTest {
         lateinit var model: AppModel
         runOnIdle {
             model = AppModel(
-                store, CoroutineScope(work + Dispatchers.Main), scanner = Scanner(home.toString()), cleaner = Cleaner(store, home, bin, runningApps = { emptySet() }), findModel = { null },
+                store, CoroutineScope(work + Dispatchers.Main), scanner = Scanner(home.toString()),
+                cleaner = Cleaner(
+                    store,
+                    home,
+                    bin,
+                    runningApps = { emptySet() },
+                ),
+                findModel = { null },
                 homeFolder = home.toString(), nasLink = NasModel(store, home.toString()) { emptyList() },
                 appFinder = com.incedo.spacio.core.AppFinder(home, listOf(home.resolve("Applications")), facts),
                 freezer = com.incedo.spacio.core.Freezer(
-                    store, Archiver(store, bin, storageOf = { if (it.startsWith(home)) "mac" else it.name }, home = home.toString(), shares = { emptyList() }), home, bin, facts, listOf(home.resolve("Applications")),
-                    openFiles = { emptyList() }, serviceFolders = emptyList(),
+                    store,
+                    Archiver(
+                        store,
+                        bin,
+                        storageOf = { if (it.startsWith(home)) "mac" else it.name },
+                        home = home.toString(),
+                        shares = { emptyList() },
+                    ),
+                    home,
+                    bin,
+                    facts,
+                    listOf(home.resolve("Applications")),
+                    openFiles = { emptyList() },
+                    serviceFolders = emptyList(),
                 ),
             )
         }
@@ -562,7 +739,10 @@ class ScreensTest {
         press("Apps")
         waitUntil(timeoutMillis = 20_000) { model.apps != null && !model.isCountingApps }
         waitForIdle()
-        assertEquals(listOf("Filmmaker", "Muziekstudio"), model.apps!!.apps(com.incedo.spacio.core.AppUse.Rare).map { it.name }.sorted())
+        assertEquals(
+            listOf("Filmmaker", "Muziekstudio"),
+            model.apps!!.apps(com.incedo.spacio.core.AppUse.Rare).map { it.name }.sorted(),
+        )
         waitUntil(timeoutMillis = 20_000) { model.appLimits.size == 5 }
         press("Filmmaker")
         shot("46-apps")
@@ -578,14 +758,27 @@ class ScreensTest {
         assertTrue(home.resolve("Applications/Kaartlezer.app").exists(), "Eerst nog een vraag")
         press("Naar de prullenmand")
         waitUntil(timeoutMillis = 20_000) { !model.isBusy && !model.isCountingApps && model.deletedApps.size == 2 }
-        for (path in listOf("Applications/Muziekstudio.app", "Applications/Kaartlezer.app", "Library/Application Support/Muziekstudio")) assertTrue(!home.resolve(path).exists(), path)
+        for (path in listOf(
+            "Applications/Muziekstudio.app",
+            "Applications/Kaartlezer.app",
+            "Library/Application Support/Muziekstudio",
+        )) {
+            assertTrue(!home.resolve(path).exists(), path)
+        }
         shot("57-apps-verwijderd")
         repeat(2) {
             onAllNodesWithText("Zet terug").onFirst().performClick()
-            waitUntil(timeoutMillis = 20_000) { !model.isBusy && !model.isCountingApps && model.deletedApps.size == 1 - it }
+            waitUntil(timeoutMillis = 20_000) {
+                !model.isBusy && !model.isCountingApps &&
+                    model.deletedApps.size == 1 - it
+            }
             waitForIdle()
         }
-        assertTrue(home.resolve("Library/Application Support/Muziekstudio/Klanken/a").exists() && home.resolve("Applications/Kaartlezer.app").exists())
+        assertTrue(
+            home.resolve("Library/Application Support/Muziekstudio/Klanken/a").exists() && home.resolve(
+                "Applications/Kaartlezer.app",
+            ).exists(),
+        )
         waitUntil(timeoutMillis = 20_000) { model.apps!!.apps.size == 5 && model.appLimits.size == 5 }
         press("Grootste")
         shot("47-apps-grootste")
@@ -602,7 +795,10 @@ class ScreensTest {
         await(model)
         press("Apps, 5")
         press("Minst gebruikt")
-        fun ready(text: String) = waitUntil(timeoutMillis = 20_000) { !model.isBusy && onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        fun ready(text: String) = waitUntil(timeoutMillis = 20_000) {
+            !model.isBusy &&
+                onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        }
         ready("Parkeer op NAS")
         press("Filmmaker")
         waitForIdle()
@@ -618,7 +814,11 @@ class ScreensTest {
         ready("Zet terug")
         waitUntil(timeoutMillis = 20_000) { !model.isCountingApps }
         waitForIdle()
-        assertTrue(!home.resolve("Applications/Filmmaker.app").exists() && !home.resolve("Library/Application Support/Filmmaker").exists())
+        assertTrue(
+            !home.resolve("Applications/Filmmaker.app").exists() && !home.resolve(
+                "Library/Application Support/Filmmaker",
+            ).exists(),
+        )
         shot("52-geparkeerd")
         press("Zet terug")
         waitUntil(timeoutMillis = 20_000) { !model.isBusy && home.resolve("Applications/Filmmaker.app").exists() }

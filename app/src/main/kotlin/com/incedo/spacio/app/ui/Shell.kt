@@ -97,7 +97,14 @@ class UiState(start: Screen = Screen.Overview) {
 }
 
 @Composable
-fun AppScreen(model: AppModel, actions: FileActions, ui: UiState = remember { UiState() }, isDark: Boolean = isSystemInDarkTheme()) = SpacioTheme(isDark) {
+fun AppScreen(
+    model: AppModel,
+    actions: FileActions,
+    ui: UiState = remember { UiState() },
+    isDark: Boolean = isSystemInDarkTheme(),
+) = SpacioTheme(
+    isDark,
+) {
     val focused = LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(focused) { if (focused) model.refreshIfOld() }
     LaunchedEffect(focused, model.folders) { if (focused) model.refreshAllSpace() }
@@ -107,19 +114,25 @@ fun AppScreen(model: AppModel, actions: FileActions, ui: UiState = remember { Ui
         Column(Modifier.weight(1f).fillMaxHeight()) {
             Status(model)
             Column(Modifier.weight(1f)) {
-                if (model.access.isAsking && ui.screen != Screen.Settings) AccessScreen(model.access, actions) else when (ui.screen) {
-                    Screen.Space -> SpaceScreen(model, ui, actions)
-                    Screen.Overview -> OverviewScreen(model, ui, actions)
-                    Screen.Cleanup -> CleanupScreen(model, ui, actions)
-                    Screen.History -> HistoryScreen(model, ui, actions)
-                    Screen.Apps -> AppsScreen(model, ui, actions)
-                    Screen.Goal -> GoalScreen(model, ui)
-                    Screen.Proposal -> ProposalScreen(model, ui, actions)
-                    Screen.Advice -> AdviceScreen(model, ui, actions)
-                    Screen.Duplicates -> DuplicatesScreen(model, ui, actions)
-                    Screen.Archive -> ArchiveScreen(model, ui)
-                    Screen.Restore -> RestoreScreen(model, actions)
-                    Screen.Settings -> SettingsScreen(model, actions) { ui.screen = Screen.Overview }
+                if (model.access.isAsking &&
+                    ui.screen != Screen.Settings
+                ) {
+                    AccessScreen(model.access, actions)
+                } else {
+                    when (ui.screen) {
+                        Screen.Space -> SpaceScreen(model, ui, actions)
+                        Screen.Overview -> OverviewScreen(model, ui, actions)
+                        Screen.Cleanup -> CleanupScreen(model, ui, actions)
+                        Screen.History -> HistoryScreen(model, ui, actions)
+                        Screen.Apps -> AppsScreen(model, ui, actions)
+                        Screen.Goal -> GoalScreen(model, ui)
+                        Screen.Proposal -> ProposalScreen(model, ui, actions)
+                        Screen.Advice -> AdviceScreen(model, ui, actions)
+                        Screen.Duplicates -> DuplicatesScreen(model, ui, actions)
+                        Screen.Archive -> ArchiveScreen(model, ui)
+                        Screen.Restore -> RestoreScreen(model, actions)
+                        Screen.Settings -> SettingsScreen(model, actions) { ui.screen = Screen.Overview }
+                    }
                 }
             }
         }
@@ -128,20 +141,52 @@ fun AppScreen(model: AppModel, actions: FileActions, ui: UiState = remember { Ui
 
 @Composable
 private fun Sidebar(model: AppModel, ui: UiState) {
-    Column(Modifier.width(224.dp).fillMaxHeight().background(Palette.sidebar).padding(start = 12.dp, end = 12.dp, top = 30.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(
+        Modifier.width(224.dp).fillMaxHeight().background(Palette.sidebar).padding(
+            start = 12.dp,
+            end = 12.dp,
+            top = 30.dp,
+            bottom = 14.dp,
+        ),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
         // In een laag venster schuift het menu, zodat de vrije ruimte altijd in beeld blijft.
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
             for ((section, screens) in Screen.entries.groupBy { it.section }) {
-                Strong(text(section), Modifier.padding(start = 12.dp, top = 9.dp, bottom = 3.dp), color = Palette.muted, size = 12)
+                Strong(
+                    text(section),
+                    Modifier.padding(start = 12.dp, top = 9.dp, bottom = 3.dp),
+                    color = Palette.muted,
+                    size = 12,
+                )
                 for (screen in screens) {
                     val on = ui.screen == screen
                     Row(
-                        Modifier.fillMaxWidth().heightIn(min = 33.dp).clip(RoundedCornerShape(8.dp)).background(if (on) Palette.active else Color.Transparent)
-                            .clickable { ui.screen = screen; model.dismissMessage() }.semantics { selected = on }.padding(horizontal = 12.dp),
+                        Modifier.fillMaxWidth().heightIn(min = 33.dp).clip(RoundedCornerShape(8.dp)).background(
+                            if (on) Palette.active else Color.Transparent,
+                        )
+                            .clickable {
+                                ui.screen = screen
+                                model.dismissMessage()
+                            }.semantics { selected = on }.padding(
+                                horizontal = 12.dp,
+                            ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.screens.getValue(screen), null, Modifier.size(18.dp), tint = if (on) Palette.blue else Palette.muted)
-                        Text(text(screen.label), Modifier.weight(1f).padding(start = 10.dp), fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
+                        Icon(
+                            Icons.screens.getValue(screen),
+                            null,
+                            Modifier.size(18.dp),
+                            tint = if (on) Palette.blue else Palette.muted,
+                        )
+                        Text(
+                            text(screen.label),
+                            Modifier.weight(1f).padding(start = 10.dp),
+                            fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
+                        )
                         Small(badge(model, screen))
                     }
                 }
@@ -151,23 +196,54 @@ private fun Sidebar(model: AppModel, ui: UiState) {
             Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
                 Strong(if (model.isRefreshing) tr("refresh.busy") else tr("refresh.last"), size = 12)
                 Small(momentText(scan.finishedAtMillis))
-                if (!model.isRefreshing && !model.isBusy) Text(tr("refresh.now"), Modifier.clip(RoundedCornerShape(4.dp)).clickable { model.refresh() }.padding(vertical = 2.dp), color = Palette.blue, fontSize = 12.sp)
+                if (!model.isRefreshing && !model.isBusy) {
+                    Text(
+                        tr("refresh.now"),
+                        Modifier.clip(RoundedCornerShape(4.dp)).clickable { model.refresh() }.padding(vertical = 2.dp),
+                        color = Palette.blue,
+                        fontSize = 12.sp,
+                    )
+                }
             }
         }
-        if (model.space.total > 0) SpaceNote(tr("space.free", Size(model.space.free)), model.space, model.trashBytes?.takeIf { it >= 1_000_000 }?.let { tr("space.in_trash", Size(it)) })
+        if (model.space.total > 0) {
+            SpaceNote(
+                tr("space.free", Size(model.space.free)),
+                model.space,
+                model.trashBytes?.takeIf { it >= 1_000_000 }?.let { tr("space.in_trash", Size(it)) },
+            )
+        }
         if (model.folders[Folder.Nas] != null) {
             val nas = model.nasLink.space
-            if (nas != null && nas.total > 0) SpaceNote(tr("nas.free", Size(nas.free)), nas, null)
-            else Small(if (model.nasLink.reachable == false) tr("nas.not_connected") else tr("nas.checking"), Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
+            if (nas != null && nas.total > 0) {
+                SpaceNote(tr("nas.free", Size(nas.free)), nas, null)
+            } else {
+                Small(
+                    if (model.nasLink.reachable == false) tr("nas.not_connected") else tr("nas.checking"),
+                    Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                )
+            }
         }
     }
 }
 
 /** Altijd in beeld, want hier gaat het om. */
 @Composable
-private fun SpaceNote(title: String, space: DiskSpace, note: String?) = Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-    Row(verticalAlignment = Alignment.CenterVertically) { Strong(title, Modifier.weight(1f), size = 14, maxLines = 1); Small(tr("space.of", Size(space.total))) }
-    Bar(1f - space.free.toFloat() / space.total, if (space.isLow) Palette.orange else Palette.blue, Modifier.fillMaxWidth())
+private fun SpaceNote(title: String, space: DiskSpace, note: String?) = Column(
+    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp),
+    verticalArrangement = Arrangement.spacedBy(3.dp),
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Strong(title, Modifier.weight(1f), size = 14, maxLines = 1)
+        Small(
+            tr("space.of", Size(space.total)),
+        )
+    }
+    Bar(
+        1f - space.free.toFloat() / space.total,
+        if (space.isLow) Palette.orange else Palette.blue,
+        Modifier.fillMaxWidth(),
+    )
     note?.let { Small(it, maxLines = 1) }
 }
 
@@ -188,8 +264,12 @@ private fun Status(model: AppModel) {
     val message = model.message
     if (progress == null && message == null) return
     Row(
-        Modifier.fillMaxWidth().background(if (progress != null) Palette.selected else Palette.panel).padding(horizontal = 24.dp, vertical = 8.dp).heightIn(min = 40.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().background(if (progress != null) Palette.selected else Palette.panel).padding(
+            horizontal = 24.dp,
+            vertical = 8.dp,
+        ).heightIn(min = 40.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (progress != null) {
             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
@@ -205,7 +285,9 @@ private fun Status(model: AppModel) {
 /** Voor schermen die pas na een scan iets te tonen hebben. */
 @Composable
 fun NeedsScan(model: AppModel, ui: UiState) {
-    if (model.isOpening) Waiting(tr("opening.title")) else if (model.folders[Folder.Mac] == null) {
+    if (model.isOpening) {
+        Waiting(tr("opening.title"))
+    } else if (model.folders[Folder.Mac] == null) {
         Empty(tr("scan.choose_folder"), tr("scan.choose_folder.why")) {
             PrimaryButton(tr("button.to_settings")) { ui.screen = Screen.Settings }
         }

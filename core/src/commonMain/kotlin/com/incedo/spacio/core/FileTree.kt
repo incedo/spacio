@@ -1,6 +1,12 @@
 package com.incedo.spacio.core
 
-enum class NasStatus(val label: Message) { Copy(msg("nas.copy")), NoCopy(msg("nas.no_copy")), Unknown(msg("nas.unknown")) }
+enum class NasStatus(val label: Message) {
+    Copy(msg("nas.copy")),
+    NoCopy(msg("nas.no_copy")),
+    Unknown(
+        msg("nas.unknown"),
+    ),
+}
 
 fun Comparison.nasStatus(file: FileEntry): NasStatus = when {
     file.path in nasCopies -> NasStatus.Copy
@@ -8,7 +14,13 @@ fun Comparison.nasStatus(file: FileEntry): NasStatus = when {
     else -> NasStatus.NoCopy
 }
 
-data class ViewFilter(val query: String = "", val minBytes: Long = 0, val minAgeDays: Int = 0, val nas: NasStatus? = null, val sort: Sort? = null) {
+data class ViewFilter(
+    val query: String = "",
+    val minBytes: Long = 0,
+    val minAgeDays: Int = 0,
+    val nas: NasStatus? = null,
+    val sort: Sort? = null,
+) {
     val isActive: Boolean get() = this != ViewFilter()
 }
 
@@ -41,7 +53,13 @@ class Node internal constructor(
     }
 
     /** Hoeveel bestanden de gebruiker hier kan kiezen. */
-    val selectableCount: Int = if (!selectable) 0 else if (file != null) 1 else children.sumOf { it.selectableCount }
+    val selectableCount: Int = if (!selectable) {
+        0
+    } else if (file != null) {
+        1
+    } else {
+        children.sumOf { it.selectableCount }
+    }
 
     private var countedFor: Set<String>? = null
     private var counted = 0
@@ -84,9 +102,15 @@ object FileTree {
         val prefix = scan.root.trimEnd('/') + "/"
         val query = filter.query.trim()
         val known = HashMap<String, Folder>()
-        fun folder(relative: String): Folder = if (relative.isEmpty()) root else known[relative] ?: Folder(root.path.trimEnd('/') + "/" + relative).also {
-            known[relative] = it
-            folder(relative.substringBeforeLast('/', "")).folders += it
+        fun folder(relative: String): Folder = if (relative.isEmpty()) {
+            root
+        } else {
+            known[relative] ?: Folder(
+                root.path.trimEnd('/') + "/" + relative,
+            ).also {
+                known[relative] = it
+                folder(relative.substringBeforeLast('/', "")).folders += it
+            }
         }
         for (file in scan.counted) {
             val relative = file.path.removePrefix(prefix)
@@ -98,7 +122,10 @@ object FileTree {
         }
         // Van kleine bestanden is niet bekend hoe ze heten of hoe oud ze zijn, dus een filter laat ze weg.
         if (!filter.isActive) {
-            for ((path, small) in scan.small) folder(if (path == scan.root) "" else path.removePrefix(prefix)).small = small
+            for ((path, small) in scan.small) {
+                folder(if (path == scan.root) "" else path.removePrefix(prefix)).small =
+                    small
+            }
         }
         return node(root, rules)
     }
@@ -106,7 +133,17 @@ object FileTree {
     private fun node(folder: Folder, rules: Rules): Node {
         val children = folder.folders.map { node(it, rules) } +
             folder.files.map { Node(it.path, it, rules.selectionBlocker(it), emptyList()) } +
-            listOfNotNull(folder.small?.let { Node(folder.path + "/" + SMALL_FILES, null, msg("small_files.locked"), emptyList(), it) })
+            listOfNotNull(
+                folder.small?.let {
+                    Node(
+                        folder.path + "/" + SMALL_FILES,
+                        null,
+                        msg("small_files.locked"),
+                        emptyList(),
+                        it,
+                    )
+                },
+            )
         val reasons = children.mapTo(HashSet()) { it.lockedReason }
         return Node(folder.path, null, reasons.singleOrNull(), children)
     }
@@ -131,7 +168,12 @@ fun treemap(weights: List<Double>, width: Double, height: Double): List<Area> {
         fun worst(end: Int): Double {
             val sum = scaled.subList(start, end).sum()
             val thickness = sum / side
-            return (start until end).maxOf { maxOf(thickness * thickness / scaled[it], scaled[it] / (thickness * thickness)) }
+            return (start until end).maxOf {
+                maxOf(
+                    thickness * thickness / scaled[it],
+                    scaled[it] / (thickness * thickness),
+                )
+            }
         }
         var end = start + 1
         while (end < scaled.size && worst(end + 1) <= worst(end)) end++
@@ -142,7 +184,13 @@ fun treemap(weights: List<Double>, width: Double, height: Double): List<Area> {
             result += if (w >= h) Area(x, y + offset, thickness, length) else Area(x + offset, y, length, thickness)
             offset += length
         }
-        if (w >= h) { x += thickness; w -= thickness } else { y += thickness; h -= thickness }
+        if (w >= h) {
+            x += thickness
+            w -= thickness
+        } else {
+            y += thickness
+            h -= thickness
+        }
         start = end
     }
     return result.map { Area(it.x / width, it.y / height, it.width / width, it.height / height) }

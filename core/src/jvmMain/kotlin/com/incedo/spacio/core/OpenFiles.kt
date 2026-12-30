@@ -13,10 +13,22 @@ object OpenFiles {
 
     fun now(): List<OpenFile> {
         val own = ProcessHandle.current().pid().toString()
-        val process = ProcessBuilder("/usr/sbin/lsof", "-w", "-b", "-n", "-P", "+c", "0", "-u", System.getProperty("user.name"), "-F", "pcfan")
+        val process = ProcessBuilder(
+            "/usr/sbin/lsof", "-w", "-b", "-n", "-P", "+c", "0", "-u",
+            System.getProperty(
+                "user.name",
+            ),
+            "-F", "pcfan",
+        )
             .redirectError(ProcessBuilder.Redirect.DISCARD).start()
         var tooLate = false
-        val limit = CompletableFuture.runAsync({ tooLate = true; process.destroyForcibly() }, CompletableFuture.delayedExecutor(15, TimeUnit.SECONDS))
+        val limit = CompletableFuture.runAsync(
+            {
+                tooLate = true
+                process.destroyForcibly()
+            },
+            CompletableFuture.delayedExecutor(15, TimeUnit.SECONDS),
+        )
         val found = ArrayList<OpenFile>()
         var id = ""
         var program = ""
@@ -27,11 +39,23 @@ object OpenFiles {
                 val value = line.drop(1)
                 when (line.firstOrNull()) {
                     'p' -> id = value
+
                     'c' -> program = value
-                    'f' -> { kind = value; access = "" }
+
+                    'f' -> {
+                        kind = value
+                        access = ""
+                    }
+
                     'a' -> access = value
+
                     'n' -> if (value.startsWith("/") && id != own && harmless.none { program.startsWith(it) }) {
-                        found += OpenFile(program, value, folder = kind == "cwd", writing = access == "w" || access == "u")
+                        found += OpenFile(
+                            program,
+                            value,
+                            folder = kind == "cwd",
+                            writing = access == "w" || access == "u",
+                        )
                     }
                 }
             }

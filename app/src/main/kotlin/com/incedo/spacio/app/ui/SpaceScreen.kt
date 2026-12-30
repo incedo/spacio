@@ -69,8 +69,16 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
     val freed = model.freedSinceLastScan
     val subtitle = when {
         scan == null -> tr("space.subtitle")
-        freed == null || kotlin.math.abs(freed) < 1_000_000 -> tr("space.subtitle.free", shortPath(scan.root), scan.fileCount, Size(scan.freeBytes))
+
+        freed == null || kotlin.math.abs(freed) < 1_000_000 -> tr(
+            "space.subtitle.free",
+            shortPath(scan.root),
+            scan.fileCount,
+            Size(scan.freeBytes),
+        )
+
         freed > 0 -> tr("space.subtitle.more", Size(scan.freeBytes), Size(freed))
+
         else -> tr("space.subtitle.less", Size(scan.freeBytes), Size(-freed))
     }
     Header(tr("screen.space"), subtitle) {
@@ -86,7 +94,11 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
         Review(model, review, Modifier.weight(1f))
         Footer(selectionText(model)) {
             PlainButton(tr("button.to_overview")) { reviewing = null }
-            PrimaryButton(tr("button.prepare_archive"), enabled = model.selection.isNotEmpty()) { ui.archiveTab = 0; ui.screen = Screen.Archive }
+            PrimaryButton(tr("button.prepare_archive"), enabled = model.selection.isNotEmpty()) {
+                ui.archiveTab = 0
+                ui.screen =
+                    Screen.Archive
+            }
         }
         return
     }
@@ -103,7 +115,12 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
             val path = focused
             when {
                 path == null || event.type != KeyEventType.KeyDown -> false
-                event.key == Key.R && event.isMetaPressed -> { actions.reveal(path); true }
+
+                event.key == Key.R && event.isMetaPressed -> {
+                    actions.reveal(path)
+                    true
+                }
+
                 else -> false
             }
         },
@@ -114,37 +131,71 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
         val open: (Node) -> Unit = { node -> ui.folder = node.path }
         val pick: (Node) -> Unit = { node ->
             focused = node.path
-            if (node.isFolder && !isLibrary(node)) open(node) else if (node.selectable) toggle(model, node)
+            if (node.isFolder && !isLibrary(node)) {
+                open(node)
+            } else if (node.selectable) {
+                toggle(model, node)
+            }
         }
         Explain.of(folder.path, model.folders[Folder.Mac] ?: "")?.let { Text(text(it), color = Palette.muted) }
         if (ui.view == DiskView.Tree) {
             TreeList(model, ui, folder, colors, Modifier.weight(1f)) { focused = it.path }
         } else {
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                if (ui.view == DiskView.Rings) Rings(model, folder, root, colors, Modifier.weight(1.15f).fillMaxHeight(), { ui.folder = it }, pick)
-                else NestedMap(model, folder, root.path, colors, Modifier.weight(1.15f).fillMaxHeight(), pick)
+                if (ui.view == DiskView.Rings) {
+                    Rings(
+                        model,
+                        folder,
+                        root,
+                        colors,
+                        Modifier.weight(1.15f).fillMaxHeight(),
+                        { ui.folder = it },
+                        pick,
+                    )
+                } else {
+                    NestedMap(model, folder, root.path, colors, Modifier.weight(1.15f).fillMaxHeight(), pick)
+                }
                 Contents(model, folder, scan.totalAllocated, colors, Modifier.weight(1f), pick)
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             val skipped = if (scan.unreadable.isEmpty()) "" else tr("space.unreadable", scan.unreadable.size) + " "
             Small(skipped + (focused?.let(::shortPath) ?: tr("space.click")), Modifier.weight(1f), maxLines = 2)
-            if (scan.unreadable.isNotEmpty() && model.access.granted == false) LinkText(tr("button.give_access")) { model.access.ask() }
+            if (scan.unreadable.isNotEmpty() &&
+                model.access.granted == false
+            ) {
+                LinkText(tr("button.give_access")) { model.access.ask() }
+            }
             focused?.takeIf { !it.endsWith("/" + FileTree.SMALL_FILES) }?.let { path ->
                 LinkText(tr("button.preview")) { actions.preview(path) }
                 LinkText(tr("button.show_in_finder")) { actions.reveal(path) }
-                LinkText(if (path in model.pins) tr("button.unpin") else tr("button.pin")) { model.setPinned(path, path !in model.pins) }
+                LinkText(if (path in model.pins) tr("button.unpin") else tr("button.pin")) {
+                    model.setPinned(
+                        path,
+                        path !in model.pins,
+                    )
+                }
             }
         }
     }
     Footer(selectionText(model)) {
-        PlainButton(tr("button.clear_selection"), enabled = model.selection.isNotEmpty()) { model.replaceSelection(emptyList()) }
-        PrimaryButton(tr("button.view_selection"), enabled = model.selection.isNotEmpty()) { reviewing = model.selectedFiles() }
+        PlainButton(tr("button.clear_selection"), enabled = model.selection.isNotEmpty()) {
+            model.replaceSelection(
+                emptyList(),
+            )
+        }
+        PrimaryButton(tr("button.view_selection"), enabled = model.selection.isNotEmpty()) {
+            reviewing =
+                model.selectedFiles()
+        }
     }
 }
 
 /** Een app of beheerde bibliotheek is één geheel. Daar valt niets in te kiezen. */
-private fun isLibrary(node: Node) = node.isFolder && node.children.isEmpty() || node.isFolder && !node.selectable && node.name.contains('.') && !node.name.startsWith(".")
+private fun isLibrary(node: Node) =
+    node.isFolder && node.children.isEmpty() || node.isFolder && !node.selectable && node.name.contains(
+        '.',
+    ) && !node.name.startsWith(".")
 
 private fun selectionText(model: AppModel): String {
     val files = model.selectedFiles()
@@ -154,7 +205,17 @@ private fun selectionText(model: AppModel): String {
 
 internal fun state(model: AppModel, node: Node): ToggleableState {
     val chosen = node.chosenCount(model.selection)
-    return if (chosen == 0) ToggleableState.Off else if (chosen == node.selectableCount) ToggleableState.On else ToggleableState.Indeterminate
+    return if (chosen ==
+        0
+    ) {
+        ToggleableState.Off
+    } else if (chosen ==
+        node.selectableCount
+    ) {
+        ToggleableState.On
+    } else {
+        ToggleableState.Indeterminate
+    }
 }
 
 private fun toggle(model: AppModel, node: Node) =
@@ -163,13 +224,37 @@ private fun toggle(model: AppModel, node: Node) =
 @Composable
 private fun Filters(root: Node?, folder: Node?, ui: UiState) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (root != null && folder != null) Crumbs(root, folder, ui, Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
+        if (root != null && folder != null) {
+            Crumbs(root, folder, ui, Modifier.weight(1f))
+        } else {
+            Spacer(
+                Modifier.weight(1f),
+            )
+        }
         Input(ui.filter.query, tr("filter.name"), Modifier.width(150.dp)) { ui.filter = ui.filter.copy(query = it) }
-        Choice(listOf(0L to tr("filter.any_size"), 100_000_000L to tr("filter.from_size", Size(100_000_000)), 1_000_000_000L to tr("filter.from_size", Size(1_000_000_000)), 10_000_000_000L to tr("filter.from_size", Size(10_000_000_000))), ui.filter.minBytes) {
+        Choice(
+            listOf(
+                0L to tr("filter.any_size"),
+                100_000_000L to tr("filter.from_size", Size(100_000_000)),
+                1_000_000_000L to tr("filter.from_size", Size(1_000_000_000)),
+                10_000_000_000L to tr("filter.from_size", Size(10_000_000_000)),
+            ),
+            ui.filter.minBytes,
+        ) {
             ui.filter = ui.filter.copy(minBytes = it)
         }
-        Choice(listOf(0 to tr("filter.any_age"), 180 to tr("filter.from_days", 180), 365 to tr("filter.one_year")), ui.filter.minAgeDays) { ui.filter = ui.filter.copy(minAgeDays = it) }
-        Choice(listOf<Pair<NasStatus?, String>>(null to tr("filter.any_nas"), NasStatus.Copy to tr("nas.copy"), NasStatus.NoCopy to tr("nas.no_copy")), ui.filter.nas) {
+        Choice(
+            listOf(0 to tr("filter.any_age"), 180 to tr("filter.from_days", 180), 365 to tr("filter.one_year")),
+            ui.filter.minAgeDays,
+        ) { ui.filter = ui.filter.copy(minAgeDays = it) }
+        Choice(
+            listOf<Pair<NasStatus?, String>>(
+                null to tr("filter.any_nas"),
+                NasStatus.Copy to tr("nas.copy"),
+                NasStatus.NoCopy to tr("nas.no_copy"),
+            ),
+            ui.filter.nas,
+        ) {
             ui.filter = ui.filter.copy(nas = it)
         }
         ui.filter.sort?.let { Strong(tr("filter.sort", it.label), maxLines = 1) }
@@ -180,14 +265,23 @@ private fun Filters(root: Node?, folder: Node?, ui: UiState) {
 @Composable
 private fun NodeCheck(model: AppModel, node: Node) {
     if (node.selectable) {
-        TriStateCheckbox(state(model, node), { toggle(model, node) }, Modifier.size(24.dp).semantics { contentDescription = tr("select_item", node.shownName) })
+        TriStateCheckbox(
+            state(model, node),
+            { toggle(model, node) },
+            Modifier.size(24.dp).semantics { contentDescription = tr("select_item", node.shownName) },
+        )
     } else {
         Lock(node.lockedReason?.let(::text) ?: tr("space.stays"))
     }
 }
 
 @Composable
-fun Lock(reason: String) = Text("🔒", Modifier.width(24.dp).semantics { contentDescription = reason }, fontSize = 12.sp, textAlign = TextAlign.Center)
+fun Lock(reason: String) = Text(
+    "🔒",
+    Modifier.width(24.dp).semantics { contentDescription = reason },
+    fontSize = 12.sp,
+    textAlign = TextAlign.Center,
+)
 
 private fun info(model: AppModel, node: Node): String {
     val file = node.file
@@ -200,28 +294,60 @@ private fun info(model: AppModel, node: Node): String {
 }
 
 @Composable
-internal fun Contents(model: AppModel, folder: Node, total: Long, colors: FolderColors, modifier: Modifier, onPick: (Node) -> Unit) {
+internal fun Contents(
+    model: AppModel,
+    folder: Node,
+    total: Long,
+    colors: FolderColors,
+    modifier: Modifier,
+    onPick: (Node) -> Unit,
+) {
     var byName by remember { mutableStateOf(false) }
-    val children = remember(folder, byName) { if (byName) folder.children.sortedBy { it.name.lowercase() } else folder.children }
+    val children = remember(folder, byName) {
+        if (byName) folder.children.sortedBy { it.name.lowercase() } else folder.children
+    }
     Column(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Strong(tr("space.visible", Size(folder.bytes)), size = 16)
-            Text(if (folder.bytes < total) " " + tr("space.of", Size(total)) else "", Modifier.weight(1f), color = Palette.muted)
+            Text(
+                if (folder.bytes < total) " " + tr("space.of", Size(total)) else "",
+                Modifier.weight(1f),
+                color = Palette.muted,
+            )
             LinkText(if (byName) tr("sort.by_name") else tr("sort.by_size")) { byName = !byName }
         }
         LazyColumn(Modifier.weight(1f)) {
             items(children, key = { it.path }) { node ->
                 val share = if (folder.bytes == 0L) 0f else node.bytes.toFloat() / folder.bytes
                 HorizontalDivider(color = Palette.line)
-                Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).clickable { onPick(node) }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 60.dp).clickable { onPick(node) },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
                     NodeCheck(model, node)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(node.shownName + if (node.isFolder) " ›" else "", fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                        Text(
+                            node.shownName + if (node.isFolder) " ›" else "",
+                            fontSize = 15.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.MiddleEllipsis,
+                        )
                         Small(info(model, node), maxLines = 2)
-                        Bar(share, colorOf(node.path, model.scan!!.root, colors).second, Modifier.fillMaxWidth(), height = 5)
+                        Bar(
+                            share,
+                            colorOf(node.path, model.scan!!.root, colors).second,
+                            Modifier.fillMaxWidth(),
+                            height = 5,
+                        )
                     }
                     Text(formatBytes(node.bytes), Modifier.width(64.dp), textAlign = TextAlign.End)
-                    Text("${(share * 100).roundToInt()}%", Modifier.width(38.dp), color = Palette.muted, textAlign = TextAlign.End)
+                    Text(
+                        "${(share * 100).roundToInt()}%",
+                        Modifier.width(38.dp),
+                        color = Palette.muted,
+                        textAlign = TextAlign.End,
+                    )
                 }
             }
         }
@@ -229,7 +355,14 @@ internal fun Contents(model: AppModel, folder: Node, total: Long, colors: Folder
 }
 
 @Composable
-internal fun TreeList(model: AppModel, ui: UiState, folder: Node, colors: FolderColors, modifier: Modifier, onFocus: (Node) -> Unit) {
+internal fun TreeList(
+    model: AppModel,
+    ui: UiState,
+    folder: Node,
+    colors: FolderColors,
+    modifier: Modifier,
+    onFocus: (Node) -> Unit,
+) {
     val rows = remember(folder, ui.expanded) {
         buildList {
             fun add(nodes: List<Node>, depth: Int) {
@@ -242,34 +375,87 @@ internal fun TreeList(model: AppModel, ui: UiState, folder: Node, colors: Folder
         }
     }
     Column(modifier.border(1.dp, Palette.line, RoundedCornerShape(10.dp)).clip(RoundedCornerShape(10.dp))) {
-        TableHead(tr("column.name") to 3.8f, tr("column.size") to 1f, tr("column.share") to 2f, tr("column.unchanged") to 1.4f, "NAS" to 1.8f)
+        TableHead(
+            tr("column.name") to 3.8f,
+            tr("column.size") to 1f,
+            tr("column.share") to 2f,
+            tr("column.unchanged") to 1.4f,
+            "NAS" to 1.8f,
+        )
         LazyColumn(Modifier.fillMaxSize()) {
             items(rows, key = { it.first.path }) { (node, depth) ->
                 val file = node.file
                 val share = if (folder.bytes == 0L) 0f else node.bytes.toFloat() / folder.bytes
                 val chosen = file != null && file.path in model.selection
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 40.dp).background(if (chosen) Palette.selected else Palette.surface)
+                    Modifier.fillMaxWidth().heightIn(min = 40.dp).background(
+                        if (chosen) Palette.selected else Palette.surface,
+                    )
                         .clickable {
                             onFocus(node)
-                            if (node.isFolder) ui.expanded = if (node.path in ui.expanded) ui.expanded - node.path else ui.expanded + node.path
-                            else if (node.selectable) toggle(model, node)
+                            if (node.isFolder) {
+                                ui.expanded =
+                                    if (node.path in ui.expanded) ui.expanded - node.path else ui.expanded + node.path
+                            } else if (node.selectable) {
+                                toggle(model, node)
+                            }
                         }.padding(horizontal = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Row(Modifier.weight(3.8f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        Modifier.weight(3.8f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         Spacer(Modifier.width((depth * 20).dp))
-                        Text(if (!node.isFolder) "" else if (node.path in ui.expanded) "⌄" else "›", Modifier.width(12.dp))
+                        Text(
+                            if (!node.isFolder) {
+                                ""
+                            } else if (node.path in ui.expanded) {
+                                "⌄"
+                            } else {
+                                "›"
+                            },
+                            Modifier.width(12.dp),
+                        )
                         NodeCheck(model, node)
-                        Text(node.name, fontWeight = if (node.isFolder) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                        Text(
+                            node.name,
+                            fontWeight = if (node.isFolder) FontWeight.SemiBold else FontWeight.Normal,
+                            maxLines = 1,
+                            overflow = TextOverflow.MiddleEllipsis,
+                        )
                     }
                     Text(formatBytes(node.bytes), Modifier.weight(1f))
-                    Row(Modifier.weight(2f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        Modifier.weight(2f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         Bar(share, colorOf(node.path, model.scan!!.root, colors).second, Modifier.weight(1f))
-                        Text("${(share * 100).roundToInt()}%", Modifier.width(38.dp), color = Palette.muted, textAlign = TextAlign.End)
+                        Text(
+                            "${(share * 100).roundToInt()}%",
+                            Modifier.width(38.dp),
+                            color = Palette.muted,
+                            textAlign = TextAlign.End,
+                        )
                     }
                     Text(file?.let { daysText(model.rules.ageDays(it)) }.orEmpty(), Modifier.weight(1.4f))
-                    Text(if (file == null) "" else if (node.selectable) model.comparison.nasStatus(file).label.let(::text) else tr("space.stays"), Modifier.weight(1.8f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        if (file == null) {
+                            ""
+                        } else if (node.selectable) {
+                            model.comparison.nasStatus(file).label.let(
+                                ::text,
+                            )
+                        } else {
+                            tr("space.stays")
+                        },
+                        Modifier.weight(1.8f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 HorizontalDivider(color = Palette.track)
             }
@@ -292,11 +478,31 @@ private fun Review(model: AppModel, files: List<FileEntry>, modifier: Modifier) 
             val copy = model.comparison.nasCopies[file.path]
             val target = copy ?: nas?.let { it + file.path.removePrefix(model.scan!!.root) }
             HorizontalDivider(color = Palette.line)
-            Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                TriStateCheckbox(if (on) ToggleableState.On else ToggleableState.Off, { model.select(listOf(file.path), !on) }, Modifier.size(24.dp).semantics { contentDescription = tr("selection.keep", file.name) })
-                Column(Modifier.weight(1f)) { Small(tr("selection.from")); Text(shortPath(file.path)) }
-                Column(Modifier.weight(1f)) { Small(tr("selection.to")); Text(target?.let(::shortPath) ?: tr("selection.no_nas")) }
-                Text(if (copy != null) tr("selection.copy_found") else tr("selection.to_copy"), Modifier.width(150.dp), color = Palette.muted)
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                TriStateCheckbox(
+                    if (on) ToggleableState.On else ToggleableState.Off,
+                    { model.select(listOf(file.path), !on) },
+                    Modifier.size(24.dp).semantics { contentDescription = tr("selection.keep", file.name) },
+                )
+                Column(Modifier.weight(1f)) {
+                    Small(tr("selection.from"))
+                    Text(shortPath(file.path))
+                }
+                Column(Modifier.weight(1f)) {
+                    Small(tr("selection.to"))
+                    Text(
+                        target?.let(::shortPath) ?: tr("selection.no_nas"),
+                    )
+                }
+                Text(
+                    if (copy != null) tr("selection.copy_found") else tr("selection.to_copy"),
+                    Modifier.width(150.dp),
+                    color = Palette.muted,
+                )
                 Strong(formatBytes(file.allocated), Modifier.width(64.dp))
             }
         }

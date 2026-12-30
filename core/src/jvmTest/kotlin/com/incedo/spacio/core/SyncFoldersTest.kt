@@ -1,5 +1,6 @@
 package com.incedo.spacio.core
 
+import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.io.path.Path
@@ -14,22 +15,36 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.runBlocking
 
 /** Mappen die gelijklopen met een andere plek, met nagemaakte instellingen in dezelfde vorm als die van de programma's. */
 class SyncFoldersTest {
     private val folders = TestFolders()
     private val home = folders.mac.toString()
     private val later = { System.currentTimeMillis() + 200 * DAY_MILLIS }
-    private val cleaner = Cleaner(folders.store, folders.mac, folders.trash, now = later, runningApps = { emptySet() }, openFiles = { emptyList() })
+    private val cleaner = Cleaner(
+        folders.store,
+        folders.mac,
+        folders.trash,
+        now = later,
+        runningApps = { emptySet() },
+        openFiles = { emptyList() },
+    )
 
     @AfterTest
     fun close() = folders.close()
 
-    private fun settings(path: String, content: String) = folders.mac.resolve(path).also { it.parent.createDirectories() }.writeText(content)
-    private fun iCloud() = folders.mac.resolve("Library/Mobile Documents/com~apple~CloudDocs/Documents").createDirectories()
+    private fun settings(path: String, content: String) = folders.mac.resolve(path).also {
+        it.parent.createDirectories()
+    }.writeText(
+        content,
+    )
+    private fun iCloud() =
+        folders.mac.resolve("Library/Mobile Documents/com~apple~CloudDocs/Documents").createDirectories()
     private fun service(path: String) = SyncFolders.read(home).serviceOf("$home/$path")
-    private fun quiet() = runBlocking { cleaner.find(minimumBytes = 1) }.items.single { it.group == CleanGroup.QuietProjects }
+    private fun quiet() = runBlocking { cleaner.find(minimumBytes = 1) }.items.single {
+        it.group ==
+            CleanGroup.QuietProjects
+    }
 
     private fun project(path: String) {
         folders.file(folders.mac, "$path/package.json")
@@ -37,8 +52,12 @@ class SyncFoldersTest {
         folders.file(folders.mac, "$path/node_modules/a.js")
         folders.file(folders.mac, "$path/.gitignore", "node_modules\n")
         for (arguments in listOf(listOf("init", "-b", "main"), listOf("add", "."), listOf("commit", "-m", "begin"))) {
-            val command = listOf("git", "-C", "$home/$path", "-c", "user.name=t", "-c", "user.email=t@example.com") + arguments
-            assertEquals(0, ProcessBuilder(command).redirectErrorStream(true).start().apply { inputStream.readAllBytes() }.waitFor())
+            val command =
+                listOf("git", "-C", "$home/$path", "-c", "user.name=t", "-c", "user.email=t@example.com") + arguments
+            assertEquals(
+                0,
+                ProcessBuilder(command).redirectErrorStream(true).start().apply { inputStream.readAllBytes() }.waitFor(),
+            )
         }
     }
 
@@ -94,22 +113,38 @@ class SyncFoldersTest {
 
     @Test
     fun leestZelfgekozenMappen() {
-        settings(".dropbox/info.json", """{"personal": {"path": "$home/wolk", "host": 1}, "business": {"path": "$home/zaak"}}""")
+        settings(
+            ".dropbox/info.json",
+            """{"personal": {"path": "$home/wolk", "host": 1}, "business": {"path": "$home/zaak"}}""",
+        )
         settings(
             "Library/Application Support/Syncthing/config.xml",
             """<configuration version="37"><folder id="a" path="~/delen/"/><folder id="b" path="$home/foto's"/><defaults><folder id="" path="~"/></defaults></configuration>""",
         )
-        settings("Library/Preferences/Nextcloud/nextcloud.cfg", "[Accounts]\n0\\Folders\\1\\localPath=$home/server/\n0\\Folders\\1\\targetPath=/\n0\\FoldersWithPlaceholders\\2\\localPath=\"$home/caf\\xe9, zaak/\"\n")
-        settings("Library/Containers/com.nextcloud.desktopclient/Data/Library/Preferences/Nextcloud/nextcloud.cfg", "0\\Folders\\1\\localPath=$home/nieuw/\n")
+        settings(
+            "Library/Preferences/Nextcloud/nextcloud.cfg",
+            "[Accounts]\n0\\Folders\\1\\localPath=$home/server/\n0\\Folders\\1\\targetPath=/\n0\\FoldersWithPlaceholders\\2\\localPath=\"$home/caf\\xe9, zaak/\"\n",
+        )
+        settings(
+            "Library/Containers/com.nextcloud.desktopclient/Data/Library/Preferences/Nextcloud/nextcloud.cfg",
+            "0\\Folders\\1\\localPath=$home/nieuw/\n",
+        )
         assertEquals(
             mapOf(
-                "wolk/a" to SyncService.Dropbox, "zaak" to SyncService.Dropbox, "delen/a" to SyncService.Syncthing, "foto's/a" to SyncService.Syncthing,
-                "server/a" to SyncService.Nextcloud, "café, zaak/a" to SyncService.Nextcloud, "nieuw/a" to SyncService.Nextcloud, "gewoon" to null, "wolkje" to null,
+                "wolk/a" to SyncService.Dropbox, "zaak" to SyncService.Dropbox, "delen/a" to SyncService.Syncthing,
+                "foto's/a" to SyncService.Syncthing,
+                "server/a" to SyncService.Nextcloud, "café, zaak/a" to SyncService.Nextcloud,
+                "nieuw/a" to SyncService.Nextcloud, "gewoon" to null, "wolkje" to null,
             ),
-            listOf("wolk/a", "zaak", "delen/a", "foto's/a", "server/a", "café, zaak/a", "nieuw/a", "gewoon", "wolkje").associateWith(::service),
+            listOf("wolk/a", "zaak", "delen/a", "foto's/a", "server/a", "café, zaak/a", "nieuw/a", "gewoon", "wolkje").associateWith(
+                ::service,
+            ),
         )
         folders.file(folders.mac, "wolk/film.mov")
-        assertEquals(Protection.Synced, runBlocking { Scanner(home = home).scan(folders.mac) }.files.single { it.name == "film.mov" }.protection)
+        assertEquals(
+            Protection.Synced,
+            runBlocking { Scanner(home = home).scan(folders.mac) }.files.single { it.name == "film.mov" }.protection,
+        )
     }
 
     @Test
@@ -138,9 +173,20 @@ class SyncFoldersTest {
         val old = Fingerprint.of(extra)!!.fileId
         val files = Scanner(home = home).scan(folders.mac).files
         // Zoals de echte prullenmand: een tweede bestand met dezelfde naam krijgt een andere naam.
-        val trash = Trash { path -> Files.move(path, folders.trashFolder.resolve("${folders.trashFolder.listDirectoryEntries().size}-${path.fileName}")) }
+        val trash = Trash { path ->
+            Files.move(
+                path,
+                folders.trashFolder.resolve("${folders.trashFolder.listDirectoryEntries().size}-${path.fileName}"),
+            )
+        }
         val archiver = Archiver(folders.store, trash, home = home, openFiles = { emptyList() })
-        val cleaner = Cleaner(folders.store, folders.mac, trash, runningApps = { emptySet() }, openFiles = { emptyList() })
+        val cleaner = Cleaner(
+            folders.store,
+            folders.mac,
+            trash,
+            runningApps = { emptySet() },
+            openFiles = { emptyList() },
+        )
         archiver.shareDuplicate(files.single { it.name == "b.bin" }, files.single { it.name == "a.bin" }, folders.rules)
         val removal = cleaner.removals().single()
         assertEquals(extra.toString(), removal.path)
@@ -156,7 +202,11 @@ class SyncFoldersTest {
         assertEquals(old, Fingerprint.of(extra)!!.fileId)
         assertEquals(content, extra.readText())
         assertTrue(cleaner.removals().isEmpty() && keep.exists())
-        assertEquals(1, folders.trashFolder.listDirectoryEntries().size, "Het vervangen exemplaar ligt in de prullenmand en is niet gewist")
+        assertEquals(
+            1,
+            folders.trashFolder.listDirectoryEntries().size,
+            "Het vervangen exemplaar ligt in de prullenmand en is niet gewist",
+        )
     }
 
     @Test

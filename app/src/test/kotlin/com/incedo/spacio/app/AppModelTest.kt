@@ -1,6 +1,5 @@
 package com.incedo.spacio.app
 
-import com.incedo.spacio.core.deleteTree
 import com.incedo.spacio.core.AdviceModel
 import com.incedo.spacio.core.ArchiveFilter
 import com.incedo.spacio.core.Archiver
@@ -8,15 +7,22 @@ import com.incedo.spacio.core.Cleaner
 import com.incedo.spacio.core.DAY_MILLIS
 import com.incedo.spacio.core.Fact
 import com.incedo.spacio.core.Group
+import com.incedo.spacio.core.LastScan
 import com.incedo.spacio.core.ModelAnswer
 import com.incedo.spacio.core.Proposal
-import com.incedo.spacio.core.plain
-import com.incedo.spacio.core.LastScan
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Store
 import com.incedo.spacio.core.Suggestion
 import com.incedo.spacio.core.TaskState
 import com.incedo.spacio.core.Trash
+import com.incedo.spacio.core.deleteTree
+import com.incedo.spacio.core.plain
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.FileTime
@@ -32,12 +38,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.withTimeoutOrNull
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.cancelAndJoin
 
 /** Test de hele route op zelfgemaakte bestanden, met een nagemaakte prullenmand. */
 class AppModelTest {
@@ -60,7 +60,11 @@ class AppModelTest {
     )
 
     private fun model(ai: AdviceModel? = null) = AppModel(
-        store, CoroutineScope(work + thread.asCoroutineDispatcher()), archiver, Scanner(home = "/nergens"), findModel = { ai },
+        store,
+        CoroutineScope(work + thread.asCoroutineDispatcher()),
+        archiver,
+        Scanner(home = "/nergens"),
+        findModel = { ai },
     )
 
     private fun file(folder: Path, path: String, text: String): Path = folder.resolve(path).also {
@@ -157,7 +161,10 @@ class AppModelTest {
             override val label = plain("testmodel")
             override suspend fun advise(question: String, facts: List<Fact>) = ModelAnswer(
                 plain("Antwoord"),
-                listOf(Suggestion(facts.single().code, Proposal.ArchiveNow, plain(""), false), Suggestion("verzonnen", Proposal.Keep, plain(""), false)),
+                listOf(
+                    Suggestion(facts.single().code, Proposal.ArchiveNow, plain(""), false),
+                    Suggestion("verzonnen", Proposal.Keep, plain(""), false),
+                ),
             )
         })
         model.setUp()
@@ -183,14 +190,29 @@ class AppModelTest {
 
     @Test
     fun stoppenHalverwegeLaatDeRestStaanEnMaaktTerugzettenMogelijk() {
-        for (name in listOf("een", "twee", "drie")) for (part in listOf("package.json", "package-lock.json")) file(mac, "$name/$part", "{}")
+        for (name in listOf("een", "twee", "drie")) {
+            for (part in listOf("package.json", "package-lock.json")) {
+                file(
+                    mac,
+                    "$name/$part",
+                    "{}",
+                )
+            }
+        }
         for (name in listOf("een", "twee", "drie")) file(mac, "$name/node_modules/a.js", "x".repeat(6_000_000))
         lateinit var model: AppModel
         // Tijdens het eerste onderdeel drukt de gebruiker op Stop.
-        val stopping = Trash { source -> model.cancel(); Files.move(source, trash.resolve(source.parent.name)) }
+        val stopping = Trash { source ->
+            model.cancel()
+            Files.move(source, trash.resolve(source.parent.name))
+        }
         model = AppModel(
-            store, CoroutineScope(work + thread.asCoroutineDispatcher()), archiver, Scanner(home = "/nergens"),
-            cleaner = Cleaner(store, mac, stopping, runningApps = { emptySet() }, openFiles = { emptyList() }), homeFolder = mac.toString(),
+            store,
+            CoroutineScope(work + thread.asCoroutineDispatcher()),
+            archiver,
+            Scanner(home = "/nergens"),
+            cleaner = Cleaner(store, mac, stopping, runningApps = { emptySet() }, openFiles = { emptyList() }),
+            homeFolder = mac.toString(),
         )
         model.findCleanup()
         model.await()
@@ -214,11 +236,37 @@ class AppModelTest {
         }
     }
 
-    private fun remembering(now: () -> Long = System::currentTimeMillis, facts: com.incedo.spacio.core.AppFacts = com.incedo.spacio.core.MacAppFacts, bin: Trash = Trash { Files.move(it, trash.resolve("${it.name}-${System.nanoTime()}")) }) = AppModel(
+    private fun remembering(
+        now: () -> Long = System::currentTimeMillis,
+        facts: com.incedo.spacio.core.AppFacts = com.incedo.spacio.core.MacAppFacts,
+        bin: Trash = Trash {
+            Files.move(
+                it,
+                trash.resolve("${it.name}-${System.nanoTime()}"),
+            )
+        },
+    ) = AppModel(
         store, CoroutineScope(work + thread.asCoroutineDispatcher()), archiver, Scanner(home = "/nergens"),
-        cleaner = Cleaner(store, mac, bin, now = now, runningApps = { emptySet() }, openFiles = { emptyList() }), homeFolder = mac.toString(),
-        lastScan = LastScan(base.resolve("last-scan.bin")), appFinder = com.incedo.spacio.core.AppFinder(mac, listOf(mac.resolve("Applications")), facts),
-        freezer = com.incedo.spacio.core.Freezer(store, archiver, mac, bin, facts, listOf(mac.resolve("Applications")), openFiles = { emptyList() }, serviceFolders = emptyList()),
+        cleaner = Cleaner(store, mac, bin, now = now, runningApps = {
+            emptySet()
+        }, openFiles = { emptyList() }),
+            homeFolder = mac.toString(),
+        lastScan = LastScan(base.resolve("last-scan.bin")),
+        appFinder = com.incedo.spacio.core.AppFinder(
+            mac,
+            listOf(mac.resolve("Applications")),
+            facts,
+        ),
+        freezer = com.incedo.spacio.core.Freezer(
+            store,
+            archiver,
+            mac,
+            bin,
+            facts,
+            listOf(mac.resolve("Applications")),
+            openFiles = { emptyList() },
+            serviceFolders = emptyList(),
+        ),
     )
 
     private fun project(name: String, days: Long = 400) {
@@ -235,10 +283,17 @@ class AppModelTest {
         val a = file(mac, "Movies/a.mov", "zelfde inhoud")
         file(mac, "Movies/b.mov", "zelfde inhoud")
         val first = remembering()
-        first.findCleanup(); first.await()
-        first.startScan(); first.await()
+        first.findCleanup()
+        first.await()
+        first.startScan()
+        first.await()
         until("bewaren") { base.resolve("last-scan.bin").exists() }
-        assertEquals("rw-------", java.nio.file.attribute.PosixFilePermissions.toString(Files.getPosixFilePermissions(base.resolve("last-scan.bin"))))
+        assertEquals(
+            "rw-------",
+            java.nio.file.attribute.PosixFilePermissions.toString(
+                Files.getPosixFilePermissions(base.resolve("last-scan.bin")),
+            ),
+        )
         val done = java.util.concurrent.CountDownLatch(1)
         thread.submit { first.stop { done.countDown() } }
         assertTrue(done.await(5, java.util.concurrent.TimeUnit.SECONDS))
@@ -256,7 +311,10 @@ class AppModelTest {
         until("openen") { second.scan != null && second.cleanup != null }
         until("bijwerken") { !second.isRefreshing && second.scan!!.files.any { it.name == "nieuw.mov" } }
         assertTrue(second.comparison.exactDone)
-        assertTrue(second.comparison.duplicates.none { group -> group.files.any { it.name.endsWith(".mov") } }, "b.mov is veranderd en telt niet meer als kopie")
+        assertTrue(
+            second.comparison.duplicates.none { group -> group.files.any { it.name.endsWith(".mov") } },
+            "b.mov is veranderd en telt niet meer als kopie",
+        )
         assertEquals(1, second.cleanup!!.items.size)
         assertTrue(a.exists() && !second.isBusy)
         assertNull(second.message)
@@ -267,7 +325,11 @@ class AppModelTest {
     fun knoppenBijAppsStaanErMeteenNaHetStarten() {
         for (name in listOf("Een", "Twee")) {
             file(mac, "Applications/$name.app/Contents/MacOS/$name", "programma")
-            file(mac, "Applications/$name.app/Contents/Info.plist", "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>CFBundleIdentifier</key><string>nl.proef.$name</string></dict></plist>")
+            file(
+                mac,
+                "Applications/$name.app/Contents/Info.plist",
+                "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>CFBundleIdentifier</key><string>nl.proef.$name</string></dict></plist>",
+            )
         }
         val counting = java.util.concurrent.CountDownLatch(1)
         fun facts(wait: Boolean) = object : com.incedo.spacio.core.AppFacts {
@@ -280,7 +342,8 @@ class AppModelTest {
             override fun registeredIds(): Set<String>? = null
         }
         val first = remembering(facts = facts(false))
-        first.startScan(); first.await()
+        first.startScan()
+        first.await()
         thread.submit { first.countApps() }.get()
         until("tellen") { !first.isCountingApps && first.apps?.apps?.size == 2 }
         val done = java.util.concurrent.CountDownLatch(1)
@@ -293,7 +356,13 @@ class AppModelTest {
 
         // Tijdens het tellen gaat er een app weg. Die mag daarna niet terugkomen in de lijst.
         until("opnieuw tellen") { second.isCountingApps }
-        thread.submit { second.deleteApps(second.apps!!.apps.filter { it.name == "Een" }, withCache = true, withData = emptySet()) }.get()
+        thread.submit {
+            second.deleteApps(
+                second.apps!!.apps.filter { it.name == "Een" },
+                withCache = true,
+                withData = emptySet(),
+            )
+        }.get()
         until("verwijderen") { !second.isBusy }
         assertEquals(listOf("Twee"), second.apps!!.apps.map { it.name }, second.message.toString())
         counting.countDown()
@@ -304,13 +373,20 @@ class AppModelTest {
     /** Een project dat intussen weer in gebruik is, verdwijnt niet op grond van een oud lijstje. */
     @Test
     fun oudLijstjeWordtEerstNagekeken() {
-        project("oud"); project("weer-bezig")
+        project("oud")
+        project("weer-bezig")
         val first = remembering()
-        first.findCleanup(); first.await()
+        first.findCleanup()
+        first.await()
         until("bewaren") { base.resolve("last-scan.bin").exists() }
         val list = first.cleanup!!.items
         assertEquals(2, list.size)
-        file(mac, "weer-bezig/index.js", "nieuw werk").let { Files.setLastModifiedTime(it, FileTime.fromMillis(System.currentTimeMillis())) }
+        file(mac, "weer-bezig/index.js", "nieuw werk").let {
+            Files.setLastModifiedTime(
+                it,
+                FileTime.fromMillis(System.currentTimeMillis()),
+            )
+        }
 
         val second = remembering()
         // Meteen opruimen, zonder te wachten op het bijwerken.
@@ -327,7 +403,8 @@ class AppModelTest {
         val model = remembering()
         until("openen") { !model.isOpening }
         assertNull(model.scan)
-        model.startScan(); model.await()
+        model.startScan()
+        model.await()
         assertTrue(model.scan != null)
     }
 }

@@ -39,7 +39,9 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import kotlin.io.path.Path
 
-fun dateText(millis: Long): String = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Language.texts.locale))
+fun dateText(millis: Long): String = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).format(
+    DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Language.texts.locale),
+)
 
 @Composable
 fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
@@ -57,7 +59,17 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
         LazyColumn(Modifier.weight(1.3f).fillMaxHeight()) {
             if (shown.isEmpty()) item { Text(tr("restoring.not_found"), color = Palette.muted) }
             items(shown, key = { it.id }) { item ->
-                Row(Modifier.fillMaxWidth().selectable(item.id == task?.id, role = Role.RadioButton) { chosen = item.id; other = null }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().selectable(item.id == task?.id, role = Role.RadioButton) {
+                        chosen = item.id
+                        other =
+                            null
+                    }.padding(
+                        vertical = 10.dp,
+                    ),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
                     RadioButton(item.id == task?.id, null)
                     Column(Modifier.weight(1f)) {
                         Strong(item.name, maxLines = 1)
@@ -69,7 +81,12 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
                 HorizontalDivider(color = Palette.line)
             }
         }
-        Column(Modifier.weight(1f).fillMaxHeight().background(Palette.panel, RoundedCornerShape(10.dp)).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier.weight(1f).fillMaxHeight().background(Palette.panel, RoundedCornerShape(10.dp)).verticalScroll(
+                rememberScrollState(),
+            ).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             if (task == null) {
                 Text(tr("restoring.choose"), color = Palette.muted)
                 return@Column
@@ -77,10 +94,15 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
             val original = task.source.substringBeforeLast('/')
             val target = other ?: original
             Strong(task.name, size = 18)
-            Small(tr("restoring.nas_copy")); Text(shortPath(task.nasPath.orEmpty()))
+            Small(tr("restoring.nas_copy"))
+            Text(shortPath(task.nasPath.orEmpty()))
             Strong(tr("restoring.where"))
             Target(tr("restoring.original"), shortPath(original), other == null) { other = null }
-            Target(tr("restoring.other"), other?.let(::shortPath) ?: tr("restoring.choose_folder"), other != null) { actions.chooseFolder(tr("restoring.choose_target"))?.let { other = it } }
+            Target(tr("restoring.other"), other?.let(::shortPath) ?: tr("restoring.choose_folder"), other != null) {
+                actions.chooseFolder(
+                    tr("restoring.choose_target"),
+                )?.let { other = it }
+            }
             HorizontalDivider(color = Palette.line)
             Text(tr("restoring.steps"))
             PrimaryButton(tr("button.bring_back"), enabled = !model.isBusy) { model.restore(task, Path(target)) }
@@ -89,8 +111,14 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
 }
 
 @Composable
-private fun Target(title: String, path: String, on: Boolean, onClick: () -> Unit) =
-    Row(Modifier.fillMaxWidth().selectable(on, role = Role.RadioButton, onClick = onClick).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        RadioButton(on, null)
-        Column { Text(title); Small(path) }
+private fun Target(title: String, path: String, on: Boolean, onClick: () -> Unit) = Row(
+    Modifier.fillMaxWidth().selectable(on, role = Role.RadioButton, onClick = onClick).padding(vertical = 4.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(10.dp),
+) {
+    RadioButton(on, null)
+    Column {
+        Text(title)
+        Small(path)
     }
+}

@@ -1,8 +1,20 @@
 package com.incedo.spacio.core
 
-enum class Verification(val label: Message) { Identical(msg("verification.identical")), Missing(msg("verification.missing")), Unknown(msg("verification.unknown")) }
+enum class Verification(val label: Message) {
+    Identical(msg("verification.identical")),
+    Missing(
+        msg("verification.missing"),
+    ),
+    Unknown(msg("verification.unknown")),
+}
 
-enum class ProjectState(val label: Message) { Pinned(msg("project.pinned")), Active(msg("project.active")), Inactive(msg("project.inactive")) }
+enum class ProjectState(val label: Message) {
+    Pinned(msg("project.pinned")),
+    Active(msg("project.active")),
+    Inactive(
+        msg("project.inactive"),
+    ),
+}
 
 /** Precies wat een model te zien krijgt. Naam en pad ontbreken hier met opzet. */
 data class Fact(
@@ -36,7 +48,14 @@ interface AdviceModel {
 
 object Advisor {
     /** De grootste bestanden, met een tijdelijke code in plaats van een naam. */
-    fun collectFacts(scan: ScanResult, comparison: Comparison, rules: Rules, kind: FileKind?, newCode: () -> String, limit: Int = 40): FactSheet {
+    fun collectFacts(
+        scan: ScanResult,
+        comparison: Comparison,
+        rules: Rules,
+        kind: FileKind?,
+        newCode: () -> String,
+        limit: Int = 40,
+    ): FactSheet {
         val files = scan.counted
             .filter { (kind == null || it.kind == kind) && it.protection == null }
             .sortedWith(compareBy<FileEntry> { rules.archiveBlocker(it) != null }.thenByDescending { it.allocated })
@@ -76,7 +95,12 @@ object Advisor {
             if (fact.nasCopy == Verification.Identical) {
                 Suggestion(fact.code, Proposal.ArchiveNow, msg("advice.archive_now", fact.ageDays), false)
             } else {
-                Suggestion(fact.code, Proposal.CopyFirst, msg("advice.copy_first", fact.ageDays), fact.nasCopy == Verification.Unknown)
+                Suggestion(
+                    fact.code,
+                    Proposal.CopyFirst,
+                    msg("advice.copy_first", fact.ageDays),
+                    fact.nasCopy == Verification.Unknown,
+                )
             }
         } + facts.filter { !it.eligible }.map { Suggestion(it.code, Proposal.Keep, msg("advice.keep"), false) }
         val total = eligible.sumOf { it.bytes }
@@ -109,8 +133,14 @@ object Advisor {
     }
 
     fun askedBytes(question: String): Long? {
-        val match = Regex("""(\d+(?:[.,]\d+)?)\s*(TB|GB|MB|To|Go|Mo|Tt|Gt|Mt)\b""", RegexOption.IGNORE_CASE).find(question) ?: return null
-        val factor = when (match.groupValues[2][0].uppercaseChar()) { 'T' -> 1e12; 'G' -> 1e9; else -> 1e6 }
+        val match = Regex("""(\d+(?:[.,]\d+)?)\s*(TB|GB|MB|To|Go|Mo|Tt|Gt|Mt)\b""", RegexOption.IGNORE_CASE).find(
+            question,
+        ) ?: return null
+        val factor = when (match.groupValues[2][0].uppercaseChar()) {
+            'T' -> 1e12;
+            'G' -> 1e9;
+            else -> 1e6
+        }
         return (match.groupValues[1].replace(',', '.').toDouble() * factor).toLong()
     }
 
@@ -121,7 +151,10 @@ object Advisor {
     }
 
     private val askedWords = mapOf(
-        FileKind.Video to "advice.words.video", FileKind.Photo to "advice.words.photo", FileKind.Audio to "advice.words.audio",
-        FileKind.Archive to "advice.words.archive", FileKind.Document to "advice.words.document",
+        FileKind.Video to "advice.words.video",
+        FileKind.Photo to "advice.words.photo",
+        FileKind.Audio to "advice.words.audio",
+        FileKind.Archive to "advice.words.archive",
+        FileKind.Document to "advice.words.document",
     )
 }

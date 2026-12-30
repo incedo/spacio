@@ -13,12 +13,12 @@ import com.incedo.spacio.core.Store
 import com.incedo.spacio.core.TimeLimit
 import com.incedo.spacio.core.isWithin
 import com.incedo.spacio.core.msg
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import kotlin.io.path.Path
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /** Welke NAS-mappen macOS verbonden heeft. Verbinden en het wachtwoord bewaren laat de app aan macOS over. */
 class NasModel(
@@ -47,7 +47,18 @@ class NasModel(
             return
         }
         shareOf(folder)?.let { if (it.address != address) remember(it.address) }
-        val answer = ask(folder) { if (Files.isDirectory(Path(folder))) File(folder).let { DiskSpace(it.totalSpace, it.usableSpace) } else null }
+        val answer = ask(folder) {
+            if (Files.isDirectory(Path(folder))) {
+                File(folder).let {
+                    DiskSpace(
+                        it.totalSpace,
+                        it.usableSpace,
+                    )
+                }
+            } else {
+                null
+            }
+        }
         reachable = answer != null
         space = answer
     }
@@ -58,12 +69,17 @@ class NasModel(
     /** Maakt op verzoek van de gebruiker een eigen map op de gedeelde map en geeft het pad terug. */
     suspend fun prepareFolder(share: NasShare): String {
         withContext(Dispatchers.IO) { problem(share) }?.let { throw CheckFailed(it) }
-        val folder = ask(share.path) { NasShares.archiveFolder(Path(share.path)).toString() } ?: throw CheckFailed(msg("link.no_folder", share.share))
+        val folder = ask(share.path) { NasShares.archiveFolder(Path(share.path)).toString() } ?: throw CheckFailed(
+            msg("link.no_folder", share.share),
+        )
         val made = ask(folder) {
             val path = Path(folder)
             // Is de verbinding net weg, dan mag er geen lege map op de Mac zelf ontstaan.
-            if (connected().none { it.path == share.path }) false
-            else runCatching { if (!Files.isDirectory(path, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(path) }.isSuccess
+            if (connected().none { it.path == share.path }) {
+                false
+            } else {
+                runCatching { if (!Files.isDirectory(path, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(path) }.isSuccess
+            }
         }
         if (made != true) throw CheckFailed(msg("link.no_folder", share.share))
         remember(share.address)

@@ -9,10 +9,19 @@ import kotlin.io.path.Path
  * en andersom. De app leest alleen de paden uit de instellingen van Qsync.
  */
 object Qsync {
-    fun localFolders(home: String): Set<String> = paths(home).filterTo(HashSet()) { isWithin(it, home) || it.startsWith("/Volumes/") && it.count { c -> c == '/' } > 1 }
+    fun localFolders(home: String): Set<String> = paths(home).filterTo(HashSet()) {
+        isWithin(it, home) || it.startsWith(
+            "/Volumes/",
+        ) && it.count { c -> c == '/' } > 1
+    }
 
     /** De mappen aan de kant van de NAS, zoals /data. Het eerste deel is de naam van de gedeelde map. */
-    fun remoteFolders(home: String): Set<String> = paths(home).filterTo(HashSet()) { !it.startsWith("/Users/") && !it.startsWith("/Volumes") && !isWithin(it, home) && it.length > 1 }
+    fun remoteFolders(home: String): Set<String> = paths(home).filterTo(HashSet()) {
+        !it.startsWith("/Users/") &&
+            !it.startsWith(
+                "/Volumes",
+            ) && !isWithin(it, home) && it.length > 1
+    }
 
     private var last: Triple<String, Long, Set<String>>? = null
 
@@ -29,6 +38,8 @@ object Qsync {
 
     private fun read(file: Path): Set<String> {
         val strings = readPlist(file).getElementsByTagName("string")
-        return (0 until strings.length).map { strings.item(it).textContent }.filter { it.startsWith("/") }.mapTo(HashSet()) { it.trimEnd('/').ifEmpty { "/" } }
+        return (0 until strings.length).map { strings.item(it).textContent }.filter { it.startsWith("/") }.mapTo(
+            HashSet(),
+        ) { it.trimEnd('/').ifEmpty { "/" } }
     }
 }

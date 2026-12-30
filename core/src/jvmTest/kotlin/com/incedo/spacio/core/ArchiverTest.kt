@@ -1,5 +1,6 @@
 package com.incedo.spacio.core
 
+import kotlinx.coroutines.runBlocking
 import java.nio.ByteBuffer
 import java.nio.file.Files
 import java.nio.file.Path
@@ -17,7 +18,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.runBlocking
 
 class ArchiverTest {
     private val folders = TestFolders()
@@ -31,14 +31,24 @@ class ArchiverTest {
     private fun prepare(places: Places = folders.places, onUpdate: (ArchiveTask) -> Unit = {}) =
         runBlocking { archiver.prepare(folders.task(source), places, onUpdate = onUpdate) }
 
-    private fun confirm(task: ArchiveTask, rules: Rules = folders.rules) = runBlocking { archiver.confirm(task, folders.places, rules) }
+    private fun confirm(task: ArchiveTask, rules: Rules = folders.rules) = runBlocking {
+        archiver.confirm(
+            task,
+            folders.places,
+            rules,
+        )
+    }
 
     private fun assertSourceUntouched() {
         assertEquals("de film", source.readText())
         assertTrue(folders.trashFolder.listDirectoryEntries().isEmpty())
     }
 
-    private fun assertNoLeftovers() = Files.walk(folders.nas).use { files -> assertTrue(files.noneMatch { it.name.endsWith(".deel") }) }
+    private fun assertNoLeftovers() = Files.walk(folders.nas).use { files ->
+        assertTrue(
+            files.noneMatch { it.name.endsWith(".deel") },
+        )
+    }
 
     @Test
     fun heleRouteEnTerughalenNaarLegeMap() {
@@ -76,7 +86,11 @@ class ArchiverTest {
     @Test
     fun backupOpDezelfdeOpslagTeltNiet() {
         backUp()
-        val same = Archiver(folders.store, folders.trash, storageOf = { if (it.startsWith(folders.mac)) "mac" else "server" })
+        val same = Archiver(
+            folders.store,
+            folders.trash,
+            storageOf = { if (it.startsWith(folders.mac)) "mac" else "server" },
+        )
         val task = runBlocking { same.prepare(folders.task(source), folders.places) }
         assertEquals(TaskState.WaitingForBackup, task.state)
     }
@@ -171,7 +185,11 @@ class ArchiverTest {
     fun vastzettenNaDeControleBlokkeertOpruimen() {
         backUp()
         val ready = prepare()
-        val pinned = Rules(setOf(folders.mac.resolve("Exports").toString()), ArchiveFilter(1, 1), System.currentTimeMillis())
+        val pinned = Rules(
+            setOf(folders.mac.resolve("Exports").toString()),
+            ArchiveFilter(1, 1),
+            System.currentTimeMillis(),
+        )
         assertEquals(TaskState.Failed, confirm(ready, pinned).state)
         assertSourceUntouched()
     }
@@ -179,7 +197,11 @@ class ArchiverTest {
     @Test
     fun misluktePrullenmandKomtNietInHetRegister() {
         backUp()
-        val broken = Archiver(folders.store, { null }, storageOf = { folders.base.relativize(it).getName(0).toString() })
+        val broken = Archiver(
+            folders.store,
+            { null },
+            storageOf = { folders.base.relativize(it).getName(0).toString() },
+        )
         val ready = runBlocking { broken.prepare(folders.task(source), folders.places) }
         assertEquals(TaskState.Failed, runBlocking { broken.confirm(ready, folders.places, folders.rules) }.state)
         assertEquals(TaskState.Failed, folders.store.tasks().single().state)

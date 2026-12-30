@@ -1,0 +1,16 @@
+# Afwijkingen van de standaardregels van detekt. Bij elke afwijking staat waarom.
+
+naming:
+  FunctionNaming:
+    # Compose schrijft schermonderdelen met een hoofdletter.
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    # Maten en kleuren van schermen staan waar ze gebruikt worden, en tests noemen hun eigen getallen.
+    excludes: ['**/app/ui/**', '**/*Test/**', '**/test/**', '**/*.kts']
+    ignorePropertyDeclaration: true
+  ReturnCount:
+    # Controles vooraan in een functie die meteen stoppen, lezen makkelijker dan geneste voorwaarden.
+    excludeGuardClauses: true
+    max: 3

@@ -14,19 +14,22 @@ import java.nio.file.attribute.BasicFileAttributes
  * buiten de map. Path.deleteRecursively struikelt over de ._-bestanden op een NAS, die tegelijk met hun hoofdbestand verdwijnen.
  */
 fun Path.deleteTree() {
-    Files.walkFileTree(this, object : SimpleFileVisitor<Path>() {
-        override fun visitFile(file: Path, attributes: BasicFileAttributes): FileVisitResult {
-            Files.deleteIfExists(file)
-            return FileVisitResult.CONTINUE
-        }
+    Files.walkFileTree(
+        this,
+        object : SimpleFileVisitor<Path>() {
+            override fun visitFile(file: Path, attributes: BasicFileAttributes): FileVisitResult {
+                Files.deleteIfExists(file)
+                return FileVisitResult.CONTINUE
+            }
 
-        override fun visitFileFailed(file: Path, failure: IOException): FileVisitResult =
-            if (failure is java.nio.file.NoSuchFileException) FileVisitResult.CONTINUE else throw failure
+            override fun visitFileFailed(file: Path, failure: IOException): FileVisitResult =
+                if (failure is java.nio.file.NoSuchFileException) FileVisitResult.CONTINUE else throw failure
 
-        override fun postVisitDirectory(folder: Path, failure: IOException?): FileVisitResult {
-            failure?.let { throw it }
-            Files.deleteIfExists(folder)
-            return FileVisitResult.CONTINUE
-        }
-    })
+            override fun postVisitDirectory(folder: Path, failure: IOException?): FileVisitResult {
+                failure?.let { throw it }
+                Files.deleteIfExists(folder)
+                return FileVisitResult.CONTINUE
+            }
+        },
+    )
 }

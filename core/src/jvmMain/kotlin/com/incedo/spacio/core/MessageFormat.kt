@@ -14,9 +14,18 @@ internal object MessageFormat {
     private const val START = "[\""
 
     /** Een gewone naam blijft zichzelf, zodat ook wat oudere versies bewaarden te lezen is. */
-    fun write(message: Message): String = message.plainText?.takeIf { !it.startsWith(START) } ?: element(message).toString()
+    fun write(message: Message): String =
+        message.plainText?.takeIf { !it.startsWith(START) } ?: element(message).toString()
 
-    fun read(text: String): Message = if (!text.startsWith(START)) plain(text) else runCatching { message(Json.parseToJsonElement(text).jsonArray) }.getOrElse { plain(text) }
+    fun read(text: String): Message = if (!text.startsWith(START)) {
+        plain(text)
+    } else {
+        runCatching {
+            message(
+                Json.parseToJsonElement(text).jsonArray,
+            )
+        }.getOrElse { plain(text) }
+    }
 
     private fun element(value: Any): JsonElement = when (value) {
         is Message -> JsonArray(listOf(JsonPrimitive(value.key)) + value.args.map(::element))

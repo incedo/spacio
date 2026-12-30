@@ -40,13 +40,22 @@ import java.io.File
 /** Vraagt in één keer toegang tot de hele schijf, voordat macOS er per map om gaat vragen. */
 @Composable
 fun ColumnScope.AccessScreen(access: AccessModel, actions: FileActions) {
-    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 40.dp, vertical = 36.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+    Column(
+        Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 40.dp, vertical = 36.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
+    ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Strong(if (access.wasLost) tr("access.again", AppInfo.name) else tr("access.once"), size = 32)
             Text(
-                if (access.wasLost) tr("access.lost")
-                else tr("access.why", AppInfo.name),
-                Modifier.widthIn(max = 700.dp), color = Palette.muted, fontSize = 16.sp, lineHeight = 23.sp,
+                if (access.wasLost) {
+                    tr("access.lost")
+                } else {
+                    tr("access.why", AppInfo.name)
+                },
+                Modifier.widthIn(max = 700.dp),
+                color = Palette.muted,
+                fontSize = 16.sp,
+                lineHeight = 23.sp,
             )
         }
         Panel {
@@ -57,12 +66,20 @@ fun ColumnScope.AccessScreen(access: AccessModel, actions: FileActions) {
             Step(first + 2, tr("access.done", AppInfo.name))
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            PrimaryButton(tr("button.open_page")) { access.startHelping(); actions.openDiskAccess() }
+            PrimaryButton(tr("button.open_page")) {
+                access.startHelping()
+                actions.openDiskAccess()
+            }
             LinkText(tr("button.not_now")) { access.skip() }
         }
-        if (access.isHelping) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(tr("access.stuck"), color = Palette.muted)
-            LinkText(tr("button.reopen", AppInfo.name)) { actions.restart() }
+        if (access.isHelping) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(tr("access.stuck"), color = Palette.muted)
+                LinkText(tr("button.reopen", AppInfo.name)) { actions.restart() }
+            }
         }
         Text(tr("access.promise", AppInfo.name), Modifier.widthIn(max = 700.dp), color = Palette.muted)
     }
@@ -77,7 +94,11 @@ private fun Step(number: Int, text: String) = Row(horizontalArrangement = Arrang
 /** Het kleine venster dat boven Systeeminstellingen blijft staan, met het icoon om in de lijst te slepen. */
 @Composable
 fun AccessHelper(app: File?, isDark: Boolean, onShowInFinder: () -> Unit) = SpacioTheme(isDark) {
-    Row(Modifier.fillMaxSize().background(Palette.surface).padding(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Row(
+        Modifier.fillMaxSize().background(Palette.surface).padding(18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
         if (app != null) AppIcon(app)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Strong(if (app != null) tr("access.drag_this") else tr("access.turn_on", AppInfo.name), size = 16)
@@ -92,9 +113,22 @@ fun AccessHelper(app: File?, isDark: Boolean, onShowInFinder: () -> Unit) = Spac
 private fun AppIcon(app: File) {
     val icon = remember { AppInfo.icon.toComposeImageBitmap() }
     Image(
-        icon, tr("access.icon", AppInfo.name),
-        Modifier.size(84.dp).dragAndDropSource(drawDragDecoration = { drawImage(icon, dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.toInt(), size.height.toInt())) }) { start: Offset ->
-            DragAndDropTransferData(DragAndDropTransferable(FileTransfer(app)), listOf(DragAndDropTransferAction.Copy, DragAndDropTransferAction.Link), dragDecorationOffset = start)
+        icon,
+        tr("access.icon", AppInfo.name),
+        Modifier.size(84.dp).dragAndDropSource(
+            drawDragDecoration = {
+                drawImage(
+                    icon,
+                    dstOffset = IntOffset.Zero,
+                    dstSize = IntSize(size.width.toInt(), size.height.toInt()),
+                )
+            },
+        ) { start: Offset ->
+            DragAndDropTransferData(
+                DragAndDropTransferable(FileTransfer(app)),
+                listOf(DragAndDropTransferAction.Copy, DragAndDropTransferAction.Link),
+                dragDecorationOffset = start,
+            )
         },
     )
 }
@@ -102,5 +136,11 @@ private fun AppIcon(app: File) {
 private class FileTransfer(private val file: File) : Transferable {
     override fun getTransferDataFlavors() = arrayOf(DataFlavor.javaFileListFlavor)
     override fun isDataFlavorSupported(flavor: DataFlavor) = flavor == DataFlavor.javaFileListFlavor
-    override fun getTransferData(flavor: DataFlavor): Any = if (isDataFlavorSupported(flavor)) listOf(file) else throw UnsupportedFlavorException(flavor)
+    override fun getTransferData(flavor: DataFlavor): Any = if (isDataFlavorSupported(flavor)) {
+        listOf(file)
+    } else {
+        throw UnsupportedFlavorException(
+            flavor,
+        )
+    }
 }

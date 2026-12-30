@@ -1,5 +1,6 @@
 package com.incedo.spacio.core
 
+import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.FileTime
@@ -9,7 +10,6 @@ import kotlin.io.path.writeBytes
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.runBlocking
 
 /**
  * Draait op drie echte volumes en met de echte prullenmand, en alleen via scripts/test-volumes.sh.
@@ -61,13 +61,27 @@ class RealVolumesTest {
     /** Vult het testvolume tot de laatste byte. Opruimen lukt dan helemaal, of er verandert niets. */
     private suspend fun volleSchijf(volume: Path) {
         val home = Files.createDirectories(volume.resolve("thuis"))
-        for (name in listOf("package.json", "package-lock.json", "node_modules/a.js")) home.resolve("app/$name").also { Files.createDirectories(it.parent) }.writeBytes(ByteArray(100_000))
+        for (name in listOf("package.json", "package-lock.json", "node_modules/a.js")) {
+            home.resolve("app/$name").also {
+                Files.createDirectories(
+                    it.parent,
+                )
+            }.writeBytes(ByteArray(100_000))
+        }
         val store = Store(volume.resolve("gegevens/index.sqlite"))
         val cleaner = Cleaner(store, home, runningApps = { emptySet() })
         val item = cleaner.find(minimumBytes = 1).items.single()
-        for (size in listOf(1_000_000, 4096, 1)) try {
-            Files.newOutputStream(volume.resolve("vulling-$size")).use { output -> repeat(100_000) { output.write(ByteArray(size)) } }
-        } catch (_: java.io.IOException) {
+        for (size in listOf(1_000_000, 4096, 1)) {
+            try {
+                Files.newOutputStream(volume.resolve("vulling-$size")).use { output ->
+                    repeat(100_000) {
+                        output.write(
+                            ByteArray(size),
+                        )
+                    }
+                }
+            } catch (_: java.io.IOException) {
+            }
         }
         println("Vrij op het volle volume: ${Files.getFileStore(volume).usableSpace} bytes")
         val problem = runCatching { cleaner.trash(item) }.exceptionOrNull()
@@ -77,7 +91,10 @@ class RealVolumesTest {
             cleaner.undo(cleaner.removals().single())
             assertTrue(home.resolve("app/node_modules/a.js").exists())
         } else {
-            assertTrue(problem is CheckFailed && kept && "schijf is zo vol" in problem.explanation.nl, problem.toString())
+            assertTrue(
+                problem is CheckFailed && kept && "schijf is zo vol" in problem.explanation.nl,
+                problem.toString(),
+            )
         }
         store.close()
     }

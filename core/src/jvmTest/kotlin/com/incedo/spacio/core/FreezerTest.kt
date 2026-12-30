@@ -1,5 +1,6 @@
 package com.incedo.spacio.core
 
+import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Path
@@ -18,7 +19,6 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.runBlocking
 
 /** Alles met een zelfgemaakte app in een tijdelijke map. */
 class FreezerTest {
@@ -26,13 +26,26 @@ class FreezerTest {
     private val home = base.resolve("mac").createDirectories()
 
     /** Met scripts/test-volumes.sh is dit een exFAT-schijf, die net als sommige NAS-mappen niet alle kenmerken kent. */
-    private val nas = System.getenv("SPACIO_TEST_VOLUMES")?.let { Path.of(it, "nas", base.name).createDirectories().toRealPath() } ?: base.resolve("nas").createDirectories()
+    private val nas =
+        System.getenv("SPACIO_TEST_VOLUMES")?.let { Path.of(it, "nas", base.name).createDirectories().toRealPath() }
+            ?: base.resolve(
+                "nas",
+            ).createDirectories()
     private val backup = base.resolve("backup").createDirectories()
     private val bin = base.resolve("trash").createDirectories()
     private val apps = home.resolve("Applications")
     private val store = Store(base.resolve("db/index.sqlite"))
     private var refuse: String? = null
-    private val trash = Trash { path -> if (path.name == refuse) null else Files.move(path, bin.resolve("${path.name}-${System.nanoTime()}")) }
+    private val trash = Trash { path ->
+        if (path.name == refuse) {
+            null
+        } else {
+            Files.move(
+                path,
+                bin.resolve("${path.name}-${System.nanoTime()}"),
+            )
+        }
+    }
     private var running = emptyList<String>()
     private var opened = emptyList<OpenFile>()
     private val facts = object : AppFacts {
@@ -56,7 +69,15 @@ class FreezerTest {
     }
 
     private fun freezer(services: List<Path> = emptyList(), space: Long = Long.MAX_VALUE / 4) = Freezer(
-        store, Archiver(store, trash, storageOf = { if (it.startsWith(nas)) "nas" else base.relativize(it).getName(0).toString() }, home = home.toString(), shares = { emptyList() }, openFiles = { emptyList() }),
+        store,
+        Archiver(
+            store,
+            trash,
+            storageOf = { if (it.startsWith(nas)) "nas" else base.relativize(it).getName(0).toString() },
+            home = home.toString(),
+            shares = { emptyList() },
+            openFiles = { emptyList() },
+        ),
         home, trash, facts, listOf(apps), { opened }, { space }, serviceFolders = services,
     )
 
@@ -65,14 +86,25 @@ class FreezerTest {
         // Een programma van macOS zelf mag na een andere handtekening niet meer starten, dus dit is een eigen programma.
         val code = base.resolve("proef.c").also { it.writeText("int main(void) { return 0; }") }
         assertEquals(0, ProcessBuilder("/usr/bin/clang", "-o", program.toString(), code.toString()).start().waitFor())
-        app.resolve("Contents/Info.plist").writeText("""<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>nl.proef.app</string><key>CFBundleExecutable</key><string>Proefapp</string></dict></plist>""")
+        app.resolve("Contents/Info.plist").writeText(
+            """<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>nl.proef.app</string><key>CFBundleExecutable</key><string>Proefapp</string></dict></plist>""",
+        )
         app.resolve("Contents/Resources/Cache").createDirectories().resolve("hoort-bij-de-app").writeText("ja")
-        assertEquals(0, ProcessBuilder("/usr/bin/codesign", "--force", "--deep", "-s", "-", app.toString()).start().waitFor())
+        assertEquals(
+            0,
+            ProcessBuilder("/usr/bin/codesign", "--force", "--deep", "-s", "-", app.toString()).start().waitFor(),
+        )
         assertEquals(0, ProcessBuilder(program.toString()).start().waitFor())
         data.resolve("Projecten").createDirectories()
         data.resolve("Projecten/werk één.txt").writeText("mijn werk")
-        Files.setPosixFilePermissions(data.resolve("Projecten/werk één.txt"), PosixFilePermissions.fromString("rw-------"))
-        Files.getFileAttributeView(data.resolve("Projecten/werk één.txt"), UserDefinedFileAttributeView::class.java).write("nl.label", java.nio.ByteBuffer.wrap("rood".toByteArray()))
+        Files.setPosixFilePermissions(
+            data.resolve("Projecten/werk één.txt"),
+            PosixFilePermissions.fromString("rw-------"),
+        )
+        Files.getFileAttributeView(data.resolve("Projecten/werk één.txt"), UserDefinedFileAttributeView::class.java).write(
+            "nl.label",
+            java.nio.ByteBuffer.wrap("rood".toByteArray()),
+        )
         Files.setLastModifiedTime(data.resolve("Projecten/werk één.txt"), FileTime.fromMillis(1_600_000_000_000))
         Files.createSymbolicLink(data.resolve("laatste"), Path.of("Projecten/werk één.txt"))
         data.resolve("leeg").createDirectories()
@@ -98,7 +130,14 @@ class FreezerTest {
 
         val removed = freezer.remove(frozen, places, rules)
         assertEquals(FrozenState.Removed, removed.state)
-        for (path in listOf(app, data, home.resolve("Library/Preferences/nl.proef.app.plist"), home.resolve("Library/Caches/nl.proef.app"))) assertTrue(!path.exists(), "$path")
+        for (path in listOf(
+            app,
+            data,
+            home.resolve("Library/Preferences/nl.proef.app.plist"),
+            home.resolve("Library/Caches/nl.proef.app"),
+        )) {
+            assertTrue(!path.exists(), "$path")
+        }
         assertTrue(home.resolve("Library/Preferences/nl.ander.plist").exists())
         assertEquals(4, store.removals().size)
 
@@ -112,10 +151,17 @@ class FreezerTest {
         assertEquals(1_600_000_000_000, Files.getLastModifiedTime(work).toMillis())
         assertTrue("nl.label" in Files.getFileAttributeView(work, UserDefinedFileAttributeView::class.java).list())
         assertEquals("Projecten/werk één.txt", Files.readSymbolicLink(data.resolve("laatste")).toString())
-        assertTrue(data.resolve("leeg").exists() && data.resolve("CacheBelangrijk/geen-cache").exists() && !data.resolve("Cache").exists())
+        assertTrue(
+            data.resolve("leeg").exists() && data.resolve("CacheBelangrijk/geen-cache").exists() && !data.resolve(
+                "Cache",
+            ).exists(),
+        )
         assertEquals("instellingen", home.resolve("Library/Preferences/nl.proef.app.plist").readText())
         assertEquals("ja", app.resolve("Contents/Resources/Cache/hoort-bij-de-app").readText())
-        assertEquals(0, ProcessBuilder("/usr/bin/codesign", "--verify", "--deep", "--strict", app.toString()).start().waitFor())
+        assertEquals(
+            0,
+            ProcessBuilder("/usr/bin/codesign", "--verify", "--deep", "--strict", app.toString()).start().waitFor(),
+        )
         assertEquals(0, ProcessBuilder(app.resolve("Contents/MacOS/Proefapp").toString()).start().waitFor())
         assertTrue(home.toFile().walk().none { it.name.startsWith(".spacio-") })
     }
@@ -133,7 +179,13 @@ class FreezerTest {
         Files.delete(archive)
         assertFailsWith<CheckFailed> { freezer().remove(frozen, alone, rules) }
         Files.write(archive, good)
-        assertFailsWith<CheckFailed> { freezer().remove(frozen, Places(home, nas.resolve("andere").createDirectories(), null), rules) }
+        assertFailsWith<CheckFailed> {
+            freezer().remove(
+                frozen,
+                Places(home, nas.resolve("andere").createDirectories(), null),
+                rules,
+            )
+        }
         assertTrue(app.exists() && data.exists())
         freezer().restore(freezer().remove(frozen, alone, rules))
         assertTrue(app.exists() && data.exists())
@@ -153,16 +205,28 @@ class FreezerTest {
     @Test
     fun verwijderenNeemtAlleenMeeWatGekozenIs() = runBlocking {
         val found = make()
-        home.resolve("Library/Group Containers/ABCDEFGHIJ.samen").createDirectories().resolve("x").writeText("van meer apps")
+        home.resolve("Library/Group Containers/ABCDEFGHIJ.samen").createDirectories().resolve("x").writeText(
+            "van meer apps",
+        )
         running = listOf("$app/Contents/MacOS/Proefapp")
         assertFailsWith<CheckFailed> { freezer().delete(found, true, true, rules) }
         running = emptyList()
-        assertFailsWith<CheckFailed> { freezer().delete(found, true, true, Rules(setOf(app.toString()), ArchiveFilter(), 0)) }
+        assertFailsWith<CheckFailed> {
+            freezer().delete(
+                found,
+                true,
+                true,
+                Rules(setOf(app.toString()), ArchiveFilter(), 0),
+            )
+        }
         assertTrue(app.exists() && store.removals().isEmpty())
 
         freezer().delete(found, withCache = true, withData = false, rules)
         assertTrue(!app.exists() && !home.resolve("Library/Caches/nl.proef.app").exists())
-        assertTrue(data.resolve("Projecten/werk één.txt").exists() && home.resolve("Library/Preferences/nl.proef.app.plist").exists())
+        assertTrue(
+            data.resolve("Projecten/werk één.txt").exists() &&
+                home.resolve("Library/Preferences/nl.proef.app.plist").exists(),
+        )
         assertEquals(setOf("Proefapp", "Proefapp: nl.proef.app"), store.removals().map { it.title.nl }.toSet())
 
         // Een nieuwe versie op dezelfde plek wordt niet overschreven.
@@ -175,14 +239,20 @@ class FreezerTest {
 
         freezer().delete(found, withCache = false, withData = true, rules)
         assertTrue(!app.exists() && !data.exists() && !home.resolve("Library/Preferences/nl.proef.app.plist").exists())
-        assertTrue(home.resolve("Library/Caches/nl.proef.app/x").exists() && home.resolve("Library/Preferences/nl.ander.plist").exists())
+        assertTrue(
+            home.resolve("Library/Caches/nl.proef.app/x").exists() &&
+                home.resolve("Library/Preferences/nl.ander.plist").exists(),
+        )
         assertTrue(home.resolve("Library/Group Containers/ABCDEFGHIJ.samen/x").exists())
         freezer().undelete(store.removals().reversed())
         assertEquals("mijn werk", data.resolve("Projecten/werk één.txt").readText())
 
         refuse = "nl.proef.app.plist"
         assertFailsWith<CheckFailed> { freezer().delete(found, true, true, rules) }
-        assertTrue(app.exists() && data.exists() && store.removals().isEmpty(), "Lukt een deel niet, dan blijft alles staan")
+        assertTrue(
+            app.exists() && data.exists() && store.removals().isEmpty(),
+            "Lukt een deel niet, dan blijft alles staan",
+        )
     }
 
     @Test
@@ -203,7 +273,13 @@ class FreezerTest {
         assertFailsWith<CheckFailed> { freezer().remove(frozen, places, rules) }
         Files.write(archive, good)
 
-        assertFailsWith<CheckFailed> { freezer().remove(frozen, places, Rules(setOf("$data/Projecten"), ArchiveFilter(), 0)) }
+        assertFailsWith<CheckFailed> {
+            freezer().remove(
+                frozen,
+                places,
+                Rules(setOf("$data/Projecten"), ArchiveFilter(), 0),
+            )
+        }
         data.resolve("nieuw.txt").writeText("na het bevriezen gemaakt")
         assertFailsWith<CheckFailed> { freezer().remove(frozen, places, rules) }
         assertTrue(app.exists() && data.resolve("nieuw.txt").exists())
@@ -243,13 +319,24 @@ class FreezerTest {
         data.deleteTree()
         assertFailsWith<CheckFailed> { freezer(space = 1000).restore(frozen) }
 
-        for (folder in listOf(frozen.nasFolder, frozen.backupFolder!!)) Path.of(folder, frozen.parts[1].file).let { file -> Files.write(file, Files.readAllBytes(file).copyOf(200)) }
+        for (folder in listOf(frozen.nasFolder, frozen.backupFolder!!)) {
+            Path.of(folder, frozen.parts[1].file).let { file ->
+                Files.write(
+                    file,
+                    Files.readAllBytes(file).copyOf(200),
+                )
+            }
+        }
         assertFailsWith<CheckFailed> { freezer().restore(frozen) }
         assertTrue(!app.exists() && !data.exists())
         assertTrue(home.toFile().walk().none { it.name.startsWith(".spacio-") }, "Geen resten na een fout")
     }
 
-    private fun run(vararg command: String): String = ProcessBuilder(*command).redirectErrorStream(true).start().let { String(it.inputStream.readAllBytes()).also { _ -> assertEquals(0, it.waitFor()) } }
+    private fun run(vararg command: String): String = ProcessBuilder(*command).redirectErrorStream(true).start().let {
+        String(
+            it.inputStream.readAllBytes(),
+        ).also { _ -> assertEquals(0, it.waitFor()) }
+    }
 
     /** Een koppeling in de gegevens van een app mag nooit de weg wijzen naar bestanden daarbuiten. */
     @Test
@@ -267,11 +354,21 @@ class FreezerTest {
         assertTrue(precious.exists())
 
         // Het laatste deel is kapot, dus de gegevens met de koppelingen zijn dan al uitgepakt en worden weer opgeruimd.
-        for (folder in listOf(removed.nasFolder, removed.backupFolder!!)) Path.of(folder, removed.parts.last().file).let { file -> Files.write(file, Files.readAllBytes(file).copyOf(20)) }
+        for (folder in listOf(removed.nasFolder, removed.backupFolder!!)) {
+            Path.of(folder, removed.parts.last().file).let { file ->
+                Files.write(
+                    file,
+                    Files.readAllBytes(file).copyOf(20),
+                )
+            }
+        }
         assertFailsWith<CheckFailed> { freezer().restore(removed) }
         assertEquals("van de gebruiker", precious.readText())
         assertEquals(before, run("/bin/ls", "-leO", precious.toString()))
-        assertTrue(home.toFile().walk().onEnter { !Files.isSymbolicLink(it.toPath()) }.none { it.name.startsWith(".spacio-") }, "De tijdelijke mappen zijn wel weg")
+        assertTrue(
+            home.toFile().walk().onEnter { !Files.isSymbolicLink(it.toPath()) }.none { it.name.startsWith(".spacio-") },
+            "De tijdelijke mappen zijn wel weg",
+        )
     }
 
     @Test

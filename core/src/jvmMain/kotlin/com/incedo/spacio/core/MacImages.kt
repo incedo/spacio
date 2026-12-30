@@ -13,8 +13,20 @@ object MacImages {
     class Picture(val width: Int, val height: Int, val image: BufferedImage)
 
     private interface Frameworks : Library {
-        fun CFURLCreateFromFileSystemRepresentation(allocator: Pointer?, path: ByteArray, length: Long, isDirectory: Byte): Pointer?
-        fun CFDictionaryCreate(allocator: Pointer?, keys: Array<Pointer>, values: Array<Pointer>, count: Long, keyCalls: Pointer, valueCalls: Pointer): Pointer?
+        fun CFURLCreateFromFileSystemRepresentation(
+            allocator: Pointer?,
+            path: ByteArray,
+            length: Long,
+            isDirectory: Byte,
+        ): Pointer?
+        fun CFDictionaryCreate(
+            allocator: Pointer?,
+            keys: Array<Pointer>,
+            values: Array<Pointer>,
+            count: Long,
+            keyCalls: Pointer,
+            valueCalls: Pointer,
+        ): Pointer?
         fun CFDictionaryGetValue(dictionary: Pointer, key: Pointer): Pointer?
         fun CFNumberCreate(allocator: Pointer?, type: Long, value: IntByReference): Pointer
         fun CFNumberGetValue(number: Pointer, type: Long, value: IntByReference): Byte
@@ -25,7 +37,15 @@ object MacImages {
         fun CGImageGetWidth(image: Pointer): Long
         fun CGImageGetHeight(image: Pointer): Long
         fun CGColorSpaceCreateDeviceRGB(): Pointer
-        fun CGBitmapContextCreate(data: Pointer, width: Long, height: Long, bits: Long, rowBytes: Long, space: Pointer, info: Int): Pointer?
+        fun CGBitmapContextCreate(
+            data: Pointer,
+            width: Long,
+            height: Long,
+            bits: Long,
+            rowBytes: Long,
+            space: Pointer,
+            info: Int,
+        ): Pointer?
 
         // Een CGRect bestaat uit vier doubles en gaat op Apple Silicon op dezelfde manier mee als vier losse doubles.
         fun CGContextDrawImage(context: Pointer, x: Double, y: Double, width: Double, height: Double, image: Pointer)
@@ -42,12 +62,20 @@ object MacImages {
         fun Pointer?.own(): Pointer? = this?.also(owned::add)
         try {
             val bytes = path.toByteArray()
-            val url = api.CFURLCreateFromFileSystemRepresentation(null, bytes, bytes.size.toLong(), 0).own() ?: return null
+            val url =
+                api.CFURLCreateFromFileSystemRepresentation(null, bytes, bytes.size.toLong(), 0).own() ?: return null
             val source = api.CGImageSourceCreateWithURL(url, null).own() ?: return null
             val properties = api.CGImageSourceCopyPropertiesAtIndex(source, 0, null).own() ?: return null
             val value = IntByReference()
-            fun number(key: String): Int? =
-                api.CFDictionaryGetValue(properties, constant(key))?.let { if (api.CFNumberGetValue(it, INT, value) != 0.toByte()) value.value else null }
+            fun number(key: String): Int? = api.CFDictionaryGetValue(properties, constant(key))?.let {
+                if (api.CFNumberGetValue(it, INT, value) !=
+                    0.toByte()
+                ) {
+                    value.value
+                } else {
+                    null
+                }
+            }
             val width = number("kCGImagePropertyPixelWidth") ?: return null
             val height = number("kCGImagePropertyPixelHeight") ?: return null
             val turned = (number("kCGImagePropertyOrientation") ?: 1) > 4
@@ -61,8 +89,10 @@ object MacImages {
                     constant("kCGImageSourceCreateThumbnailWithTransform"),
                     constant("kCGImageSourceThumbnailMaxPixelSize"),
                 ),
-                arrayOf(yes, yes, size), 3,
-                library.getGlobalVariableAddress("kCFTypeDictionaryKeyCallBacks"), library.getGlobalVariableAddress("kCFTypeDictionaryValueCallBacks"),
+                arrayOf(yes, yes, size),
+                3,
+                library.getGlobalVariableAddress("kCFTypeDictionaryKeyCallBacks"),
+                library.getGlobalVariableAddress("kCFTypeDictionaryValueCallBacks"),
             ).own() ?: return null
             val small = api.CGImageSourceCreateThumbnailAtIndex(source, 0, options).own() ?: return null
             val image = draw(small) ?: return null
@@ -78,7 +108,15 @@ object MacImages {
         val h = api.CGImageGetHeight(small).toInt()
         val data = Memory(w * h * 4L).apply { clear() }
         val space = api.CGColorSpaceCreateDeviceRGB()
-        val context = api.CGBitmapContextCreate(data, w.toLong(), h.toLong(), 8, w * 4L, space, ALPHA_FIRST_LITTLE_ENDIAN)
+        val context = api.CGBitmapContextCreate(
+            data,
+            w.toLong(),
+            h.toLong(),
+            8,
+            w * 4L,
+            space,
+            ALPHA_FIRST_LITTLE_ENDIAN,
+        )
         api.CFRelease(space)
         if (context == null) return null
         api.CGContextDrawImage(context, 0.0, 0.0, w.toDouble(), h.toDouble(), small)

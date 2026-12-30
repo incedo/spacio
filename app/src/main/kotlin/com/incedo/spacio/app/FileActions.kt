@@ -17,15 +17,18 @@ interface FileActions {
     fun restart()
 }
 
-class MacFileActions(private val onRestart: () -> Unit = {}, private val pickFolder: (String) -> String?) : FileActions {
+class MacFileActions(private val onRestart: () -> Unit = {}, private val pickFolder: (String) -> String?) :
+    FileActions {
     override fun chooseFolder(title: String): String? = pickFolder(title)
 
     override fun preview(path: String) = run("/usr/bin/qlmanage", "-p", path)
 
     override fun reveal(path: String) = run("/usr/bin/open", "-R", path)
 
-    override fun copy(text: String) =
-        java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(java.awt.datatransfer.StringSelection(text), null)
+    override fun copy(text: String) = java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(
+        java.awt.datatransfer.StringSelection(text),
+        null,
+    )
 
     override fun openTrash() = run("/usr/bin/open", System.getProperty("user.home") + "/.Trash")
 
@@ -35,7 +38,10 @@ class MacFileActions(private val onRestart: () -> Unit = {}, private val pickFol
 
     override fun restart() = onRestart()
 
-    override fun openDiskAccess() = run("/usr/bin/open", "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")
+    override fun openDiskAccess() = run(
+        "/usr/bin/open",
+        "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles",
+    )
 
     private fun run(vararg command: String) {
         ProcessBuilder(*command)

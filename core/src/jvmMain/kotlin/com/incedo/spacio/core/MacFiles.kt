@@ -19,14 +19,24 @@ internal object MacStat {
     }
 
     /** Op een Intel-Mac heet de functie met dezelfde indeling anders. De gewone naam geeft daar nog de indeling van voor 2007. */
-    internal fun functionName(architecture: String): String = if (architecture == "aarch64") "lstat" else "lstat\$INODE64"
+    internal fun functionName(architecture: String): String = if (architecture ==
+        "aarch64"
+    ) {
+        "lstat"
+    } else {
+        "lstat\$INODE64"
+    }
 
     class Info(val allocated: Long, val cloudOnly: Boolean)
 
     private val libC: LibC? =
         if (System.getProperty("os.name").startsWith("Mac")) {
             val names = FunctionMapper { _, _ -> functionName(System.getProperty("os.arch")) }
-            Native.load("c", LibC::class.java, mapOf(Library.OPTION_STRING_ENCODING to "UTF-8", Library.OPTION_FUNCTION_MAPPER to names))
+            Native.load(
+                "c",
+                LibC::class.java,
+                mapOf(Library.OPTION_STRING_ENCODING to "UTF-8", Library.OPTION_FUNCTION_MAPPER to names),
+            )
         } else {
             null
         }

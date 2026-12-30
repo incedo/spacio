@@ -1,12 +1,12 @@
 package com.incedo.spacio.core
 
-import java.nio.file.Files
-import java.nio.file.Path
-import kotlin.io.path.Path
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import java.nio.file.Files
+import java.nio.file.Path
+import kotlin.io.path.Path
 
 /** Programma's die een map gelijk houden met een andere plek. */
 enum class SyncService(val title: String?, private val key: String) {
@@ -52,7 +52,9 @@ class SyncFolders private constructor(private val home: String, private val fold
                 SyncService.Dropbox to dropbox(home),
                 SyncService.Nextcloud to nextcloud(home),
                 SyncService.Syncthing to syncthing(home),
-            ).flatMapTo(LinkedHashSet()) { (service, paths) -> paths.flatMap(::spellings).map { SyncFolder(it, service) } },
+            ).flatMapTo(LinkedHashSet()) { (service, paths) ->
+                paths.flatMap(::spellings).map { SyncFolder(it, service) }
+            },
         )
 
         /** Een programma kan een map via een koppeling kennen. De app werkt met het echte pad, dus dat telt ook. */
@@ -62,20 +64,34 @@ class SyncFolders private constructor(private val home: String, private val fold
         }
 
         /** Dropbox noemt per account de gekozen map. */
-        private fun dropbox(home: String): Set<String> = configured(Path(home, ".dropbox", "info.json"), "$home/Dropbox") { file ->
-            Json.parseToJsonElement(Files.readString(file)).jsonObject.values.mapNotNull { (it as? JsonObject)?.get("path")?.jsonPrimitive?.content }
+        private fun dropbox(home: String): Set<String> = configured(
+            Path(home, ".dropbox", "info.json"),
+            "$home/Dropbox",
+        ) { file ->
+            Json.parseToJsonElement(Files.readString(file)).jsonObject.values.mapNotNull {
+                (it as? JsonObject)?.get(
+                    "path",
+                )?.jsonPrimitive?.content
+            }
         }
 
         /** Vanaf versie 33 bewaart Nextcloud zijn instellingen in een afgeschermde map. Een oude lijst kan er nog naast staan. */
         private fun nextcloud(home: String): Set<String> =
-            listOf("Library/Containers/com.nextcloud.desktopclient/Data/Library/Preferences", "Library/Preferences").flatMapTo(HashSet()) { place ->
+            listOf("Library/Containers/com.nextcloud.desktopclient/Data/Library/Preferences", "Library/Preferences").flatMapTo(
+                HashSet(),
+            ) { place ->
                 configured(Path(home, place, "Nextcloud", "nextcloud.cfg"), "$home/Nextcloud") { file ->
-                    Files.readAllLines(file).filter { "localPath=" in it }.map { qtText(it.substringAfter("localPath=")) }
+                    Files.readAllLines(file).filter { "localPath=" in it }.map {
+                        qtText(it.substringAfter("localPath="))
+                    }
                 }
             }
 
         /** Alleen de mappen direct onder de hoofdmap. Onder 'defaults' staat een voorbeeld dat naar de hele thuismap wijst. */
-        private fun syncthing(home: String): Set<String> = configured(Path(home, "Library/Application Support/Syncthing/config.xml"), "$home/Sync") { file ->
+        private fun syncthing(home: String): Set<String> = configured(
+            Path(home, "Library/Application Support/Syncthing/config.xml"),
+            "$home/Sync",
+        ) { file ->
             parseXml(Files.readAllBytes(file)).documentElement.children("folder").map { it.getAttribute("path") }
                 .map { if (it == "~" || it.startsWith("~/")) home + it.drop(1) else it }
         }

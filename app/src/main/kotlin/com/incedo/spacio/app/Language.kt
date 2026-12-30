@@ -36,7 +36,13 @@ object Language {
     }
 
     /** Hoe de sprekers zelf hun taal noemen, zodat iedereen de eigen taal herkent. */
-    fun nameOf(language: String): String = Locale.of(language).let { it.getDisplayLanguage(it).replaceFirstChar { first -> first.titlecase(it) } }
+    fun nameOf(language: String): String = Locale.of(language).let {
+        it.getDisplayLanguage(it).replaceFirstChar { first ->
+            first.titlecase(
+                it,
+            )
+        }
+    }
 }
 
 /** De tekst bij een sleutel, in de gekozen taal. */

@@ -1,5 +1,6 @@
 package com.incedo.spacio.core
 
+import kotlinx.coroutines.ensureActive
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
@@ -9,10 +10,11 @@ import java.nio.file.Path
 import java.nio.file.StandardOpenOption
 import java.security.MessageDigest
 import kotlin.coroutines.coroutineContext
-import kotlinx.coroutines.ensureActive
 
 /** Het bestand veranderde terwijl het gelezen werd, dus de uitkomst zegt niets. */
-class FileChangedException(path: Path) : Exception("$path"), Explained {
+class FileChangedException(path: Path) :
+    Exception("$path"),
+    Explained {
     override val explanation = msg("changed_during_check", path.fileName)
 }
 
@@ -24,7 +26,10 @@ object Content {
     suspend fun hash(path: Path): String {
         val context = coroutineContext
         val pulse = context[Pulse]
-        return digest(path) { context.ensureActive(); pulse?.beat() }
+        return digest(path) {
+            context.ensureActive()
+            pulse?.beat()
+        }
     }
 
     /** Leest het hele bestand en meldt elk gelezen stuk aan [onRead]. */

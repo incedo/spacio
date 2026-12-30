@@ -1,5 +1,6 @@
 package com.incedo.spacio.core
 
+import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.PosixFilePermissions
@@ -13,7 +14,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.runBlocking
 
 /** Wat er op een echte, volle schijf mis kan gaan, nagebootst met zelfgemaakte bestanden. */
 class TrustTest {
@@ -27,26 +27,45 @@ class TrustTest {
     private fun file(path: String, content: String = "inhoud van $path"): Path = folders.file(home, path, content, 100)
     private fun find() = runBlocking { cleaner.find(minimumBytes = 1) }
     private fun CleanupResult.at(path: String) = items.find { it.path == "$home/$path" }
-    private fun failure(block: suspend () -> Unit) = assertFailsWith<CheckFailed> { runBlocking { block() } }.explanation.nl
-    private fun entry(path: Path) = runBlocking { Scanner(home = home.toString()).scan(home) }.files.single { it.path == path.toString() }
+    private fun failure(block: suspend () -> Unit) =
+        assertFailsWith<CheckFailed> { runBlocking { block() } }.explanation.nl
+    private fun entry(path: Path) = runBlocking { Scanner(home = home.toString()).scan(home) }.files.single {
+        it.path ==
+            path.toString()
+    }
     private fun app() {
-        file("app/package.json"); file("app/package-lock.json"); file("app/node_modules/a.js")
+        file("app/package.json")
+        file("app/package-lock.json")
+        file("app/node_modules/a.js")
     }
 
     /** Laat elke nieuwe regel mislukken met de melding die SQLite op een volle schijf geeft. */
-    private fun fillDisk() = DriverManager.getConnection("jdbc:sqlite:${folders.base.resolve("db/index.sqlite")}").use { db ->
-        for (table in listOf("removal", "hash", "snapshot")) {
-            db.createStatement().use { it.execute("CREATE TRIGGER vol_$table BEFORE INSERT ON $table BEGIN SELECT RAISE(FAIL, 'database or disk is full'); END") }
+    private fun fillDisk() =
+        DriverManager.getConnection("jdbc:sqlite:${folders.base.resolve("db/index.sqlite")}").use { db ->
+            for (table in listOf("removal", "hash", "snapshot")) {
+                db.createStatement().use {
+                    it.execute(
+                        "CREATE TRIGGER vol_$table BEFORE INSERT ON $table BEGIN SELECT RAISE(FAIL, 'database or disk is full'); END",
+                    )
+                }
+            }
         }
-    }
 
     @Test
     fun zonderVasteVersiesIsNietZomaarVeilig() {
         app()
-        file("los/package.json"); file("los/node_modules/a.js")
-        file("groot/pnpm-lock.yaml"); file("groot/package.json"); file("groot/packages/a/package.json"); file("groot/packages/a/node_modules/b.js")
-        file("bot/requirements.txt", "flask\nrequests>=2"); file("bot/.venv/pyvenv.cfg")
-        file("telefoon/build.gradle.kts"); file("telefoon/build/outputs/bundle/release/app.aab")
+        file("los/package.json")
+        file("los/node_modules/a.js")
+        file("groot/pnpm-lock.yaml")
+        file("groot/package.json")
+        file("groot/packages/a/package.json")
+        file(
+            "groot/packages/a/node_modules/b.js",
+        )
+        file("bot/requirements.txt", "flask\nrequests>=2")
+        file("bot/.venv/pyvenv.cfg")
+        file("telefoon/build.gradle.kts")
+        file("telefoon/build/outputs/bundle/release/app.aab")
         val result = find()
         assertEquals(Safety.Safe, result.at("app/node_modules")!!.safety)
         assertEquals(Safety.Check, result.at("los/node_modules")!!.safety)
@@ -78,10 +97,22 @@ class TrustTest {
             reader.destroyForcibly().waitFor()
         }
         // Een server houdt soms geen enkel pakket open, maar draait wel in de map van het project.
-        val busy = Cleaner(folders.store, home, folders.trash, runningApps = { emptySet() }, openFiles = { listOf(OpenFile("node", "$home/app", folder = true)) })
+        val busy = Cleaner(
+            folders.store,
+            home,
+            folders.trash,
+            runningApps = { emptySet() },
+            openFiles = { listOf(OpenFile("node", "$home/app", folder = true)) },
+        )
         assertTrue("node" in failure { busy.trash(item) })
         // Een Terminal die er alleen openstaat, is geen bezwaar.
-        val shell = Cleaner(folders.store, home, folders.trash, runningApps = { emptySet() }, openFiles = { listOf(OpenFile("zsh", "$home/app", folder = true)) })
+        val shell = Cleaner(
+            folders.store,
+            home,
+            folders.trash,
+            runningApps = { emptySet() },
+            openFiles = { listOf(OpenFile("zsh", "$home/app", folder = true)) },
+        )
         runBlocking { shell.trash(item) }
         assertTrue(!home.resolve("app/node_modules").exists())
     }
@@ -113,7 +144,12 @@ class TrustTest {
             assertEquals(setOf(closed.toString(), part.toString()), result.unreadable.toSet())
             assertEquals(Safety.Check, result.items.single().safety)
         } finally {
-            for (folder in listOf(closed, part)) Files.setPosixFilePermissions(folder, PosixFilePermissions.fromString("rwx------"))
+            for (folder in listOf(closed, part)) {
+                Files.setPosixFilePermissions(
+                    folder,
+                    PosixFilePermissions.fromString("rwx------"),
+                )
+            }
         }
         assertTrue(find().unreadable.isEmpty())
     }
@@ -131,7 +167,15 @@ class TrustTest {
     fun onderdelenInICloudZijnNooitVeilig() {
         app()
         cleaner.reader = { folder ->
-            FolderReader.read(folder).map { if (it.name == "a.js") Item(it.name, it.type, it.device, it.inode, it.links, it.size, 0, it.modifiedMillis, true) else it }
+            FolderReader.read(folder).map {
+                if (it.name ==
+                    "a.js"
+                ) {
+                    Item(it.name, it.type, it.device, it.inode, it.links, it.size, 0, it.modifiedMillis, true)
+                } else {
+                    it
+                }
+            }
         }
         val result = runBlocking { cleaner.find(minimumBytes = 0) }
         assertEquals(Safety.Check, result.at("app/node_modules")!!.safety)
@@ -167,7 +211,15 @@ class TrustTest {
         val item = find().items.single()
         fillDisk()
         assertTrue("te weinig vrije ruimte" in failure { cleaner.trash(item) })
-        assertTrue("te weinig vrije ruimte" in failure { folders.archiver.trashDuplicate(entry(copy), entry(film), folders.rules) })
+        assertTrue(
+            "te weinig vrije ruimte" in failure {
+                folders.archiver.trashDuplicate(
+                    entry(copy),
+                    entry(film),
+                    folders.rules,
+                )
+            },
+        )
         assertTrue(home.resolve("app/node_modules/a.js").exists() && copy.exists())
         assertTrue(folders.trashFolder.listDirectoryEntries().isEmpty())
         // Scannen gaat gewoon door, alleen zonder tussentijds onthouden.
@@ -201,7 +253,11 @@ class TrustTest {
 
     @Test
     fun afgebrokenKopieStaatNaEenHerstartWeerInDeWachtrij() {
-        val task = folders.task(file("film.mov")).copy(state = TaskState.Running, stepsDone = 1, message = msg("archive.copying"))
+        val task = folders.task(file("film.mov")).copy(
+            state = TaskState.Running,
+            stepsDone = 1,
+            message = msg("archive.copying"),
+        )
         folders.store.saveTask(task)
         Store(folders.base.resolve("db/index.sqlite")).use { again ->
             assertEquals(TaskState.Waiting, again.tasks().single().state)

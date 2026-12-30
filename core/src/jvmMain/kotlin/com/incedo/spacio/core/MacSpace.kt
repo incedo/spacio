@@ -23,8 +23,20 @@ object MacSpace {
         while (folders.isNotEmpty()) {
             if (Thread.interrupted()) throw InterruptedException()
             val folder = folders.removeLast()
-            val items = runCatching { FolderReader.read(folder) }.getOrNull() ?: if (folder == trash.toString()) return null else continue
-            for (item in items) if (item.type == Item.Type.Folder) folders.add("$folder/${item.name}") else if (item.type == Item.Type.File) bytes += item.allocated
+            val items =
+                runCatching { FolderReader.read(folder) }.getOrNull()
+                    ?: if (folder == trash.toString()) return null else continue
+            for (item in items) {
+                if (item.type ==
+                    Item.Type.Folder
+                ) {
+                    folders.add("$folder/${item.name}")
+                } else if (item.type ==
+                    Item.Type.File
+                ) {
+                    bytes += item.allocated
+                }
+            }
         }
         return bytes
     }

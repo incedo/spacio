@@ -62,11 +62,11 @@ import com.incedo.spacio.core.ViewFilter
 import com.incedo.spacio.core.msg
 import com.incedo.spacio.core.rings
 import com.incedo.spacio.core.treemap
-import kotlin.math.atan2
-import kotlin.math.hypot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import kotlin.math.atan2
+import kotlin.math.hypot
 
 private const val FOLDERS = 14
 private const val INSIDE = 12
@@ -85,7 +85,14 @@ fun ViewSwitch(ui: UiState) = Row(horizontalArrangement = Arrangement.spacedBy(8
 @Composable
 fun OverviewSwitch(model: AppModel, ui: UiState) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
     PlainButton(tr("view.items"), on = overviewView(model) == null) { model.changeOverviewView("") }
-    for (view in DiskView.entries) PlainButton(text(view.label), on = overviewView(model) == view) { model.changeOverviewView(view.name); ui.view = view }
+    for (view in DiskView.entries) {
+        PlainButton(text(view.label), on = overviewView(model) == view) {
+            model.changeOverviewView(
+                view.name,
+            )
+            ui.view = view
+        }
+    }
 }
 
 fun overviewView(model: AppModel): DiskView? = DiskView.entries.find { it.name == model.overviewView }
@@ -99,7 +106,8 @@ fun rememberTree(model: AppModel, ui: UiState): Node? {
 
 /** Waar een boom van gemaakt is. De vergelijking telt alleen mee als er op NAS-status gefilterd wordt. */
 class TreeKey(val scan: ScanResult, val comparison: Comparison?, val pins: Set<String>, val filter: ViewFilter) {
-    fun matches(other: TreeKey) = scan === other.scan && comparison === other.comparison && pins == other.pins && filter == other.filter
+    fun matches(other: TreeKey) =
+        scan === other.scan && comparison === other.comparison && pins == other.pins && filter == other.filter
 }
 
 class BuiltTree(val key: TreeKey, val root: Node)
@@ -110,14 +118,21 @@ fun TreeBuilder(model: AppModel, ui: UiState) {
     val scan = model.scan
     val comparison = model.comparison.takeIf { ui.filter.nas != null }
     LaunchedEffect(scan, comparison, model.pins, ui.filter) {
-        if (scan == null) { ui.tree = null; ui.isDrawing = false; return@LaunchedEffect }
+        if (scan == null) {
+            ui.tree = null
+            ui.isDrawing = false
+            return@LaunchedEffect
+        }
         val key = TreeKey(scan, comparison, model.pins, ui.filter)
         val before = ui.tree
         ui.isDrawing = before == null || !before.key.matches(key)
         if (!ui.isDrawing) return@LaunchedEffect
         // Tijdens het typen pas rekenen als er even niets verandert.
         if (before != null && before.key.filter != key.filter) delay(120)
-        ui.tree = BuiltTree(key, withContext(Dispatchers.Default) { FileTree.build(scan, model.comparison, model.rules, key.filter) })
+        ui.tree = BuiltTree(
+            key,
+            withContext(Dispatchers.Default) { FileTree.build(scan, model.comparison, model.rules, key.filter) },
+        )
         ui.isDrawing = false
     }
 }
@@ -128,7 +143,16 @@ typealias FolderColors = Map<String, Pair<Color, Color>>
 @Composable
 fun folderColors(root: Node?): FolderColors {
     val palette = Palette
-    return remember(root, palette) { root?.children.orEmpty().mapIndexed { i, node -> node.path to (palette.folders.getOrNull(i) ?: palette.rest) }.toMap() }
+    return remember(root, palette) {
+        root?.children.orEmpty().mapIndexed { i, node ->
+            node.path to
+                (
+                    palette.folders.getOrNull(
+                        i,
+                    ) ?: palette.rest
+                    )
+        }.toMap()
+    }
 }
 
 @Composable
@@ -152,24 +176,45 @@ fun DiskOverview(model: AppModel, ui: UiState, view: DiskView) {
     val folder = root.find(ui.folder ?: root.path) ?: root
     val colors = folderColors(root)
     val pick: (Node) -> Unit = { node ->
-        if (node.isFolder && node.children.isNotEmpty()) ui.folder = node.path
-        // Een los bestand kies je in Schijfruimte, waar je ook ziet wat ermee kan.
-        else ui.screen = Screen.Space
+        if (node.isFolder && node.children.isNotEmpty()) {
+            ui.folder = node.path
+        } // Een los bestand kies je in Schijfruimte, waar je ook ziet wat ermee kan.
+        else {
+            ui.screen = Screen.Space
+        }
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Crumbs(root, folder, ui, Modifier)
-            Text(tr("view.own_folders", Size(folder.bytes)).takeIf { folder === root } ?: formatBytes(folder.bytes), Modifier.weight(1f), color = Palette.muted, maxLines = 1)
+            Text(
+                tr("view.own_folders", Size(folder.bytes)).takeIf { folder === root } ?: formatBytes(folder.bytes),
+                Modifier.weight(1f),
+                color = Palette.muted,
+                maxLines = 1,
+            )
             if (ui.filter.isActive) LinkText(tr("button.clear_filters")) { ui.filter = ViewFilter() }
             val chosen = model.selection.size
-            LinkText(if (chosen > 0) tr("view.chosen", chosen) else tr("button.open_in_space")) { ui.screen = Screen.Space }
+            LinkText(
+                if (chosen >
+                    0
+                ) {
+                    tr("view.chosen", chosen)
+                } else {
+                    tr("button.open_in_space")
+                },
+            ) { ui.screen = Screen.Space }
         }
         when (view) {
             DiskView.Map -> NestedMap(model, folder, scan.root, colors, Modifier.fillMaxWidth().height(400.dp), pick)
-            DiskView.Rings -> Row(Modifier.fillMaxWidth().height(440.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+
+            DiskView.Rings -> Row(
+                Modifier.fillMaxWidth().height(440.dp),
+                horizontalArrangement = Arrangement.spacedBy(28.dp),
+            ) {
                 Rings(model, folder, root, colors, Modifier.weight(1.15f).fillMaxHeight(), { ui.folder = it }, pick)
                 Contents(model, folder, scan.totalAllocated, colors, Modifier.weight(1f), pick)
             }
+
             DiskView.Tree -> TreeList(model, ui, folder, colors, Modifier.fillMaxWidth().height(440.dp)) {}
         }
     }
@@ -177,7 +222,11 @@ fun DiskOverview(model: AppModel, ui: UiState, view: DiskView) {
 
 /** Het pad naar de geopende map, om stap voor stap terug te gaan. */
 @Composable
-fun Crumbs(root: Node, folder: Node, ui: UiState, modifier: Modifier) = Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+fun Crumbs(root: Node, folder: Node, ui: UiState, modifier: Modifier) = Row(
+    modifier,
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(6.dp),
+) {
     val home = if (root.path == System.getProperty("user.home")) tr("home_folder") else root.name
     if (folder !== root) {
         LinkText(home) { ui.folder = null }
@@ -194,19 +243,47 @@ fun Crumbs(root: Node, folder: Node, ui: UiState, modifier: Modifier) = Row(modi
 
 /** Elke map een vlak, met daarin de grootste onderdelen. */
 @Composable
-fun NestedMap(model: AppModel, folder: Node, root: String, colors: FolderColors, modifier: Modifier, onPick: (Node) -> Unit) {
+fun NestedMap(
+    model: AppModel,
+    folder: Node,
+    root: String,
+    colors: FolderColors,
+    modifier: Modifier,
+    onPick: (Node) -> Unit,
+) {
     var pointed by remember(folder) { mutableStateOf<Node?>(null) }
     val shown = remember(folder) { folder.children.filter { it.bytes > 0 }.take(FOLDERS) }
     val rest = folder.bytes - shown.sumOf { it.bytes }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).semantics { contentDescription = tr("view.map.label") }) {
-            val areas = remember(folder, maxWidth, maxHeight) { treemap(shown.map { it.bytes.toDouble() } + listOfNotNull(rest.takeIf { it > 0 }?.toDouble()), maxWidth.value.toDouble(), maxHeight.value.toDouble()) }
+            val areas = remember(folder, maxWidth, maxHeight) {
+                treemap(
+                    shown.map { it.bytes.toDouble() } + listOfNotNull(rest.takeIf { it > 0 }?.toDouble()),
+                    maxWidth.value.toDouble(),
+                    maxHeight.value.toDouble(),
+                )
+            }
             areas.forEachIndexed { i, area ->
                 val node = shown.getOrNull(i)
                 val width = maxWidth * area.width.toFloat()
                 val height = maxHeight * area.height.toFloat()
-                if (width >= 5.dp && height >= 5.dp) Box(Modifier.offset(maxWidth * area.x.toFloat(), maxHeight * area.y.toFloat()).size(width, height).padding(2.dp)) {
-                    FolderTile(model, node, rest, if (node == null) Palette.rest else colorOf(node.path, root, colors), width - 4.dp, height - 4.dp, { pointed = it }, onPick)
+                if (width >= 5.dp && height >= 5.dp) {
+                    Box(
+                        Modifier.offset(maxWidth * area.x.toFloat(), maxHeight * area.y.toFloat()).size(width, height).padding(
+                            2.dp,
+                        ),
+                    ) {
+                        FolderTile(
+                            model,
+                            node,
+                            rest,
+                            if (node == null) Palette.rest else colorOf(node.path, root, colors),
+                            width - 4.dp,
+                            height - 4.dp,
+                            { pointed = it },
+                            onPick,
+                        )
+                    }
                 }
             }
             if (areas.isEmpty()) Text(tr("view.no_match"), color = Palette.muted)
@@ -217,7 +294,15 @@ fun NestedMap(model: AppModel, folder: Node, root: String, colors: FolderColors,
 
 /** Dezelfde mappen als ringen: van binnen naar buiten steeds een map dieper. Een klik in het midden gaat een map terug. */
 @Composable
-fun Rings(model: AppModel, folder: Node, root: Node, colors: FolderColors, modifier: Modifier, onUp: (String?) -> Unit, onPick: (Node) -> Unit) {
+fun Rings(
+    model: AppModel,
+    folder: Node,
+    root: Node,
+    colors: FolderColors,
+    modifier: Modifier,
+    onUp: (String?) -> Unit,
+    onPick: (Node) -> Unit,
+) {
     val arcs = remember(folder) { rings(folder) }
     var pointed by remember(folder) { mutableStateOf<Arc?>(null) }
     val palette = Palette
@@ -232,7 +317,11 @@ fun Rings(model: AppModel, folder: Node, root: Node, colors: FolderColors, modif
             else -> lerp(strong, soft, .75f + shade / 3)
         }
     }
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(
+        modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             fun arcAt(at: Offset, size: IntSize): Arc? {
                 val x = at.x - size.width / 2f
@@ -242,20 +331,48 @@ fun Rings(model: AppModel, folder: Node, root: Node, colors: FolderColors, modif
                 val angle = (Math.toDegrees(atan2(x.toDouble(), -y.toDouble())) + 360) % 360
                 return arcs.find { it.level == level && angle >= it.start && angle < it.start + it.sweep }
             }
-            fun isMiddle(at: Offset, size: IntSize) = hypot(at.x - size.width / 2f, at.y - size.height / 2f) < minOf(size.width, size.height) / 2f * RINGS[0].start
+            fun isMiddle(at: Offset, size: IntSize) = hypot(at.x - size.width / 2f, at.y - size.height / 2f) < minOf(
+                size.width,
+                size.height,
+            ) / 2f * RINGS[0].start
             Canvas(
-                Modifier.fillMaxSize().semantics { contentDescription = tr("view.rings.label", folder.name, Size(folder.bytes)) }
+                Modifier.fillMaxSize().semantics {
+                    contentDescription = tr(
+                        "view.rings.label",
+                        folder.name,
+                        Size(folder.bytes),
+                    )
+                }
                     .pointerInput(folder) {
                         detectTapGestures { at ->
-                            if (isMiddle(at, size)) { if (folder !== root) onUp(folder.path.substringBeforeLast('/').takeIf { it != root.path }) }
-                            else arcAt(at, size)?.node?.let(onPick)
+                            if (isMiddle(at, size)) {
+                                if (folder !== root) {
+                                    onUp(
+                                        folder.path.substringBeforeLast('/').takeIf { it != root.path },
+                                    )
+                                }
+                            } else {
+                                arcAt(at, size)?.node?.let(onPick)
+                            }
                         }
                     }
                     .pointerInput(folder) {
                         awaitPointerEventScope {
                             while (true) {
                                 val event = awaitPointerEvent()
-                                pointed = if (event.type == PointerEventType.Exit) null else event.changes.firstOrNull()?.let { arcAt(it.position, size) }
+                                pointed =
+                                    if (event.type ==
+                                        PointerEventType.Exit
+                                    ) {
+                                        null
+                                    } else {
+                                        event.changes.firstOrNull()?.let {
+                                            arcAt(
+                                                it.position,
+                                                size,
+                                            )
+                                        }
+                                    }
                             }
                         }
                     },
@@ -268,18 +385,36 @@ fun Rings(model: AppModel, folder: Node, root: Node, colors: FolderColors, modif
                     val middle = (ring.start + ring.endInclusive) / 2 * radius
                     // Een vaste tussenruimte in beeldpunten, zodat smalle bogen ook buiten nog los te zien zijn.
                     val gap = Math.toDegrees(1.5 * density / middle.toDouble()).coerceAtMost(arc.sweep / 3)
-                    val inside = chosen == null || arc.start < chosen.start + chosen.sweep && chosen.start < arc.start + arc.sweep
+                    val inside =
+                        chosen == null ||
+                            arc.start < chosen.start + chosen.sweep && chosen.start < arc.start + arc.sweep
                     drawArc(
-                        fills[i], (arc.start - 90 + gap / 2).toFloat(), (arc.sweep - gap).toFloat(), false,
-                        topLeft = Offset(center.x - middle, center.y - middle), size = Size(middle * 2, middle * 2),
-                        alpha = if (inside) 1f else .35f, style = Stroke(width - 2 * density),
+                        fills[i],
+                        (arc.start - 90 + gap / 2).toFloat(),
+                        (arc.sweep - gap).toFloat(),
+                        false,
+                        topLeft = Offset(center.x - middle, center.y - middle),
+                        size = Size(middle * 2, middle * 2),
+                        alpha = if (inside) 1f else .35f,
+                        style = Stroke(width - 2 * density),
                     )
                 }
             }
             val shown = pointed
             Column(Modifier.width(130.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Strong(formatBytes(shown?.bytes ?: folder.bytes), size = 24, maxLines = 1)
-                Small(if (shown != null) shown.node?.shownName ?: tr("view.other") else if (folder === root) shortPath(root.path) else folder.name, maxLines = 1)
+                Small(
+                    if (shown != null) {
+                        shown.node?.shownName ?: tr("view.other")
+                    } else if (folder === root) {
+                        shortPath(
+                            root.path,
+                        )
+                    } else {
+                        folder.name
+                    },
+                    maxLines = 1,
+                )
                 if (shown == null && folder !== root) Small(tr("view.up"), color = palette.blue)
             }
         }
@@ -291,21 +426,54 @@ fun Rings(model: AppModel, folder: Node, root: Node, colors: FolderColors, modif
 private val RINGS = listOf(0.36f..0.60f, 0.60f..0.80f, 0.80f..0.98f)
 
 @Composable
-private fun FolderTile(model: AppModel, node: Node?, rest: Long, colors: Pair<Color, Color>, width: Dp, height: Dp, onPoint: (Node) -> Unit, onOpen: (Node) -> Unit) {
+private fun FolderTile(
+    model: AppModel,
+    node: Node?,
+    rest: Long,
+    colors: Pair<Color, Color>,
+    width: Dp,
+    height: Dp,
+    onPoint: (Node) -> Unit,
+    onOpen: (Node) -> Unit,
+) {
     val named = width > 70.dp && height > 34.dp
     val shape = RoundedCornerShape(if (named) 10.dp else 3.dp)
     val label = node?.let { tr("view.folder", it.shownName, Size(it.bytes)) } ?: tr("view.other_folders", Size(rest))
-    Column(Modifier.size(width, height).clip(shape).background(colors.first).pointed(node, onPoint).clickable(enabled = node != null) { onOpen(node!!) }.semantics { contentDescription = label }) {
+    Column(
+        Modifier.size(width, height).clip(shape).background(colors.first).pointed(node, onPoint).clickable(
+            enabled = node != null,
+        ) { onOpen(node!!) }.semantics { contentDescription = label },
+    ) {
         if (!named) return@Column
         if (node != null && node.children.isEmpty()) {
-            Column(Modifier.fillMaxSize().background(lerp(colors.first, colors.second, .3f)).chosen(model, node, shape).padding(horizontal = 9.dp), verticalArrangement = Arrangement.Center) {
-                Text(node.name, fontSize = 13.sp, maxLines = if (height > 70.dp) 2 else 1, overflow = TextOverflow.MiddleEllipsis)
+            Column(
+                Modifier.fillMaxSize().background(lerp(colors.first, colors.second, .3f)).chosen(model, node, shape).padding(
+                    horizontal = 9.dp,
+                ),
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Text(
+                    node.name,
+                    fontSize = 13.sp,
+                    maxLines = if (height > 70.dp) 2 else 1,
+                    overflow = TextOverflow.MiddleEllipsis,
+                )
                 if (height > 50.dp) Strong(formatBytes(node.bytes), maxLines = 1)
             }
             return@Column
         }
-        Row(Modifier.fillMaxWidth().height(28.dp).padding(horizontal = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(node?.shownName ?: tr("view.other"), Modifier.weight(1f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Row(
+            Modifier.fillMaxWidth().height(28.dp).padding(horizontal = 9.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                node?.shownName ?: tr("view.other"),
+                Modifier.weight(1f),
+                fontSize = 13.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
             if (width > 130.dp) Strong(formatBytes(node?.bytes ?: rest), size = 13, maxLines = 1)
         }
         val parts = node?.children.orEmpty().filter { it.bytes > 0 }
@@ -314,7 +482,13 @@ private fun FolderTile(model: AppModel, node: Node?, rest: Long, colors: Pair<Co
         if (top.isEmpty() || inside < 24.dp) return@Column
         val left = parts.sumOf { it.bytes } - top.sumOf { it.bytes }
         val wide = width - 10.dp
-        val areas = remember(node, width, height) { treemap(top.map { it.bytes.toDouble() } + listOfNotNull(left.takeIf { it > 0 }?.toDouble()), wide.value.toDouble(), inside.value.toDouble()) }
+        val areas = remember(node, width, height) {
+            treemap(
+                top.map { it.bytes.toDouble() } + listOfNotNull(left.takeIf { it > 0 }?.toDouble()),
+                wide.value.toDouble(),
+                inside.value.toDouble(),
+            )
+        }
         Box(Modifier.padding(start = 5.dp).size(wide, inside)) {
             areas.forEachIndexed { i, area ->
                 val part = top.getOrNull(i)
@@ -322,14 +496,29 @@ private fun FolderTile(model: AppModel, node: Node?, rest: Long, colors: Pair<Co
                 val h = inside * area.height.toFloat()
                 if (w < 4.dp || h < 4.dp) return@forEachIndexed
                 // Het grootste onderdeel is het diepst van kleur, zodat je oog daar het eerst naartoe gaat.
-                val fill = lerp(colors.first, colors.second, if (part == null) .12f else (.55f - i * .035f).coerceAtLeast(.18f))
+                val fill = lerp(
+                    colors.first,
+                    colors.second,
+                    if (part == null) .12f else (.55f - i * .035f).coerceAtLeast(.18f),
+                )
                 Column(
-                    Modifier.offset(wide * area.x.toFloat(), inside * area.y.toFloat()).size(w, h).padding(1.5.dp).clip(RoundedCornerShape(5.dp)).background(fill).chosen(model, part, RoundedCornerShape(5.dp))
-                        .pointed(part, onPoint).clickable(enabled = part != null) { onOpen(part!!) }.padding(horizontal = 6.dp, vertical = 3.dp),
+                    Modifier.offset(wide * area.x.toFloat(), inside * area.y.toFloat()).size(w, h).padding(1.5.dp).clip(
+                        RoundedCornerShape(5.dp),
+                    ).background(fill).chosen(model, part, RoundedCornerShape(5.dp))
+                        .pointed(part, onPoint).clickable(enabled = part != null) { onOpen(part!!) }.padding(
+                            horizontal = 6.dp,
+                            vertical = 3.dp,
+                        ),
                     verticalArrangement = Arrangement.Center,
                 ) {
                     if (part != null && w > 62.dp && h > 26.dp) {
-                        Text(part.name, fontSize = 12.sp, lineHeight = 15.sp, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                        Text(
+                            part.name,
+                            fontSize = 12.sp,
+                            lineHeight = 15.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.MiddleEllipsis,
+                        )
                         if (h > 42.dp) Strong(formatBytes(part.bytes), size = 12, maxLines = 1)
                     }
                 }
@@ -341,7 +530,13 @@ private fun FolderTile(model: AppModel, node: Node?, rest: Long, colors: Pair<Co
 /** Een blauwe rand om wat helemaal gekozen is. */
 @Composable
 private fun Modifier.chosen(model: AppModel, node: Node?, shape: Shape): Modifier =
-    if (node != null && node.selectable && state(model, node) == ToggleableState.On) border(3.dp, Palette.blue, shape) else this
+    if (node != null && node.selectable &&
+        state(model, node) == ToggleableState.On
+    ) {
+        border(3.dp, Palette.blue, shape)
+    } else {
+        this
+    }
 
 @Composable
 private fun Modifier.pointed(node: Node?, onPoint: (Node) -> Unit): Modifier {

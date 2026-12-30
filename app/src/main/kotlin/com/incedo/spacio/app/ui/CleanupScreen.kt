@@ -61,7 +61,10 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
     if (found == null) {
         return Empty(tr("cleanup.not_yet"), tr("cleanup.not_yet.why")) {
             // Het Overzicht laat zien wat er tijdens het zoeken gevonden wordt.
-            PrimaryButton(tr("button.find"), enabled = !model.isBusy) { model.findCleanup(); ui.screen = Screen.Overview }
+            PrimaryButton(tr("button.find"), enabled = !model.isBusy) {
+                model.findCleanup()
+                ui.screen = Screen.Overview
+            }
         }
     }
     val chosen = model.chosenCleanup()
@@ -79,36 +82,70 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
         return
     }
 
-    val groups = remember(found) { found.items.groupBy { it.group }.toList().sortedByDescending { (_, items) -> items.sumOf { it.bytes } } }
+    val groups = remember(found) {
+        found.items.groupBy { it.group }.toList().sortedByDescending { (_, items) -> items.sumOf { it.bytes } }
+    }
     if (groups.isEmpty()) {
         if (found.unreadable.isEmpty()) return Empty(tr("nothing_found"), tr("cleanup.nothing.why"))
-        return Empty(tr("cleanup.denied"), deniedText(found.unreadable)) { if (model.access.granted == false) PrimaryButton(tr("button.give_access")) { model.access.ask() } }
+        return Empty(tr("cleanup.denied"), deniedText(found.unreadable)) {
+            if (model.access.granted ==
+                false
+            ) {
+                PrimaryButton(
+                    tr("button.give_access"),
+                ) { model.access.ask() }
+            }
+        }
     }
     // Wie vanaf het Overzicht één groep opent, begint bij die groep.
     val start = groups.indexOfFirst { (group, _) -> group == ui.openGroups.singleOrNull() }.coerceAtLeast(0)
     // Elke dichte groep bestaat uit een kop en een lijn, met soms de melding over de prullenmand ervoor.
-    val scroll = rememberLazyListState(if (start == 0) 0 else start * 2 + listOf(model.removals.isNotEmpty(), found.unreadable.isNotEmpty()).count { it })
+    val scroll = rememberLazyListState(
+        if (start ==
+            0
+        ) {
+            0
+        } else {
+            start * 2 + listOf(model.removals.isNotEmpty(), found.unreadable.isNotEmpty()).count { it }
+        },
+    )
     LazyColumn(Modifier.weight(1f).padding(horizontal = 24.dp), scroll) {
         if (model.removals.isNotEmpty()) item { Box(Modifier.padding(top = 16.dp)) { TrashNote(model, actions) } }
-        if (found.unreadable.isNotEmpty()) item {
-            Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(deniedText(found.unreadable), Modifier.weight(1f), color = Palette.orange)
-                if (model.access.granted == false) LinkText(tr("button.give_access")) { model.access.ask() }
+        if (found.unreadable.isNotEmpty()) {
+            item {
+                Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text(deniedText(found.unreadable), Modifier.weight(1f), color = Palette.orange)
+                    if (model.access.granted == false) LinkText(tr("button.give_access")) { model.access.ask() }
+                }
             }
         }
         for ((group, items) in groups) {
             val open = group in ui.openGroups || groups.size == 1
             item(key = group) {
-                GroupHeader(group, items, open, model) { ui.openGroups = if (open) ui.openGroups - group else ui.openGroups + group }
+                GroupHeader(group, items, open, model) {
+                    ui.openGroups =
+                        if (open) ui.openGroups - group else ui.openGroups + group
+                }
             }
             if (open) items(items, key = { it.id }) { item -> ItemRow(item, model, actions) }
             item(key = "$group-lijn") { HorizontalDivider(color = Palette.line) }
         }
     }
     Footer(if (chosen.isEmpty()) tr("nothing_chosen") else tr("items.chosen", chosen.size, Size(bytes))) {
-        if (chosen.isEmpty()) PlainButton(tr("cleanup.choose_safe"), enabled = found.easy.isNotEmpty()) { model.chooseCleanup(found.easy.map { it.id }, true) }
-        else PlainButton(tr("button.clear_choice")) { model.chooseCleanup(chosen.map { it.id }, false) }
-        PrimaryButton(tr("button.review_clean"), enabled = chosen.isNotEmpty() && !model.isBusy) { ui.cleanupConfirm = true }
+        if (chosen.isEmpty()) {
+            PlainButton(tr("cleanup.choose_safe"), enabled = found.easy.isNotEmpty()) {
+                model.chooseCleanup(
+                    found.easy.map { it.id },
+                    true,
+                )
+            }
+        } else {
+            PlainButton(tr("button.clear_choice")) { model.chooseCleanup(chosen.map { it.id }, false) }
+        }
+        PrimaryButton(tr("button.review_clean"), enabled = chosen.isNotEmpty() && !model.isBusy) {
+            ui.cleanupConfirm =
+                true
+        }
     }
 }
 
@@ -120,15 +157,39 @@ private fun deniedText(folders: List<String>): String {
 private fun partsText(count: Int) = tr("items", count)
 
 @Composable
-private fun GroupHeader(group: CleanGroup, items: List<CleanItem>, open: Boolean, model: AppModel, onToggle: () -> Unit) {
+private fun GroupHeader(
+    group: CleanGroup,
+    items: List<CleanItem>,
+    open: Boolean,
+    model: AppModel,
+    onToggle: () -> Unit,
+) {
     val safe = items.filter { it.safety == Safety.Safe }
     val chosen = safe.count { it.id in model.cleanupChoice }
-    Row(Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(vertical = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        if (safe.isEmpty()) Box(Modifier.width(24.dp)) else TriStateCheckbox(
-            if (chosen == 0) ToggleableState.Off else if (chosen == safe.size) ToggleableState.On else ToggleableState.Indeterminate,
-            { model.chooseCleanup(safe.map { it.id }, chosen != safe.size) },
-            Modifier.size(24.dp).semantics { contentDescription = tr("cleanup.choose_safe_in", group.label) },
-        )
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        if (safe.isEmpty()) {
+            Box(Modifier.width(24.dp))
+        } else {
+            TriStateCheckbox(
+                if (chosen ==
+                    0
+                ) {
+                    ToggleableState.Off
+                } else if (chosen ==
+                    safe.size
+                ) {
+                    ToggleableState.On
+                } else {
+                    ToggleableState.Indeterminate
+                },
+                { model.chooseCleanup(safe.map { it.id }, chosen != safe.size) },
+                Modifier.size(24.dp).semantics { contentDescription = tr("cleanup.choose_safe_in", group.label) },
+            )
+        }
         GroupIcon(group)
         Column(Modifier.weight(1f)) {
             Strong(text(group.label), size = 16)
@@ -147,12 +208,36 @@ private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
     var open by remember { mutableStateOf(false) }
     val chosen = item.id in model.cleanupChoice
     val now = model.cleanup?.atMillis ?: 0
-    Column(Modifier.fillMaxWidth().animateContentSize().padding(start = 38.dp, bottom = 4.dp).clip(RoundedCornerShape(10.dp)).background(if (chosen) Palette.selected else if (open) Palette.panel else Palette.surface)) {
-        Row(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 50.dp).padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (item.safety == Safety.Tool) Box(Modifier.width(24.dp)) else TriStateCheckbox(
-                if (chosen) ToggleableState.On else ToggleableState.Off, { model.chooseCleanup(listOf(item.id), !chosen) },
-                Modifier.size(24.dp).semantics { contentDescription = tr("choose_item", item.title) },
-            )
+    Column(
+        Modifier.fillMaxWidth().animateContentSize().padding(start = 38.dp, bottom = 4.dp).clip(
+            RoundedCornerShape(10.dp),
+        ).background(
+            if (chosen) {
+                Palette.selected
+            } else if (open) {
+                Palette.panel
+            } else {
+                Palette.surface
+            },
+        ),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 50.dp).padding(
+                horizontal = 12.dp,
+                vertical = 6.dp,
+            ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (item.safety == Safety.Tool) {
+                Box(Modifier.width(24.dp))
+            } else {
+                TriStateCheckbox(
+                    if (chosen) ToggleableState.On else ToggleableState.Off,
+                    { model.chooseCleanup(listOf(item.id), !chosen) },
+                    Modifier.size(24.dp).semantics { contentDescription = tr("choose_item", item.title) },
+                )
+            }
             Column(Modifier.weight(1f)) {
                 Strong(text(item.title), maxLines = 1)
                 Small(text(item.what), maxLines = 1)
@@ -161,18 +246,46 @@ private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
             Text(formatBytes(item.bytes), Modifier.width(76.dp), textAlign = TextAlign.End)
             Text(if (open) "⌄" else "›", Modifier.width(14.dp), color = Palette.muted, textAlign = TextAlign.Center)
         }
-        if (open) Column(Modifier.padding(start = 48.dp, end = 16.dp, top = 8.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Fact(tr("item.what"), text(item.what))
-            Fact(tr("item.effect"), text(item.effect))
-            item.caution?.let { Fact(tr("item.caution"), text(it), Palette.orange) }
-            item.lastUsedMillis?.let { Fact(if (item.group == CleanGroup.Projects || item.group == CleanGroup.QuietProjects) tr("item.project_changed") else tr("item.changed"), ago(now - it)) }
-            Fact(tr("item.where"), shortPath(item.path))
-            item.toolCommand?.let { Command(tr("item.command"), it, actions) { actions.openTerminal() } }
-            if (item.toolCommand == null) item.comeBack?.let { Command(if (item.group == CleanGroup.Projects) tr("item.come_back_project") else tr("item.come_back"), it, actions) }
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                LinkText(tr("button.show_in_finder")) { actions.reveal(item.path) }
-                CopyLink(tr("item.ask")) { actions.copy(item.question(System.getProperty("user.home"), ::text)) }
-                if (item.safety != Safety.Tool) LinkText(if (item.path in model.pins) tr("button.unpin") else tr("button.never")) { model.setPinned(item.path, item.path !in model.pins) }
+        if (open) {
+            Column(
+                Modifier.padding(start = 48.dp, end = 16.dp, top = 8.dp, bottom = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Fact(tr("item.what"), text(item.what))
+                Fact(tr("item.effect"), text(item.effect))
+                item.caution?.let { Fact(tr("item.caution"), text(it), Palette.orange) }
+                item.lastUsedMillis?.let {
+                    Fact(
+                        if (item.group == CleanGroup.Projects || item.group == CleanGroup.QuietProjects) {
+                            tr(
+                                "item.project_changed",
+                            )
+                        } else {
+                            tr("item.changed")
+                        },
+                        ago(now - it),
+                    )
+                }
+                Fact(tr("item.where"), shortPath(item.path))
+                item.toolCommand?.let { Command(tr("item.command"), it, actions) { actions.openTerminal() } }
+                if (item.toolCommand == null) {
+                    item.comeBack?.let {
+                        Command(
+                            if (item.group == CleanGroup.Projects) tr("item.come_back_project") else tr("item.come_back"),
+                            it,
+                            actions,
+                        )
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    LinkText(tr("button.show_in_finder")) { actions.reveal(item.path) }
+                    CopyLink(tr("item.ask")) { actions.copy(item.question(System.getProperty("user.home"), ::text)) }
+                    if (item.safety != Safety.Tool) {
+                        LinkText(
+                            if (item.path in model.pins) tr("button.unpin") else tr("button.never"),
+                        ) { model.setPinned(item.path, item.path !in model.pins) }
+                    }
+                }
             }
         }
     }
@@ -192,11 +305,22 @@ private fun SafetyMark(item: CleanItem, now: Long) {
         else -> Palette.orange
     }
     val label = if (item.safety == Safety.Safe && recent) tr("item.recent") else text(item.safety.label)
-    Text(label, Modifier.background(color.copy(alpha = .1f), RoundedCornerShape(20.dp)).padding(horizontal = 10.dp, vertical = 2.dp), color = color, fontSize = 12.sp, maxLines = 1)
+    Text(
+        label,
+        Modifier.background(color.copy(alpha = .1f), RoundedCornerShape(20.dp)).padding(
+            horizontal = 10.dp,
+            vertical = 2.dp,
+        ),
+        color = color,
+        fontSize = 12.sp,
+        maxLines = 1,
+    )
 }
 
 @Composable
-private fun Fact(label: String, text: String, color: Color = Color.Unspecified) = Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+private fun Fact(label: String, text: String, color: Color = Color.Unspecified) = Row(
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+) {
     Text(label, Modifier.width(150.dp), color = Palette.muted)
     Text(text, Modifier.weight(1f), color = color)
 }
@@ -205,20 +329,45 @@ private fun Fact(label: String, text: String, color: Color = Color.Unspecified) 
 @Composable
 fun CopyLink(label: String, done: String = tr("item.copied"), onCopy: () -> Unit) {
     var copied by remember { mutableStateOf(false) }
-    LaunchedEffect(copied) { if (copied) { delay(1500); copied = false } }
-    LinkText(if (copied) done else label) { onCopy(); copied = true }
+    LaunchedEffect(copied) {
+        if (copied) {
+            delay(1500)
+            copied = false
+        }
+    }
+    LinkText(if (copied) done else label) {
+        onCopy()
+        copied = true
+    }
 }
 
 @Composable
 private fun Command(label: String, command: String, actions: FileActions, onOpen: (() -> Unit)? = null) {
     var copied by remember { mutableStateOf(false) }
-    LaunchedEffect(copied) { if (copied) { delay(1500); copied = false } }
+    LaunchedEffect(copied) {
+        if (copied) {
+            delay(1500)
+            copied = false
+        }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, color = Palette.muted)
-        Row(Modifier.fillMaxWidth().background(Palette.surface, RoundedCornerShape(8.dp)).border(1.dp, Palette.line, RoundedCornerShape(8.dp)).padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            SelectionContainer(Modifier.weight(1f)) { Text(command, fontFamily = FontFamily.Monospace, fontSize = 13.sp) }
+        Row(
+            Modifier.fillMaxWidth().background(Palette.surface, RoundedCornerShape(8.dp)).border(
+                1.dp,
+                Palette.line,
+                RoundedCornerShape(8.dp),
+            ).padding(start = 12.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SelectionContainer(Modifier.weight(1f)) {
+                Text(command, fontFamily = FontFamily.Monospace, fontSize = 13.sp)
+            }
             if (onOpen != null) LinkText(tr("button.open_terminal")) { onOpen() }
-            LinkText(if (copied) tr("copied") else tr("button.copy")) { actions.copy(command); copied = true }
+            LinkText(if (copied) tr("copied") else tr("button.copy")) {
+                actions.copy(command)
+                copied = true
+            }
         }
     }
 }
@@ -234,11 +383,28 @@ private fun Confirm(items: List<CleanItem>, model: AppModel, modifier: Modifier)
         }
         items(items, key = { it.id }) { item ->
             HorizontalDivider(color = Palette.line)
-            Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                TriStateCheckbox(ToggleableState.On, { model.chooseCleanup(listOf(item.id), false) }, Modifier.size(24.dp).semantics { contentDescription = tr("keep_item", item.title) })
-                Column(Modifier.weight(1f)) { Strong(text(item.title), maxLines = 1); Small(shortPath(item.path), maxLines = 1) }
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                TriStateCheckbox(
+                    ToggleableState.On,
+                    { model.chooseCleanup(listOf(item.id), false) },
+                    Modifier.size(24.dp).semantics { contentDescription = tr("keep_item", item.title) },
+                )
+                Column(Modifier.weight(1f)) {
+                    Strong(text(item.title), maxLines = 1)
+                    Small(
+                        shortPath(item.path),
+                        maxLines = 1,
+                    )
+                }
                 Column(Modifier.weight(1.1f)) {
-                    Text(text(item.caution ?: item.effect), color = if (item.safety == Safety.Safe) Color.Unspecified else Palette.orange)
+                    Text(
+                        text(item.caution ?: item.effect),
+                        color = if (item.safety == Safety.Safe) Color.Unspecified else Palette.orange,
+                    )
                     item.comeBack?.let { Small(tr("item.comeback_short", it)) }
                 }
                 Strong(formatBytes(item.bytes), Modifier.width(76.dp))

@@ -1,15 +1,35 @@
 package com.incedo.spacio.core
 
 enum class FileKind(val label: Message) {
-    Video(msg("sort.video")), Photo(msg("kind.photo")), Audio(msg("sort.audio")), Archive(msg("kind.archive")), Document(msg("kind.document")), Other(msg("kind.other"));
+    Video(msg("sort.video")),
+    Photo(msg("kind.photo")),
+    Audio(msg("sort.audio")),
+    Archive(msg("kind.archive")),
+    Document(
+        msg("kind.document"),
+    ),
+    Other(msg("kind.other")),
+    ;
 
     companion object {
         private val byExtension = buildMap {
             listOf("mov", "mp4", "m4v", "mkv", "avi", "mxf", "webm", "mpg").forEach { put(it, Video) }
-            listOf("jpg", "jpeg", "png", "heic", "gif", "tif", "tiff", "bmp", "webp", "dng", "cr2", "cr3", "nef", "arw", "psd").forEach { put(it, Photo) }
+            listOf("jpg", "jpeg", "png", "heic", "gif", "tif", "tiff", "bmp", "webp", "dng", "cr2", "cr3", "nef", "arw", "psd").forEach {
+                put(
+                    it,
+                    Photo,
+                )
+            }
             listOf("wav", "mp3", "aif", "aiff", "m4a", "flac", "aac", "ogg").forEach { put(it, Audio) }
-            listOf("zip", "dmg", "pkg", "iso", "tar", "gz", "tgz", "7z", "rar", "xz", "bz2").forEach { put(it, Archive) }
-            listOf("pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "md", "pages", "numbers", "key", "csv").forEach { put(it, Document) }
+            listOf("zip", "dmg", "pkg", "iso", "tar", "gz", "tgz", "7z", "rar", "xz", "bz2").forEach {
+                put(it, Archive)
+            }
+            listOf("pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "md", "pages", "numbers", "key", "csv").forEach {
+                put(
+                    it,
+                    Document,
+                )
+            }
         }
 
         fun of(name: String): FileKind = byExtension[name.substringAfterLast('.', "").lowercase()] ?: Other
@@ -104,13 +124,16 @@ data class Comparison(
     internal val uncertainPaths: Set<String> = uncertain.mapTo(HashSet()) { it.path }
 }
 
-fun isWithin(path: String, folder: String): Boolean =
-    path == folder || path.startsWith(folder.trimEnd('/') + "/")
+fun isWithin(path: String, folder: String): Boolean = path == folder || path.startsWith(folder.trimEnd('/') + "/")
 
 /** Wat er van een vergelijking bij [before] nog klopt voor [scan]. Alles wat weg of gewijzigd is, valt eruit. */
 fun Comparison.keepFor(before: ScanResult, scan: ScanResult, rules: Rules): Comparison {
     val now = scan.files.associateBy { it.path }
-    fun same(old: FileEntry): FileEntry? = now[old.path]?.takeIf { it.size == old.size && it.modifiedMillis == old.modifiedMillis && it.fileId == old.fileId }
+    fun same(old: FileEntry): FileEntry? = now[old.path]?.takeIf {
+        it.size == old.size &&
+            it.modifiedMillis == old.modifiedMillis &&
+            it.fileId == old.fileId
+    }
     val copied = before.files.filter { it.path in nasCopies }.associateBy { it.path }
     return copy(
         duplicates = duplicates.mapNotNull { group ->
@@ -119,7 +142,16 @@ fun Comparison.keepFor(before: ScanResult, scan: ScanResult, rules: Rules): Comp
             val (keep, reason) = rules.suggestKeep(left)
             group.copy(files = left, suggestedKeep = keep, suggestionReason = reason)
         },
-        similar = similar.mapNotNull { pair -> same(pair.first)?.let { a -> same(pair.second)?.let { b -> pair.copy(first = a, second = b) } } },
+        similar = similar.mapNotNull { pair ->
+            same(pair.first)?.let { a ->
+                same(pair.second)?.let { b ->
+                    pair.copy(
+                        first = a,
+                        second = b,
+                    )
+                }
+            }
+        },
         uncertain = uncertain.filter { it.path in now },
         nasCopies = nasCopies.filterKeys { path -> copied[path]?.let(::same) != null },
     )

@@ -21,14 +21,14 @@ import com.incedo.spacio.core.DiskAccess
 import com.incedo.spacio.core.LastScan
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Store
-import java.awt.FileDialog
-import java.awt.Frame
-import java.io.File
-import kotlin.io.path.Path
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import java.awt.FileDialog
+import java.awt.Frame
+import java.io.File
+import kotlin.io.path.Path
 
 fun main() {
     // De map heet naar het project en niet naar de app, zodat een andere app-naam geen gegevens kwijtmaakt.
@@ -41,16 +41,29 @@ fun main() {
     val store = try {
         Store(data.resolve("index.sqlite"))
     } catch (failure: Exception) {
-        javax.swing.JOptionPane.showMessageDialog(null, tr("store.failed", AppInfo.name), AppInfo.name, javax.swing.JOptionPane.WARNING_MESSAGE)
+        javax.swing.JOptionPane.showMessageDialog(
+            null,
+            tr("store.failed", AppInfo.name),
+            AppInfo.name,
+            javax.swing.JOptionPane.WARNING_MESSAGE,
+        )
         return
     }
     Language.load(store)
     application {
         val model = remember {
             AppModel(
-                store, CoroutineScope(SupervisorJob() + Dispatchers.Main), scanner = Scanner(home.toString(), Scanner.SMALL_FILE_BYTES),
-                cleaner = Cleaner(store, home), homeFolder = home.toString(), lastScan = LastScan(data.resolve("last-scan.bin")),
-                access = AccessModel(store, { DiskAccess.granted(userHome) }, { DiskAccess.grantedAfterRestart(userHome) }),
+                store,
+                CoroutineScope(SupervisorJob() + Dispatchers.Main),
+                scanner = Scanner(home.toString(), Scanner.SMALL_FILE_BYTES),
+                cleaner = Cleaner(store, home),
+                homeFolder = home.toString(),
+                lastScan = LastScan(data.resolve("last-scan.bin")),
+                access = AccessModel(
+                    store,
+                    { DiskAccess.granted(userHome) },
+                    { DiskAccess.grantedAfterRestart(userHome) },
+                ),
             )
         }
         var open by remember { mutableStateOf(true) }
@@ -81,27 +94,45 @@ fun main() {
         }
         val mainWindow = rememberWindowState(size = DpSize(1280.dp, 820.dp))
         // Vlak onder de knop, want op een groot scherm valt een venster in de hoek niet op.
-        val helperPosition = mainWindow.position.takeIf { it.isSpecified }?.let { WindowPosition(it.x + 264.dp, it.y + 400.dp) } ?: WindowPosition(Alignment.Center)
-        if (model.access.isHelping) Window(
-            onCloseRequest = model.access::stopHelping, title = tr("access.window", AppInfo.name), alwaysOnTop = true, resizable = false,
-            state = rememberWindowState(size = DpSize(420.dp, 170.dp), position = helperPosition),
-        ) {
-            AccessHelper(AppInfo.bundle, isSystemInDarkTheme()) { AppInfo.bundle?.let { MacFileActions { null }.reveal(it.path) } }
+        val helperPosition = mainWindow.position.takeIf { it.isSpecified }?.let {
+            WindowPosition(
+                it.x + 264.dp,
+                it.y + 400.dp,
+            )
+        } ?: WindowPosition(Alignment.Center)
+        if (model.access.isHelping) {
+            Window(
+                onCloseRequest = model.access::stopHelping,
+                title = tr("access.window", AppInfo.name),
+                alwaysOnTop = true,
+                resizable = false,
+                state = rememberWindowState(size = DpSize(420.dp, 170.dp), position = helperPosition),
+            ) {
+                AccessHelper(AppInfo.bundle, isSystemInDarkTheme()) {
+                    AppInfo.bundle?.let {
+                        MacFileActions { null }.reveal(
+                            it.path,
+                        )
+                    }
+                }
+            }
         }
         // In de menubalk blijft de app ook na het sluiten van het venster draaien.
         if (model.watchSpace) MenuBar(model.space) { open = true }
-        if (open) Window(
-            onCloseRequest = { if (model.watchSpace) open = false else model.stop(::exitApplication) },
-            title = AppInfo.name,
-            state = mainWindow,
-        ) {
-            LaunchedEffect(Unit) { window.toFront() }
-            // De zijbalk loopt door tot de bovenrand. De knoppen van macOS staan er gewoon overheen.
-            window.rootPane.putClientProperty("apple.awt.fullWindowContent", true)
-            window.rootPane.putClientProperty("apple.awt.transparentTitleBar", true)
-            window.rootPane.putClientProperty("apple.awt.windowTitleVisible", false)
-            window.minimumSize = java.awt.Dimension(1080, 680)
-            AppScreen(model, remember { MacFileActions(::restart) { title -> pickFolder(window, title) } })
+        if (open) {
+            Window(
+                onCloseRequest = { if (model.watchSpace) open = false else model.stop(::exitApplication) },
+                title = AppInfo.name,
+                state = mainWindow,
+            ) {
+                LaunchedEffect(Unit) { window.toFront() }
+                // De zijbalk loopt door tot de bovenrand. De knoppen van macOS staan er gewoon overheen.
+                window.rootPane.putClientProperty("apple.awt.fullWindowContent", true)
+                window.rootPane.putClientProperty("apple.awt.transparentTitleBar", true)
+                window.rootPane.putClientProperty("apple.awt.windowTitleVisible", false)
+                window.minimumSize = java.awt.Dimension(1080, 680)
+                AppScreen(model, remember { MacFileActions(::restart) { title -> pickFolder(window, title) } })
+            }
         }
     }
     store.close()
@@ -109,7 +140,14 @@ fun main() {
 
 /** Opent de app zodra dit proces weg is. Via open, zodat macOS hem als een gewone start ziet. */
 private fun openAfterExit(app: File) {
-    ProcessBuilder("/bin/sh", "-c", "while kill -0 \$1 2>/dev/null; do sleep 0.2; done; exec /usr/bin/open \"\$2\"", "sh", ProcessHandle.current().pid().toString(), app.path)
+    ProcessBuilder(
+        "/bin/sh",
+        "-c",
+        "while kill -0 \$1 2>/dev/null; do sleep 0.2; done; exec /usr/bin/open \"\$2\"",
+        "sh",
+        ProcessHandle.current().pid().toString(),
+        app.path,
+    )
         .redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD).start()
 }
 

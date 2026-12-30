@@ -37,7 +37,15 @@ internal object FolderReader {
     }
 
     private val libC: LibC? =
-        if (System.getProperty("os.name").startsWith("Mac")) Native.load("c", LibC::class.java, mapOf(Library.OPTION_STRING_ENCODING to "UTF-8")) else null
+        if (System.getProperty("os.name").startsWith("Mac")) {
+            Native.load(
+                "c",
+                LibC::class.java,
+                mapOf(Library.OPTION_STRING_ENCODING to "UTF-8"),
+            )
+        } else {
+            null
+        }
 
     private val wanted = Memory(24).apply {
         clear()
@@ -95,14 +103,21 @@ internal object FolderReader {
             5 -> Item.Type.Link
             else -> Item.Type.Other
         }
-        return Item(name, kind, device, inode, links, size, allocated, seconds * 1000 + nanos / 1_000_000, flags and SF_DATALESS != 0)
+        return Item(
+            name, kind, device, inode, links, size, allocated, seconds * 1000 + nanos / 1_000_000,
+            flags and SF_DATALESS != 0,
+        )
     }
 
     /** Voor bestandssystemen zonder getattrlistbulk. */
     private fun readSlowly(folder: String): List<Item> = Files.newDirectoryStream(Path.of(folder)).use { stream ->
         stream.mapNotNull { path ->
             try {
-                val values = Files.readAttributes(path, "unix:size,lastModifiedTime,ino,dev,nlink,isRegularFile,isDirectory,isSymbolicLink", LinkOption.NOFOLLOW_LINKS)
+                val values = Files.readAttributes(
+                    path,
+                    "unix:size,lastModifiedTime,ino,dev,nlink,isRegularFile,isDirectory,isSymbolicLink",
+                    LinkOption.NOFOLLOW_LINKS,
+                )
                 val size = values["size"] as Long
                 val stat = MacStat.read(path, size)
                 val type = when {

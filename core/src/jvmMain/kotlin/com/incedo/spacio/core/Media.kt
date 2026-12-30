@@ -1,12 +1,12 @@
 package com.incedo.spacio.core
 
-import java.util.concurrent.atomic.AtomicInteger
-import kotlin.io.path.Path
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.io.path.Path
 
 /** Leest kenmerken van foto's en video's. Wat al eens berekend is, komt uit de index, en een bestand dat blijft hangen valt af. */
 internal class Media(
@@ -16,7 +16,13 @@ internal class Media(
     private val onProgress: (done: Int, total: Int, progressKey: String, path: String) -> Unit = { _, _, _, _ -> },
 ) {
     /** Geeft per bestand het antwoord van [read], of null als het bestand niet te lezen is. */
-    suspend fun read(files: List<FileEntry>, kind: String, progressKey: String, parallel: Int, read: (String) -> String?): Map<FileEntry, String> = coroutineScope {
+    suspend fun read(
+        files: List<FileEntry>,
+        kind: String,
+        progressKey: String,
+        parallel: Int,
+        read: (String) -> String?,
+    ): Map<FileEntry, String> = coroutineScope {
         val limit = Semaphore(parallel)
         val done = AtomicInteger()
         val stuck = AtomicInteger()

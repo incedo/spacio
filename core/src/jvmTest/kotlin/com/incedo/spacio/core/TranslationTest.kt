@@ -1,6 +1,5 @@
 package com.incedo.spacio.core
 
-import com.ibm.icu.text.PluralRules as IcuPluralRules
 import com.ibm.icu.util.ULocale
 import java.nio.file.Path
 import kotlin.io.path.extension
@@ -9,6 +8,7 @@ import kotlin.io.path.walk
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import com.ibm.icu.text.PluralRules as IcuPluralRules
 
 /** Bewaakt dat elke taal compleet is. Wie een vertaalbestand toevoegt of wijzigt, ziet hier wat er nog ontbreekt. */
 class TranslationTest {
@@ -21,7 +21,8 @@ class TranslationTest {
     fun elkeTaalHeeftElkeTekst() {
         val problems = Translations.languages.flatMap { language ->
             val entries = Translations.of(language).entries
-            (english.keys - entries.keys).map { "$language mist $it" } + (entries.keys - english.keys).map { "$language kent een onbekende sleutel $it" }
+            (english.keys - entries.keys).map { "$language mist $it" } +
+                (entries.keys - english.keys).map { "$language kent een onbekende sleutel $it" }
         }
         assertTrue(problems.isEmpty(), problems.joinToString("\n"))
     }
@@ -32,8 +33,18 @@ class TranslationTest {
             Translations.of(language).entries.mapNotNull { (key, entry) ->
                 val expected = places(variants(english.getValue(key)).last())
                 // Een vorm voor precies één of twee mag het aantal in woorden zeggen.
-                val wrong = variants(entry).filterNot { places(it) == expected || entry.text == null && places(it) == expected - 1 }
-                "$language, $key: $wrong".takeIf { wrong.isNotEmpty() || variants(entry).any { it.isBlank() || it != it.trim() && !key.startsWith("readme") } }
+                val wrong = variants(entry).filterNot {
+                    places(it) == expected ||
+                        entry.text == null && places(it) == expected - 1
+                }
+                "$language, $key: $wrong".takeIf {
+                    wrong.isNotEmpty() ||
+                        variants(entry).any {
+                            it.isBlank() || it != it.trim() && !key.startsWith(
+                                "readme",
+                            )
+                        }
+                }
             }
         }
         assertTrue(problems.isEmpty(), problems.joinToString("\n"))
@@ -55,7 +66,11 @@ class TranslationTest {
         for (language in Translations.languages) {
             val rules = IcuPluralRules.forLocale(ULocale(if (language == "pt") "pt-PT" else language))
             for (count in 0L..2000L) {
-                assertEquals(rules.select(count.toDouble()), PluralRules.of(language, count).name.lowercase(), "$language, $count")
+                assertEquals(
+                    rules.select(count.toDouble()),
+                    PluralRules.of(language, count).name.lowercase(),
+                    "$language, $count",
+                )
             }
         }
     }
@@ -63,10 +78,18 @@ class TranslationTest {
     /** Een sleutel met een typefout zou de gebruiker te zien krijgen, en een vergeten sleutel laat vertalers voor niets werken. */
     @Test
     fun codeEnVertaalbestandenGebruikenDezelfdeSleutels() {
-        val root = generateSequence(Path.of("").toAbsolutePath()) { it.parent }.first { it.resolve("settings.gradle.kts").toFile().exists() }
+        val root = generateSequence(Path.of("").toAbsolutePath()) { it.parent }.first {
+            it.resolve(
+                "settings.gradle.kts",
+            ).toFile().exists()
+        }
         val code = listOf("core/src", "app/src/main").flatMap { root.resolve(it).walk().toList() }
-            .filter { it.extension == "kt" && "Test/" !in it.toString() }.joinToString("\n") { it.readText() } + root.resolve("app/build.gradle.kts").readText()
-        val used = Regex("""\b(?:msg|tr)\(\s*(?:if \([^"]*\) )?"([^"$]+)"""").findAll(code).map { it.groupValues[1] }.toSet()
+            .filter { it.extension == "kt" && "Test/" !in it.toString() }.joinToString("\n") { it.readText() } +
+            root.resolve(
+                "app/build.gradle.kts",
+            ).readText()
+        val used =
+            Regex("""\b(?:msg|tr)\(\s*(?:if \([^"]*\) )?"([^"$]+)"""").findAll(code).map { it.groupValues[1] }.toSet()
         assertEquals(emptySet(), used - english.keys, "In de code, maar niet in het vertaalbestand")
         val quoted = Regex(""""([a-z][a-z0-9_.]+)"""").findAll(code).map { it.groupValues[1] }.toSet()
         assertEquals(emptySet(), english.keys - quoted, "In het vertaalbestand, maar niet in de code")
@@ -75,11 +98,21 @@ class TranslationTest {
     @Test
     fun meldingOverleeftHetBewaren() {
         val messages = listOf(
-            plain("film [1].mov"), plain("""["lijkt op een melding"]"""), plain(""), msg("clean.effect.rebuild"), msg("sentence", Protection.Synced.label),
-            msg("quiet.files", 3), msg("restore.no_space", "a \"b\" \\ c\n", Size(5_000_000_000)), joined(listOf(plain("a"), msg("packages.dart")), ": ")!!,
+            plain("film [1].mov"),
+            plain("""["lijkt op een melding"]"""),
+            plain(""),
+            msg("clean.effect.rebuild"),
+            msg("sentence", Protection.Synced.label),
+            msg("quiet.files", 3),
+            msg("restore.no_space", "a \"b\" \\ c\n", Size(5_000_000_000)),
+            joined(listOf(plain("a"), msg("packages.dart")), ": ")!!,
         )
         for (message in messages) assertEquals(message, MessageFormat.read(MessageFormat.write(message)))
-        assertEquals("film.mov", MessageFormat.write(plain("film.mov")), "Een gewone naam blijft leesbaar voor oudere versies")
+        assertEquals(
+            "film.mov",
+            MessageFormat.write(plain("film.mov")),
+            "Een gewone naam blijft leesbaar voor oudere versies",
+        )
     }
 
     @Test

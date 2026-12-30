@@ -43,20 +43,43 @@ data class CleanItem(
     val caution: Message? = null,
 ) {
     val id: String get() = path
-    fun usedRecently(nowMillis: Long): Boolean = group == CleanGroup.Projects && lastUsedMillis != null && nowMillis - lastUsedMillis < 14 * DAY_MILLIS
+    fun usedRecently(nowMillis: Long): Boolean =
+        group == CleanGroup.Projects && lastUsedMillis != null && nowMillis - lastUsedMillis < 14 * DAY_MILLIS
 }
 
 /** Een vraag die je aan een AI-assistent kunt geven als je het niet vertrouwt. De thuismap wordt ~, zodat je naam er niet in staat. */
 fun CleanItem.question(home: String, text: (Message) -> String): String = listOfNotNull(
-    msg("question.intro"), plain(""), msg("question.what", title, Size(bytes)), msg("question.where", path), msg("question.explanation", what, effect),
-    caution?.let { msg("question.caution", it) }, toolCommand?.let { msg("question.command", it) }, comeBack?.let { msg("question.come_back", it) },
+    msg("question.intro"), plain(""), msg("question.what", title, Size(bytes)), msg("question.where", path),
+    msg(
+        "question.explanation",
+        what,
+        effect,
+    ),
+    caution?.let { msg("question.caution", it) }, toolCommand?.let { msg("question.command", it) },
+    comeBack?.let {
+        msg(
+            "question.come_back",
+            it,
+        )
+    },
     plain(""), msg("question.ask"),
 ).joinToString("\n") { text(it) }.replace(home, "~")
 
 /** Iets wat de app naar de prullenmand verplaatste en waarvan bekend is hoe het terug kan. */
-data class Removal(val id: Long, val title: Message, val path: String, val trashedPath: String, val bytes: Long, val atMillis: Long)
+data class Removal(
+    val id: Long,
+    val title: Message,
+    val path: String,
+    val trashedPath: String,
+    val bytes: Long,
+    val atMillis: Long,
+)
 
-data class CleanupResult(val items: List<CleanItem>, val diskBytes: Long, val freeBytes: Long, val atMillis: Long,
+data class CleanupResult(
+    val items: List<CleanItem>,
+    val diskBytes: Long,
+    val freeBytes: Long,
+    val atMillis: Long,
     /** Mappen die macOS niet liet lezen. Daar kan dus meer staan dan de app laat zien. */
     val unreadable: List<String> = emptyList(),
 ) {

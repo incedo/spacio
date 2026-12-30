@@ -39,9 +39,20 @@ import com.incedo.spacio.core.Translations
 @Composable
 fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAccess: () -> Unit) {
     Header(tr("screen.settings"), tr("settings.subtitle", AppInfo.name, AppInfo.version))
-    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(24.dp).widthIn(max = 820.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(24.dp).widthIn(max = 820.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         Strong(tr("settings.language"), size = 18)
-        Choice(listOf<Pair<String?, String>>(null to tr("settings.language.system", Language.nameOf(Language.ofMac))) + Translations.languages.map { it to Language.nameOf(it) }.sortedBy { it.second }, Language.chosen) { model.changeLanguage(it) }
+        Choice(
+            listOf<Pair<String?, String>>(null to tr("settings.language.system", Language.nameOf(Language.ofMac))) +
+                Translations.languages.map {
+                    it to Language.nameOf(
+                        it,
+                    )
+                }.sortedBy { it.second },
+            Language.chosen,
+        ) { model.changeLanguage(it) }
         Small(tr("settings.language.why"))
 
         Strong(tr("settings.locations"), Modifier.padding(top = 12.dp), size = 18)
@@ -50,13 +61,20 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
             Folder.Nas to tr("settings.nas.why"),
             Folder.Backup to tr("settings.backup.why"),
         )) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
                 Column(Modifier.weight(1f)) {
                     Strong(text(folder.label))
                     Text(model.folders[folder]?.let(::shortPath) ?: tr("not_chosen"))
                     Small(note)
                 }
-                PlainButton(if (model.folders[folder] == null) tr("button.choose_folder") else tr("button.change"), enabled = !model.isBusy) {
+                PlainButton(
+                    if (model.folders[folder] == null) tr("button.choose_folder") else tr("button.change"),
+                    enabled = !model.isBusy,
+                ) {
                     actions.chooseFolder(text(folder.choose))?.let { model.chooseFolder(folder, it) }
                 }
             }
@@ -67,7 +85,8 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
         Strong(tr("settings.full_disk"), Modifier.padding(top = 12.dp), size = 18)
         Row(
             Modifier.fillMaxWidth().toggleable(model.watchSpace, role = Role.Switch) { model.changeWatchSpace(it) },
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Column(Modifier.weight(1f)) {
                 Text(tr("settings.watch"))
@@ -78,9 +97,17 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
         Strong(tr("settings.filter"), Modifier.padding(top = 12.dp), size = 18)
         Text(tr("settings.filter.why"), color = Palette.muted)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            NumberField(model.filter.minBytes / 1e9, tr("settings.min_size")) { model.changeFilter(model.filter.copy(minBytes = (it * 1e9).toLong())) }
+            NumberField(model.filter.minBytes / 1e9, tr("settings.min_size")) {
+                model.changeFilter(
+                    model.filter.copy(minBytes = (it * 1e9).toLong()),
+                )
+            }
             Text(tr("settings.gb_and"))
-            NumberField(model.filter.minAgeDays.toDouble(), tr("settings.min_days")) { model.changeFilter(model.filter.copy(minAgeDays = it.toInt())) }
+            NumberField(model.filter.minAgeDays.toDouble(), tr("settings.min_days")) {
+                model.changeFilter(
+                    model.filter.copy(minAgeDays = it.toInt()),
+                )
+            }
             Text(tr("settings.days"))
         }
 
@@ -90,16 +117,23 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
 
         Strong(tr("project.pinned"), Modifier.padding(top = 12.dp), size = 18)
         if (model.pins.isEmpty()) Text(tr("settings.no_pins"), color = Palette.muted)
-        for (path in model.pins.sorted()) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(shortPath(path), Modifier.weight(1f), maxLines = 1)
-            LinkText(tr("button.unpin")) { model.setPinned(path, false) }
+        for (path in model.pins.sorted()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(shortPath(path), Modifier.weight(1f), maxLines = 1)
+                LinkText(tr("button.unpin")) { model.setPinned(path, false) }
+            }
         }
 
         Strong(tr("settings.access"), Modifier.padding(top = 12.dp), size = 18)
         if (model.access.granted == false) {
             Text(tr("settings.access.per_folder", AppInfo.name))
-            PlainButton(tr("button.arrange_access")) { model.access.ask(); onAskAccess() }
-        } else Text(tr("settings.access.full", AppInfo.name))
+            PlainButton(tr("button.arrange_access")) {
+                model.access.ask()
+                onAskAccess()
+            }
+        } else {
+            Text(tr("settings.access.full", AppInfo.name))
+        }
         Strong(tr("small_files"), Modifier.padding(top = 12.dp), size = 18)
         Text(tr("settings.small_files.why", Size(Scanner.SMALL_FILE_BYTES)))
         Strong(tr("settings.always_skip"), Modifier.padding(top = 12.dp), size = 18)
@@ -110,7 +144,11 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
 
 @Composable
 private fun NumberField(value: Double, label: String, onChange: (Double) -> Unit) {
-    var text by remember { mutableStateOf(if (value % 1.0 == 0.0) value.toLong().toString() else value.toString().replace('.', ',')) }
+    var text by remember {
+        mutableStateOf(
+            if (value % 1.0 == 0.0) value.toLong().toString() else value.toString().replace('.', ','),
+        )
+    }
     Input(text, label, Modifier.width(80.dp)) { next ->
         text = next.filter { it.isDigit() || it == ',' || it == '.' }.take(6)
         text.replace(',', '.').toDoubleOrNull()?.let(onChange)
@@ -118,8 +156,14 @@ private fun NumberField(value: Double, label: String, onChange: (Double) -> Unit
 }
 
 @Composable
-private fun Option(title: String, note: String, on: Boolean, onClick: () -> Unit) =
-    Row(Modifier.fillMaxWidth().selectable(on, role = Role.RadioButton, onClick = onClick).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        RadioButton(on, null)
-        Column { Text(title); Small(note) }
+private fun Option(title: String, note: String, on: Boolean, onClick: () -> Unit) = Row(
+    Modifier.fillMaxWidth().selectable(on, role = Role.RadioButton, onClick = onClick).padding(vertical = 4.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(10.dp),
+) {
+    RadioButton(on, null)
+    Column {
+        Text(title)
+        Small(note)
     }
+}

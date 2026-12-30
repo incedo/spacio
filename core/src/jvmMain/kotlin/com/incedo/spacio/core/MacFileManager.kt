@@ -26,13 +26,29 @@ internal object MacTrash {
     fun shownAsFree(path: String): Long? {
         val pool = type("NSAutoreleasePool").call("new")
         try {
-            fun text(value: String) = type("NSString").call("stringWithUTF8String:", Memory(value.toByteArray().size + 1L).apply { setString(0, value, "UTF-8") })
+            fun text(value: String) = type("NSString").call(
+                "stringWithUTF8String:",
+                Memory(value.toByteArray().size + 1L).apply { setString(0, value, "UTF-8") },
+            )
             val url = type("NSURL").call("fileURLWithPath:", text(path) ?: return null) ?: return null
             val result = PointerByReference()
             val selector = objc.getFunction("sel_registerName").invokePointer(arrayOf("getResourceValue:forKey:error:"))
-            if (send.invokeInt(arrayOf(url, selector, result, text("NSURLVolumeAvailableCapacityForImportantUsageKey"), Pointer.NULL)) and 0xff == 0) return null
+            if (send.invokeInt(
+                    arrayOf(
+                        url,
+                        selector,
+                        result,
+                        text("NSURLVolumeAvailableCapacityForImportantUsageKey"),
+                        Pointer.NULL,
+                    ),
+                ) and 0xff == 0
+            ) {
+                return null
+            }
             val number = result.value ?: return null
-            return send.invokeLong(arrayOf(number, objc.getFunction("sel_registerName").invokePointer(arrayOf("longLongValue"))))
+            return send.invokeLong(
+                arrayOf(number, objc.getFunction("sel_registerName").invokePointer(arrayOf("longLongValue"))),
+            )
         } finally {
             pool?.call("drain")
         }
@@ -46,7 +62,9 @@ internal object MacTrash {
             val url = type("NSURL").call("fileURLWithPath:", string) ?: return null
             val result = PointerByReference()
             val manager = type("NSFileManager").call("defaultManager") ?: return null
-            val selector = objc.getFunction("sel_registerName").invokePointer(arrayOf("trashItemAtURL:resultingItemURL:error:"))
+            val selector = objc.getFunction("sel_registerName").invokePointer(
+                arrayOf("trashItemAtURL:resultingItemURL:error:"),
+            )
             val moved = send.invokeInt(arrayOf(manager, selector, url, result, Pointer.NULL)) and 0xff
             if (moved == 0) return null
             return result.value?.call("path")?.call("UTF8String")?.getString(0, "UTF-8")?.let(::Path)
@@ -63,7 +81,13 @@ internal object MacClone {
         fun getattrlist(path: String, attributes: Pointer, buffer: Pointer, size: Long, options: Int): Int
     }
 
-    private val libC: LibC by lazy { Native.load("c", LibC::class.java, mapOf(Library.OPTION_STRING_ENCODING to "UTF-8")) }
+    private val libC: LibC by lazy {
+        Native.load(
+            "c",
+            LibC::class.java,
+            mapOf(Library.OPTION_STRING_ENCODING to "UTF-8"),
+        )
+    }
 
     fun clone(source: Path, target: Path): Boolean = libC.clonefile(source.toString(), target.toString(), 0) == 0
 

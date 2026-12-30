@@ -48,5 +48,10 @@ object Explain {
     )
 
     fun of(path: String, home: String): Message? =
-        (if (isWithin(path, home)) inHome[path.removePrefix(home).trim('/')] else null) ?: byName[path.substringAfterLast('/')]
+        (if (isWithin(path, home)) inHome[path.removePrefix(home).trim('/')] else null)
+            ?: byName[
+                path.substringAfterLast(
+                    '/',
+                ),
+            ]
 }

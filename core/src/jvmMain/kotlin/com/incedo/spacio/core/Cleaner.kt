@@ -1,15 +1,5 @@
 package com.incedo.spacio.core
 
-import java.io.IOException
-import java.nio.file.Files
-import java.nio.file.LinkOption
-import java.nio.file.Path
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.ConcurrentLinkedQueue
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicInteger
-import java.util.concurrent.atomic.AtomicLong
-import kotlin.io.path.Path
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +14,16 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
+import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.Path
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
+import kotlin.io.path.Path
 
 /** Vindt en ruimt op wat opnieuw te maken of te downloaden is. Alles gaat naar de prullenmand en kan terug. */
 class Cleaner(
@@ -43,7 +43,13 @@ class Cleaner(
     /** Schijven die ergens in de thuismap gekoppeld zijn, zoals een NAS of de map van OrbStack, horen er niet bij. */
     private val device = runCatching { (Files.getAttribute(home, "unix:dev") as Number).toInt() }.getOrNull()
 
-    private class Size(val bytes: Long, val files: Int, val newestMillis: Long, val inCloud: Boolean, val complete: Boolean)
+    private class Size(
+        val bytes: Long,
+        val files: Int,
+        val newestMillis: Long,
+        val inCloud: Boolean,
+        val complete: Boolean,
+    )
 
     private class Project(val path: String) {
         val newest = AtomicLong()
@@ -69,11 +75,26 @@ class Cleaner(
 
     private val unreadable: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
-    suspend fun find(minimumBytes: Long = 5_000_000, onFound: (CleanItem) -> Unit = {}, onProgress: (Message) -> Unit = {}): CleanupResult = withContext(dispatcher) {
+    suspend fun find(
+        minimumBytes: Long = 5_000_000,
+        onFound: (CleanItem) -> Unit = {},
+        onProgress: (Message) -> Unit = {
+        },
+    ): CleanupResult = withContext(
+        dispatcher,
+    ) {
         unreadable.clear()
         val synced = SyncFolders.read(home)
+
         // Alleen om tijdens het zoeken al iets te laten zien. De uitkomst komt aan het eind in één keer.
-        fun show(items: List<CleanItem>) = items.map { markSynced(it, synced) }.also { found -> found.filter { it.bytes >= minimumBytes }.forEach(onFound) }
+        fun show(items: List<CleanItem>) = items.map { markSynced(it, synced) }.also { found ->
+            found.filter {
+                it.bytes >=
+                    minimumBytes
+            }.forEach(
+                onFound,
+            )
+        }
         coroutineScope {
             val places = knownPlaces.map { place -> async { show(known(place)) } }
             val ollama = async { show(ollama()) }
@@ -81,13 +102,28 @@ class Cleaner(
             val projects = async {
                 val walk = Walk(onProgress)
                 coroutineScope { walkProjects(this, home, null, walk) }
-                val parts = walk.found.map { async { projectItem(it, walk.links[it.path])?.also { item -> show(listOf(item)) } } }.awaitAll().filterNotNull()
+                val parts = walk.found.map {
+                    async {
+                        projectItem(it, walk.links[it.path])?.also { item ->
+                            show(
+                                listOf(item),
+                            )
+                        }
+                    }
+                }.awaitAll().filterNotNull()
                 parts + show(walk.worktrees.map(::worktreeItem)) + show(quietProjects(walk, parts))
             }
             val caches = async { show(appCaches()) }
-            val items = places.awaitAll().flatten() + ollama.await() + caches.await() + installers.await() + projects.await()
+            val items =
+                places.awaitAll().flatten() + ollama.await() + caches.await() + installers.await() + projects.await()
             val disk = Files.getFileStore(Path(home))
-            CleanupResult(items.map { markSynced(it, synced) }.filter { it.bytes >= minimumBytes }.sortedByDescending { it.bytes }, disk.totalSpace, disk.usableSpace, now(), unreadable.sorted())
+            CleanupResult(
+                items.map { markSynced(it, synced) }.filter { it.bytes >= minimumBytes }.sortedByDescending { it.bytes },
+                disk.totalSpace,
+                disk.usableSpace,
+                now(),
+                unreadable.sorted(),
+            )
         }
     }
 
@@ -99,16 +135,30 @@ class Cleaner(
         if (item.safety == Safety.Tool) throw CheckFailed(msg("clean.use_tool", item.title))
         val path = Path(item.path)
         if (!isWithin(item.path, home) || item.path == home) throw CheckFailed(msg("clean.outside_home", item.title))
-        if (pins.any { isWithin(it, item.path) || isWithin(item.path, it) }) throw CheckFailed(msg("clean.pinned", item.title))
+        if (pins.any { isWithin(it, item.path) || isWithin(item.path, it) }) {
+            throw CheckFailed(
+                msg("clean.pinned", item.title),
+            )
+        }
         if (!Files.exists(path, LinkOption.NOFOLLOW_LINKS)) throw CheckFailed(msg("gone", item.title))
         // Een koppeling onderweg kan naar iets anders wijzen dan wat er is beoordeeld.
         if (path.toRealPath() != path) throw CheckFailed(msg("is_link", item.title))
         val synced = SyncFolders.read(home)
         val again = recognize(item, synced) ?: throw CheckFailed(msg("clean.changed", item.title))
-        if (item.safety == Safety.Safe && again.safety != Safety.Safe) throw CheckFailed(msg("clean.no_longer_safe", item.title))
+        if (item.safety == Safety.Safe && again.safety != Safety.Safe) {
+            throw CheckFailed(
+                msg("clean.no_longer_safe", item.title),
+            )
+        }
         if (markSynced(item, synced) != item) throw CheckFailed(msg("clean.now_synced", item.title))
         requireUnused(item)
-        item.app?.let { app -> if (runningApps().any { it.startsWith(app) || (app == "JetBrains" && it in jetBrainsApps) }) throw CheckFailed(msg("clean.quit_first", app, item.title)) }
+        item.app?.let { app ->
+            if (runningApps().any { it.startsWith(app) || (app == "JetBrains" && it in jetBrainsApps) }) {
+                throw CheckFailed(
+                    msg("clean.quit_first", app, item.title),
+                )
+            }
+        }
         store.moveToTrash(trash, item.title, path, item.bytes, now())
     }
 
@@ -127,7 +177,14 @@ class Cleaner(
             else -> null
         }
         val user = open().find { file ->
-            isWithin(file.path, item.path) || project != null && file.folder && isWithin(file.path, project) && runtimes.any { file.program.startsWith(it, ignoreCase = true) }
+            isWithin(file.path, item.path) ||
+                project != null && file.folder && isWithin(file.path, project) &&
+                runtimes.any {
+                    file.program.startsWith(
+                        it,
+                        ignoreCase = true,
+                    )
+                }
         } ?: return
         throw CheckFailed(msg("in_use_now", item.title, user.program))
     }
@@ -186,7 +243,13 @@ class Cleaner(
         store.removals().filter { removal ->
             val trashed = Path(removal.trashedPath)
             // Alleen vergeten wat zeker weg is. Zonder toegang, of met de schijf los, blijft het onthouden.
-            if (Files.notExists(trashed, LinkOption.NOFOLLOW_LINKS) && Files.isReadable(trashed.parent)) store.deleteRemoval(removal.id)
+            if (Files.notExists(trashed, LinkOption.NOFOLLOW_LINKS) &&
+                Files.isReadable(trashed.parent)
+            ) {
+                store.deleteRemoval(
+                    removal.id,
+                )
+            }
             Files.exists(trashed, LinkOption.NOFOLLOW_LINKS)
         }
     }
@@ -196,14 +259,42 @@ class Cleaner(
         return when (item.group) {
             CleanGroup.Projects -> {
                 val siblings = FolderReader.read(path.parent.toString()).mapTo(HashSet()) { it.name }
-                val rule = projectRules.find { it.folder == path.fileName.toString() && it.evidence(siblings) } ?: return null
-                projectItem(Found(item.path, rule, siblings, Project(path.parent.toString()).apply { touch(item.lastUsedMillis ?: 0) }))
+                val rule =
+                    projectRules.find { it.folder == path.fileName.toString() && it.evidence(siblings) } ?: return null
+                projectItem(
+                    Found(
+                        item.path,
+                        rule,
+                        siblings,
+                        Project(path.parent.toString()).apply { touch(item.lastUsedMillis ?: 0) },
+                    ),
+                )
             }
-            CleanGroup.QuietProjects -> quietItem(item.path, item.bytes, item.fileCount, maxOf(item.lastUsedMillis ?: 0, GitCheck.lastAction(path)), measure(item.path).inCloud)
+
+            CleanGroup.QuietProjects -> quietItem(
+                item.path,
+                item.bytes,
+                item.fileCount,
+                maxOf(item.lastUsedMillis ?: 0, GitCheck.lastAction(path)),
+                measure(item.path).inCloud,
+            )
                 ?.let { markSynced(it, synced) }?.takeIf { it.caution == item.caution && it.what == item.what }
-            CleanGroup.Installers -> item.takeIf { isInstaller(path.fileName.toString()) && path.parent.toString() == "$home/Downloads" }
+
+            CleanGroup.Installers -> item.takeIf {
+                isInstaller(path.fileName.toString()) &&
+                    path.parent.toString() == "$home/Downloads"
+            }
+
             CleanGroup.Caches -> item.takeIf { isAppCache(item.path) }
-            else -> item.takeIf { knownPlaces.any { place -> place.safety != Safety.Tool && depthBelow("$home/${place.path}", item.path) == place.each } }
+
+            else -> item.takeIf {
+                knownPlaces.any { place ->
+                    place.safety != Safety.Tool && depthBelow(
+                        "$home/${place.path}",
+                        item.path,
+                    ) == place.each
+                }
+            }
         }
     }
 
@@ -213,7 +304,11 @@ class Cleaner(
      */
     private fun markSynced(item: CleanItem, synced: SyncFolders): CleanItem {
         val warning = synced.touching(item.path)?.caution ?: return item
-        if (item.safety == Safety.Safe || item.caution.let { it == warning || it?.key == Message.JOINED && warning in it.args }) return item
+        if (item.safety == Safety.Safe ||
+            item.caution.let { it == warning || it?.key == Message.JOINED && warning in it.args }
+        ) {
+            return item
+        }
         return item.copy(caution = joined(listOfNotNull(warning, item.caution)))
     }
 
@@ -226,15 +321,32 @@ class Cleaner(
     private suspend fun known(place: KnownPlace): List<CleanItem> {
         val folder = "$home/${place.path}"
         // Staat deze plek via een koppeling ergens anders, dan is niet zeker wat er staat.
-        if (!Path(folder).isPlainDirectory() || runCatching { Path(folder).toRealPath().toString() }.getOrNull() != folder) return emptyList()
+        if (!Path(folder).isPlainDirectory() ||
+            runCatching { Path(folder).toRealPath().toString() }.getOrNull() != folder
+        ) {
+            return emptyList()
+        }
         var paths = listOf(folder)
-        repeat(place.each) { paths = paths.flatMap { path -> list(path).filter { it.type == Item.Type.Folder }.map { "$path/${it.name}" } } }
+        repeat(place.each) {
+            paths =
+                paths.flatMap { path -> list(path).filter { it.type == Item.Type.Folder }.map { "$path/${it.name}" } }
+        }
         return paths.map { path ->
             val size = measure(path)
             CleanItem(
-                path = path, group = place.group, title = if (place.each == 0) place.title else place.name(path.removePrefix("$folder/")),
+                path = path, group = place.group,
+                title = if (place.each == 0) {
+                    place.title
+                } else {
+                    place.name(
+                        path.removePrefix("$folder/"),
+                    )
+                },
                 what = place.what, effect = place.effect, safety = place.safety, bytes = size.bytes, fileCount = size.files,
-                lastUsedMillis = size.newestMillis.takeIf { it > 0 }, comeBack = place.comeBack, toolCommand = place.toolCommand, app = place.app,
+                lastUsedMillis = size.newestMillis.takeIf {
+                    it > 0
+                },
+                    comeBack = place.comeBack, toolCommand = place.toolCommand, app = place.app,
             )
         }
     }
@@ -244,7 +356,9 @@ class Cleaner(
         val library = Path(home, ".ollama", "models", "manifests")
         if (!library.isPlainDirectory()) return emptyList()
         val manifests = try {
-            Files.walk(library, 5).use { paths -> paths.filter { Files.isRegularFile(it, LinkOption.NOFOLLOW_LINKS) }.toList() }
+            Files.walk(library, 5).use { paths ->
+                paths.filter { Files.isRegularFile(it, LinkOption.NOFOLLOW_LINKS) }.toList()
+            }
         } catch (_: IOException) {
             return emptyList()
         }
@@ -255,7 +369,11 @@ class Cleaner(
             // De naam komt in een opdracht om te plakken, dus alleen gewone tekens mogen erin.
             if (!name.matches(Regex("[A-Za-z0-9._/:-]+"))) return@mapNotNull null
             val bytes = runCatching {
-                Json.parseToJsonElement(Files.readString(file)).jsonObject.getValue("layers").jsonArray.sumOf { it.jsonObject.getValue("size").jsonPrimitive.long }
+                Json.parseToJsonElement(Files.readString(file)).jsonObject.getValue("layers").jsonArray.sumOf {
+                    it.jsonObject.getValue(
+                        "size",
+                    ).jsonPrimitive.long
+                }
             }.getOrNull() ?: return@mapNotNull null
             CleanItem(
                 path = file.toString(), group = CleanGroup.AiModels, title = plain(name), what = msg("ollama.what"),
@@ -269,7 +387,14 @@ class Cleaner(
 
     /** Caches van gewone apps. Die van macOS zelf en de mappen die al een eigen uitleg hebben, blijven buiten beeld. */
     private fun isAppCache(path: String): Boolean = depthBelow(cacheFolder, path) == 1 &&
-        !path.substringAfterLast('/').let { it.startsWith(".") || it.startsWith("com.apple.") || it in setOf("CloudKit", "FamilyCircle", "GeoServices", "PassKit") } &&
+        !path.substringAfterLast('/').let {
+            it.startsWith(".") || it.startsWith("com.apple.") || it in setOf(
+                "CloudKit",
+                "FamilyCircle",
+                "GeoServices",
+                "PassKit",
+            )
+        } &&
         knownPlaces.none { isWithin("$home/${it.path}", path) }
 
     private suspend fun appCaches(): List<CleanItem> = coroutineScope {
@@ -277,10 +402,18 @@ class Cleaner(
             async {
                 val size = measure("$cacheFolder/${item.name}")
                 CleanItem(
-                    path = "$cacheFolder/${item.name}", group = CleanGroup.Caches, title = msg("cache.title", readableName(item.name)),
+                    path = "$cacheFolder/${item.name}", group = CleanGroup.Caches,
+                    title = msg(
+                        "cache.title",
+                        readableName(item.name),
+                    ),
                     what = msg("cache.what"),
                     effect = msg("cache.effect"),
-                    safety = Safety.Check, bytes = size.bytes, fileCount = size.files, lastUsedMillis = size.newestMillis.takeIf { it > 0 },
+                    safety = Safety.Check, bytes = size.bytes, fileCount = size.files,
+                    lastUsedMillis = size.newestMillis.takeIf {
+                        it >
+                            0
+                    },
                 )
             }
         }.awaitAll().filter { it.bytes >= CACHE_BYTES }
@@ -294,9 +427,20 @@ class Cleaner(
         return parts.drop(1).lastOrNull { it.lowercase() !in general }?.replaceFirstChar { it.uppercase() } ?: name
     }
 
-    private fun isInstaller(name: String) = name.substringAfterLast('.', "").lowercase() in setOf("dmg", "pkg", "xip", "iso", "ipsw")
+    private fun isInstaller(name: String) = name.substringAfterLast('.', "").lowercase() in setOf(
+        "dmg",
+        "pkg",
+        "xip",
+        "iso",
+        "ipsw",
+    )
 
-    private fun installers(): List<CleanItem> = list("$home/Downloads").filter { it.type == Item.Type.File && isInstaller(it.name) && !it.cloudOnly }.map {
+    private fun installers(): List<CleanItem> = list("$home/Downloads").filter {
+        it.type == Item.Type.File &&
+            isInstaller(
+                it.name,
+            ) && !it.cloudOnly
+    }.map {
         CleanItem(
             path = "$home/Downloads/${it.name}", group = CleanGroup.Installers, title = plain(it.name),
             what = msg("installer.what"), effect = msg("installer.effect"),
@@ -313,12 +457,24 @@ class Cleaner(
             val names = items.mapTo(HashSet()) { it.name }
             walk.count.incrementAndGet().let { if (it % 500 == 0) walk.onProgress(msg("clean.folders_seen", it)) }
             // Een los pakket in een grotere map hoort bij het project eromheen, tenzij het een eigen .git heeft.
-            val current = if (folder != home && (project == null || ".git" in names) && names.any(::isProjectFile)) Project(folder) else project
+            val current = if (folder != home && (project == null || ".git" in names) &&
+                names.any(::isProjectFile)
+            ) {
+                Project(
+                    folder,
+                )
+            } else {
+                project
+            }
             if (current?.path == folder && items.any { it.name == ".git" && it.type == Item.Type.File }) {
                 current.worktreeOf = mainOfWorktree(folder)
                 if (current.worktreeOf != null) walk.worktrees += current
             }
-            if (current?.path == folder && items.any { it.name == ".git" && it.type == Item.Type.Folder }) walk.repositories += current
+            if (current?.path == folder &&
+                items.any { it.name == ".git" && it.type == Item.Type.Folder }
+            ) {
+                walk.repositories += current
+            }
             for (item in items) {
                 val path = "$folder/${item.name}"
                 when (item.type) {
@@ -326,23 +482,39 @@ class Cleaner(
                         current?.ownBytes?.addAndGet(item.allocated)
                         if (!item.name.startsWith(".")) current?.touch(item.modifiedMillis)
                     }
+
                     Item.Type.Folder -> {
                         if (item.cloudOnly) continue
                         val rule = projectRules.find { it.folder == item.name && it.evidence(names) }
                         when {
                             rule != null -> walk.found += Found(path, rule, names, current ?: Project(folder))
+
                             folder == home && item.name == "Library" -> Unit
+
                             // Hier zetten Claude Code en andere assistenten hun extra werkkopieën neer.
                             item.name == ".claude" && folder != home ->
                                 walkProjects(scope, "$path/worktrees", current, walk)
+
                             item.name == ".worktrees" -> walkProjects(scope, path, current, walk)
-                            item.name.startsWith(".") || item.name == "node_modules" || PathProtection.of("/_/${item.name}", home) != null -> Unit
+
+                            item.name.startsWith(".") || item.name == "node_modules" || PathProtection.of(
+                                "/_/${item.name}",
+                                home,
+                            ) != null -> Unit
+
                             else -> walkProjects(scope, path, current, walk)
                         }
                     }
+
                     Item.Type.Link -> if (projectRules.any { it.folder == item.name }) {
-                        runCatching { Path(path).toRealPath().toString() }.getOrNull()?.let { walk.links[it] = folder.substringAfterLast('/') }
+                        runCatching { Path(path).toRealPath().toString() }.getOrNull()?.let {
+                            walk.links[it] =
+                                folder.substringAfterLast(
+                                    '/',
+                                )
+                        }
                     }
+
                     Item.Type.Other -> Unit
                 }
             }
@@ -371,8 +543,14 @@ class Cleaner(
             path = project.path, group = CleanGroup.Worktrees, title = plain(project.path.substringAfterLast('/')),
             what = msg("worktree.what", main.substringAfterLast('/')),
             effect = msg("worktree.effect"),
-            caution = joined(listOfNotNull(msg("worktree.ignored"), msg("worktree.no_branch").takeIf { !hasBranch(project.path) })),
-            safety = Safety.Tool, bytes = project.ownBytes.get(), fileCount = 0, lastUsedMillis = project.newest.get().takeIf { it > 0 },
+            caution = joined(
+                listOfNotNull(msg("worktree.ignored"), msg("worktree.no_branch").takeIf { !hasBranch(project.path) }),
+            ),
+            safety = Safety.Tool, bytes = project.ownBytes.get(), fileCount = 0,
+            lastUsedMillis = project.newest.get().takeIf {
+                it >
+                    0
+            },
             toolCommand = "git -C ${quote(main)} worktree remove ${quote(project.path)}",
         )
     }
@@ -382,7 +560,14 @@ class Cleaner(
         if (!GitCheck.available) return@coroutineScope emptyList()
         val roots = (walk.repositories + walk.worktrees).map { it.path }
         val general = listOf("Desktop", "Documents", "Downloads").map { "$home/$it" }
-        walk.repositories.filter { project -> project.path !in general && roots.none { it != project.path && isWithin(it, project.path) } }.map { project ->
+        walk.repositories.filter { project ->
+            project.path !in general && roots.none {
+                it != project.path && isWithin(
+                    it,
+                    project.path,
+                )
+            }
+        }.map { project ->
             async {
                 val last = maxOf(project.newest.get(), GitCheck.lastAction(Path(project.path)))
                 if (last == 0L || now() - last < QUIET_DAYS * DAY_MILLIS) return@async null
@@ -407,7 +592,17 @@ class Cleaner(
             )
         }.orEmpty()
         val forgotten = state?.ignored.orEmpty()
-        val names = forgotten.take(3).joinToString(", ").let { if (forgotten.size > 3) msg("and_more", it, forgotten.size - 3) else plain(it) }
+        val names = forgotten.take(3).joinToString(", ").let {
+            if (forgotten.size > 3) {
+                msg(
+                    "and_more",
+                    it,
+                    forgotten.size - 3,
+                )
+            } else {
+                plain(it)
+            }
+        }
         return CleanItem(
             path = path, group = CleanGroup.QuietProjects, title = plain(path.substringAfterLast('/')),
             what = when {
@@ -416,8 +611,11 @@ class Cleaner(
                 state.complete -> msg("quiet.online", state.online)
                 else -> msg("quiet.not_all_online", state.online)
             },
-            effect = if (state?.complete == true) msg("quiet.effect.online")
-            else msg("quiet.effect.only_here"),
+            effect = if (state?.complete == true) {
+                msg("quiet.effect.online")
+            } else {
+                msg("quiet.effect.only_here")
+            },
             safety = Safety.Check, bytes = bytes, fileCount = files, lastUsedMillis = last,
             comeBack = state?.takeIf { it.complete }?.cloneUrl?.let { "git clone $it" },
             caution = listOfNotNull(
@@ -454,8 +652,13 @@ class Cleaner(
         val projectName = found.project.path.substringAfterLast('/')
         val inside = Path(found.path).parent.toString().removePrefix(found.project.path).trim('/')
         return CleanItem(
-            path = found.path, group = CleanGroup.Projects, title = joined(listOf(plain(projectName + if (inside.isEmpty()) "" else "/$inside"), rule.title), ": ")!!,
-            what = rule.what, effect = when {
+            path = found.path, group = CleanGroup.Projects,
+            title = joined(
+                listOf(plain(projectName + if (inside.isEmpty()) "" else "/$inside"), rule.title),
+                ": ",
+            )!!,
+            what = rule.what,
+            effect = when {
                 comeBack == null && rule.folder != "DerivedData" -> msg("clean.effect.rebuild")
                 rule.folder in setOf("node_modules", ".venv", "venv", "Pods") -> msg("clean.effect.packages")
                 else -> msg("clean.effect.automatic")
@@ -467,15 +670,39 @@ class Cleaner(
 
     /** Of een lockbestand of een lijst met vaste versies zegt wat er precies terugkomt. */
     private fun versionsKnown(folder: String, project: Path, found: Found): Boolean = when (folder) {
-        "node_modules" -> generateSequence(project) { it.parent }.takeWhile { it.toString() != home && isWithin(it.toString(), home) }
-            .any { parent -> listOf("package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock", "bun.lockb").any { Files.exists(parent.resolve(it)) } }
+        "node_modules" -> generateSequence(project) { it.parent }.takeWhile {
+            it.toString() != home && isWithin(
+                it.toString(),
+                home,
+            )
+        }
+            .any { parent ->
+                listOf(
+                    "package-lock.json",
+                    "npm-shrinkwrap.json",
+                    "yarn.lock",
+                    "pnpm-lock.yaml",
+                    "bun.lock",
+                    "bun.lockb",
+                ).any { Files.exists(parent.resolve(it)) }
+            }
+
         "Pods" -> "Podfile.lock" in found.siblings
-        ".venv", "venv" -> "uv.lock" in found.siblings || "poetry.lock" in found.siblings || fixedRequirements(project.resolve("requirements.txt"))
+
+        ".venv", "venv" -> "uv.lock" in found.siblings || "poetry.lock" in found.siblings || fixedRequirements(
+            project.resolve("requirements.txt"),
+        )
+
         else -> true
     }
 
     private fun fixedRequirements(file: Path): Boolean = try {
-        Files.readAllLines(file).map { it.substringBefore(" #").trim() }.filter { it.isNotEmpty() && !it.startsWith("#") && !it.startsWith("--hash") }
+        Files.readAllLines(file).map { it.substringBefore(" #").trim() }.filter {
+            it.isNotEmpty() && !it.startsWith("#") &&
+                !it.startsWith(
+                    "--hash",
+                )
+        }
             .let { lines -> lines.isNotEmpty() && lines.all { "==" in it || " @ " in it } }
     } catch (_: IOException) {
         false
@@ -487,7 +714,16 @@ class Cleaner(
         while (folder != null && isWithin(folder.toString(), home)) {
             if (Files.exists(folder.resolve(".git"), LinkOption.NOFOLLOW_LINKS)) {
                 // Zonder fsmonitor, want die instelling kan een programma uit de map zelf starten.
-                val process = ProcessBuilder("/usr/bin/git", "-c", "core.fsmonitor=false", "-C", folder.toString(), "ls-files", "--", path)
+                val process = ProcessBuilder(
+                    "/usr/bin/git",
+                    "-c",
+                    "core.fsmonitor=false",
+                    "-C",
+                    folder.toString(),
+                    "ls-files",
+                    "--",
+                    path,
+                )
                     .redirectError(ProcessBuilder.Redirect.DISCARD).start()
                 return process.inputStream.use { stream ->
                     val tracked = stream.read() != -1
@@ -513,15 +749,25 @@ class Cleaner(
             fun walk(folder: String) {
                 launch(dispatcher) {
                     ensureActive()
-                    for (item in list(folder) { complete.set(false) }) when (item.type) {
-                        Item.Type.Folder -> if (item.cloudOnly) inCloud.set(true) else walk("$folder/${item.name}")
-                        Item.Type.File -> {
-                            files.incrementAndGet()
-                            if (item.cloudOnly) inCloud.set(true)
-                            newest.accumulateAndGet(item.modifiedMillis, ::maxOf)
-                            if (item.links <= 1 || shared.getOrPut(item.inode) { AtomicInteger() }.incrementAndGet() == item.links) bytes.addAndGet(item.allocated)
+                    for (item in list(folder) { complete.set(false) }) {
+                        when (item.type) {
+                            Item.Type.Folder -> if (item.cloudOnly) inCloud.set(true) else walk("$folder/${item.name}")
+
+                            Item.Type.File -> {
+                                files.incrementAndGet()
+                                if (item.cloudOnly) inCloud.set(true)
+                                newest.accumulateAndGet(item.modifiedMillis, ::maxOf)
+                                if (item.links <= 1 ||
+                                    shared.getOrPut(item.inode) { AtomicInteger() }.incrementAndGet() == item.links
+                                ) {
+                                    bytes.addAndGet(
+                                        item.allocated,
+                                    )
+                                }
+                            }
+
+                            else -> Unit
                         }
-                        else -> Unit
                     }
                 }
             }
@@ -541,11 +787,19 @@ class Cleaner(
     }
 
     companion object {
-        private val runtimes = listOf("node", "bun", "deno", "npm", "pnpm", "yarn", "python", "ruby", "java", "cargo", "gradle", "flutter", "dart", "next", "uvicorn", "gunicorn", "php", "go")
-        private val releases = listOf("outputs/bundle", "outputs/mapping", "app/outputs/bundle", "app/outputs/mapping", "ios/ipa")
+        private val runtimes =
+            listOf("node", "bun", "deno", "npm", "pnpm", "yarn", "python", "ruby", "java", "cargo", "gradle", "flutter", "dart", "next", "uvicorn", "gunicorn", "php", "go")
+        private val releases = listOf(
+            "outputs/bundle",
+            "outputs/mapping",
+            "app/outputs/bundle",
+            "app/outputs/mapping",
+            "ios/ipa",
+        )
         private const val QUIET_DAYS = 90L
         private const val CACHE_BYTES = 50_000_000L
-        private val jetBrainsApps = setOf("IntelliJ IDEA", "PyCharm", "WebStorm", "GoLand", "CLion", "Rider", "DataGrip", "PhpStorm", "RubyMine", "RustRover", "DataSpell", "Fleet")
+        private val jetBrainsApps =
+            setOf("IntelliJ IDEA", "PyCharm", "WebStorm", "GoLand", "CLion", "Rider", "DataGrip", "PhpStorm", "RubyMine", "RustRover", "DataSpell", "Fleet")
 
         /** Namen van geopende apps, zoals ze in hun .app-map heten. */
         fun runningApps(): Set<String> = ProcessHandle.allProcesses().map { it.info().command().orElse("") }.toList()

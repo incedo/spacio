@@ -1,10 +1,5 @@
 package com.incedo.spacio.core
 
-import java.io.IOException
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicInteger
-import java.util.concurrent.atomic.AtomicLong
-import kotlin.io.path.Path
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -13,6 +8,11 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
+import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
+import kotlin.io.path.Path
 
 /** Bewaart wat er over een bestand berekend is tussen scans, gekoppeld aan grootte, wijzigingstijd en bestandsnummer. */
 interface HashCache {
@@ -61,22 +61,53 @@ class Comparer(
         val samples: MutableMap<String, String> = ConcurrentHashMap()
         val hashes: MutableMap<String, String> = ConcurrentHashMap()
         val local = Semaphore(Scanner.PARALLEL)
+
         // Een netwerkschijf wordt van veel tegelijk lezen juist trager.
         val remote = Semaphore(3)
         val lastReport = AtomicLong()
 
-        suspend fun compare(scan: ScanResult, nas: ScanResult?, findSimilar: Boolean, onExact: suspend (Comparison) -> Unit): Comparison {
+        suspend fun compare(
+            scan: ScanResult,
+            nas: ScanResult?,
+            findSimilar: Boolean,
+            onExact: suspend (Comparison) -> Unit,
+        ): Comparison {
             val files = scan.counted.filter { it.size > 0 && it.protection == null }
             val duplicates = duplicates(files)
-            val copies = if (nas == null) emptyMap() else nasCopies(files.filter { rules.selectionBlocker(it) == null }, nas)
+            val copies = if (nas == null) {
+                emptyMap()
+            } else {
+                nasCopies(
+                    files.filter { rules.selectionBlocker(it) == null },
+                    nas,
+                )
+            }
             val exact = Comparison(
-                duplicates = duplicates, uncertain = uncertainFiles(), nasCopies = copies, nasChecked = nas != null, nasFiles = nas?.counted.orEmpty(), exactDone = true,
+                duplicates = duplicates,
+                uncertain = uncertainFiles(),
+                nasCopies = copies,
+                nasChecked = nas != null,
+                nasFiles = nas?.counted.orEmpty(),
+                exactDone = true,
             )
             cache.flush()
             onExact(exact)
             if (!findSimilar) return exact
-            val media = Media(cache, patienceMillis, uncertain) { done, total, key, path -> report { msg(key, done, total, path.substringAfterLast('/')) } }
-            val similar = SimilarVideos.find(files, duplicates, media, videos) + SimilarImages.find(files, duplicates, media)
+            val media = Media(cache, patienceMillis, uncertain) { done, total, key, path ->
+                report {
+                    msg(
+                        key,
+                        done,
+                        total,
+                        path.substringAfterLast('/'),
+                    )
+                }
+            }
+            val similar = SimilarVideos.find(files, duplicates, media, videos) + SimilarImages.find(
+                files,
+                duplicates,
+                media,
+            )
             return exact.copy(similar = similar, uncertain = uncertainFiles(), similarDone = true)
         }
 
@@ -87,15 +118,25 @@ class Comparer(
             val sampled = sameSize.flatten().filter { it.size > SAMPLE_FROM }
             each(sampled, local, { msg("compare.quick") }) { sample(it) }
             val equalSamples = sameSize.flatMap { group ->
-                if (group[0].size <= SAMPLE_FROM) listOf(group)
-                else group.filter { it.path in samples }.groupBy { samples[it.path] }.values.filter { it.size > 1 }
+                if (group[0].size <= SAMPLE_FROM) {
+                    listOf(group)
+                } else {
+                    group.filter { it.path in samples }.groupBy { samples[it.path] }.values.filter { it.size > 1 }
+                }
             }
             readAll(equalSamples.flatten(), local)
-            return equalSamples.flatMap { group -> group.filter { it.path in hashes }.groupBy { hashes.getValue(it.path) }.entries }
+            return equalSamples.flatMap { group ->
+                group.filter { it.path in hashes }.groupBy { hashes.getValue(it.path) }.entries
+            }
                 .filter { it.value.size > 1 }
                 .map { (hash, equal) ->
                     val (keep, reason) = rules.suggestKeep(equal)
-                    val own = equal.mapNotNull { file -> MacClone.privateBytes(file.path)?.takeIf { it < file.allocated }?.let { file.path to it } }.toMap()
+                    val own = equal.mapNotNull { file ->
+                        MacClone.privateBytes(file.path)?.takeIf { it < file.allocated }?.let {
+                            file.path to
+                                it
+                        }
+                    }.toMap()
                     DuplicateGroup(hash, listOf(keep) + (equal - keep).sortedBy { it.path }, keep, reason, own)
                 }
                 .sortedWith(compareByDescending<DuplicateGroup> { it.extraBytes }.thenBy { it.hash })
@@ -115,18 +156,29 @@ class Comparer(
             // Een bestand met dezelfde naam is het waarschijnlijkst, dus dat komt eerst.
             return likely.mapNotNull { file ->
                 val hash = hashes[file.path] ?: return@mapNotNull null
-                there.getValue(samples.getValue(file.path)).filter { hashes[it.path] == hash }.maxByOrNull { it.name == file.name }?.let { file.path to it.path }
+                there.getValue(samples.getValue(file.path)).filter { hashes[it.path] == hash }.maxByOrNull {
+                    it.name ==
+                        file.name
+                }?.let { file.path to it.path }
             }.toMap()
         }
 
         private suspend fun sample(file: FileEntry) {
-            if (file.path !in samples) guarded(file.path) {
-                samples[file.path] = TimeLimit.run(file.path, patienceMillis) {
-                    val path = Path(file.path)
-                    val fingerprint = Fingerprint.of(path) ?: throw FileChangedException(path)
-                    // Ook dit onthouden, zodat bijwerken alleen nieuwe en gewijzigde bestanden hoeft te openen.
-                    cache.find("vluchtig:${file.path}", fingerprint) ?: Content.sample(path).also { cache.save("vluchtig:${file.path}", fingerprint, it) }
-                } + file.size
+            if (file.path !in samples) {
+                guarded(file.path) {
+                    samples[file.path] = TimeLimit.run(file.path, patienceMillis) {
+                        val path = Path(file.path)
+                        val fingerprint = Fingerprint.of(path) ?: throw FileChangedException(path)
+                        // Ook dit onthouden, zodat bijwerken alleen nieuwe en gewijzigde bestanden hoeft te openen.
+                        cache.find("vluchtig:${file.path}", fingerprint) ?: Content.sample(path).also {
+                            cache.save(
+                                "vluchtig:${file.path}",
+                                fingerprint,
+                                it,
+                            )
+                        }
+                    } + file.size
+                }
             }
         }
 
@@ -136,20 +188,35 @@ class Comparer(
             val total = todo.sumOf { it.size }
             val read = AtomicLong()
             // Grote bestanden eerst, zodat er aan het eind niet één grote overblijft.
-            each(todo.sortedByDescending { it.size }, limit, { msg("compare.read", Size(read.get().coerceAtMost(total)), Size(total)) }) { file ->
+            each(
+                todo.sortedByDescending { it.size },
+                limit,
+                { msg("compare.read", Size(read.get().coerceAtMost(total)), Size(total)) },
+            ) { file ->
                 val own = AtomicLong()
                 guarded(file.path) {
                     hashes[file.path] = TimeLimit.run(file.path, patienceMillis, own::get) {
                         val path = Path(file.path)
                         val fingerprint = Fingerprint.of(path) ?: throw FileChangedException(path)
-                        cache.find(file.path, fingerprint) ?: Content.digest(path) { own.addAndGet(it.toLong()); read.addAndGet(it.toLong()) }.also { cache.save(file.path, fingerprint, it) }
+                        cache.find(file.path, fingerprint)
+                            ?: Content.digest(path) {
+                                own.addAndGet(it.toLong())
+                                read.addAndGet(
+                                    it.toLong(),
+                                )
+                            }.also { cache.save(file.path, fingerprint, it) }
                     }
                 }
                 read.addAndGet((file.size - own.get()).coerceAtLeast(0))
             }
         }
 
-        private suspend fun each(files: List<FileEntry>, limit: Semaphore, text: () -> Message, action: suspend (FileEntry) -> Unit) = coroutineScope {
+        private suspend fun each(
+            files: List<FileEntry>,
+            limit: Semaphore,
+            text: () -> Message,
+            action: suspend (FileEntry) -> Unit,
+        ) = coroutineScope {
             val done = AtomicInteger()
             files.map { file ->
                 async {

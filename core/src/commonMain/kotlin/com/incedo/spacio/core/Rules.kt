@@ -78,14 +78,33 @@ object PathProtection {
         "fcpbundle", "sparsebundle", "bundle", "framework", "plugin", "vmwarevm", "pvm", "utm",
     )
     private val projectInternals = setOf(".git", ".svn", "node_modules", ".gradle", ".venv", "venv", "Pods")
-    private val synced = setOf("Dropbox", "OneDrive", "Google Drive", "iCloud Drive", "Qsync", "SynologyDrive", "Nextcloud")
+    private val synced = setOf(
+        "Dropbox",
+        "OneDrive",
+        "Google Drive",
+        "iCloud Drive",
+        "Qsync",
+        "SynologyDrive",
+        "Nextcloud",
+    )
 
     fun of(path: String, home: String): Protection? {
-        if (listOf("/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/private/var", "/opt").any { isWithin(path, it) } &&
+        if (listOf("/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/private/var", "/opt").any {
+                isWithin(
+                    path,
+                    it,
+                )
+            } &&
             !isWithin(path, home) && !path.startsWith("/private/var/folders/")
-        ) return Protection.System
+        ) {
+            return Protection.System
+        }
         val library = "$home/Library"
-        if (isWithin(path, "$library/Mobile Documents") || isWithin(path, "$library/CloudStorage")) return Protection.Synced
+        if (isWithin(path, "$library/Mobile Documents") ||
+            isWithin(path, "$library/CloudStorage")
+        ) {
+            return Protection.Synced
+        }
         if (isWithin(path, library) || isWithin(path, "$home/.Trash")) return Protection.System
         for (part in path.split('/')) {
             if (part in projectInternals) return Protection.ProjectInternals

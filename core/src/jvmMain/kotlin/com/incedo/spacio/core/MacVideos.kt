@@ -13,11 +13,16 @@ object MacVideos {
     @Structure.FieldOrder("value", "timescale", "flags", "epoch")
     open class Time : Structure() {
         @JvmField var value: Long = 0
+
         @JvmField var timescale: Int = 0
+
         @JvmField var flags: Int = 0
+
         @JvmField var epoch: Long = 0
 
-        class ByValue : Time(), Structure.ByValue
+        class ByValue :
+            Time(),
+            Structure.ByValue
     }
 
     class Clip(val seconds: Double, val frames: List<BufferedImage>)
@@ -30,7 +35,9 @@ object MacVideos {
 
     private fun kind(name: String): Pointer = objc.getFunction("objc_getClass").invokePointer(arrayOf(name))
     private fun selector(name: String): Pointer = objc.getFunction("sel_registerName").invokePointer(arrayOf(name))
-    private fun Pointer.call(name: String, vararg arguments: Any?): Pointer? = send.invokePointer(arrayOf(this, selector(name), *arguments))
+    private fun Pointer.call(name: String, vararg arguments: Any?): Pointer? = send.invokePointer(
+        arrayOf(this, selector(name), *arguments),
+    )
 
     private inline fun <T> pooled(block: () -> T): T {
         val pool = objc.getFunction("objc_autoreleasePoolPush").invokePointer(emptyArray())
@@ -44,7 +51,10 @@ object MacVideos {
     private fun asset(path: String): Pointer? {
         // UTF-8 met een nul aan het eind, zodat ook namen met accenten kloppen.
         val bytes = path.toByteArray()
-        val memory = Memory(bytes.size + 1L).apply { write(0, bytes, 0, bytes.size); setByte(bytes.size.toLong(), 0) }
+        val memory = Memory(bytes.size + 1L).apply {
+            write(0, bytes, 0, bytes.size)
+            setByte(bytes.size.toLong(), 0)
+        }
         val text = kind("NSString").call("stringWithUTF8String:", memory) ?: return null
         val url = kind("NSURL").call("fileURLWithPath:", text) ?: return null
         return kind("AVURLAsset").call("URLAssetWithURL:options:", url, null)
@@ -52,7 +62,13 @@ object MacVideos {
 
     private fun Pointer.seconds(): Double? {
         val time = send.invoke(Time.ByValue::class.java, arrayOf(this, selector("duration"))) as Time.ByValue
-        return if (time.flags and 1 == 0 || time.flags and 0b11100 != 0 || time.timescale <= 0) null else time.value.toDouble() / time.timescale
+        return if (time.flags and 1 == 0 || time.flags and 0b11100 != 0 ||
+            time.timescale <= 0
+        ) {
+            null
+        } else {
+            time.value.toDouble() / time.timescale
+        }
     }
 
     /** Lengte in seconden, of null als macOS dit niet als video kan lezen. */
@@ -70,7 +86,9 @@ object MacVideos {
         send.invokeVoid(arrayOf(generator, selector("setRequestedTimeToleranceBefore:"), time(0.0)))
         send.invokeVoid(arrayOf(generator, selector("setRequestedTimeToleranceAfter:"), time(0.0)))
         val frames = moments.map { moment ->
-            val image = generator.call("copyCGImageAtTime:actualTime:error:", time(seconds * moment), null, null) ?: return@pooled null
+            val image =
+                generator.call("copyCGImageAtTime:actualTime:error:", time(seconds * moment), null, null)
+                    ?: return@pooled null
             try {
                 MacImages.draw(image) ?: return@pooled null
             } finally {

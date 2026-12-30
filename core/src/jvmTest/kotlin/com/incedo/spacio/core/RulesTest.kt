@@ -10,8 +10,13 @@ private const val GB = 1_000_000_000L
 private const val NOW = 1_000 * DAY_MILLIS
 
 class RulesTest {
-    private fun file(path: String, size: Long = GB, ageDays: Long = 400, protection: Protection? = null, active: Boolean = false) =
-        FileEntry(path, size, size, NOW - ageDays * DAY_MILLIS, path, protection = protection, inActiveProject = active)
+    private fun file(
+        path: String,
+        size: Long = GB,
+        ageDays: Long = 400,
+        protection: Protection? = null,
+        active: Boolean = false,
+    ) = FileEntry(path, size, size, NOW - ageDays * DAY_MILLIS, path, protection = protection, inActiveProject = active)
 
     private fun rules(vararg pins: String) = Rules(pins.toSet(), ArchiveFilter(), NOW)
     private fun scan(vararg files: FileEntry) = ScanResult("/m", files.toList(), finishedAtMillis = NOW, freeBytes = 0)
@@ -69,7 +74,9 @@ class RulesTest {
         assertFalse(tree.children[1].selectable)
         assertEquals(msg("sentence", Protection.ManagedLibrary.label), tree.children[1].lockedReason)
         assertEquals(listOf("b.mov"), tree.find("/m/Films/reis")!!.children.map { it.name })
-        fun visible(filter: ViewFilter) = FileTree.build(scan, comparison, rules(), filter).selectableFiles().map { it.name }
+        fun visible(filter: ViewFilter) = FileTree.build(scan, comparison, rules(), filter).selectableFiles().map {
+            it.name
+        }
         assertEquals(listOf("a.mov"), visible(ViewFilter(nas = NasStatus.Copy)))
         assertEquals(listOf("b.mov"), visible(ViewFilter(query = "REIS")))
         assertEquals(listOf("a.mov"), visible(ViewFilter(minAgeDays = 180)))
@@ -79,8 +86,14 @@ class RulesTest {
     fun tegelsVullenHetVlakNaarVerhouding() {
         val weights = listOf(48.0, 32.0, 24.0, 16.0, 8.0, 0.5)
         val areas = treemap(weights, 800.0, 500.0)
-        areas.forEachIndexed { i, area -> assertTrue(kotlin.math.abs(area.width * area.height - weights[i] / weights.sum()) < 1e-9) }
-        assertTrue(areas.all { it.x >= -1e-9 && it.y >= -1e-9 && it.x + it.width < 1 + 1e-9 && it.y + it.height < 1 + 1e-9 })
+        areas.forEachIndexed { i, area ->
+            assertTrue(
+                kotlin.math.abs(area.width * area.height - weights[i] / weights.sum()) < 1e-9,
+            )
+        }
+        assertTrue(
+            areas.all { it.x >= -1e-9 && it.y >= -1e-9 && it.x + it.width < 1 + 1e-9 && it.y + it.height < 1 + 1e-9 },
+        )
         assertTrue(treemap(emptyList(), 1.0, 1.0).isEmpty())
     }
 
@@ -99,10 +112,19 @@ class RulesTest {
         val other = file("/m/x/anders.mov")
         val only = file("/m/x/alleen.mov")
         val nas = listOf("gelijk.mov", "anders.mov", "oud.mov").map { file("/n/x/$it") } + file("/n/elders/z.mov")
-        val comparison = Comparison(nasCopies = mapOf(same.path to "/n/x/gelijk.mov"), nasChecked = true, nasFiles = nas)
+        val comparison = Comparison(
+            nasCopies = mapOf(same.path to "/n/x/gelijk.mov"),
+            nasChecked = true,
+            nasFiles = nas,
+        )
         val rows = SideBySide.rows(listOf(same, other, only), scan(same, other, only), comparison, "/n")
         assertEquals(
-            mapOf("gelijk.mov" to SideState.Identical, "anders.mov" to SideState.Different, "alleen.mov" to SideState.OnlyMac, "oud.mov" to SideState.OnlyNas),
+            mapOf(
+                "gelijk.mov" to SideState.Identical,
+                "anders.mov" to SideState.Different,
+                "alleen.mov" to SideState.OnlyMac,
+                "oud.mov" to SideState.OnlyNas,
+            ),
             rows.associate { (it.mac ?: it.nas)!!.name to it.state },
         )
     }
@@ -110,7 +132,10 @@ class RulesTest {
     @Test
     fun beschermdePaden() {
         val home = "/Users/x"
-        assertEquals(Protection.ManagedLibrary, PathProtection.of("$home/Pictures/Foto.photoslibrary/originals/1.jpg", home))
+        assertEquals(
+            Protection.ManagedLibrary,
+            PathProtection.of("$home/Pictures/Foto.photoslibrary/originals/1.jpg", home),
+        )
         assertEquals(Protection.Synced, PathProtection.of("$home/Library/CloudStorage/Dropbox/a.mov", home))
         assertEquals(Protection.System, PathProtection.of("$home/Library/Caches/a", home))
         assertEquals(Protection.ProjectInternals, PathProtection.of("$home/app/node_modules/x/a.js", home))

@@ -1,9 +1,5 @@
 package com.incedo.spacio.core
 
-import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicInteger
-import kotlin.coroutines.AbstractCoroutineContextElement
-import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
@@ -13,9 +9,15 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
 
 /** macOS of een netwerkschijf gaf te lang geen antwoord op één bestand. */
-class NoAnswerException(path: String) : Exception(path), Explained {
+class NoAnswerException(path: String) :
+    Exception(path),
+    Explained {
     override val explanation = msg("no_answer", path.substringAfterLast('/'))
 }
 
@@ -25,7 +27,12 @@ class NoAnswerException(path: String) : Exception(path), Explained {
  */
 object TimeLimit {
     private val number = AtomicInteger()
-    private val threads = Executors.newCachedThreadPool { work -> Thread(work, "bestand-${number.incrementAndGet()}").apply { isDaemon = true } }
+    private val threads = Executors.newCachedThreadPool { work ->
+        Thread(work, "bestand-${number.incrementAndGet()}").apply {
+            isDaemon =
+                true
+        }
+    }
 
     /** [progress] loopt op zolang er iets gebeurt, zodat een groot bestand alle tijd krijgt en alleen stilstand telt. */
     suspend fun <T> run(path: String, millis: Long, progress: () -> Long = { 0 }, block: () -> T): T {
@@ -58,7 +65,9 @@ internal class Pulse : AbstractCoroutineContextElement(Pulse) {
     private var given = false
     private var committed = false
 
-    fun beat() { last = System.nanoTime() }
+    fun beat() {
+        last = System.nanoTime()
+    }
     fun idleMillis() = (System.nanoTime() - last) / 1_000_000
 
     /** Legt iets vast zolang het werk niet is opgegeven. */

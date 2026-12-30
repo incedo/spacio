@@ -2,7 +2,13 @@ package com.incedo.spacio.core
 
 /** De vijf controles uit het productvoorstel, in vaste volgorde. */
 enum class ArchiveStep(val title: Message) {
-    Destination(msg("step.destination")), Copy(msg("step.copy")), Verify(msg("step.verify")), Backup(msg("step.backup")), Confirm(msg("step.confirm"))
+    Destination(msg("step.destination")),
+    Copy(msg("step.copy")),
+    Verify(msg("step.verify")),
+    Backup(msg("step.backup")),
+    Confirm(
+        msg("step.confirm"),
+    ),
 }
 
 enum class TaskState(val label: Message) {

@@ -1,5 +1,10 @@
 package com.incedo.spacio.core
 
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.file.Files
@@ -17,11 +22,6 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeout
 
 class NasTest {
     private val folders = TestFolders()
@@ -32,14 +32,20 @@ class NasTest {
     fun close() = folders.close()
 
     /** Zo legt Qsync zijn koppelingen vast, hier als leesbare plist met dezelfde velden. */
-    private fun pair(vararg paths: String) = folders.mac.resolve(".Qsync/NAS").createDirectories().resolve("qsNASPairListInfo").writeText(
+    private fun pair(vararg paths: String) = folders.mac.resolve(".Qsync/NAS").createDirectories().resolve(
+        "qsNASPairListInfo",
+    ).writeText(
         """<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>${'$'}objects</key><array>""" +
             paths.joinToString("") { "<string>$it</string>" } + "</array></dict></plist>",
     )
 
     private fun scan() = runBlocking { Scanner(home = home).scan(folders.mac) }
     private val rules = Rules(emptySet(), ArchiveFilter(1, 180), System.currentTimeMillis())
-    private fun propose(comparison: Comparison = Comparison()) = NasProposal.of(scan(), comparison, rules, home) { LastUse.of(it.path) }
+    private fun propose(comparison: Comparison = Comparison()) = NasProposal.of(scan(), comparison, rules, home) {
+        LastUse.of(
+            it.path,
+        )
+    }
 
     @Test
     fun voorstelLaatStaanWatNietMeeMoet() {
@@ -47,13 +53,21 @@ class NasTest {
             "Movies/oud.mov", "Movies/Exports/film.mp4", "Downloads/app.dmg", "Documents/map.zip", "Documents/raar.xyz",
             "Pictures/Photos Library.photoslibrary/originals/a.mov", "Music/Music/Media/lied.wav", "Documents/klanten.sqlite",
             "werk/site/package.json", "werk/site/public/film.mp4", "werk/site/node_modules/a.mp4", "data/klant/opname.mov", "Downloads/half.crdownload",
-        )) folders.file(folders.mac, path)
+        )) {
+            folders.file(folders.mac, path)
+        }
         folders.file(folders.mac, "Movies/nieuw.mov", ageDays = 20)
         pair("$home/data", "/data")
 
         val proposal = propose()
         assertEquals(
-            mapOf("oud.mov" to MoveKind.Videos, "film.mp4" to MoveKind.Exports, "app.dmg" to MoveKind.Installers, "map.zip" to MoveKind.Archives, "raar.xyz" to MoveKind.Other),
+            mapOf(
+                "oud.mov" to MoveKind.Videos,
+                "film.mp4" to MoveKind.Exports,
+                "app.dmg" to MoveKind.Installers,
+                "map.zip" to MoveKind.Archives,
+                "raar.xyz" to MoveKind.Other,
+            ),
             proposal.items.associate { it.file.name to it.kind },
         )
         assertEquals(StayReason.entries, proposal.stays.map { it.first })
@@ -66,7 +80,12 @@ class NasTest {
         val film = folders.file(folders.mac, "Movies/oud.mov")
         assertEquals(1, propose().items.size)
         val view = Files.getFileAttributeView(film, UserDefinedFileAttributeView::class.java)
-        view.write("com.apple.lastuseddate#PS", ByteBuffer.allocate(16).order(ByteOrder.LITTLE_ENDIAN).putLong(System.currentTimeMillis() / 1000 - 86400).putLong(0).flip())
+        view.write(
+            "com.apple.lastuseddate#PS",
+            ByteBuffer.allocate(16).order(ByteOrder.LITTLE_ENDIAN).putLong(System.currentTimeMillis() / 1000 - 86400).putLong(
+                0,
+            ).flip(),
+        )
         assertEquals(0, propose().items.size)
     }
 
@@ -76,7 +95,10 @@ class NasTest {
         folders.file(folders.mac, "Movies/map/b.mov", "zelfde")
         val files = scan().files
         val keep = files.single { it.path == a.toString() }
-        assertEquals(listOf(keep), propose(Comparison(duplicates = listOf(DuplicateGroup("h", files, keep, plain(""))))).items.map { it.file })
+        assertEquals(
+            listOf(keep),
+            propose(Comparison(duplicates = listOf(DuplicateGroup("h", files, keep, plain(""))))).items.map { it.file },
+        )
     }
 
     @Test
@@ -109,7 +131,10 @@ class NasTest {
     @Test
     fun gesynchroniseerdeNasMapIsGeenBestemming() {
         pair("$home/data", "/data", "/home/.Qsync")
-        val shares = listOf(NasShare("nas", "Data", "/Volumes/Data", "smb://nas/Data"), NasShare("nas", "Archief", "/Volumes/Archief", "smb://nas/Archief"))
+        val shares = listOf(
+            NasShare("nas", "Data", "/Volumes/Data", "smb://nas/Data"),
+            NasShare("nas", "Archief", "/Volumes/Archief", "smb://nas/Archief"),
+        )
         assertNotNull(NasShares.syncProblem(Path.of("/Volumes/Data/oud"), home, shares))
         assertNotNull(NasShares.syncProblem(Path.of("$home/data/kopie"), home, shares))
         assertNull(NasShares.syncProblem(Path.of("/Volumes/Archief/oud"), home, shares))
@@ -134,7 +159,15 @@ class NasTest {
         folders.file(folders.backup, "film.mov", "de film")
         val stuck = CountDownLatch(1)
         var block = true
-        val archiver = Archiver(folders.store, folders.trash, storageOf = { if (block && it.startsWith(folders.nas)) stuck.await(); storage(it) }, patienceMillis = 300)
+        val archiver = Archiver(
+            folders.store,
+            folders.trash,
+            storageOf = {
+                if (block && it.startsWith(folders.nas)) stuck.await()
+                storage(it)
+            },
+            patienceMillis = 300,
+        )
         val task = runBlocking { withTimeout(10_000) { archiver.prepare(folders.task(source), folders.places) } }
         assertEquals(TaskState.Failed, task.state)
         assertTrue("geen antwoord" in task.message.nl)
@@ -153,10 +186,21 @@ class NasTest {
         folders.file(folders.backup, "film.mov", "de film")
         val stuck = CountDownLatch(1)
         var block = false
-        val archiver = Archiver(folders.store, folders.trash, storageOf = { if (block && it.startsWith(folders.nas)) stuck.await(); storage(it) }, patienceMillis = 300)
+        val archiver = Archiver(
+            folders.store,
+            folders.trash,
+            storageOf = {
+                if (block && it.startsWith(folders.nas)) stuck.await()
+                storage(it)
+            },
+            patienceMillis = 300,
+        )
         val ready = runBlocking { archiver.prepare(folders.task(source), folders.places) }
         block = true
-        assertEquals(TaskState.Failed, runBlocking { withTimeout(10_000) { archiver.confirm(ready, folders.places, rules) } }.state)
+        assertEquals(
+            TaskState.Failed,
+            runBlocking { withTimeout(10_000) { archiver.confirm(ready, folders.places, rules) } }.state,
+        )
         stuck.countDown()
         Thread.sleep(500)
         assertTrue(source.exists() && folders.trashFolder.listDirectoryEntries().isEmpty())
@@ -167,7 +211,14 @@ class NasTest {
     fun stoppenWachtNietOpEenStilleNas() = runBlocking {
         val source = folders.file(folders.mac, "film.mov", "de film")
         val stuck = CountDownLatch(1)
-        val archiver = Archiver(folders.store, folders.trash, storageOf = { if (it.startsWith(folders.nas)) stuck.await(); storage(it) })
+        val archiver = Archiver(
+            folders.store,
+            folders.trash,
+            storageOf = {
+                if (it.startsWith(folders.nas)) stuck.await()
+                storage(it)
+            },
+        )
         val job = launch { archiver.prepare(folders.task(source), folders.places) }
         delay(300)
         withTimeout(8_000) { job.cancelAndJoin() }

@@ -1,7 +1,9 @@
 package com.incedo.spacio.core
 
 enum class PlanAction(val label: Message) {
-    OnNas(msg("plan.on_nas")), CopyFirst(msg("plan.copy_first")), Duplicate(msg("plan.duplicate"))
+    OnNas(msg("plan.on_nas")),
+    CopyFirst(msg("plan.copy_first")),
+    Duplicate(msg("plan.duplicate")),
 }
 
 data class PlanItem(val file: FileEntry, val action: PlanAction)
@@ -11,8 +13,13 @@ object Plan {
     fun candidates(scan: ScanResult, comparison: Comparison, groups: Map<String, Group>): List<PlanItem> =
         scan.counted.mapNotNull { file ->
             when (groups[file.path]) {
-                Group.Nas -> PlanItem(file, if (file.path in comparison.nasCopies) PlanAction.OnNas else PlanAction.CopyFirst)
+                Group.Nas -> PlanItem(
+                    file,
+                    if (file.path in comparison.nasCopies) PlanAction.OnNas else PlanAction.CopyFirst,
+                )
+
                 Group.Duplicate -> PlanItem(file, PlanAction.Duplicate)
+
                 else -> null
             }
         }.sortedWith(compareBy<PlanItem> { it.action }.thenByDescending { it.file.allocated })
@@ -29,7 +36,13 @@ object Plan {
 }
 
 enum class SideState(val sign: String, val label: Message) {
-    Identical("=", msg("verification.identical")), OnlyMac("→", msg("side.only_mac")), Different("≠", msg("side.different")), OnlyNas("←", msg("side.only_nas"))
+    Identical("=", msg("verification.identical")),
+    OnlyMac("→", msg("side.only_mac")),
+    Different(
+        "≠",
+        msg("side.different"),
+    ),
+    OnlyNas("←", msg("side.only_nas")),
 }
 
 data class SideRow(val state: SideState, val mac: FileEntry?, val nas: FileEntry?)
@@ -51,7 +64,12 @@ object SideBySide {
         val used = rows.mapNotNullTo(HashSet()) { it.nas?.path }
         val local = scan.files.mapTo(HashSet()) { onNas(it.path) }
         val folders = files.mapNotNullTo(HashSet()) { onNas(it.parent) }
-        val missing = comparison.nasFiles.filter { it.parent in folders && it.path !in used && it.path !in local && !it.name.startsWith(".") }
+        val missing = comparison.nasFiles.filter {
+            it.parent in folders && it.path !in used && it.path !in local &&
+                !it.name.startsWith(
+                    ".",
+                )
+        }
         return rows.sortedByDescending { it.mac!!.allocated } + missing.map { SideRow(SideState.OnlyNas, null, it) }
     }
 }

@@ -1,6 +1,11 @@
 package com.incedo.spacio.core
 
 import com.incedo.spacio.core.Content.toHex
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
@@ -17,11 +22,6 @@ import java.util.concurrent.TimeUnit
 import kotlin.coroutines.coroutineContext
 import kotlin.io.path.Path
 import kotlin.math.abs
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.withContext
 
 fun interface Trash {
     /** Verplaatst een bestand of map naar de prullenmand en geeft de nieuwe plek terug. De app leegt de prullenmand nooit. */
@@ -36,7 +36,9 @@ fun interface Trash {
 data class Places(val mac: Path, val nas: Path?, val backup: Path?)
 
 /** Een controle klopt niet, en [explanation] vertelt de gebruiker waarom. */
-class CheckFailed(override val explanation: Message) : Exception(explanation.toString()), Explained
+class CheckFailed(override val explanation: Message) :
+    Exception(explanation.toString()),
+    Explained
 
 private class BackupMissing(val explanation: Message) : Exception(explanation.toString())
 
@@ -59,25 +61,45 @@ class Archiver(
     private val shares: () -> List<NasShare> = NasShares::connected,
 ) {
     /** Stap 1 tot en met 4. Deze stappen wijzigen of verplaatsen de bron nooit. */
-    suspend fun prepare(task: ArchiveTask, places: Places, nasCopy: String? = null, onUpdate: (ArchiveTask) -> Unit = {}): ArchiveTask =
-        withContext(dispatcher) {
-            var current = task
-            fun save(next: ArchiveTask) {
-                current = next
-                store.saveTask(next)
-                onUpdate(next)
-            }
-            if (task.state == TaskState.Done) return@withContext task
-            try { watched(dispatcher, patienceMillis) { pulse ->
-                fun record(next: ArchiveTask) = pulse.alive { pulse.beat(); save(next) }
-                record(task.copy(stepsDone = 0, state = TaskState.Running, message = msg("archive.checking_destination"), backupPath = null))
+    suspend fun prepare(
+        task: ArchiveTask,
+        places: Places,
+        nasCopy: String? = null,
+        onUpdate: (ArchiveTask) -> Unit = {},
+    ): ArchiveTask = withContext(dispatcher) {
+        var current = task
+        fun save(next: ArchiveTask) {
+            current = next
+            store.saveTask(next)
+            onUpdate(next)
+        }
+        if (task.state == TaskState.Done) return@withContext task
+        try {
+            watched(dispatcher, patienceMillis) { pulse ->
+                fun record(next: ArchiveTask) = pulse.alive {
+                    pulse.beat()
+                    save(next)
+                }
+                record(
+                    task.copy(
+                        stepsDone = 0,
+                        state = TaskState.Running,
+                        message = msg("archive.checking_destination"),
+                        backupPath = null,
+                    ),
+                )
                 val source = Path(task.source)
                 requireUnchanged(source, task)
                 requireNotSynced(source)
                 val nas = checkDestination(places, task.size, creating = true)
                 record(current.copy(stepsDone = 1, message = msg("archive.copying")))
 
-                val knownCopy = (task.nasPath ?: nasCopy)?.let(::Path)?.takeIf { it.startsWith(nas) && Files.isRegularFile(it) }
+                val knownCopy = (task.nasPath ?: nasCopy)?.let(::Path)?.takeIf {
+                    it.startsWith(nas) &&
+                        Files.isRegularFile(
+                            it,
+                        )
+                }
                 val target = nas.resolve(places.mac.relativize(source).toString())
                 val existing = knownCopy ?: target.takeIf { Files.exists(it) }
                 if (existing != null) {
@@ -89,7 +111,13 @@ class Archiver(
                     requireRequiredAttributes(source, existing)
                     record(current.copy(nasPath = existing.toString(), hash = hash))
                 } else {
-                    val hash = copyVerified(source, target, task, places, onCopied = { record(current.copy(stepsDone = 2, message = msg("archive.checking_copy"))) })
+                    val hash = copyVerified(
+                        source,
+                        target,
+                        task,
+                        places,
+                        onCopied = { record(current.copy(stepsDone = 2, message = msg("archive.checking_copy"))) },
+                    )
                     record(current.copy(nasPath = target.toString(), hash = hash))
                 }
                 requireUnchanged(source, task)
@@ -97,40 +125,51 @@ class Archiver(
                 record(current.copy(stepsDone = 3, message = msg("archive.checking_backup")))
 
                 val backup = findBackup(current, places)
-                record(current.copy(stepsDone = 4, state = TaskState.Ready, backupPath = backup.toString(), message = null))
-            } } catch (missing: BackupMissing) {
-                save(current.copy(state = TaskState.WaitingForBackup, message = missing.explanation))
-            } catch (failure: Exception) {
-                if (failure is kotlinx.coroutines.CancellationException) {
-                    withContext(NonCancellable) { save(current.copy(state = TaskState.Waiting, message = msg("archive.interrupted"))) }
-                    throw failure
-                }
-                save(current.copy(state = TaskState.Failed, message = describe(failure)))
+                record(
+                    current.copy(stepsDone = 4, state = TaskState.Ready, backupPath = backup.toString(), message = null),
+                )
             }
-            current
+        } catch (missing: BackupMissing) {
+            save(current.copy(state = TaskState.WaitingForBackup, message = missing.explanation))
+        } catch (failure: Exception) {
+            if (failure is kotlinx.coroutines.CancellationException) {
+                withContext(NonCancellable) {
+                    save(
+                        current.copy(state = TaskState.Waiting, message = msg("archive.interrupted")),
+                    )
+                }
+                throw failure
+            }
+            save(current.copy(state = TaskState.Failed, message = describe(failure)))
         }
+        current
+    }
 
     /** Stap 5, pas na toestemming. Leest bron, NAS-kopie en back-up opnieuw voordat er iets naar de prullenmand gaat. */
     suspend fun confirm(task: ArchiveTask, places: Places, rules: Rules): ArchiveTask = withContext(dispatcher) {
-        val result = try { watched(dispatcher, patienceMillis) { pulse ->
-            if (task.state != TaskState.Ready) throw CheckFailed(msg("archive.not_checked"))
-            if (rules.isPinned(task.source)) throw CheckFailed(msg("archive.pinned"))
-            val source = Path(task.source)
-            requireUnchanged(source, task)
-            requireNotSynced(source)
-            checkDestination(places, bytes = 0, creating = false)
-            if (Content.hash(Path(task.nasPath!!)) != task.hash) throw CheckFailed(msg("archive.copy_changed"))
-            findBackup(task, places)
-            if (Content.hash(source) != task.hash) throw CheckFailed(msg("archive.source_changed"))
-            requireNoWriter(source)
-            requireUnchanged(source, task)
-            pulse.commit {
-                // Eerst het register, zodat terughalen ook lukt als de app hierna stopt.
-                store.saveTask(task.copy(stepsDone = 5, state = TaskState.Done, message = null, finishedAtMillis = now()))
-                if (!moveToTrash(source)) throw CheckFailed(msg("archive.trash_failed"))
+        val result = try {
+            watched(dispatcher, patienceMillis) { pulse ->
+                if (task.state != TaskState.Ready) throw CheckFailed(msg("archive.not_checked"))
+                if (rules.isPinned(task.source)) throw CheckFailed(msg("archive.pinned"))
+                val source = Path(task.source)
+                requireUnchanged(source, task)
+                requireNotSynced(source)
+                checkDestination(places, bytes = 0, creating = false)
+                if (Content.hash(Path(task.nasPath!!)) != task.hash) throw CheckFailed(msg("archive.copy_changed"))
+                findBackup(task, places)
+                if (Content.hash(source) != task.hash) throw CheckFailed(msg("archive.source_changed"))
+                requireNoWriter(source)
+                requireUnchanged(source, task)
+                pulse.commit {
+                    // Eerst het register, zodat terughalen ook lukt als de app hierna stopt.
+                    store.saveTask(
+                        task.copy(stepsDone = 5, state = TaskState.Done, message = null, finishedAtMillis = now()),
+                    )
+                    if (!moveToTrash(source)) throw CheckFailed(msg("archive.trash_failed"))
+                }
+                task.copy(stepsDone = 5, state = TaskState.Done, message = null, finishedAtMillis = now())
             }
-            task.copy(stepsDone = 5, state = TaskState.Done, message = null, finishedAtMillis = now())
-        } } catch (missing: BackupMissing) {
+        } catch (missing: BackupMissing) {
             task.copy(stepsDone = 3, state = TaskState.WaitingForBackup, message = missing.explanation)
         } catch (failure: Exception) {
             if (failure is kotlinx.coroutines.CancellationException) throw failure
@@ -170,7 +209,11 @@ class Archiver(
         }
         if (Files.isSameFile(extraPath, keepPath)) throw CheckFailed(msg("duplicate.same_file"))
         if (!Content.sameBytes(extraPath, keepPath)) throw CheckFailed(msg("duplicate.not_equal"))
-        if (Fingerprint.of(extraPath) != before || Fingerprint.of(keepPath) != keepBefore) throw FileChangedException(extraPath)
+        if (Fingerprint.of(extraPath) != before || Fingerprint.of(keepPath) != keepBefore) {
+            throw FileChangedException(
+                extraPath,
+            )
+        }
         requireNoWriter(extraPath)
         store.moveToTrash(trash, plain(extra.name), extraPath, extra.allocated, now())
     }
@@ -226,12 +269,20 @@ class Archiver(
 
     /** Een map kan na de scan nog aan een andere plek gekoppeld zijn. Dan verdwijnt het bestand daar misschien ook. */
     private fun requireNotSynced(source: Path) {
-        SyncFolders.read(home).serviceOf(source.toString())?.let { throw CheckFailed(msg("stays", source.fileName, it.caution)) }
+        SyncFolders.read(home).serviceOf(source.toString())?.let {
+            throw CheckFailed(
+                msg("stays", source.fileName, it.caution),
+            )
+        }
     }
 
     private fun requireUnchanged(source: Path, task: ArchiveTask) {
         val now = Fingerprint.of(source) ?: throw CheckFailed(msg("archive.source_gone"))
-        if (now != Fingerprint(task.size, task.modifiedNanos, task.fileId)) throw CheckFailed(msg("archive.source_changed_rescan"))
+        if (now != Fingerprint(task.size, task.modifiedNanos, task.fileId)) {
+            throw CheckFailed(
+                msg("archive.source_changed_rescan"),
+            )
+        }
     }
 
     internal fun checkDestination(places: Places, bytes: Long, creating: Boolean): Path {
@@ -247,7 +298,9 @@ class Archiver(
         val found = if (Files.isRegularFile(marker)) Files.readString(marker).trim() else null
         when {
             known != null && known != found -> throw CheckFailed(msg("archive.other_nas"))
+
             known == null && found != null -> store.saveSetting(setting, found)
+
             known == null && creating -> {
                 val id = UUID.randomUUID().toString()
                 Files.writeString(marker, id, CREATE_NEW, WRITE)
@@ -264,12 +317,17 @@ class Archiver(
         return nas
     }
 
-    private suspend fun copyVerified(source: Path, target: Path, task: ArchiveTask, places: Places, onCopied: () -> Unit): String =
-        copyTo(source, target, expectedHash = null, onCopied = onCopied, beforeRename = {
-            requireUnchanged(source, task)
-            // Valt de NAS weg, dan kan er een lege map op de Mac overblijven waar de kopie in terechtkomt.
-            checkDestination(places, bytes = 0, creating = false)
-        })
+    private suspend fun copyVerified(
+        source: Path,
+        target: Path,
+        task: ArchiveTask,
+        places: Places,
+        onCopied: () -> Unit,
+    ): String = copyTo(source, target, expectedHash = null, onCopied = onCopied, beforeRename = {
+        requireUnchanged(source, task)
+        // Valt de NAS weg, dan kan er een lege map op de Mac overblijven waar de kopie in terechtkomt.
+        checkDestination(places, bytes = 0, creating = false)
+    })
 
     /** Schrijft een tijdelijk bestand, leest dat terug en geeft het pas daarna de definitieve naam. */
     private suspend fun copyTo(
@@ -319,11 +377,16 @@ class Archiver(
     private suspend fun findBackup(task: ArchiveTask, places: Places): Path {
         val backup = backupFolder(places)
         val likely = backup.resolve(places.mac.relativize(Path(task.source)).toString())
-        val candidates = listOf(likely) + sameSizeFiles(backup, task.size, coroutineContext[Pulse]).filter { it != likely }
+        val candidates =
+            listOf(likely) + sameSizeFiles(backup, task.size, coroutineContext[Pulse]).filter { it != likely }
         for (candidate in candidates) {
             coroutineContext.ensureActive()
             val fingerprint = Fingerprint.of(candidate) ?: continue
-            if (fingerprint.size == task.size && runCatching { Content.hash(candidate) }.getOrNull() == task.hash) return candidate
+            if (fingerprint.size == task.size &&
+                runCatching { Content.hash(candidate) }.getOrNull() == task.hash
+            ) {
+                return candidate
+            }
         }
         coroutineContext.ensureActive()
         throw BackupMissing(msg("backup.none_yet"))
@@ -350,16 +413,22 @@ class Archiver(
 
     private fun sameSizeFiles(folder: Path, size: Long, pulse: Pulse?): List<Path> {
         val found = ArrayList<Path>()
-        Files.walkFileTree(folder, object : java.nio.file.SimpleFileVisitor<Path>() {
-            override fun visitFile(file: Path, attrs: java.nio.file.attribute.BasicFileAttributes): java.nio.file.FileVisitResult {
-                pulse?.beat()
-                if (attrs.isRegularFile && attrs.size() == size) found.add(file)
-                return java.nio.file.FileVisitResult.CONTINUE
-            }
+        Files.walkFileTree(
+            folder,
+            object : java.nio.file.SimpleFileVisitor<Path>() {
+                override fun visitFile(
+                    file: Path,
+                    attrs: java.nio.file.attribute.BasicFileAttributes,
+                ): java.nio.file.FileVisitResult {
+                    pulse?.beat()
+                    if (attrs.isRegularFile && attrs.size() == size) found.add(file)
+                    return java.nio.file.FileVisitResult.CONTINUE
+                }
 
-            override fun visitFileFailed(file: Path, exc: IOException) = java.nio.file.FileVisitResult.CONTINUE
-            override fun postVisitDirectory(dir: Path, exc: IOException?) = java.nio.file.FileVisitResult.CONTINUE
-        })
+                override fun visitFileFailed(file: Path, exc: IOException) = java.nio.file.FileVisitResult.CONTINUE
+                override fun postVisitDirectory(dir: Path, exc: IOException?) = java.nio.file.FileVisitResult.CONTINUE
+            },
+        )
         return found
     }
 
@@ -376,7 +445,11 @@ class Archiver(
 
     /** Wijzigingstijd, Finder-info, labels en resource fork moeten mee. Sommige netwerkschijven kunnen dat niet. */
     private fun requireRequiredAttributes(source: Path, copy: Path) {
-        val difference = abs(Files.getLastModifiedTime(source).to(TimeUnit.MILLISECONDS) - Files.getLastModifiedTime(copy).to(TimeUnit.MILLISECONDS))
+        val difference = abs(
+            Files.getLastModifiedTime(source).to(TimeUnit.MILLISECONDS) - Files.getLastModifiedTime(copy).to(
+                TimeUnit.MILLISECONDS,
+            ),
+        )
         if (difference > 2_000) throw CheckFailed(msg("archive.date_differs"))
         val from = attributeView(source) ?: return
         val required = from.list().filter { it in requiredAttributes }
@@ -409,8 +482,16 @@ class Archiver(
     companion object {
         private const val SPARE_BYTES = 1_000_000_000L
         const val MARKER = ".archiefmap-id"
-        private val requiredAttributes = setOf("com.apple.ResourceFork", "com.apple.FinderInfo", "com.apple.metadata:_kMDItemUserTags")
-        private val skippedAttributes = setOf("com.apple.provenance", "com.apple.quarantine", "com.apple.lastuseddate#PS")
+        private val requiredAttributes = setOf(
+            "com.apple.ResourceFork",
+            "com.apple.FinderInfo",
+            "com.apple.metadata:_kMDItemUserTags",
+        )
+        private val skippedAttributes = setOf(
+            "com.apple.provenance",
+            "com.apple.quarantine",
+            "com.apple.lastuseddate#PS",
+        )
 
         fun storageId(path: Path): String {
             val name = Files.getFileStore(path).name()

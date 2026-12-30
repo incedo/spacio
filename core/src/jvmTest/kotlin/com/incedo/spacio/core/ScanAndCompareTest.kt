@@ -1,5 +1,11 @@
 package com.incedo.spacio.core
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
 import java.nio.file.attribute.PosixFilePermissions
 import kotlin.io.path.createDirectories
@@ -11,12 +17,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
 class ScanAndCompareTest {
     private val folders = TestFolders()
@@ -63,7 +63,12 @@ class ScanAndCompareTest {
     fun annulerenLaatBestandenIntact() {
         val file = folders.file(folders.mac, "a.txt", "blijft")
         assertFailsWith<CancellationException> {
-            runBlocking { coroutineScope { cancel(); scanner.scan(folders.mac) } }
+            runBlocking {
+                coroutineScope {
+                    cancel()
+                    scanner.scan(folders.mac)
+                }
+            }
         }
         assertEquals("blijft", Files.readString(file))
     }
@@ -109,11 +114,13 @@ class ScanAndCompareTest {
     fun kleinereVersieVanEenFotoIsVergelijkbaar() = runBlocking {
         fun picture(name: String, width: Int, height: Int, mirrored: Boolean = false) {
             val image = java.awt.image.BufferedImage(width, height, java.awt.image.BufferedImage.TYPE_INT_RGB)
-            for (x in 0 until width) for (y in 0 until height) {
-                val u = (if (mirrored) width - 1 - x else x).toDouble() / width
-                val v = y.toDouble() / height
-                val gray = (127 + 120 * Math.sin(u * 4) * Math.cos(v * 5)).toInt()
-                image.setRGB(x, y, gray * 0x010101)
+            for (x in 0 until width) {
+                for (y in 0 until height) {
+                    val u = (if (mirrored) width - 1 - x else x).toDouble() / width
+                    val v = y.toDouble() / height
+                    val gray = (127 + 120 * Math.sin(u * 4) * Math.cos(v * 5)).toInt()
+                    image.setRGB(x, y, gray * 0x010101)
+                }
             }
             javax.imageio.ImageIO.write(image, "png", folders.mac.resolve(name).toFile())
         }
@@ -139,12 +146,26 @@ class ScanAndCompareTest {
                     val values = Files.readAttributes(path, "unix:size,ino,nlink,lastModifiedTime", link)
                     val file = Files.isRegularFile(path, link)
                     val time = (values["lastModifiedTime"] as java.nio.file.attribute.FileTime).toMillis()
-                    listOf(path.name, values["ino"], file, if (file) values["size"] else null, if (file) values["nlink"] else null, time)
+                    listOf(
+                        path.name,
+                        values["ino"],
+                        file,
+                        if (file) values["size"] else null,
+                        if (file) values["nlink"] else null,
+                        time,
+                    )
                 }
             }
             val actual = FolderReader.read(folder.toString()).map {
                 val file = it.type == Item.Type.File
-                listOf(it.name, it.inode, file, if (file) it.size else null, if (file) it.links else null, it.modifiedMillis)
+                listOf(
+                    it.name,
+                    it.inode,
+                    file,
+                    if (file) it.size else null,
+                    if (file) it.links else null,
+                    it.modifiedMillis,
+                )
             }
             assertEquals(expected.toSet(), actual.toSet())
         }
@@ -175,23 +196,49 @@ class ScanAndCompareTest {
         val group = Comparer().compare(before, null, folders.rules).duplicates.single()
         assertTrue(group.extraBytes >= 400_000)
         val modified = Files.getLastModifiedTime(extra)
-        folders.archiver.shareDuplicate(before.files.single { it.name == "b.bin" }, before.files.single { it.name == "a.bin" }, folders.rules)
+        folders.archiver.shareDuplicate(
+            before.files.single { it.name == "b.bin" },
+            before.files.single { it.name == "a.bin" },
+            folders.rules,
+        )
         assertEquals(content, Files.readString(extra))
         assertEquals(content, Files.readString(keep))
         assertEquals(modified, Files.getLastModifiedTime(extra))
-        assertEquals(setOf("a.bin", "b.bin"), Files.list(folders.mac).use { it.map { path -> path.name }.toList().toSet() })
+        assertEquals(
+            setOf("a.bin", "b.bin"),
+            Files.list(folders.mac).use { it.map { path -> path.name }.toList().toSet() },
+        )
         assertTrue(Files.exists(folders.trashFolder.resolve("b.bin")))
-        assertEquals(0, Comparer().compare(scanner.scan(folders.mac), null, folders.rules).duplicates.single().extraBytes)
+        assertEquals(
+            0,
+            Comparer().compare(scanner.scan(folders.mac), null, folders.rules).duplicates.single().extraBytes,
+        )
     }
 
     @Test
     fun macOSLeestHeicEnDeKleurenKloppen() {
         val image = java.awt.image.BufferedImage(400, 200, java.awt.image.BufferedImage.TYPE_INT_RGB)
-        image.createGraphics().apply { color = java.awt.Color.RED; fillRect(0, 0, 400, 100); color = java.awt.Color.BLUE; fillRect(0, 100, 400, 100); dispose() }
+        image.createGraphics().apply {
+            color = java.awt.Color.RED
+            fillRect(0, 0, 400, 100)
+            color = java.awt.Color.BLUE
+            fillRect(
+                0,
+                100,
+                400,
+                100,
+            )
+            dispose()
+        }
         val png = folders.mac.resolve("a.png").toFile()
         javax.imageio.ImageIO.write(image, "png", png)
         val heic = folders.mac.resolve("a.heic").toString()
-        assertEquals(0, ProcessBuilder("sips", "-s", "format", "heic", "$png", "--out", heic).redirectErrorStream(true).start().apply { inputStream.readAllBytes() }.waitFor())
+        assertEquals(
+            0,
+            ProcessBuilder("sips", "-s", "format", "heic", "$png", "--out", heic).redirectErrorStream(true).start().apply {
+                inputStream.readAllBytes()
+            }.waitFor(),
+        )
         val picture = MacImages.read(heic, 100)!!
         assertEquals(400 to 200, picture.width to picture.height)
         assertEquals(100 to 50, picture.image.width to picture.image.height)
@@ -209,7 +256,9 @@ class ScanAndCompareTest {
         folders.file(folders.mac, "Movies/nieuw.mov", "nieuw", ageDays = 1)
         folders.file(folders.mac, "Projecten/a/package.json", "{}")
         folders.file(folders.mac, "Projecten/a/b.txt", "b", ageDays = 1)
-        val files = Scanner(home = folders.mac.toString(), smallFileBytes = 0).scan(folders.mac).files.associateBy { it.name }
+        val files = Scanner(home = folders.mac.toString(), smallFileBytes = 0).scan(folders.mac).files.associateBy {
+            it.name
+        }
         assertEquals(false, files.getValue("nieuw.mov").inActiveProject)
         assertEquals(true, files.getValue("b.txt").inActiveProject)
     }
@@ -217,10 +266,17 @@ class ScanAndCompareTest {
     /** Nodig: ffmpeg. Zonder ffmpeg slaat deze test zichzelf over. */
     @Test
     fun eenKleinereExportVanEenVideoWordtHerkend() = runBlocking {
-        val ffmpeg = listOf("/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg").find { java.io.File(it).exists() } ?: return@runBlocking
+        val ffmpeg =
+            listOf("/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg").find { java.io.File(it).exists() }
+                ?: return@runBlocking
         fun make(name: String, source: String, vararg options: String) {
             val target = folders.mac.resolve(name).toString()
-            assertEquals(0, ProcessBuilder(ffmpeg, "-loglevel", "error", "-f", "lavfi", "-i", source, *options, "-pix_fmt", "yuv420p", target).redirectErrorStream(true).start().apply { inputStream.readAllBytes() }.waitFor())
+            assertEquals(
+                0,
+                ProcessBuilder(ffmpeg, "-loglevel", "error", "-f", "lavfi", "-i", source, *options, "-pix_fmt", "yuv420p", target).redirectErrorStream(
+                    true,
+                ).start().apply { inputStream.readAllBytes() }.waitFor(),
+            )
         }
         make("opname é.mov", "mandelbrot=size=1280x720:rate=25", "-t", "4", "-c:v", "libx264")
         make("export.mp4", "mandelbrot=size=1280x720:rate=25", "-t", "4", "-vf", "scale=640:360", "-c:v", "libx264", "-crf", "32", "-g", "13")
@@ -238,7 +294,13 @@ class ScanAndCompareTest {
         folders.file(folders.mac, "a.bin", "AAAA")
         val extra = folders.file(folders.mac, "b.bin", "BBBB")
         val files = scanner.scan(folders.mac).files
-        assertFailsWith<CheckFailed> { folders.archiver.shareDuplicate(files.single { it.name == "b.bin" }, files.single { it.name == "a.bin" }, folders.rules) }
+        assertFailsWith<CheckFailed> {
+            folders.archiver.shareDuplicate(
+                files.single { it.name == "b.bin" },
+                files.single { it.name == "a.bin" },
+                folders.rules,
+            )
+        }
         assertEquals("BBBB", Files.readString(extra))
         assertEquals(2, Files.list(folders.mac).use { it.count() })
     }
@@ -254,14 +316,25 @@ class ScanAndCompareTest {
             override fun seconds(path: String): Double? {
                 asked.incrementAndGet()
                 // Net als een aanroep naar macOS trekt dit zich niets aan van afbreken.
-                while (true) try { Thread.sleep(60_000) } catch (_: InterruptedException) { }
+                while (true) {
+                    try {
+                    Thread.sleep(60_000)
+                } catch (_: InterruptedException) { }
+                }
             }
             override fun frames(path: String): List<Long?>? = null
         }
         val scan = scanner.scan(folders.mac)
         val comparer = Comparer(folders.store, patienceMillis = 200, videos = stuck)
         var exact: Comparison? = null
-        val result = kotlinx.coroutines.withTimeout(10_000) { comparer.compare(scan, null, folders.rules, onExact = { exact = it }) }
+        val result = kotlinx.coroutines.withTimeout(10_000) {
+            comparer.compare(
+                scan,
+                null,
+                folders.rules,
+                onExact = { exact = it },
+            )
+        }
         assertEquals(1, exact!!.duplicates.size)
         assertEquals(listOf("a.mov", "b.mov"), result.uncertain.map { it.path.substringAfterLast('/') })
         assertTrue(result.similarDone)
@@ -269,7 +342,13 @@ class ScanAndCompareTest {
         comparer.compare(scan, null, folders.rules)
         assertEquals(2, asked.get())
         // Stoppen werkt ook midden in een aanroep die nooit terugkomt.
-        val running = launch(kotlinx.coroutines.Dispatchers.IO) { Comparer(patienceMillis = 600_000, videos = stuck).compare(scan, null, folders.rules) }
+        val running = launch(kotlinx.coroutines.Dispatchers.IO) {
+            Comparer(patienceMillis = 600_000, videos = stuck).compare(
+                scan,
+                null,
+                folders.rules,
+            )
+        }
         while (asked.get() < 4) kotlinx.coroutines.delay(10)
         kotlinx.coroutines.withTimeout(2_000) { running.cancelAndJoin() }
     }

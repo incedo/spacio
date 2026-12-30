@@ -59,9 +59,6 @@ import com.incedo.spacio.core.joined
 import com.incedo.spacio.core.keepFor
 import com.incedo.spacio.core.msg
 import com.incedo.spacio.core.sizes
-import java.nio.file.Files
-import java.nio.file.Path
-import kotlin.io.path.Path
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -79,9 +76,18 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.nio.file.Files
+import java.nio.file.Path
+import kotlin.io.path.Path
 
 enum class Folder(val setting: String, val label: Message, val choose: Message) {
-    Mac("folder.mac", msg("folder_name.mac"), msg("folder_name.choose.mac")), Nas("folder.nas", msg("folder_name.nas"), msg("folder_name.choose.nas")), Backup("folder.backup", msg("folder_name.backup"), msg("folder_name.choose.backup"))
+    Mac("folder.mac", msg("folder_name.mac"), msg("folder_name.choose.mac")),
+    Nas(
+        "folder.nas",
+        msg("folder_name.nas"),
+        msg("folder_name.choose.nas"),
+    ),
+    Backup("folder.backup", msg("folder_name.backup"), msg("folder_name.choose.backup")),
 }
 
 /** Alles wat een scherm nodig heeft, zonder iets over de vormgeving te weten. */
@@ -91,7 +97,11 @@ class AppModel(
     private val archiver: Archiver = Archiver(store),
     private val scanner: Scanner = Scanner(),
     private val cleaner: Cleaner = Cleaner(store),
-    private val findModel: suspend () -> AdviceModel? = { OllamaModel.find(Language.texts.locale.getDisplayLanguage(java.util.Locale.ENGLISH)) },
+    private val findModel: suspend () -> AdviceModel? = {
+        OllamaModel.find(
+            Language.texts.locale.getDisplayLanguage(java.util.Locale.ENGLISH),
+        )
+    },
     private val now: () -> Long = System::currentTimeMillis,
     /** Zolang de gebruiker geen andere map kiest, kijkt de app in de thuismap. */
     homeFolder: String? = null,
@@ -104,7 +114,9 @@ class AppModel(
     private val freezer: Freezer = Freezer(store, archiver, Path(home), text = ::text),
     private val diskSpace: (String) -> DiskSpace = MacSpace::of,
 ) {
-    var folders by mutableStateOf(Folder.entries.associateWith { store.setting(it.setting) ?: homeFolder.takeIf { _ -> it == Folder.Mac } })
+    var folders by mutableStateOf(
+        Folder.entries.associateWith { store.setting(it.setting) ?: homeFolder.takeIf { _ -> it == Folder.Mac } },
+    )
         private set
     var filter by mutableStateOf(
         ArchiveFilter(
@@ -119,6 +131,7 @@ class AppModel(
         private set
     var comparison by mutableStateOf(Comparison())
         private set
+
     /** Pas berekend als een scherm erom vraagt, want bij veel bestanden kost dit tijd. */
     val groups: Map<String, Group> by derivedStateOf { scan?.let { rules.classify(it, comparison) }.orEmpty() }
 
@@ -156,6 +169,7 @@ class AppModel(
         private set
 
     /** Wat er opnieuw te maken of te downloaden is. Null zolang er niet gezocht is. */
+
     /** Wat er tijdens het zoeken al gevonden is, zodat het scherm meeleeft. Null als er niet gezocht wordt. */
     var searching by mutableStateOf<List<CleanItem>?>(null)
         internal set
@@ -247,25 +261,39 @@ class AppModel(
      * Verplaatst apps naar de prullenmand, elk met zijn cache als [withCache] dat zegt en met zijn gegevens als hij in [withData] staat.
      * Eén mislukking houdt de rest niet tegen.
      */
-    fun deleteApps(chosen: List<InstalledApp>, withCache: Boolean, withData: Set<String>) = work(msg("to_trash_label")) {
-        val done = ArrayList<InstalledApp>()
-        val problems = each(chosen) { app ->
-            report(msg("to_trash", app.name))
-            freezer.delete(app, withCache, app.path in withData, rules)
-            done += app
-            // Meteen uit de lijst. De nieuwe telling komt er op de achtergrond achteraan.
-            apps = apps?.let { result -> result.copy(apps = result.apps.filter { it.path != app.path }) }
+    fun deleteApps(chosen: List<InstalledApp>, withCache: Boolean, withData: Set<String>) =
+        work(msg("to_trash_label")) {
+            val done = ArrayList<InstalledApp>()
+            val problems = each(chosen) { app ->
+                report(msg("to_trash", app.name))
+                freezer.delete(app, withCache, app.path in withData, rules)
+                done += app
+                // Meteen uit de lijst. De nieuwe telling komt er op de achtergrond achteraan.
+                apps = apps?.let { result -> result.copy(apps = result.apps.filter { it.path != app.path }) }
+            }
+            val landed = if (done.isEmpty()) {
+                null
+            } else if (done.size == 1) {
+                msg("task.in_trash_one", done[0].name)
+            } else {
+                msg(
+                    "task.in_trash_many",
+                    done.size,
+                )
+            }
+            message = joined(listOfNotNull(landed, problems))
+            countApps()
         }
-        val landed = if (done.isEmpty()) null else if (done.size == 1) msg("task.in_trash_one", done[0].name) else msg("task.in_trash_many", done.size)
-        message = joined(listOfNotNull(landed, problems))
-        countApps()
-    }
 
     /** Verwijderde apps die nog compleet uit de prullenmand terug kunnen, elk met alles wat tegelijk wegging. De app zelf staat voorop. */
     val deletedApps: List<List<Removal>> by derivedStateOf {
         val parked = frozen.filter { it.state == FrozenState.Removed }.mapTo(HashSet()) { it.parts[0].path }
         removals.filter { it.path.endsWith(".app") && it.path !in parked }.map { app ->
-            listOf(app) + removals.filter { it.atMillis == app.atMillis && it.title.plainText.orEmpty().startsWith("${app.title.plainText}: ") }.sortedBy { it.id }
+            listOf(app) + removals.filter {
+                it.atMillis == app.atMillis && it.title.plainText.orEmpty().startsWith(
+                    "${app.title.plainText}: ",
+                )
+            }.sortedBy { it.id }
         }
     }
 
@@ -306,7 +334,11 @@ class AppModel(
     }
 
     /** Apps en Bibliotheek staan altijd op de schijf van de gebruiker, ook als er een andere map gescand is. */
-    private fun freezePlaces() = Places(Path(home), folders[Folder.Nas]?.let(::Path), folders[Folder.Backup]?.let(::Path))
+    private fun freezePlaces() = Places(
+        Path(home),
+        folders[Folder.Nas]?.let(::Path),
+        folders[Folder.Backup]?.let(::Path),
+    )
 
     /** Telt op de achtergrond. Er verandert niets op de schijf en de rest van de app blijft te gebruiken. */
     fun countApps() {
@@ -324,7 +356,12 @@ class AppModel(
                 scan?.takeIf { near(counted, it) }?.let { current ->
                     withContext(Dispatchers.IO) {
                         val at = store.measuredAt(current.root).firstOrNull()
-                        at?.takeIf { kotlin.math.abs(counted.atMillis - it) < DAY / 4 }?.let { store.sizes(current.root, it) }?.takeIf { !it.onlyTop && it.apps.isEmpty() }
+                        at?.takeIf { kotlin.math.abs(counted.atMillis - it) < DAY / 4 }?.let {
+                            store.sizes(
+                                current.root,
+                                it,
+                            )
+                        }?.takeIf { !it.onlyTop && it.apps.isEmpty() }
                             ?.let { store.saveSizes(current.root, it.copy(apps = counted.sizes())) }
                     }
                     compare()
@@ -340,6 +377,7 @@ class AppModel(
             save()
         }
     }
+
     /** Wat er sinds een eerdere meting veranderde. Null als er nog niets te vergelijken is. */
     var growth by mutableStateOf<Growth?>(null)
         private set
@@ -371,7 +409,13 @@ class AppModel(
         if (scan != null || isBusy || state.scan.root != folders[Folder.Mac]) return
         // Een map kan intussen aan een NAS of de cloud gekoppeld zijn. Dan is hij vanaf nu beschermd, ook in een oud resultaat.
         val synced = withContext(Dispatchers.IO) { SyncFolders.read(home).paths }
-        fun guard(file: FileEntry) = if (file.protection == null && synced.any { isWithin(file.path, it) }) file.copy(protection = Protection.Synced) else file
+        fun guard(file: FileEntry) = if (file.protection == null && synced.any { isWithin(file.path, it) }) {
+            file.copy(
+                protection = Protection.Synced,
+            )
+        } else {
+            file
+        }
         val currentRules = rules
         val (opened, kept) = withContext(Dispatchers.Default) {
             val guarded = state.scan.copy(files = state.scan.files.map(::guard), synced = state.scan.synced + synced)
@@ -379,7 +423,16 @@ class AppModel(
         }
         if (scan != null || isBusy) return
         // Het resultaat van de vorige keer is meteen een meting om straks mee te vergelijken.
-        withContext(Dispatchers.IO) { if (store.sizes(opened.root, opened.finishedAtMillis)?.onlyTop != false) store.saveSizes(opened.root, Sizes.of(opened, state.apps?.takeIf { near(it, opened) })) }
+        withContext(Dispatchers.IO) {
+            if (store.sizes(opened.root, opened.finishedAtMillis)?.onlyTop !=
+                false
+            ) {
+                store.saveSizes(
+                    opened.root,
+                    Sizes.of(opened, state.apps?.takeIf { near(it, opened) }),
+                )
+            }
+        }
         cleanup = state.cleanup
         cleanupIsOld = state.cleanup != null
         if (apps == null) apps = state.apps
@@ -409,14 +462,31 @@ class AppModel(
                 val fresh = scanner.scan(root)
                 val old = comparison
                 val kept = withContext(Dispatchers.Default) { old.keepFor(before, fresh, rules) }
-                if (withContext(Dispatchers.IO) { store.measuredAt(before.root) }.firstOrNull().let { it == null || fresh.finishedAtMillis - it > DAY }) measure(fresh)
+                if (withContext(Dispatchers.IO) { store.measuredAt(before.root) }.firstOrNull().let {
+                        it == null ||
+                            fresh.finishedAtMillis - it > DAY
+                    }
+                ) {
+                    measure(
+                        fresh,
+                    )
+                }
                 show(fresh, kept)
                 if (cleanup != null) take(cleaner.find())
                 if (old.exactDone) {
                     // De NAS hoeft hiervoor niet aan. Wat daar al stond, blijft gelden voor bestanden die niet veranderd zijn.
                     val compared = comparer(store).compare(fresh, null, rules, findSimilar = old.similarDone)
-                    show(fresh, compared.copy(nasCopies = kept.nasCopies, nasChecked = kept.nasChecked, nasFiles = kept.nasFiles, similar = if (old.similarDone) compared.similar else kept.similar))
-                    duplicateChoices = duplicateChoices.filterKeys { hash -> comparison.duplicates.any { it.hash == hash } }
+                    show(
+                        fresh,
+                        compared.copy(
+                            nasCopies = kept.nasCopies,
+                            nasChecked = kept.nasChecked,
+                            nasFiles = kept.nasFiles,
+                            similar = if (old.similarDone) compared.similar else kept.similar,
+                        ),
+                    )
+                    duplicateChoices =
+                        duplicateChoices.filterKeys { hash -> comparison.duplicates.any { it.hash == hash } }
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -430,20 +500,37 @@ class AppModel(
         }
     }
 
-    private fun near(counted: AppsResult, scan: ScanResult) = kotlin.math.abs(counted.atMillis - scan.finishedAtMillis) < DAY / 4
+    private fun near(counted: AppsResult, scan: ScanResult) =
+        kotlin.math.abs(counted.atMillis - scan.finishedAtMillis) < DAY / 4
 
-    private suspend fun measure(result: ScanResult) = withContext(Dispatchers.IO) { store.saveSizes(result.root, Sizes.of(result, apps?.takeIf { near(it, result) })) }
+    private suspend fun measure(result: ScanResult) = withContext(Dispatchers.IO) {
+        store.saveSizes(
+            result.root,
+            Sizes.of(result, apps?.takeIf { near(it, result) }),
+        )
+    }
 
     /** Rekent uit wat er veranderde sinds [compareWith]. Zonder keuze is dat de laatste meting van minstens een dag eerder. */
     private fun compare() {
         comparing?.cancel()
-        val current = scan ?: run { growth = null; measuredAt = emptyList(); return }
+        val current = scan ?: run {
+            growth = null
+            measuredAt = emptyList()
+            return
+        }
         val counted = apps
         comparing = scope.launch {
             val (moments, result) = withContext(Dispatchers.IO) {
                 val moments = store.measuredAt(current.root).filter { it < current.finishedAtMillis }
-                val at = compareWith?.takeIf { it in moments } ?: moments.find { current.finishedAtMillis - it > DAY } ?: moments.lastOrNull()
-                moments to at?.let { store.sizes(current.root, it) }?.let { Growth.between(it, Sizes.of(current, counted)) }
+                val at =
+                    compareWith?.takeIf { it in moments } ?: moments.find { current.finishedAtMillis - it > DAY }
+                        ?: moments.lastOrNull()
+                moments to at?.let { store.sizes(current.root, it) }?.let {
+                    Growth.between(
+                        it,
+                        Sizes.of(current, counted),
+                    )
+                }
             }
             measuredAt = moments
             growth = result
@@ -468,7 +555,14 @@ class AppModel(
     private fun save() {
         val file = lastScan ?: return
         val state = SavedState(scan ?: return, comparison, cleanup, apps)
-        if (saved.let { it != null && it.scan === state.scan && it.comparison === state.comparison && it.cleanup === state.cleanup && it.apps === state.apps }) return
+        if (saved.let {
+                it != null && it.scan === state.scan && it.comparison === state.comparison &&
+                    it.cleanup === state.cleanup &&
+                    it.apps === state.apps
+            }
+        ) {
+            return
+        }
         saved = state
         val previous = saving
         saving = scope.launch {
@@ -516,16 +610,23 @@ class AppModel(
 
     fun chooseFolder(folder: Folder, path: String) {
         if (isBusy) return
-        if (folder != Folder.Mac) NasShares.syncProblem(Path(path), home)?.let { message = it; return }
+        if (folder != Folder.Mac) {
+            NasShares.syncProblem(Path(path), home)?.let {
+            message = it
+            return
+        }
+        }
         store.saveSetting(folder.setting, path)
         folders = folders + (folder to path)
         when (folder) {
             Folder.Mac -> clearScan()
+
             // Wat er op de Mac staat, is niet veranderd. Alleen wat al op de NAS staat, is weer onbekend.
             Folder.Nas -> {
                 comparison = comparison.copy(nasCopies = emptyMap(), nasFiles = emptyList(), nasChecked = false)
                 if (scan != null) regroup()
             }
+
             Folder.Backup -> Unit
         }
     }
@@ -571,17 +672,25 @@ class AppModel(
     }
 
     private val chosenFiles by derivedStateOf {
-        if (selection.isEmpty()) emptyList() else scan?.counted.orEmpty().filter { it.path in selection }.sortedByDescending { it.allocated }
+        if (selection.isEmpty()) {
+            emptyList()
+        } else {
+            scan?.counted.orEmpty().filter { it.path in selection }.sortedByDescending {
+                it.allocated
+            }
+        }
     }
 
     fun selectedFiles(): List<FileEntry> = chosenFiles
 
     fun chooseDuplicate(group: DuplicateGroup, keepPath: String?) {
-        duplicateChoices = if (keepPath == null) duplicateChoices - group.hash else duplicateChoices + (group.hash to keepPath)
+        duplicateChoices =
+            if (keepPath == null) duplicateChoices - group.hash else duplicateChoices + (group.hash to keepPath)
     }
 
     fun chooseSuggestedDuplicates() {
-        duplicateChoices = comparison.duplicates.filter { it.extraBytes > 0 }.associate { it.hash to it.suggestedKeep.path }
+        duplicateChoices =
+            comparison.duplicates.filter { it.extraBytes > 0 }.associate { it.hash to it.suggestedKeep.path }
     }
 
     fun clearDuplicateChoices() {
@@ -602,17 +711,32 @@ class AppModel(
         if (paths.isEmpty()) return emptySet()
         val wanted = paths.toSet()
         val current = rules
-        return scan?.counted.orEmpty().filter { it.path in wanted && current.selectionBlocker(it) == null }.mapTo(HashSet()) { it.path }
+        return scan?.counted.orEmpty().filter { it.path in wanted && current.selectionBlocker(it) == null }.mapTo(
+            HashSet(),
+        ) { it.path }
     }
 
     fun startScan() = work(msg("scan.progress")) {
         val root = folders[Folder.Mac] ?: throw CheckFailed(msg("scan.need_mac"))
-        if (!withContext(Dispatchers.IO) { Files.isDirectory(Path(root)) }) throw CheckFailed(msg("scan.mac_unreachable"))
+        if (!withContext(Dispatchers.IO) { Files.isDirectory(Path(root)) }) {
+            throw CheckFailed(
+                msg("scan.mac_unreachable"),
+            )
+        }
         val result = scanner.scan(Path(root)) { count -> report(msg("scan.files_read", count)) }
         // De kaart is er al terwijl de NAS gelezen en alles vergeleken wordt.
         showNew(root, result)
         val nasResult = folders[Folder.Nas]?.let { scanNas(it) }
-        show(result, comparer(store).compare(result, nasResult, rules, onExact = { exact -> withContext(scope.coroutineContext.minusKey(Job)) { show(result, exact) } }, onProgress = ::report))
+        show(
+            result,
+            comparer(store).compare(
+                result,
+                nasResult,
+                rules,
+                onExact = { exact -> withContext(scope.coroutineContext.minusKey(Job)) { show(result, exact) } },
+                onProgress = ::report,
+            ),
+        )
         if (nasResult == null && folders[Folder.Nas] != null) message = msg("scan.nas_unreachable")
     }
 
@@ -621,8 +745,18 @@ class AppModel(
         val count = java.util.concurrent.atomic.AtomicLong()
         return try {
             TimeLimit.run(folder, 30_000, { count.get() }) {
-                if (!Files.isDirectory(Path(folder))) null
-                else kotlinx.coroutines.runBlocking { scanner.scan(Path(folder)) { files -> count.set(files.toLong()); report(msg("scan.nas_files_read", files)) } }
+                if (!Files.isDirectory(Path(folder))) {
+                    null
+                } else {
+                    kotlinx.coroutines.runBlocking {
+                        scanner.scan(Path(folder)) { files ->
+                            count.set(files.toLong())
+                            report(
+                                msg("scan.nas_files_read", files),
+                            )
+                        }
+                    }
+                }
             }
         } catch (_: NoAnswerException) {
             null
@@ -697,7 +831,14 @@ class AppModel(
         val easyNow = fresh.easy.mapTo(HashSet()) { it.id }
         take(fresh)
         return chosen.mapNotNull { old ->
-            byId[old.id]?.takeIf { it.safety == old.safety && it.caution == old.caution && it.what == old.what && (old.safety != Safety.Safe || old.usedRecently(now()) || old.id in easyNow) }
+            byId[old.id]?.takeIf {
+                it.safety == old.safety && it.caution == old.caution && it.what == old.what &&
+                    (
+                        old.safety != Safety.Safe || old.usedRecently(
+                            now(),
+                        ) || old.id in easyNow
+                        )
+            }
         }
     }
 
@@ -712,10 +853,19 @@ class AppModel(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (problem: Exception) {
-                problems += if (problem is Explained) problem.explanation else msg("task.one_failed", problem.message ?: problem::class.simpleName.orEmpty())
+                problems += if (problem is Explained) {
+                    problem.explanation
+                } else {
+                    msg(
+                        "task.one_failed",
+                        problem.message ?: problem::class.simpleName.orEmpty(),
+                    )
+                }
             }
         }
-        return joined(problems.take(4) + listOfNotNull(msg("task.more_problems", problems.size - 4).takeIf { problems.size > 4 }))
+        return joined(
+            problems.take(4) + listOfNotNull(msg("task.more_problems", problems.size - 4).takeIf { problems.size > 4 }),
+        )
     }
 
     fun undoCleanup(items: List<Removal>) = work(msg("undo.progress")) {
@@ -734,13 +884,20 @@ class AppModel(
         refreshing?.cancel()
         counting?.cancel()
         val once = java.util.concurrent.atomic.AtomicBoolean()
-        fun finish() { if (once.compareAndSet(false, true)) whenDone() }
-        fun done() { saving?.takeIf { it.isActive }?.invokeOnCompletion { finish() } ?: finish() }
+        fun finish() {
+            if (once.compareAndSet(false, true)) whenDone()
+        }
+        fun done() {
+            saving?.takeIf { it.isActive }?.invokeOnCompletion { finish() } ?: finish()
+        }
         val running = job?.takeIf { it.isActive } ?: return done()
         running.invokeOnCompletion { done() }
         running.cancel()
         // Een NAS die niet meer antwoordt, mag het afsluiten niet eindeloos tegenhouden. De bron staat dan nog op de Mac.
-        scope.launch { kotlinx.coroutines.delay(10_000); finish() }
+        scope.launch {
+            kotlinx.coroutines.delay(10_000)
+            finish()
+        }
     }
 
     /** Zet bestanden in de wachtrij en begint met kopiëren en controleren. De bronnen blijven staan. */
@@ -752,7 +909,11 @@ class AppModel(
             withContext(Dispatchers.IO) {
                 for (file in chosen) {
                     val current = Fingerprint.of(Path(file.path))
-                    if (current == null || !current.matches(file)) throw CheckFailed(msg("changed_since_scan", file.name))
+                    if (current == null || !current.matches(file)) {
+                        throw CheckFailed(
+                            msg("changed_since_scan", file.name),
+                        )
+                    }
                     store.addTask(file.path, current)
                 }
             }
@@ -795,8 +956,22 @@ class AppModel(
     /** Verplaatst één van twee gelijkende foto's of video's, op verzoek van de gebruiker. */
     fun trashFile(file: FileEntry) = work(msg("to_trash", file.name)) {
         // Het getoonde paar kan van een vorige keer zijn. Verdween de andere intussen, dan is dit misschien de laatste.
-        val others = comparison.similar.mapNotNull { pair -> if (pair.first.path == file.path) pair.second else pair.first.takeIf { pair.second.path == file.path } }
-        if (others.isNotEmpty() && !withContext(Dispatchers.IO) { others.any { Files.exists(Path(it.path)) } }) throw CheckFailed(msg("task.other_gone", file.name))
+        val others = comparison.similar.mapNotNull { pair ->
+            if (pair.first.path ==
+                file.path
+            ) {
+                pair.second
+            } else {
+                pair.first.takeIf { pair.second.path == file.path }
+            }
+        }
+        if (others.isNotEmpty() &&
+            !withContext(Dispatchers.IO) { others.any { Files.exists(Path(it.path)) } }
+        ) {
+            throw CheckFailed(
+                msg("task.other_gone", file.name),
+            )
+        }
         cleaner.trashFile(file, rules)
         forget(file.path)
         readRemovals()
@@ -807,7 +982,17 @@ class AppModel(
         val problems = each(extras) { (extra, keep) ->
             report(msg("task.share_one", extra.name))
             archiver.shareDuplicate(extra, keep, rules)
-            comparison = comparison.copy(duplicates = comparison.duplicates.map { if (extra in it.files) it.copy(ownBytes = it.ownBytes + (extra.path to 0L)) else it })
+            comparison = comparison.copy(
+                duplicates = comparison.duplicates.map {
+                    if (extra in it.files) {
+                        it.copy(
+                            ownBytes = it.ownBytes + (extra.path to 0L),
+                        )
+                    } else {
+                        it
+                    }
+                },
+            )
         }
         message = problems ?: msg("task.shared")
     }
@@ -815,13 +1000,16 @@ class AppModel(
     /** Vraagt advies aan het lokale model als dat er is, en anders aan de vaste regels. */
     fun askAdvice(question: String) = work(msg("advice.collecting")) {
         val current = scan ?: throw CheckFailed(msg("advice.scan_first"))
-        val sheet = Advisor.collectFacts(current, comparison, rules, Advisor.askedKind(question, Language.texts::words), newCode = {
-            "bestand-" + java.util.HexFormat.of().withUpperCase().formatHex(kotlin.random.Random.nextBytes(3))
-        })
+        val sheet =
+            Advisor.collectFacts(current, comparison, rules, Advisor.askedKind(question, Language.texts::words), newCode = {
+                "bestand-" + java.util.HexFormat.of().withUpperCase().formatHex(kotlin.random.Random.nextBytes(3))
+            })
         factSheet = sheet
         val fallback = Advisor.validate(msg("advice.source.rules"), Advisor.byRules(question, sheet.facts), sheet.facts)
         val model = if (useAi) findModel() else null
-        advice = if (model == null) fallback else {
+        advice = if (model == null) {
+            fallback
+        } else {
             report(msg("advice.waiting", model.label))
             try {
                 Advisor.validate(model.label, model.advise(question, sheet.facts), sheet.facts)
@@ -838,7 +1026,13 @@ class AppModel(
         tasks = store.tasks()
         for (task in tasks.filter { it.state != TaskState.Done }) {
             report(msg("task.check", task.name))
-            val result = archiver.prepare(task, places(), comparison.nasCopies[task.source]) { update -> scope.launch { show(update) } }
+            val result = archiver.prepare(task, places(), comparison.nasCopies[task.source]) { update ->
+                scope.launch {
+                    show(
+                        update,
+                    )
+                }
+            }
             // Is de NAS weg, dan heeft de rest proberen geen zin. Die taken blijven klaarstaan.
             val nas = folders[Folder.Nas]
             if (result.state == TaskState.Failed && nas != null && !answers(nas)) {
@@ -871,7 +1065,9 @@ class AppModel(
         comparison = comparison.copy(
             duplicates = comparison.duplicates.mapNotNull { group ->
                 val left = group.files.filterNot { it.path == path }
-                if (left.size < 2) null else {
+                if (left.size < 2) {
+                    null
+                } else {
                     val (keep, reason) = rules.suggestKeep(left)
                     group.copy(files = left, suggestedKeep = keep, suggestionReason = reason)
                 }
@@ -894,7 +1090,13 @@ class AppModel(
         val compared = comparison
         val currentRules = rules
         proposing = scope.launch {
-            proposal = withContext(Dispatchers.IO) { NasProposal.of(current, compared, currentRules, home) { LastUse.of(it.path) } }
+            proposal = withContext(Dispatchers.IO) {
+                NasProposal.of(current, compared, currentRules, home) {
+                    LastUse.of(
+                        it.path,
+                    )
+                }
+            }
         }
     }
 

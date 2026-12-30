@@ -1,5 +1,6 @@
 package com.incedo.spacio.core
 
+import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.io.path.createDirectories
@@ -12,7 +13,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.runBlocking
 
 class CleanerTest {
     private val folders = TestFolders()
@@ -23,7 +23,12 @@ class CleanerTest {
     @AfterTest
     fun close() = folders.close()
 
-    private fun file(path: String, content: String = "inhoud van $path", ageDays: Long = 100): Path = folders.file(home, path, content, ageDays)
+    private fun file(path: String, content: String = "inhoud van $path", ageDays: Long = 100): Path = folders.file(
+        home,
+        path,
+        content,
+        ageDays,
+    )
     private fun find() = runBlocking { cleaner.find(minimumBytes = 1) }
     private fun CleanupResult.at(path: String) = items.find { it.path == "$home/$path" }
 
@@ -40,7 +45,10 @@ class CleanerTest {
         file("kotlin/build.gradle.kts")
         file("kotlin/build/app.jar")
         val result = find()
-        assertEquals(setOf("code/shop/node_modules", "code/shop/.next", "kotlin/build"), result.items.map { it.path.removePrefix("$home/") }.toSet())
+        assertEquals(
+            setOf("code/shop/node_modules", "code/shop/.next", "kotlin/build"),
+            result.items.map { it.path.removePrefix("$home/") }.toSet(),
+        )
         assertEquals("pnpm install", result.at("code/shop/node_modules")!!.comeBack)
         assertEquals("shop: node_modules", result.at("code/shop/node_modules")!!.title.nl)
         assertEquals(result.items.size, result.easy.size)
@@ -77,7 +85,12 @@ class CleanerTest {
         file("app/package.json")
         file("app/yarn.lock")
         file("app/node_modules/a.js")
-        fun git(vararg arguments: String) = assertEquals(0, ProcessBuilder("git", "-C", "$home/app", *arguments).redirectErrorStream(true).start().apply { inputStream.readAllBytes() }.waitFor())
+        fun git(vararg arguments: String) = assertEquals(
+            0,
+            ProcessBuilder("git", "-C", "$home/app", *arguments).redirectErrorStream(true).start().apply {
+                inputStream.readAllBytes()
+            }.waitFor(),
+        )
         git("init")
         assertEquals(Safety.Safe, find().items.single().safety)
         git("add", "-f", "node_modules/a.js")
@@ -154,10 +167,16 @@ class CleanerTest {
     fun modellenPerStukEnOllamaAlleenViaOllama() = runBlocking {
         file(".cache/huggingface/hub/models--openai--whisper-large/blobs/a")
         file(".lmstudio/models/qwen/Qwen3-8B/model.gguf")
-        file(".ollama/models/manifests/registry.ollama.ai/library/llama3.2/3b", """{"layers":[{"size":2000000000},{"size":100}]}""")
+        file(
+            ".ollama/models/manifests/registry.ollama.ai/library/llama3.2/3b",
+            """{"layers":[{"size":2000000000},{"size":100}]}""",
+        )
         file(".ollama/models/blobs/sha256-a")
         val result = find()
-        assertEquals(setOf("openai/whisper-large", "qwen/Qwen3-8B", "llama3.2:3b"), result.items.map { it.title.nl }.toSet())
+        assertEquals(
+            setOf("openai/whisper-large", "qwen/Qwen3-8B", "llama3.2:3b"),
+            result.items.map { it.title.nl }.toSet(),
+        )
         val llama = result.items.first()
         assertEquals("ollama rm llama3.2:3b", llama.toolCommand)
         assertEquals(2_000_000_100, llama.bytes)
@@ -177,9 +196,16 @@ class CleanerTest {
 
     @Test
     fun werkkopieLooptViaGitEnZijnPakkettenApart() = runBlocking {
-        fun git(vararg arguments: String) = assertEquals(0, ProcessBuilder("git", "-C", "$home/app", "-c", "user.name=t", "-c", "user.email=t@example.com", *arguments).redirectErrorStream(true).start().apply { inputStream.readAllBytes() }.waitFor())
+        fun git(vararg arguments: String) = assertEquals(
+            0,
+            ProcessBuilder("git", "-C", "$home/app", "-c", "user.name=t", "-c", "user.email=t@example.com", *arguments).redirectErrorStream(
+                true,
+            ).start().apply { inputStream.readAllBytes() }.waitFor(),
+        )
         file("app/package.json")
-        git("init"); git("add", "."); git("commit", "-m", "begin")
+        git("init")
+        git("add", ".")
+        git("commit", "-m", "begin")
         git("worktree", "add", "$home/app/.claude/worktrees/taak")
         file("app/.claude/worktrees/taak/node_modules/a.js")
         val result = find()
@@ -210,11 +236,36 @@ class CleanerTest {
 
     @Test
     fun stilProjectZegtWatNergensAndersStaat() = runBlocking {
-        val later = Cleaner(folders.store, home, folders.trash, now = { System.currentTimeMillis() + 200 * DAY_MILLIS }, runningApps = { emptySet() })
-        fun git(name: String, vararg arguments: String) = assertEquals(0, ProcessBuilder("git", "-C", "$home/$name", "-c", "user.name=t", "-c", "user.email=t@example.com", *arguments).redirectErrorStream(true).start().apply { inputStream.readAllBytes() }.waitFor(), arguments.joinToString(" "))
+        val later = Cleaner(
+            folders.store,
+            home,
+            folders.trash,
+            now = { System.currentTimeMillis() + 200 * DAY_MILLIS },
+            runningApps = { emptySet() },
+        )
+        fun git(name: String, vararg arguments: String) = assertEquals(
+            0,
+            ProcessBuilder(
+                "git",
+                "-C",
+                "$home/$name",
+                "-c",
+                "user.name=t",
+                "-c",
+                "user.email=t@example.com",
+                *arguments,
+            ).redirectErrorStream(true).start().apply { inputStream.readAllBytes() }.waitFor(),
+            arguments.joinToString(" "),
+        )
         for (name in listOf("online", "lokaal", "half")) {
-            file("$name/package.json"); file("$name/.gitignore", ".env\nnode_modules\n"); file("$name/node_modules/a.js")
-            git(name, "init", "-b", "main"); git(name, "add", "."); git(name, "commit", "-m", "begin")
+            file("$name/package.json")
+            file("$name/.gitignore", ".env\nnode_modules\n")
+            file(
+                "$name/node_modules/a.js",
+            )
+            git(name, "init", "-b", "main")
+            git(name, "add", ".")
+            git(name, "commit", "-m", "begin")
         }
         for (name in listOf("online", "half")) {
             git(name, "remote", "add", "origin", "https://sleutel@github.com/iemand/$name.git")
@@ -226,14 +277,21 @@ class CleanerTest {
         git("half", "commit", "--allow-empty", "-m", "later")
         assertTrue(find().items.none { it.group == CleanGroup.QuietProjects })
 
-        val quiet = later.find(minimumBytes = 1).items.filter { it.group == CleanGroup.QuietProjects }.associateBy { it.title.nl }
+        val quiet = later.find(minimumBytes = 1).items.filter { it.group == CleanGroup.QuietProjects }.associateBy {
+            it.title.nl
+        }
         assertEquals(setOf("online", "lokaal", "half"), quiet.keys)
         assertTrue(quiet.values.all { it.safety == Safety.Check })
         assertEquals("Je vastgelegde werk staat ook op github.com/iemand/online.", quiet.getValue("online").what.nl)
-        assertTrue(".env" in quiet.getValue("online").caution.nl && "node_modules" !in quiet.getValue("online").caution.nl)
+        assertTrue(
+            ".env" in quiet.getValue("online").caution.nl && "node_modules" !in quiet.getValue("online").caution.nl,
+        )
         assertEquals(null, quiet.getValue("online").comeBack, "Een adres met een sleutel erin hoort niet op het scherm")
         assertTrue("alleen op deze Mac" in quiet.getValue("lokaal").what.nl)
-        assertEquals("Alleen op deze Mac: 1 nieuw of gewijzigd bestand, 1 vastgelegde wijziging.", quiet.getValue("half").caution.nl)
+        assertEquals(
+            "Alleen op deze Mac: 1 nieuw of gewijzigd bestand, 1 vastgelegde wijziging.",
+            quiet.getValue("half").caution.nl,
+        )
         assertTrue(quiet.values.none { "sleutel" in it.toString() })
 
         file("online/nog-iets.js")
@@ -250,7 +308,12 @@ class CleanerTest {
         assertEquals("github.com/a/b", GitCheck.place("https://gebruiker:geheim@github.com/a/b.git"))
         assertEquals("github-werk/a/b", GitCheck.place("git@github-werk:a/b.git"))
         assertEquals("git.bedrijf.nl:2222/a/b", GitCheck.place("ssh://git@git.bedrijf.nl:2222/a/b"))
-        for (local in listOf("/Volumes/usb/b.git", "../b", "file:///tmp/b", "http://localhost:3000/a/b")) assertEquals(null, GitCheck.place(local))
+        for (local in listOf("/Volumes/usb/b.git", "../b", "file:///tmp/b", "http://localhost:3000/a/b")) {
+            assertEquals(
+                null,
+                GitCheck.place(local),
+            )
+        }
     }
 
     @Test
@@ -268,7 +331,8 @@ class CleanerTest {
 
     @Test
     fun vraagVoorDeAssistentNoemtDeThuismapNiet() {
-        val item = CleanItem("$home/x", CleanGroup.Worktrees, plain("x"), plain("Een map."), plain("Weg is weg."), Safety.Tool, 5, 1, toolCommand = "git -C '$home/y' worktree remove '$home/x'")
+        val item =
+            CleanItem("$home/x", CleanGroup.Worktrees, plain("x"), plain("Een map."), plain("Weg is weg."), Safety.Tool, 5, 1, toolCommand = "git -C '$home/y' worktree remove '$home/x'")
         val question = item.question(home.toString(), Translations.of("nl")::text)
         assertTrue(home.toString() !in question && "~/x" in question && "verwijder niets" in question)
     }
@@ -276,7 +340,10 @@ class CleanerTest {
     @Test
     fun waarschuwtEenKeerPerVolleSchijf() {
         val watch = SpaceWatch()
-        assertEquals(listOf(false, true, false, false, false, true), listOf(20L, 9, 8, 11, 13, 9).map { watch.shouldWarn(DiskSpace(100, it)) })
+        assertEquals(
+            listOf(false, true, false, false, false, true),
+            listOf(20L, 9, 8, 11, 13, 9).map { watch.shouldWarn(DiskSpace(100, it)) },
+        )
     }
 
     @Test
@@ -284,7 +351,10 @@ class CleanerTest {
         for (place in knownPlaces) {
             assertTrue(place.what.nl.endsWith('.') && place.effect.nl.endsWith('.'), place.path)
             assertEquals(place.safety == Safety.Tool, place.toolCommand != null, place.path)
-            assertTrue(place.path.first() == '.' || place.path.startsWith("Library/") || place.path == "go/pkg/mod", place.path)
+            assertTrue(
+                place.path.first() == '.' || place.path.startsWith("Library/") || place.path == "go/pkg/mod",
+                place.path,
+            )
         }
         assertEquals(knownPlaces.size, knownPlaces.map { it.path }.toSet().size)
     }

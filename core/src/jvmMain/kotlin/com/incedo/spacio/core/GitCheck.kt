@@ -22,7 +22,15 @@ internal class GitState(
 internal object GitCheck {
     /** Zonder de hulpmiddelen van Xcode opent /usr/bin/git een installatievenster. Dan blijft git buiten beeld. */
     val available: Boolean by lazy {
-        runCatching { ProcessBuilder("/usr/bin/xcode-select", "-p").redirectErrorStream(true).start().run { inputStream.readAllBytes(); waitFor() == 0 } }.getOrDefault(false)
+        runCatching {
+            ProcessBuilder("/usr/bin/xcode-select", "-p").redirectErrorStream(true).start().run {
+                inputStream.readAllBytes()
+                waitFor() ==
+                    0
+            }
+        }.getOrDefault(
+            false,
+        )
     }
 
     private val rebuildable = setOf(
@@ -35,19 +43,46 @@ internal object GitCheck {
     /** Null als git het project niet kan beoordelen. Dan zegt de app er niets geruststellends over. */
     fun of(repository: Path): GitState? {
         if (!available) return null
-        val status = git(repository, "status", "--porcelain=v1", "-z", "--ignored", "--untracked-files=normal", "--no-renames")?.split('\u0000')?.filter { it.length > 3 } ?: return null
+        val status = git(
+            repository,
+            "status",
+            "--porcelain=v1",
+            "-z",
+            "--ignored",
+            "--untracked-files=normal",
+            "--no-renames",
+        )?.split('\u0000')?.filter { it.length > 3 } ?: return null
         val remotes = remotes(repository)
-        val unpushed = git(repository, "rev-list", "--count", "HEAD", "--branches", "--not", *remotes.map { "--remotes=${it.first}" }.toTypedArray())?.trim()?.toIntOrNull() ?: return null
+        val unpushed = git(
+            repository,
+            "rev-list",
+            "--count",
+            "HEAD",
+            "--branches",
+            "--not",
+            *remotes.map { "--remotes=${it.first}" }.toTypedArray(),
+        )?.trim()?.toIntOrNull() ?: return null
         val stashes = git(repository, "stash", "list")?.lineSequence()?.count { it.isNotBlank() } ?: return null
         val main = remotes.find { it.first == "origin" } ?: remotes.firstOrNull()
         return GitState(
             online = main?.let { place(it.second) },
-            cloneUrl = main?.second?.takeIf { url -> "@" !in url || url.startsWith("git@") }?.takeIf { it.matches(Regex("[A-Za-z0-9][A-Za-z0-9._/:@~+-]*")) },
+            cloneUrl = main?.second?.takeIf { url -> "@" !in url || url.startsWith("git@") }?.takeIf {
+                it.matches(
+                    Regex("[A-Za-z0-9][A-Za-z0-9._/:@~+-]*"),
+                )
+            },
             openFiles = status.count { !it.startsWith("!!") },
             stashes = stashes,
             unpushed = unpushed,
             ignored = status.filter { it.startsWith("!!") }.map { it.drop(3).trimEnd('/') }
-                .filter { path -> path.substringAfterLast('/').let { name -> name !in rebuildable && rebuildableEndings.none(name::endsWith) } }
+                .filter { path ->
+                    path.substringAfterLast('/').let { name ->
+                        name !in rebuildable &&
+                            rebuildableEndings.none(
+                                name::endsWith,
+                            )
+                    }
+                }
                 .sortedBy { if (it.substringAfterLast('/').startsWith(".env")) 0 else 1 },
         )
     }
@@ -63,23 +98,58 @@ internal object GitCheck {
     /** Van git@github.com:naam/project.git of https://sleutel@github.com/naam/project naar github.com/naam/project. */
     fun place(url: String): String? {
         val rest = when {
-            url.startsWith("https://") || url.startsWith("http://") || url.startsWith("ssh://") || url.startsWith("git://") -> url.substringAfter("://").let { it.substringBefore('/').substringAfterLast('@') + "/" + it.substringAfter('/', "") }
+            url.startsWith("https://") || url.startsWith("http://") || url.startsWith("ssh://") || url.startsWith(
+                "git://",
+            ) -> url.substringAfter("://").let {
+                it.substringBefore('/').substringAfterLast('@') + "/" +
+                    it.substringAfter(
+                        '/',
+                        "",
+                    )
+            }
+
             Regex("^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+:.+").matches(url) -> url.substringAfter('@').replaceFirst(':', '/')
+
             else -> return null
         }
         val host = rest.substringBefore('/').substringBefore(':')
         // Zonder punt is het een bijnaam uit de ssh-instellingen, of deze Mac zelf.
         val alias = "://" !in url && host != "localhost"
-        return if ('.' !in host && !alias || host.startsWith("127.")) null else rest.removeSuffix("/").removeSuffix(".git")
+        return if ('.' !in host && !alias || host.startsWith("127.")) {
+            null
+        } else {
+            rest.removeSuffix("/").removeSuffix(
+                ".git",
+            )
+        }
     }
 
     private fun git(repository: Path, vararg arguments: String): String? {
         // Zonder fsmonitor en hooks, want die instellingen kunnen een programma uit de map zelf starten.
-        val process = ProcessBuilder("/usr/bin/git", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", repository.toString(), *arguments)
+        val process = ProcessBuilder(
+            "/usr/bin/git",
+            "-c",
+            "core.fsmonitor=false",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "-C",
+            repository.toString(),
+            *arguments,
+        )
             .redirectError(ProcessBuilder.Redirect.DISCARD)
-            .apply { environment() += mapOf("GIT_OPTIONAL_LOCKS" to "0", "GIT_TERMINAL_PROMPT" to "0", "GIT_NO_LAZY_FETCH" to "1", "LC_ALL" to "C") }
+            .apply {
+                environment() += mapOf(
+                    "GIT_OPTIONAL_LOCKS" to "0",
+                    "GIT_TERMINAL_PROMPT" to "0",
+                    "GIT_NO_LAZY_FETCH" to "1",
+                    "LC_ALL" to "C",
+                )
+            }
             .start()
-        val limit = CompletableFuture.runAsync({ process.destroyForcibly() }, CompletableFuture.delayedExecutor(20, TimeUnit.SECONDS))
+        val limit = CompletableFuture.runAsync(
+            { process.destroyForcibly() },
+            CompletableFuture.delayedExecutor(20, TimeUnit.SECONDS),
+        )
         return try {
             val text = process.inputStream.use { it.readAllBytes() }.decodeToString()
             if (process.waitFor() == 0) text else null
@@ -89,6 +159,9 @@ internal object GitCheck {
     }
 
     /** Wanneer hier voor het laatst iets is vastgelegd, opgehaald of gewisseld. */
-    fun lastAction(repository: Path): Long =
-        listOf(".git/logs/HEAD", ".git/HEAD").maxOf { runCatching { Files.getLastModifiedTime(repository.resolve(it)).toMillis() }.getOrDefault(0) }
+    fun lastAction(repository: Path): Long = listOf(".git/logs/HEAD", ".git/HEAD").maxOf {
+        runCatching { Files.getLastModifiedTime(repository.resolve(it)).toMillis() }.getOrDefault(
+            0,
+        )
+    }
 }
