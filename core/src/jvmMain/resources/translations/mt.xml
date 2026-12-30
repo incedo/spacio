@@ -1,0 +1,1557 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Erġa' agħti aċċess lil %1$s</string>
+    <string name="access.already">Jekk %1$s diġà tinsab fil-lista, aqbeż dan il-pass.</string>
+    <string name="access.done">Lest. %1$s tinduna b'dan waħedha u terġa' tinfetaħ jekk ikun hemm bżonn.</string>
+    <string name="access.drag">Kaxkar l-ikona mit-tieqa ż-żgħira għal-lista.</string>
+    <string name="access.drag_this">Kaxkar din l-ikona għal-lista</string>
+    <string name="access.icon">%1$s, kaxkar din għal-lista</string>
+    <string name="access.lost">Minħabba verżjoni ġdida, l-aċċess għad-disk skada. Tista' tirranġah f'mument.</string>
+    <string name="access.no_drag">It-tkaxkir ma jaħdimx? Uri fil-Finder</string>
+    <string name="access.once">Agħti aċċess darba u ma jkunx hemm aktar mistoqsijiet</string>
+    <string name="access.promise">Anke b'aċċess, %1$s ma tnaddaf xejn mingħajr il-kunsens tiegħek u ma jintbagħat xejn fuq l-internet. Jekk taqbeż dan, kollox jaħdem, iżda macOS jistaqsi għal kull folder. Tista' tagħmel dan ukoll aktar tard f'Issettjar.</string>
+    <string name="access.remove_old">Ikklikkja l-entrata l-qadima %1$s fil-lista u neħħiha bil-buttuna minus.</string>
+    <string name="access.stuck">Is-swiċċ jinsab mixgħul, iżda ma jiġri xejn?</string>
+    <string name="access.switch">Ixgħel is-swiċċ ħdejn %1$s. macOS jitlob il-password jew il-marka tas-saba' tiegħek.</string>
+    <string name="access.then_switch">Imbagħad ixgħel is-swiċċ ħdejn %1$s.</string>
+    <string name="access.turn_on">Ixgħel %1$s fil-lista</string>
+    <string name="access.usage">%1$s tħares hawn kemm jieħdu spazju l-fajls tiegħek. Ma jinbidel xejn mingħajr il-kunsens tiegħek.</string>
+    <string name="access.why">Inkella macOS jistaqsi għal kull folder jekk %1$s tistax tħares fih. Int biss tista' tixgħel dan, ebda app ma tista' tagħmlu waħedha.</string>
+    <string name="access.window">Agħti aċċess lil %1$s</string>
+
+    <string name="advice.app_fills">L-app stess iddaħħal l-ismijiet veri. Il-mudell ma jarahomx.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Diġà identiku fuq in-NAS u mhux mibdul għal %1$s jum.</item>
+        <item quantity="two">Diġà identiku fuq in-NAS u mhux mibdul għal %1$s ijiem.</item>
+        <item quantity="few">Diġà identiku fuq in-NAS u mhux mibdul għal %1$s ijiem.</item>
+        <item quantity="many">Diġà identiku fuq in-NAS u mhux mibdul għal %1$s-il jum.</item>
+        <item quantity="other">Diġà identiku fuq in-NAS u mhux mibdul għal %1$s jum.</item>
+    </plurals>
+    <string name="advice.ask">Staqsi mistoqsija dwar il-fajls tiegħek, pereżempju:</string>
+    <string name="advice.collecting">Qed tinġabar id-data</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Mhux mibdul għal %1$s jum, iżda l-kopja fuq in-NAS mhix ikkonfermata.</item>
+        <item quantity="two">Mhux mibdul għal %1$s ijiem, iżda l-kopja fuq in-NAS mhix ikkonfermata.</item>
+        <item quantity="few">Mhux mibdul għal %1$s ijiem, iżda l-kopja fuq in-NAS mhix ikkonfermata.</item>
+        <item quantity="many">Mhux mibdul għal %1$s-il jum, iżda l-kopja fuq in-NAS mhix ikkonfermata.</item>
+        <item quantity="other">Mhux mibdul għal %1$s jum, iżda l-kopja fuq in-NAS mhix ikkonfermata.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Il-kopja fuq in-NAS għadha mhix ikkonfermata.</string>
+    <string name="advice.copy_first_title">L-ewwel trid tiġi kkupjata</string>
+    <string name="advice.example">Nixtieq nillibera 30 GB. Liema vidjos jistgħu jmorru fuq in-NAS?</string>
+    <string name="advice.example_installers">Liema fajls tal-installazzjoni jistgħu jitneħħew mill-Mac tiegħi?</string>
+    <string name="advice.facts">Data użata</string>
+    <string name="advice.ignored">Injorat</string>
+    <string name="advice.keep">Ma jissodisfax ir-regoli tal-arkivjar.</string>
+    <string name="advice.local">Mudell lokali</string>
+    <string name="advice.model_failed">Il-mudell lokali ta żball (%1$s).</string>
+    <string name="advice.model_sees">Il-mudell jirċievi biss kodiċi temporanju. Ma jistax ibiddel fajls.</string>
+    <string name="advice.on_nas">Diġà fuq in-NAS</string>
+    <string name="advice.on_nas.why">Il-kontenut huwa identiku. Wara li tiċċekkja l-backup, il-kopja lokali tista' titneħħa.</string>
+    <string name="advice.placeholder">Staqsi mistoqsija dwar il-fajls tiegħek</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">Tħallew barra %1$s proposta li ma ssodisfathomx.</item>
+        <item quantity="two">Tħallew barra %1$s proposti li ma ssodisfawhomx.</item>
+        <item quantity="few">Tħallew barra %1$s proposti li ma ssodisfawhomx.</item>
+        <item quantity="many">Tħallew barra %1$s-il proposta li ma ssodisfathomx.</item>
+        <item quantity="other">Tħallew barra %1$s proposta li ma ssodisfathomx.</item>
+    </plurals>
+    <string name="advice.scan_first">L-ewwel skennja folder.</string>
+    <string name="advice.show_model">Uri x'jara l-mudell</string>
+    <string name="advice.show_names">Uri l-ismijiet veri</string>
+    <string name="advice.source">Sors: %1$s. L-app tiċċekkja kull proposta skont regoli fissi.</string>
+    <string name="advice.source.model">mudell lokali %1$s</string>
+    <string name="advice.source.rules">regoli fissi</string>
+    <string name="advice.stays">Jibqa' fuq il-Mac</string>
+    <string name="advice.stays.why">Imwaħħal, qed jintuża jew barra mill-filtru tal-bidu.</string>
+    <string name="advice.subtitle">L-app tiġbor id-data, l-IA tissortja u tispjega.</string>
+    <string name="advice.summary.none">Ebda wieħed minn dawn il-fajls mhu adattat għan-NAS bħalissa.</string>
+    <string name="advice.summary.not_on_nas">%1$s adattati. Il-kopja fuq in-NAS għadha mhix ikkonfermata.</string>
+    <string name="advice.summary.on_nas">Mill-%1$s adattati, %2$s jinsabu wkoll fuq in-NAS.</string>
+    <string name="advice.summary.short">Tlabt %1$s. %2$s adattati, għalhekk mhux biżżejjed.</string>
+    <string name="advice.title">Staqsi lill-IA</string>
+    <string name="advice.uncertain">Mhux ċert.</string>
+    <string name="advice.unusable">Il-mudell lokali ma tax risposta li tista' tintuża. Dan il-parir ġej mir-regoli fissi.</string>
+    <string name="advice.waiting">Qed jistenna: %1$s</string>
+    <string name="advice.words.archive">installazzjoni, installatur, zip, dmg</string>
+    <string name="advice.words.audio">ħoss, mużika, awdjo</string>
+    <string name="advice.words.document">dokument</string>
+    <string name="advice.words.photo">ritratt, stampa, immaġni</string>
+    <string name="advice.words.video">vidjo, film, esportazzjoni</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">%1$s jum ilu</item>
+        <item quantity="two">%1$s ijiem ilu</item>
+        <item quantity="few">%1$s ijiem ilu</item>
+        <item quantity="many">%1$s-il jum ilu</item>
+        <item quantity="other">%1$s jum ilu</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">%1$s xahar ilu</item>
+        <item quantity="two">%1$s xhur ilu</item>
+        <item quantity="few">%1$s xhur ilu</item>
+        <item quantity="many">%1$s-il xahar ilu</item>
+        <item quantity="other">%1$s xahar ilu</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">%1$s sena ilu</item>
+        <item quantity="two">%1$s snin ilu</item>
+        <item quantity="few">%1$s snin ilu</item>
+        <item quantity="many">%1$s-il sena ilu</item>
+        <item quantity="other">%1$s sena ilu</item>
+    </plurals>
+
+    <string name="already_there">Diġà hemm fajl f'%1$s.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s u %2$s oħra</item>
+        <item quantity="two">%1$s u %2$s oħra</item>
+        <item quantity="few">%1$s u %2$s oħra</item>
+        <item quantity="many">%1$s u %2$s oħra</item>
+        <item quantity="other">%1$s u %2$s oħra</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio jerġa' joħloq l-indiċi.</string>
+    <string name="android_studio.what">Indiċi ta' Android Studio.</string>
+
+    <string name="apps.cache_of">Il-cache tal-apps tiegħek</string>
+    <string name="apps.can_take_off">Issa tista' tneħħi l-app u d-data tagħha mill-Mac.</string>
+    <string name="apps.cannot_park">Ma jistax jinħażen: %1$s</string>
+    <string name="apps.changes_nothing">Dan ma jbiddel xejn.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">%1$s app magħżula, %2$s b'kollox.</item>
+        <item quantity="two">%1$s apps magħżula, %2$s b'kollox.</item>
+        <item quantity="few">%1$s apps magħżula, %2$s b'kollox.</item>
+        <item quantity="many">%1$s-il app magħżula, %2$s b'kollox.</item>
+        <item quantity="other">%1$s app magħżula, %2$s b'kollox.</item>
+    </plurals>
+    <string name="apps.counting">Qed jingħaddu l-apps tiegħek</string>
+    <string name="apps.counting_button">Qed jgħodd…</string>
+    <string name="apps.data_of">Data tal-apps</string>
+    <string name="apps.data_of_yours">Id-data tal-apps tiegħek</string>
+    <string name="apps.delete.again">Tista' terġa' tiġi installata.</string>
+    <string name="apps.delete.data">Data u ssettjar</string>
+    <string name="apps.delete.data.why">Hawn jista' jkun hemm proġetti, messaġġi jew liċenzji. Jekk ma timmarkax dan, installazzjoni ġdida terġa' ssib kollox.</string>
+    <string name="apps.delete.footer">%1$s b'kollox. L-ispazju jinħeles meta tbattal iż-Żibel.</string>
+    <string name="apps.delete.open">L-ewwel agħlaq l-app, inkella tibqa'.</string>
+    <string name="apps.delete.why">Dak kollu mmarkat imur fiż-Żibel. Sakemm ma tbattlux, tista' tpoġġih lura hawn bi klikk waħda. Il-folders li l-app taqsam ma' apps oħra jibqgħu.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Tneħħi %1$s app?</item>
+        <item quantity="two">Tneħħi %1$s apps?</item>
+        <item quantity="few">Tneħħi %1$s apps?</item>
+        <item quantity="many">Tneħħi %1$s-il app?</item>
+        <item quantity="other">Tneħħi %1$s app?</item>
+    </plurals>
+    <string name="apps.delete_one">Tneħħi %1$s?</string>
+    <string name="apps.failed">L-għadd ma rnexxiex</string>
+    <string name="apps.failed.why">Ma nbidel xejn. Erġa' pprova.</string>
+    <string name="apps.in_trash">Fiż-Żibel, %1$s</string>
+    <string name="apps.in_trash.why">L-ispazju jinħeles meta tbattal iż-Żibel. Sa dakinhar kollox jista' jitpoġġa lura.</string>
+    <string name="apps.largest">L-akbar</string>
+    <string name="apps.last_changed">L-aħħar bidla: %1$s</string>
+    <string name="apps.least_used">L-inqas użati</string>
+    <string name="apps.library">Qed jiġi eżaminat il-folder tal-librerija (Library)</string>
+    <string name="apps.library_folder">Il-folder tal-librerija tiegħek (Library)</string>
+    <string name="apps.name_open">%1$s, miftuħa bħalissa</string>
+    <string name="apps.no_date">macOS ma ħażinx data għal dawn. Dan ma jfissirx li qatt ma tużahom.</string>
+    <string name="apps.no_delete">Ma tistax titneħħa hawn</string>
+    <string name="apps.no_park">Din l-app ma tistax tinħażen</string>
+    <string name="apps.open_now">Miftuħa bħalissa</string>
+    <string name="apps.package_checked">Pakkett iċċekkjat fuq in-NAS tiegħek</string>
+    <string name="apps.package_checked_twice">Pakkett iċċekkjat fuq in-NAS tiegħek, b'kopja oħra</string>
+    <string name="apps.package_on_nas">Pakkett fuq in-NAS tiegħek</string>
+    <string name="apps.park.goes">Dan jittieħed: l-app, id-data u l-issettjar tagħha</string>
+    <string name="apps.park.not">Dan ma jittiħidx: il-cache, il-passwords f'Keychain u l-folders li taqsam ma' apps oħra. Wara li tpoġġiha lura, jista' jkollok bżonn terġa' tidħol jew iddaħħal liċenzja. Għalissa ma jitneħħa xejn mill-Mac.</string>
+    <string name="apps.park.offer">M'għandekx bżonnha għal xi żmien? Aħżinha fuq in-NAS</string>
+    <string name="apps.park.offer.why">L-app u d-data tagħha jmorru flimkien f'pakkett wieħed. Aktar tard tpoġġi kollox lura bi klikk waħda.</string>
+    <string name="apps.park_needs_nas">Tista' taħżen l-apps hekk kif tagħżel folder tan-NAS. It-tneħħija diġà taħdem.</string>
+    <string name="apps.parked">Maħżuna fuq in-NAS tiegħek, %1$s</string>
+    <string name="apps.parked_at">%1$s, fuq %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">%1$s f'apps li rari tuża</item>
+        <item quantity="two">%1$s f'apps li rari tuża</item>
+        <item quantity="few">%1$s f'apps li rari tuża</item>
+        <item quantity="many">%1$s f'apps li rari tuża</item>
+        <item quantity="other">%1$s f'apps li rari tuża</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">L-ebda sinjal ta' użu għal mill-inqas %1$s jum.</item>
+        <item quantity="two">L-ebda sinjal ta' użu għal mill-inqas %1$s ijiem.</item>
+        <item quantity="few">L-ebda sinjal ta' użu għal mill-inqas %1$s ijiem.</item>
+        <item quantity="many">L-ebda sinjal ta' użu għal mill-inqas %1$s-il jum.</item>
+        <item quantity="other">L-ebda sinjal ta' użu għal mill-inqas %1$s jum.</item>
+    </plurals>
+    <string name="apps.removed">Imneħħi: %1$s</string>
+    <string name="apps.searching">Qed jitfittxu l-apps tiegħek</string>
+    <string name="apps.second_copy_first">Jekk fih data li ma tistax titlef, l-ewwel agħmel kopja oħra fuq mezz ieħor.</string>
+    <string name="apps.subtitle">Kemm jieħdu spazju l-apps tiegħek, b'dak kollu li jżommu fl-isfond.</string>
+    <string name="apps.tab">Apps, %1$s</string>
+    <string name="apps.tab_library">Librerija</string>
+    <string name="apps.take_off">Tneħħi %1$s mill-Mac?</string>
+    <string name="apps.take_off.only_nas">Jekk tbattlu, in-NAS ikun l-uniku post fejn dan għadu jeżisti.</string>
+    <string name="apps.take_off.second">Il-kopja l-oħra tinsab ukoll fuq id-disk tal-backup tiegħek.</string>
+    <string name="apps.take_off.why">Spacio l-ewwel terġa' taqra l-pakkett. Imbagħad l-app, id-data u l-cache tagħha jmorru fiż-Żibel.</string>
+    <string name="apps.title">Apps u librerija</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">macOS ma ħalliex lil Spacio tħares f'%1$s folder. Il-kontenut mhux inkluż.</item>
+        <item quantity="two">macOS ma ħalliex lil Spacio tħares f'%1$s folders. Il-kontenut mhux inkluż.</item>
+        <item quantity="few">macOS ma ħalliex lil Spacio tħares f'%1$s folders. Il-kontenut mhux inkluż.</item>
+        <item quantity="many">macOS ma ħalliex lil Spacio tħares f'%1$s-il folder. Il-kontenut mhux inkluż.</item>
+        <item quantity="other">macOS ma ħalliex lil Spacio tħares f'%1$s folder. Il-kontenut mhux inkluż.</item>
+    </plurals>
+    <string name="apps.users">Minn %1$s</string>
+
+    <string name="archive.attribute_missing">Il-kopja fuq in-NAS m'għandhiex attribut tal-Finder (%1$s).</string>
+    <string name="archive.checking_backup">Qed jiġi ċċekkjat il-backup</string>
+    <string name="archive.checking_copy">Qed tiġi ċċekkjata l-kopja tan-NAS</string>
+    <string name="archive.checking_destination">Qed tiġi ċċekkjata d-destinazzjoni</string>
+    <string name="archive.choose_nas">L-ewwel agħżel folder tan-NAS.</string>
+    <string name="archive.connection_lost">Il-konnessjoni jew il-qari nqata'. L-oriġinal għadu fuq il-Mac.</string>
+    <string name="archive.copy_changed">Il-kopja tan-NAS inbidlet.</string>
+    <string name="archive.copy_unreachable">Il-kopja tan-NAS mhix aċċessibbli bħalissa.</string>
+    <string name="archive.copying">Qed jiġi kkupjat fuq in-NAS</string>
+    <string name="archive.date_differs">Id-data tal-bidla tal-kopja tan-NAS hija differenti minn tal-oriġinal.</string>
+    <string name="archive.hash_mismatch">Il-kopja tan-NAS ma taqbilx mal-marka maħżuna tal-kontenut.</string>
+    <string name="archive.interrupted">Imwaqqaf. L-oriġinal għadu fuq il-Mac.</string>
+    <string name="archive.nas_full">M'hemmx biżżejjed spazju liberu fuq in-NAS.</string>
+    <string name="archive.nas_unreachable">Il-folder tan-NAS mhux aċċessibbli.</string>
+    <string name="archive.no_copy">Mhi magħrufa l-ebda kopja ta' dan il-fajl fuq in-NAS.</string>
+    <string name="archive.not_checked">Il-kontrolli għadhom mhux lesti.</string>
+    <string name="archive.other_file">Diġà hemm fajl ieħor f'din il-mogħdija fuq in-NAS. L-app ma tiktibx fuqu.</string>
+    <string name="archive.other_nas">Dan mhux il-folder tan-NAS li qabbadt qabel.</string>
+    <string name="archive.overlap">Il-folder tan-NAS u l-folder tal-Mac jirkbu fuq xulxin.</string>
+    <string name="archive.pinned">Dan il-folder sadanittant ġie mwaħħal.</string>
+    <string name="archive.read_back_differs">Il-kopja li reġgħet inqrat hija differenti mill-oriġinal.</string>
+    <string name="archive.same_disk">Il-folder tan-NAS jinsab fuq l-istess disk bħall-folder tal-Mac.</string>
+    <string name="archive.source_changed">L-oriġinal inbidel.</string>
+    <string name="archive.source_changed_rescan">L-oriġinal inbidel. Erġa' skennja.</string>
+    <string name="archive.source_gone">L-oriġinal m'għadux f'din il-mogħdija.</string>
+    <string name="archive.trash_failed">macOS ma setax iċaqlaq il-fajl għaż-Żibel.</string>
+
+    <string name="archiving.agree">M'għandix bżonn dan il-fajl meta nkun barra</string>
+    <string name="archiving.choose_nas">L-ewwel agħżel folder fuq in-NAS tiegħek.</string>
+    <string name="archiving.compared_again">Eżatt qabel iċ-ċaqliq, il-kopji kollha jerġgħu jitqabblu.</string>
+    <string name="archiving.different">Jekk il-kontenut ikun differenti, il-kopja tieħu isem għaliha. Ma jinkiteb fuq xejn.</string>
+    <string name="archiving.footer">%1$s magħżula, %2$s għad iridu jiġu kkupjati. Il-fajls fuq il-Mac jibqgħu sakemm tikkonfermahom wieħed wieħed.</string>
+    <string name="archiving.goes_to_trash">Imur fiż-Żibel</string>
+    <string name="archiving.no_copy">Għad m'hemmx kopja</string>
+    <string name="archiving.no_tasks">M'hemmx xogħol pendenti</string>
+    <string name="archiving.no_tasks.why">Il-fajls li tikkopja fuq in-NAS jiġu hawn biex jiġu ċċekkjati u approvati.</string>
+    <string name="archiving.none">Għadu ma ntgħażel xejn</string>
+    <string name="archiving.none.why">Il-proposta turi x'aktarx ma tħossx in-nuqqas tiegħu fuq il-Mac. Tista' wkoll tagħżel int f'Spazju.</string>
+    <string name="archiving.not_found">Għadu ma nstabx</string>
+    <string name="archiving.second_copy">Kopja oħra</string>
+    <string name="archiving.stays_on_nas">Jibqa' fuq in-NAS</string>
+    <string name="archiving.subtitle">Ikkopja, iċċekkja, ħares lejn il-backup u mbagħad biss naddaf.</string>
+    <string name="archiving.tab_confirm">2. Iċċekkja u approva, %1$s</string>
+    <string name="archiving.tab_copy">1. Ikkopja fuq in-NAS</string>
+    <string name="archiving.unreachable">%1$s, ma kienx aċċessibbli waqt l-iskennjar</string>
+
+    <string name="backup.choose">Agħżel il-folder tal-backup biex din il-verżjoni tkun tista' tiġi approvata.</string>
+    <string name="backup.none_yet">Għadu ma nstabx backup b'din il-verżjoni eżatta.</string>
+    <string name="backup.overlap">Il-folder tal-backup jirkeb fuq il-folder tal-Mac jew tan-NAS, għalhekk ma jgħoddx bħala backup.</string>
+    <string name="backup.same_storage">Il-backup jinsab fuq l-istess mezz bħall-folder tan-NAS, għalhekk mhux indipendenti.</string>
+    <string name="backup.unreachable">Il-folder tal-backup mhux aċċessibbli.</string>
+
+    <string name="build_result">Riżultat tal-bini ta' %1$s</string>
+    <string name="build_result.what">Dak kollu li bena %1$s.</string>
+
+    <string name="built.title">riżultat tal-bini (%1$s)</string>
+    <string name="built.what">Riżultati intermedji li jerġgħu jiġu waħedhom meta tħaddem jew tibni.</string>
+
+    <string name="busy">Okkupat</string>
+
+    <string name="button.arrange_access">Naddaf f'daqqa</string>
+    <string name="button.ask">Staqsi</string>
+    <string name="button.back">Lura</string>
+    <string name="button.bring_back">Ġib lura fuq il-Mac</string>
+    <string name="button.cancel">Ikkanċella</string>
+    <string name="button.change">Ibdel</string>
+    <string name="button.check_proposal">Iċċekkja din il-proposta</string>
+    <string name="button.choose_all">Agħżel kollox, %1$s</string>
+    <string name="button.choose_backup">Agħżel il-folder tal-backup</string>
+    <string name="button.choose_duplicates">Agħżel mid-duplikati</string>
+    <string name="button.choose_folder">Agħżel folder</string>
+    <string name="button.choose_suggested">Agħżel is-suġġeriment kullimkien</string>
+    <string name="button.clear_choice">Neħħi l-għażla</string>
+    <string name="button.clear_choices">Neħħi l-għażliet</string>
+    <string name="button.clear_filters">Neħħi l-filtri</string>
+    <string name="button.clear_selection">Neħħi l-marki kollha</string>
+    <string name="button.close">Agħlaq</string>
+    <string name="button.connect">Qabbad</string>
+    <string name="button.connect_nas">Qabbad in-NAS tiegħek</string>
+    <string name="button.continue">Kompli</string>
+    <string name="button.continue_with">Kompli b'%1$s</string>
+    <string name="button.copy">Ikkopja</string>
+    <string name="button.copy_to_nas">Ikkopja fuq in-NAS</string>
+    <string name="button.count_apps">Għodd l-apps</string>
+    <string name="button.count_files">Għodd il-fajls tiegħi</string>
+    <string name="button.delete">Neħħi</string>
+    <string name="button.delete_dots">Neħħi…</string>
+    <string name="button.find">Ara x'jista' jitneħħa</string>
+    <string name="button.find_duplicates">Sib duplikati</string>
+    <string name="button.find_first">L-ewwel ara x'jista' jitneħħa</string>
+    <string name="button.give_access">Agħti aċċess</string>
+    <string name="button.ignore">Injora</string>
+    <string name="button.in_finder">Fil-Finder</string>
+    <string name="button.make_package">Agħmel pakkett</string>
+    <string name="button.move_to_trash">Ċaqlaq għaż-Żibel</string>
+    <string name="button.never">Qatt tnaddaf</string>
+    <string name="button.not_now">Mhux issa</string>
+    <string name="button.open_in_space">Iftaħ f'Spazju</string>
+    <string name="button.open_page">Iftaħ il-paġna t-tajba</string>
+    <string name="button.open_terminal">Iftaħ Terminal</string>
+    <string name="button.open_trash">Iftaħ iż-Żibel</string>
+    <string name="button.park">Aħżen fuq in-NAS</string>
+    <string name="button.pin">Waħħal</string>
+    <string name="button.prepare_archive">Ipprepara l-arkivjar</string>
+    <string name="button.prepare_clean">Ipprepara t-tindif</string>
+    <string name="button.prepare_copy">Ipprepara l-ikkupjar</string>
+    <string name="button.preview">Dehra minn qabel</string>
+    <string name="button.put_all_back">Poġġi kollox lura</string>
+    <string name="button.put_back">Poġġi lura</string>
+    <string name="button.recheck">Erġa' ċċekkja kollox</string>
+    <string name="button.reconnect">Erġa' qabbad</string>
+    <string name="button.recount">Erġa' għodd</string>
+    <string name="button.remove_task">Neħħi mil-lista</string>
+    <string name="button.reopen">Erġa' ftaħ %1$s</string>
+    <string name="button.rescan">Erġa' skennja</string>
+    <string name="button.review_clean">Iċċekkja u naddaf</string>
+    <string name="button.scan">Skennja</string>
+    <string name="button.scan_files">Skennja l-fajls tiegħi</string>
+    <string name="button.search_again">Erġa' fittex</string>
+    <string name="button.second_copy">Agħmel kopja oħra</string>
+    <string name="button.share">Aqsam dan ir-riżultat</string>
+    <string name="button.share_space">Żomm kollox, aqsam l-ispazju</string>
+    <string name="button.show">Uri</string>
+    <string name="button.show_in_finder">Uri fil-Finder</string>
+    <string name="button.show_on_map">Uri fuq il-mappa</string>
+    <string name="button.stays_on_mac">Jibqa' fuq il-Mac</string>
+    <string name="button.stop">Waqqaf</string>
+    <string name="button.take_off">Neħħi mill-Mac</string>
+    <string name="button.to_overview">Lura għall-ħarsa ġenerali</string>
+    <string name="button.to_settings">Mur f'Issettjar</string>
+    <string name="button.to_space">Mur f'Spazju</string>
+    <string name="button.trash_this">Ċaqlaq dan għaż-Żibel</string>
+    <string name="button.unpin">Żwaħħal</string>
+    <string name="button.use_this">Uża dan</string>
+    <string name="button.verify_copies">Iċċekkja l-kopji</string>
+    <string name="button.view">Ara</string>
+    <string name="button.view_app">Ara l-app</string>
+    <string name="button.view_in_cleanup">Ara f'Tindif</string>
+    <string name="button.view_per_app">Ara skont l-app</string>
+    <string name="button.view_proposal">Ara l-proposta</string>
+    <string name="button.view_selection">Ara l-għażla</string>
+
+    <string name="cache.effect">L-app terġa' tniżżel kollox. Agħlaqha qabel ma tnaddaf.</string>
+    <string name="cache.title">Cache ta' %1$s</string>
+    <string name="cache.what">Fajls temporanji ta' din l-app, bħal stampi u paġni li diġà tgħabbew.</string>
+
+    <string name="changed_during_check">%1$s inbidel waqt il-kontroll.</string>
+
+    <string name="changed_since_scan">%1$s inbidel wara l-iskennjar.</string>
+
+    <string name="changed_since_scan_rescan">%1$s inbidel wara l-iskennjar. Erġa' skennja.</string>
+
+    <string name="checking">Qed jiċċekkja…</string>
+
+    <string name="choose_item">Agħżel %1$s</string>
+
+    <string name="clean.changed">%1$s inbidel wara t-tfittxija. Erġa' fittex.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">Inbidlu mill-aħħar darba u jibqgħu: %1$s oġġett. L-ewwel erġa' ħares lejhom.</item>
+        <item quantity="two">Inbidlu mill-aħħar darba u jibqgħu: %1$s oġġetti. L-ewwel erġa' ħares lejhom.</item>
+        <item quantity="few">Inbidlu mill-aħħar darba u jibqgħu: %1$s oġġetti. L-ewwel erġa' ħares lejhom.</item>
+        <item quantity="many">Inbidlu mill-aħħar darba u jibqgħu: %1$s-il oġġett. L-ewwel erġa' ħares lejhom.</item>
+        <item quantity="other">Inbidlu mill-aħħar darba u jibqgħu: %1$s oġġett. L-ewwel erġa' ħares lejhom.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Dan jerġa' jiġi waħdu meta terġa' tħaddem jew tibni l-proġett. Darba jieħu aktar ħin.</string>
+    <string name="clean.effect.packages">Il-proġett jerġa' jaħdem biss wara li terġa' tniżżel il-pakketti.</string>
+    <string name="clean.effect.rebuild">Dan trid terġa' tibnih int stess.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">%1$s folder iċċekkjat</item>
+        <item quantity="two">%1$s folders iċċekkjati</item>
+        <item quantity="few">%1$s folders iċċekkjati</item>
+        <item quantity="many">%1$s-il folder iċċekkjat</item>
+        <item quantity="other">%1$s folder iċċekkjat</item>
+    </plurals>
+    <string name="clean.linked">Dan il-folder jintuża wkoll mill-proġett %1$s permezz ta' link.</string>
+    <string name="clean.no_longer_safe">M'għadux ċert li %1$s jista' jitneħħa bla periklu. Erġa' fittex.</string>
+    <string name="clean.no_package_list">Ma nstabitx lista ta' pakketti, għalhekk aktar tard tista' ma tkunx taf x'kien hemm hawn.</string>
+    <string name="clean.no_versions">Mhu miktub imkien liema verżjonijiet eżatti hemm hawn. Aktar tard tista' tieħu aktar ġodda, u proġett qadim jista' jieqaf jaħdem.</string>
+    <string name="clean.now_synced">%1$s jinsab f'folder li wara t-tfittxija qed jiġi ssinkronizzat ma' post ieħor. Erġa' fittex.</string>
+    <string name="clean.outside_home">%1$s jinsab barra mill-folder personali tiegħek.</string>
+    <string name="clean.partly_unreadable">L-app ma setgħetx taqra parti minn dan, għalhekk mhux kollox ġie ċċekkjat.</string>
+    <string name="clean.pinned">%1$s huwa mwaħħal.</string>
+    <string name="clean.quit_first">L-ewwel agħlaq %1$s. Imbagħad jista' jitneħħa %2$s.</string>
+    <string name="clean.rechecking">Qed jiġi ċċekkjat jekk kollox għadux validu</string>
+    <string name="clean.release">Hawn hemm verżjoni tal-app tiegħek lesta għall-ħruġ. Żommha jekk għad għandek bżonnha.</string>
+    <string name="clean.searching">Qed jitfittex x'jista' jitneħħa</string>
+    <string name="clean.tracked">Dan il-folder huwa maħżun f'git, għalhekk jista' jkun aktar minn riżultat tal-bini.</string>
+    <string name="clean.use_tool">Naddaf %1$s bil-programm innifsu.</string>
+
+    <string name="cleanup.choose_safe">Agħżel dak kollu sikur</string>
+    <string name="cleanup.choose_safe_in">Agħżel dak kollu sikur: %1$s</string>
+    <string name="cleanup.confirm">Kollox imur fiż-Żibel. Jekk tibdel fehmtek, tpoġġih lura bi klikk waħda.</string>
+    <string name="cleanup.denied">Mhux kollox ġie ċċekkjat</string>
+    <string name="cleanup.denied.one">macOS ma ħalliex lill-app tħares kullimkien, pereżempju %1$s. Hemm jista' jkun għad hemm xi ħaġa.</string>
+    <string name="cleanup.goes">Dan imur fiż-Żibel</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s oġġett, madwar %2$s b'kollox. Neħħi l-marka minn dak li trid iżżomm.</item>
+        <item quantity="two">%1$s oġġetti, madwar %2$s b'kollox. Neħħi l-marka minn dak li trid iżżomm.</item>
+        <item quantity="few">%1$s oġġetti, madwar %2$s b'kollox. Neħħi l-marka minn dak li trid iżżomm.</item>
+        <item quantity="many">%1$s-il oġġett, madwar %2$s b'kollox. Neħħi l-marka minn dak li trid iżżomm.</item>
+        <item quantity="other">%1$s oġġett, madwar %2$s b'kollox. Neħħi l-marka minn dak li trid iżżomm.</item>
+    </plurals>
+    <string name="cleanup.move">Ċaqlaq %1$s għaż-Żibel</string>
+    <string name="cleanup.not_yet">Għadu ma tfittex xejn</string>
+    <string name="cleanup.not_yet.why">L-app tħares f'postijiet magħrufa u fil-proġetti tiegħek. Il-ħarsa ma tbiddel xejn.</string>
+    <string name="cleanup.nothing.why">M'hemm xejn kbir fil-postijiet magħrufa. Hawn il-Mac tiegħek diġà nadif.</string>
+    <string name="cleanup.subtitle">Dak li żammew il-programmi, u proġetti li m'għadekx taħdem fuqhom.</string>
+
+    <string name="column.file">Fajl</string>
+    <string name="column.freed">Jinħeles</string>
+    <string name="column.name">Isem</string>
+    <string name="column.nas_copy">Kopja tan-NAS</string>
+    <string name="column.project">Proġett</string>
+    <string name="column.share">Sehem</string>
+    <string name="column.size">Daqs</string>
+    <string name="column.type">Tip</string>
+    <string name="column.unchanged">Mhux mibdul</string>
+    <string name="column.which_stays">Liema kopja tibqa'?</string>
+
+    <string name="compare.photos">Qed jitfittxu ritratti li jixxiebhu: %1$s minn %2$s, f'%3$s</string>
+    <string name="compare.progress">%1$s, %2$s minn %3$s fajls, f'%4$s</string>
+    <string name="compare.quick">Tqabbil malajr</string>
+    <string name="compare.quick_nas">Tqabbil malajr man-NAS</string>
+    <string name="compare.read">%1$s minn %2$s imqabbla</string>
+    <string name="compare.videos">Qed jitfittxu vidjos li jixxiebhu: %1$s minn %2$s, f'%3$s</string>
+
+    <string name="connection_lost">Il-konnessjoni jew il-qari nqata'. Erġa' pprova.</string>
+
+    <string name="copied">Ikkupjat</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s jum</item>
+        <item quantity="two">%1$s ijiem</item>
+        <item quantity="few">%1$s ijiem</item>
+        <item quantity="many">%1$s-il jum</item>
+        <item quantity="other">%1$s jum</item>
+    </plurals>
+
+    <string name="derived_data.what">Riżultati intermedji ta' Xcode.</string>
+
+    <string name="device_support.effect">Xcode jerġa' jniżżel dan meta tqabbad apparat b'din il-verżjoni.</string>
+    <string name="device_support.title">Appoġġ għal %1$s</string>
+    <string name="device_support.version">Appoġġ għal %1$s %2$s</string>
+    <string name="device_support.what">Fajls ta' għajnuna biex jinstabu żbalji fuq apparat imqabbad, għal kull verżjoni tas-sistema.</string>
+
+    <string name="disk.free">Liberu</string>
+    <string name="disk.label">Disk: %1$s</string>
+    <string name="disk.other">Okkupat ieħor</string>
+    <string name="disk.safe">Jista' jitneħħa</string>
+    <string name="disk.used">Okkupat</string>
+
+    <string name="docker.effect">Tarmix dan il-fajl int stess, għax titlef ukoll id-databases tiegħek. Il-kmand ineħħi l-containers imwaqqfa u l-immaġnijiet mhux użati, u l-ewwel jistaqsik.</string>
+    <string name="docker.what">Dak kollu li jżomm Docker: immaġnijiet, containers u data bħal databases.</string>
+
+    <string name="duplicate.not_equal">Il-fajls m'għadhomx identiċi.</string>
+    <string name="duplicate.one_gone">Wieħed miż-żewġ fajls m'għadux jeżisti.</string>
+    <string name="duplicate.only_apfs">Il-qsim tal-ispazju jaħdem biss fuq l-istess disk tal-Mac tiegħek (APFS).</string>
+    <string name="duplicate.same_file">Iż-żewġ mogħdijiet iwasslu għall-istess fajl.</string>
+
+    <string name="duplicates.all_stay">Il-fajls kollha jibqgħu</string>
+    <string name="duplicates.always_stays">Dejjem jibqa': %1$s</string>
+    <string name="duplicates.busy.why">Fuq tara kemm waslet l-app. Il-mappa f'Spazju hija lesta.</string>
+    <string name="duplicates.can_free">Jistgħu jinħelsu madwar %1$s jekk iżżomm kopja waħda minn kull grupp.</string>
+    <string name="duplicates.choose">Agħżel għal kull grupp liema kopja tibqa'.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">%1$s fajl magħżul għat-tindif, %2$s b'kollox.</item>
+        <item quantity="two">%1$s fajls magħżula għat-tindif, %2$s b'kollox.</item>
+        <item quantity="few">%1$s fajls magħżula għat-tindif, %2$s b'kollox.</item>
+        <item quantity="many">%1$s-il fajl magħżul għat-tindif, %2$s b'kollox.</item>
+        <item quantity="other">%1$s fajl magħżul għat-tindif, %2$s b'kollox.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Kull par l-ewwel jerġa' jitqabbel. Il-kopja l-qadima tmur fiż-Żibel.</string>
+    <string name="duplicates.confirm_trash">Kull par jerġa' jitqabbel eżatt qabel iċ-ċaqliq. L-app ma tbattalx iż-Żibel.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s kopja ta' %2$s</item>
+        <item quantity="two">%1$s kopji ta' %2$s</item>
+        <item quantity="few">%1$s kopji ta' %2$s</item>
+        <item quantity="many">%1$s-il kopja ta' %2$s</item>
+        <item quantity="other">%1$s kopja ta' %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Dan hu tajjeb?</string>
+    <string name="duplicates.none">M'hemmx fajls duplikati</string>
+    <string name="duplicates.none.why">Ma nstabux fajls b'kontenut eżattament l-istess.</string>
+    <string name="duplicates.none_cost">M'hemmx duplikati li jieħdu spazju.</string>
+    <string name="duplicates.not_all">Għad mhux kollox tqabbel</string>
+    <string name="duplicates.not_all.why">L-app tfittex kopji b'kontenut eżattament l-istess. Dak li diġà tqabbel jibqa' maħżun.</string>
+    <string name="duplicates.review">Iġġudika int, %1$s</string>
+    <string name="duplicates.share.why">macOS jista' jaħżen il-kontenut ta' fajls identiċi darba biss. Ma tinduna b'xejn: jekk aktar tard tibdel wieħed, l-ieħor ma jinbidilx.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Aqsam l-ispazju għal %1$s fajl</item>
+        <item quantity="two">Aqsam l-ispazju għal %1$s fajls</item>
+        <item quantity="few">Aqsam l-ispazju għal %1$s fajls</item>
+        <item quantity="many">Aqsam l-ispazju għal %1$s-il fajl</item>
+        <item quantity="other">Aqsam l-ispazju għal %1$s fajl</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">%1$s grupp bl-istess kontenut, iżda diġà jaqsmu l-ispazju fuq id-disk. It-tindif ma jiswa xejn.</item>
+        <item quantity="two">%1$s gruppi bl-istess kontenut, iżda diġà jaqsmu l-ispazju fuq id-disk. It-tindif ma jiswa xejn.</item>
+        <item quantity="few">%1$s gruppi bl-istess kontenut, iżda diġà jaqsmu l-ispazju fuq id-disk. It-tindif ma jiswa xejn.</item>
+        <item quantity="many">%1$s-il grupp bl-istess kontenut, iżda diġà jaqsmu l-ispazju fuq id-disk. It-tindif ma jiswa xejn.</item>
+        <item quantity="other">%1$s grupp bl-istess kontenut, iżda diġà jaqsmu l-ispazju fuq id-disk. It-tindif ma jiswa xejn.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">%1$s grupp ieħor diġà jaqsmu l-ispazju u mhumiex elenkati hawn.</item>
+        <item quantity="two">%1$s gruppi oħra diġà jaqsmu l-ispazju u mhumiex elenkati hawn.</item>
+        <item quantity="few">%1$s gruppi oħra diġà jaqsmu l-ispazju u mhumiex elenkati hawn.</item>
+        <item quantity="many">%1$s-il grupp ieħor diġà jaqsmu l-ispazju u mhumiex elenkati hawn.</item>
+        <item quantity="other">%1$s grupp ieħor diġà jaqsmu l-ispazju u mhumiex elenkati hawn.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Jaqsam l-ispazju ma'</string>
+    <string name="duplicates.similar_stopped">Dawn huma l-kopji eżatti kollha. It-tfittxija għal ritratti u vidjos li jixxiebhu twaqqfet.</string>
+    <string name="duplicates.still_similar">Dawn huma l-kopji eżatti kollha. L-app għadha tfittex ritratti u vidjos li jixxiebhu. M'għandekx bżonn? Ikklikkja Waqqaf fuq u tista' tkompli hawn minnufih.</string>
+    <string name="duplicates.subtitle">Sib kopji b'kontenut eżattament l-istess.</string>
+    <string name="duplicates.suggestion">Suġġeriment: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Eżattament l-istess, %1$s grupp</item>
+        <item quantity="two">Eżattament l-istess, %1$s gruppi</item>
+        <item quantity="few">Eżattament l-istess, %1$s gruppi</item>
+        <item quantity="many">Eżattament l-istess, %1$s-il grupp</item>
+        <item quantity="other">Eżattament l-istess, %1$s grupp</item>
+    </plurals>
+    <string name="duplicates.title">Fajls duplikati</string>
+    <string name="duplicates.trash.why">Fuq ix-xellug hemm dak li jmur fiż-Żibel, fuq il-lemin dak li jibqa'.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Ċaqlaq %1$s fajl għaż-Żibel</item>
+        <item quantity="two">Ċaqlaq %1$s fajls għaż-Żibel</item>
+        <item quantity="few">Ċaqlaq %1$s fajls għaż-Żibel</item>
+        <item quantity="many">Ċaqlaq %1$s-il fajl għaż-Żibel</item>
+        <item quantity="other">Ċaqlaq %1$s fajl għaż-Żibel</item>
+    </plurals>
+    <string name="duplicates.unfinished">L-app għadha tqabbel jew waqfet.</string>
+    <string name="duplicates.up_to">sa %1$s</string>
+
+    <string name="editor.cache">%1$s, cache</string>
+    <string name="editor.code">%1$s, kodiċi maħżun</string>
+    <string name="editor.code_cache">%1$s, cache tal-kodiċi</string>
+    <string name="editor.effect">%1$s terġa' toħloq dan u tibda aktar bil-mod darba.</string>
+    <string name="editor.extensions">%1$s, estensjonijiet</string>
+    <string name="editor.what">Fajls temporanji ta' %1$s. L-issettjar u l-konversazzjonijiet tiegħek jinsabu x'imkien ieħor.</string>
+
+    <string name="emulator.effect">It-telefon u kulma fih jisparixxu. F'Android Studio tista' toħloq wieħed ġdid.</string>
+    <string name="emulator.name">Telefon Android %1$s</string>
+    <string name="emulator.title">Emulatur Android</string>
+    <string name="emulator.what">Telefon Android simulat bl-apps u d-data li poġġejt fih.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s fajl</item>
+        <item quantity="two">%1$s fajls</item>
+        <item quantity="few">%1$s fajls</item>
+        <item quantity="many">%1$s-il fajl</item>
+        <item quantity="other">%1$s fajl</item>
+    </plurals>
+
+    <string name="filter.any_age">Kull età</string>
+    <string name="filter.any_nas">Kull status tan-NAS</string>
+    <string name="filter.any_size">Kull daqs</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Minn %1$s jum</item>
+        <item quantity="two">Minn %1$s ijiem</item>
+        <item quantity="few">Minn %1$s ijiem</item>
+        <item quantity="many">Minn %1$s-il jum</item>
+        <item quantity="other">Minn %1$s jum</item>
+    </plurals>
+    <string name="filter.from_size">Minn %1$s</string>
+    <string name="filter.name">Fittex isem</string>
+    <string name="filter.one_year">Minn sena</string>
+    <string name="filter.sort">Tip: %1$s</string>
+
+    <string name="folder.build">Spiss ir-riżultat tal-bini ta' app.</string>
+    <string name="folder.cache">Fajls temporanji ta' programmi tat-Terminal, bħal mudelli tal-IA minn Hugging Face.</string>
+    <string name="folder.cargo">Pakketti u għodod ta' Rust.</string>
+    <string name="folder.claude">Konversazzjonijiet u ssettjar ta' Claude Code.</string>
+    <string name="folder.codex">Konversazzjonijiet u ssettjar ta' Codex.</string>
+    <string name="folder.cursor">Estensjonijiet u ssettjar ta' Cursor.</string>
+    <string name="folder.deriveddata">Riżultati intermedji ta' Xcode. Xcode jerġa' joħloqhom.</string>
+    <string name="folder.dist">Spiss il-verżjoni mibnija ta' app jew sit web.</string>
+    <string name="folder.docker">L-issettjar ta' Docker. L-immaġnijiet jinsabu x'imkien ieħor.</string>
+    <string name="folder.downloads">Dak kollu li qatt niżżilt. Hawn spiss ikun hemm ħafna affarijiet li kellek bżonn darba biss.</string>
+    <string name="folder.ds_store">Il-Finder juża dan biex jiftakar kif jidher folder.</string>
+    <string name="folder.git">L-istorja tal-proġett. Jekk tneħħi dan il-folder, titlef il-verżjonijiet qodma kollha.</string>
+    <string name="folder.gradle">Tniżżil u riżultati intermedji ta' Gradle. Gradle jibni apps Android u Kotlin.</string>
+    <string name="folder.library">Hawn l-apps tiegħek iżommu d-data, l-issettjar u l-cache. Aħjar tagħżel f'Tindif milli taħdem int f'dan il-folder.</string>
+    <string name="folder.library_android">L-Android SDK, meħtieġ biex jinbnew apps Android.</string>
+    <string name="folder.library_application_support">Id-data tal-apps tiegħek, bħal databases, konversazzjonijiet u proġetti. Tmissux.</string>
+    <string name="folder.library_caches">Fajls temporanji tal-apps. Tindif juri x'jista' jitneħħa.</string>
+    <string name="folder.library_cloudstorage">Il-fajls tiegħek minn, pereżempju, Google Drive, Dropbox jew OneDrive.</string>
+    <string name="folder.library_containers">Data protetta ta' apps individwali. Tmissux.</string>
+    <string name="folder.library_developer">Kollox minn Xcode: simulaturi, riżultati tal-bini u fajls ta' għajnuna.</string>
+    <string name="folder.library_group_containers">Data li apps tal-istess manifattur jaqsmu bejniethom. Tmissux.</string>
+    <string name="folder.library_mail">L-emails tiegħek bl-annessi kollha.</string>
+    <string name="folder.library_messages">Il-messaġġi tiegħek bir-ritratti u l-vidjos kollha li rċevejt.</string>
+    <string name="folder.library_mobile_documents">Il-fajls tiegħek f'iCloud Drive. Dak li tarmi hawn jisparixxi wkoll mill-apparati l-oħra tiegħek.</string>
+    <string name="folder.library_photos">Fajls ta' għajnuna ta' Photos.</string>
+    <string name="folder.lmstudio">Mudelli tal-IA u konversazzjonijiet ta' LM Studio.</string>
+    <string name="folder.m2">Libreriji għal proġetti Java u Kotlin.</string>
+    <string name="folder.next">Riżultati intermedji ta' sit web Next.js.</string>
+    <string name="folder.node_modules">Pakketti ta' oħrajn li fuqhom jistrieħ proġett JavaScript. Terġa' tniżżilhom b'npm install.</string>
+    <string name="folder.npm">Tniżżil li żamm npm.</string>
+    <string name="folder.nvm">Verżjonijiet installati ta' Node.js.</string>
+    <string name="folder.ollama">Mudelli tal-IA li niżżilt b'Ollama.</string>
+    <string name="folder.pods">Pakketti ta' oħrajn għal app tal-iPhone.</string>
+    <string name="folder.rustup">Verżjonijiet installati ta' Rust.</string>
+    <string name="folder.ssh">Iċ-ċwievet tiegħek biex tidħol f'servers u f'GitHub. Qatt tmisshom.</string>
+    <string name="folder.target">Spiss ir-riżultat tal-bini ta' proġett Rust jew Java.</string>
+    <string name="folder.trash">Iż-Żibel. L-ispazju jinħeles meta tbattlu.</string>
+    <string name="folder.venv">Python separat bil-pakketti għal proġett wieħed.</string>
+    <string name="folder.vscode">Estensjonijiet ta' Visual Studio Code.</string>
+
+    <string name="folder_name.backup">Folder tal-backup</string>
+    <string name="folder_name.choose.backup">Agħżel il-folder tal-backup</string>
+    <string name="folder_name.choose.mac">Agħżel il-folder tal-Mac</string>
+    <string name="folder_name.choose.nas">Agħżel il-folder tan-NAS</string>
+    <string name="folder_name.mac">Folder tal-Mac</string>
+    <string name="folder_name.nas">Folder tan-NAS</string>
+
+    <string name="goal.clean">Naddaf dak li jista' jitneħħa bla periklu</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Naddaf u mbagħad %1$s fajl, %2$s b'kollox</item>
+        <item quantity="two">Naddaf u mbagħad %1$s fajls, %2$s b'kollox</item>
+        <item quantity="few">Naddaf u mbagħad %1$s fajls, %2$s b'kollox</item>
+        <item quantity="many">Naddaf u mbagħad %1$s-il fajl, %2$s b'kollox</item>
+        <item quantity="other">Naddaf u mbagħad %1$s fajl, %2$s b'kollox</item>
+    </plurals>
+    <string name="goal.easy">Tilħaq dan mingħajr ma tmiss il-fajls tiegħek</string>
+    <plurals name="goal.enough">
+        <item quantity="one">Biżżejjed %1$s fajl, %2$s b'kollox</item>
+        <item quantity="two">Biżżejjed %1$s fajls, %2$s b'kollox</item>
+        <item quantity="few">Biżżejjed %1$s fajls, %2$s b'kollox</item>
+        <item quantity="many">Biżżejjed %1$s-il fajl, %2$s b'kollox</item>
+        <item quantity="other">Biżżejjed %1$s fajl, %2$s b'kollox</item>
+    </plurals>
+    <string name="goal.footer">Din hija proposta. Ma ġie mmarkat jew imċaqlaq xejn. Il-qligħ reali jista' jkun inqas.</string>
+    <string name="goal.label">Mira</string>
+    <string name="goal.max">%1$s huwa l-massimu ta' dan l-iskennjar</string>
+    <string name="goal.maybe">Forsi ma jkollokx bżonn tmiss il-fajls tiegħek.</string>
+    <string name="goal.none">M'hemmx proposti</string>
+    <string name="goal.none.why">M'hemmx duplikati u lanqas fajls li jaqgħu fil-filtru tal-bidu. Tista' twessa' l-filtru f'Issettjar.</string>
+    <string name="goal.not_needed">mhux meħtieġ</string>
+    <string name="goal.order">Ordni: l-ewwel dak li l-programmi jerġgħu joħolqu waħedhom, imbagħad dak li diġà jinsab fuq in-NAS, imbagħad dak li jrid jiġi kkupjat, u fl-aħħar id-duplikati.</string>
+    <string name="goal.subtitle">L-app tissortja l-fajls. Tiddeċiedi int.</string>
+    <string name="goal.title">Kemm trid tillibera spazju?</string>
+
+    <string name="gone">%1$s m'għadux jeżisti.</string>
+
+    <string name="group.ai_models">Mudelli tal-IA</string>
+    <string name="group.ai_models.why">Mudelli li jaħdmu lokalment, spiss diversi gigabytes kull wieħed. Aktar tard tista' terġa' tniżżilhom.</string>
+    <string name="group.app_building">Ħolqien ta' apps</string>
+    <string name="group.app_building.why">Fajls ta' Xcode u Android Studio, bħal riżultati tal-bini u telefons simulati.</string>
+    <string name="group.caches">Fajls temporanji tal-apps</string>
+    <string name="group.caches.why">Jissejħu wkoll cache. L-app terġa' toħloqhom waħedha.</string>
+    <string name="group.containers">Docker u magni virtwali</string>
+    <string name="group.containers.why">Fajl kbir wieħed li fih Docker iżomm kollox: immaġnijiet, containers u databases.</string>
+    <string name="group.editors">Edituri u assistenti tal-IA</string>
+    <string name="group.editors.why">Fajls temporanji tal-programmi li fihom tikteb il-kodiċi.</string>
+    <string name="group.installers">Fajls tal-installazzjoni</string>
+    <string name="group.installers.why">Immaġnijiet tad-disk u installaturi fil-folder tat-tniżżil (Downloads). Meta l-app tkun installata, ġeneralment m'għandekx bżonnhom aktar.</string>
+    <string name="group.packages">Tniżżil ta' npm, pip u oħrajn</string>
+    <string name="group.packages.why">Pakketti mniżżla qabel. Iħaffu l-installazzjoni li jmiss u ma jagħmlu xejn aktar.</string>
+    <string name="group.projects">Pakketti u riżultati tal-bini</string>
+    <string name="group.projects.why">Kodiċi ta' oħrajn u riżultati intermedji tal-bini. Il-kodiċi tiegħek mhux hawn.</string>
+    <string name="group.quiet">Proġetti wieqfa</string>
+    <string name="group.quiet.why">Proġetti li ilek xhur ma tmiss. L-app tiċċekkja jekk xogħlok jinsabx ukoll online, pereżempju fuq GitHub.</string>
+    <string name="group.worktrees">Git worktrees żejda</string>
+    <string name="group.worktrees.why">Kopji ta' proġett li fihom int jew assistent tal-IA ħdimtu fuq kompitu separat.</string>
+
+    <string name="history.app_all">App bid-data u l-cache</string>
+    <string name="history.app_gone">Telaq mill-Mac</string>
+    <string name="history.app_new">Ġdid fuq il-Mac</string>
+    <string name="history.comparing">Qed jitqabblu l-kejlijiet</string>
+    <string name="history.elsewhere">X'imkien ieħor: %1$s</string>
+    <string name="history.first">Dan huwa l-ewwel kejl</string>
+    <string name="history.first.why">Minn issa Spacio tiftakar kuljum kemm hi kbira kull ħaġa. Wara l-iskennjar li jmiss tara hawn x'żdied jew x'telaq.</string>
+    <string name="history.folders">Folders</string>
+    <string name="history.from_to">Minn %1$s għal %2$s.</string>
+    <string name="history.gone">M'għadux jeżisti.</string>
+    <string name="history.in_folder">f'%1$s</string>
+    <string name="history.in_home">fil-folder personali tiegħek</string>
+    <string name="history.larger">Kiber</string>
+    <string name="history.loose">Fajls individwali u folders żgħar</string>
+    <plurals name="history.more">
+        <item quantity="one">U %1$s iżgħar, %2$s b'kollox.</item>
+        <item quantity="two">U %1$s iżgħar, %2$s b'kollox.</item>
+        <item quantity="few">U %1$s iżgħar, %2$s b'kollox.</item>
+        <item quantity="many">U %1$s-il iżgħar, %2$s b'kollox.</item>
+        <item quantity="other">U %1$s iżgħar, %2$s b'kollox.</item>
+    </plurals>
+    <string name="history.new">Ġdid</string>
+    <string name="history.no_app">Ebda app ma kibret jew ċkienet b'mod notevoli.</string>
+    <string name="history.no_apps_then">Dakinhar l-apps tiegħek ma ngħaddux. Jidhru hawn f'tqabbil aktar tard.</string>
+    <string name="history.no_folder">Ebda folder ma kiber jew ċkien b'mod notevoli.</string>
+    <string name="history.no_sort">Ebda tip ma kiber jew ċkien b'mod notevoli.</string>
+    <string name="history.no_sorts_then">Għal dan l-iskennjar ma nħażnitx tqassim skont it-tip.</string>
+    <string name="history.only_top">Għal dan l-iskennjar inħażen biss id-daqs tal-folders ewlenin. Minn issa Spacio tiftakar ukoll x'fihom.</string>
+    <string name="history.outside">barra mill-folder skennjat</string>
+    <string name="history.outside.unknown">Fil-kejl ta' qabel l-ispazju liberu ma nħażinx.</string>
+    <string name="history.outside.why">Spacio ma tistax taqsam dan f'aktar dettall. Jista' jkun macOS innifsu, aġġornamenti, kopji ta' Time Machine u utenti oħra.</string>
+    <string name="history.same">l-istess</string>
+    <string name="history.since">Minn %1$s</string>
+    <string name="history.smaller">Ċkien</string>
+    <string name="history.sorts">Tipi</string>
+    <string name="history.subtitle">Ara liema folders, apps u fajls kibru jew ċkienu.</string>
+    <string name="history.title">Minn fejn ġejja ż-żieda?</string>
+    <string name="history.was">Kien %1$s</string>
+
+    <string name="home_folder">Folder personali</string>
+
+    <string name="huggingface.what">Mudell jew sett ta' data mniżżel minn programm Python.</string>
+
+    <string name="in_use_by">%1$s qed jintuża minn %2$s. L-ewwel agħlaq dak il-programm.</string>
+
+    <string name="in_use_now">%1$s qed jintuża bħalissa minn %2$s. L-ewwel waqqfu.</string>
+
+    <string name="installer.effect">App li diġà hija installata tkompli taħdem bħas-soltu.</string>
+    <string name="installer.what">Fajl biex tinstalla app jew sistema.</string>
+
+    <string name="is_link">%1$s huwa link għal post ieħor.</string>
+
+    <string name="item.ask">Ikkopja mistoqsija għall-assistent tal-IA</string>
+    <string name="item.caution">Attenzjoni</string>
+    <string name="item.changed">L-aħħar bidla</string>
+    <string name="item.come_back">Hekk iġġibu lura aktar tard:</string>
+    <string name="item.come_back_project">Hekk iġġibu lura fil-folder tal-proġett:</string>
+    <string name="item.comeback_short">Kif iġġibu lura: %1$s</string>
+    <string name="item.command">Waħħal dan il-kmand f'Terminal u agħfas Return:</string>
+    <string name="item.copied">Ikkupjat, waħħlu pereżempju f'Claude Code</string>
+    <string name="item.effect">B'xiex tinduna?</string>
+    <string name="item.project_changed">Il-proġett inbidel</string>
+    <string name="item.recent">Sikur, iżda użat dan l-aħħar</string>
+    <string name="item.what">X'inhu dan?</string>
+    <string name="item.where">Fejn jinsab?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s oġġett</item>
+        <item quantity="two">%1$s oġġetti</item>
+        <item quantity="few">%1$s oġġetti</item>
+        <item quantity="many">%1$s-il oġġett</item>
+        <item quantity="other">%1$s oġġett</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">%1$s oġġett magħżul, madwar %2$s b'kollox.</item>
+        <item quantity="two">%1$s oġġetti magħżula, madwar %2$s b'kollox.</item>
+        <item quantity="few">%1$s oġġetti magħżula, madwar %2$s b'kollox.</item>
+        <item quantity="many">%1$s-il oġġett magħżul, madwar %2$s b'kollox.</item>
+        <item quantity="other">%1$s oġġett magħżul, madwar %2$s b'kollox.</item>
+    </plurals>
+    <string name="items.safe">%1$s, li minnhom %2$s jistgħu jitneħħew bla periklu</string>
+
+    <string name="jetbrains.effect">Il-programm jerġa' joħloq l-indiċi, u dan jieħu ftit minuti. Tintilef ukoll l-istorja lokali tal-fajls tiegħek.</string>
+    <string name="jetbrains.name">Indiċi ta' %1$s</string>
+    <string name="jetbrains.what">L-indiċi li bih programm JetBrains ifittex malajr fil-kodiċi tiegħek.</string>
+
+    <string name="keep.duplicate">Duplikat</string>
+    <string name="keep.mac">Żomm fuq il-Mac</string>
+    <string name="keep.nas">Fuq in-NAS?</string>
+
+    <string name="keep_item">Żomm %1$s</string>
+
+    <string name="kind.archive">Arkivju</string>
+    <string name="kind.document">Dokument</string>
+    <string name="kind.other">Ieħor</string>
+    <string name="kind.photo">Ritratt</string>
+
+    <string name="konan.effect">Jerġa' jitniżżel fil-bini li jmiss.</string>
+    <string name="konan.what">Kompilaturi u libreriji għal apps Kotlin fuq iPhone u Mac.</string>
+
+    <string name="library.leftover">Fdalijiet probabbli</string>
+    <string name="library.leftover.why">Dawn jidhru li huma ta' apps li m'għadhomx fuq il-Mac u ma nbidlux għal mill-inqas 180 jum. Ħares lejhom qabel ma tneħħihom.</string>
+    <string name="library.shared">Maqsum bejn l-apps</string>
+    <string name="library.shared.why">Diversi apps jużaw dan il-folder. Għalhekk ma jingħaddx ma' ebda waħda minnhom.</string>
+    <string name="library.system">macOS u għodod</string>
+    <string name="library.system.why">Tmissx dan. Dak li xorta jista' jitneħħa jinsab f'Tindif.</string>
+    <string name="library.unknown">Mhux magħruf</string>
+    <string name="library.unknown.why">Spacio ma tafx żgur ma' liema programm imur dan. Jista' jkun parti minn plugin, minn programm fl-isfond jew minn kmand tat-Terminal.</string>
+
+    <string name="limit.app_store">mill-App Store</string>
+    <string name="limit.app_store.why">Din l-app ġiet installata mill-App Store jew minn amministratur. Spacio ma tistax iċċaqlaqha.</string>
+    <string name="limit.apple">ta' Apple</string>
+    <string name="limit.apple.why">Din l-app hija ta' Apple u marbuta ma' macOS. Aħjar terġa' ġġibha aktar tard mill-App Store.</string>
+    <string name="limit.finder">mill-Finder</string>
+    <string name="limit.finder.why">Din l-app ġiet installata mill-App Store jew minn amministratur. Neħħiha fil-Finder, għax macOS jitlob il-password tiegħek għal dan.</string>
+    <string name="limit.finder_apple.why">Din l-app hija ta' Apple. Neħħiha fil-Finder jekk tassew m'għandekx bżonnha.</string>
+    <string name="limit.maker">mill-manifattur</string>
+    <string name="limit.maker.why">Din l-app għandha partijiet barra mill-app innifisha, bħal VPN jew antivirus. Uża l-programm tat-tneħħija tal-manifattur, inkella xi ħaġa tibqa' taħdem.</string>
+    <string name="limit.place">post ieħor</string>
+    <string name="limit.place.why">Din l-app mhix fil-post tas-soltu.</string>
+    <string name="limit.self">din hija Spacio</string>
+    <string name="limit.self.why">Spacio ma tistax tneħħi lilha nnifisha.</string>
+    <string name="limit.service">servizz fl-isfond</string>
+    <string name="limit.service.why">Il-manifattur ta' din l-app installa servizz fl-isfond barra mill-app. Dan ma jmurx fil-pakkett.</string>
+    <string name="limit.shielded">protetta</string>
+    <string name="limit.shielded.why">macOS jipproteġi d-data ta' din l-app. F'dak il-każ mhux ċert li tista' titpoġġa lura, għalhekk Spacio ma toffrix dan.</string>
+    <string name="limit.sync_app">tissinkronizza folders</string>
+    <string name="limit.sync_app.why">Din l-app tissinkronizza folders ma' post ieħor. L-ewwel itfi dan fl-app stess u mbagħad neħħi l-app fil-Finder.</string>
+    <string name="limit.synced">issinkronizzata</string>
+    <string name="limit.synced.why">Parti minn din l-app tinsab f'folder li jiġi ssinkronizzat ma' post ieħor.</string>
+    <string name="limit.system">fil-fond f'macOS</string>
+    <string name="limit.system.why">Din l-app għandha parti fil-fond f'macOS, bħal VPN, antivirus jew konnessjoni ta' disk. Dik il-parti ma tittiħidx u ma tistax sempliċiment titpoġġa lura.</string>
+    <string name="limit.unknown">ma setgħetx tiġi ċċekkjata</string>
+    <string name="limit.unknown.why">Spacio ma setgħetx tiċċekkja din l-app, għalhekk ma tmissha xejn.</string>
+
+    <string name="link.address">Isem jew indirizz IP tan-NAS tiegħek</string>
+    <string name="link.connected">Imqabbad. L-app toħloq hemm il-folder %1$s.</string>
+    <string name="link.example">pereżempju 192.168.1.20</string>
+    <string name="link.lost">In-NAS tiegħek mhux imqabbad</string>
+    <string name="link.lost.why">%1$s ma jistax jinstab bħalissa. In-NAS mixgħul u qiegħed fuq l-istess netwerk?</string>
+    <string name="link.no_folder">Ma jistax jinħoloq folder f'%1$s. Iċċekkja jekk għandekx permess tikteb hemm.</string>
+    <string name="link.other">Folder ieħor</string>
+    <string name="link.password">macOS jitlob ismek u l-password u jista' jaħżinhom f'Keychain. %1$s ma tarahomx. Folder ta' Qsync mhux adattat, għax jibqa' wkoll fuq il-Mac.</string>
+    <string name="link.share">%1$s fuq %2$s</string>
+    <string name="link.why">Dan jaħdem permezz ta' folder kondiviż. Wara, il-fajl jinsab biss fuq in-NAS, għalhekk il-Mac tassew jieħu lura l-ispazju.</string>
+
+    <string name="lmstudio.what">Mudell tal-IA li niżżilt f'LM Studio.</string>
+
+    <string name="maven.effect">Jerġa' jitniżżel. Il-libreriji li għamilt int b'“mvn install” trid terġa' tibnihom.</string>
+    <string name="maven.what">Libreriji għal proġetti Java u Kotlin.</string>
+
+    <string name="menu.free_of">%1$s liberi minn %2$s</string>
+    <string name="menu.full">Id-disk tiegħek qed jimtela</string>
+    <string name="menu.full.why">Għad hemm %1$s liberi. Iftaħ %2$s biex tara x'jista' jitneħħa.</string>
+    <string name="menu.open">Iftaħ %1$s</string>
+    <string name="menu.quit">Agħlaq %1$s</string>
+
+    <string name="model.effect">Jekk trid terġa' tużah, erġa' niżżlu. Mudell li ħarriġt int ma jerġax jiġi lura.</string>
+
+    <string name="moment.date">%1$s fi %2$s</string>
+    <string name="moment.today">illum fi %1$s</string>
+    <string name="moment.yesterday">ilbieraħ fi %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s xahar</item>
+        <item quantity="two">%1$s xhur</item>
+        <item quantity="few">%1$s xhur</item>
+        <item quantity="many">%1$s-il xahar</item>
+        <item quantity="other">%1$s xahar</item>
+    </plurals>
+
+    <string name="move.archives">Fajls zip</string>
+    <string name="move.archives.why">Fajl ikkompressat terġa' teħtieġu biss meta tiftħu.</string>
+    <string name="move.documents">Dokumenti kbar</string>
+    <string name="move.documents.why">Tista' tiftaħhom ukoll direttament min-NAS.</string>
+    <string name="move.exports">Esportazzjonijiet</string>
+    <string name="move.exports.why">Dan huwa riżultat lest. Teħtieġu biss meta trid terġa' tarah jew taqsmu.</string>
+    <string name="move.installers.why">L-apps li diġà huma installati jkomplu jaħdmu. Spiss tista' wkoll terġa' tniżżel dawn il-fajls, u mbagħad it-tindif biżżejjed.</string>
+    <string name="move.media">Ritratti kbar u awdjo</string>
+    <string name="move.media.why">Fajls individwali barra mil-libreriji tiegħek ta' Photos u Music.</string>
+    <string name="move.other">Ħares lejn dawn int stess</string>
+    <string name="move.other.why">L-app ma tagħrafx dan it-tip ta' fajl. Ċaqalqu biss jekk taf li ebda programm m'għandu bżonnu.</string>
+    <string name="move.videos">Vidjos u reġistrazzjonijiet qodma</string>
+    <string name="move.videos.why">Tista' tarahom direttament min-NAS. Jekk għadek tuża wieħed fl-editjar, ħallih hawn.</string>
+
+    <string name="nas.checking">NAS: qed jiċċekkja…</string>
+    <string name="nas.copy">Ukoll fuq in-NAS</string>
+    <string name="nas.free">NAS: %1$s liberi</string>
+    <string name="nas.no_copy">Mhux fuq in-NAS</string>
+    <string name="nas.not_connected">NAS: mhux imqabbad issa</string>
+    <string name="nas.unknown">NAS mhux iċċekkjat</string>
+
+    <string name="nas_no_answer">In-NAS jew id-disk tal-backup m'għadux jirrispondi. L-oriġinal għadu fuq il-Mac. Iċċekkja l-konnessjoni u erġa' pprova.</string>
+
+    <string name="never_clean">%1$s jinsab taħt Qatt tnaddaf.</string>
+
+    <string name="no_access">M'hemmx aċċess għal %1$s.</string>
+
+    <string name="no_answer">%1$s ma rrispondiex.</string>
+
+    <string name="node.effect">Il-proġetti li jużaw din il-verżjoni jaħdmu biss wara li terġa' tinstallaha.</string>
+    <string name="node.what">Verżjoni ta' Node.js li installajt b'nvm, bl-għodod tagħha.</string>
+
+    <string name="node_modules.what">Il-pakketti kollha ta' oħrajn li fuqhom jistrieħ dan il-proġett.</string>
+
+    <string name="not_chosen">Għadu ma ntgħażilx</string>
+
+    <string name="nothing_chosen">Għadu ma ntgħażel xejn.</string>
+
+    <string name="nothing_found">Ma nstab xejn</string>
+
+    <string name="ollama.effect">Aktar tard iġġibu lura b'“ollama pull %1$s”.</string>
+    <string name="ollama.what">Mudell tal-IA li niżżilt b'Ollama.</string>
+
+    <string name="only_in_cloud">%1$s jinsab biss f'iCloud u mhux fuq dan il-Mac.</string>
+
+    <string name="only_in_cloud_download">%1$s jinsab biss f'iCloud. L-ewwel niżżlu fil-Finder.</string>
+
+    <string name="open_files.unknown">macOS ma setax jgħid liema fajls qed jintużaw. Erġa' pprova dalwaqt.</string>
+
+    <string name="opening.title">Qed jinfetaħ l-aħħar riżultat tiegħek</string>
+
+    <string name="overview.can_remake">Dan kollu jista' jerġa' jinħoloq jew jitniżżel.</string>
+    <string name="overview.cleaned">Prosit, %1$s imnaddfa</string>
+    <string name="overview.cleaned.why">Dak kollu li kien sikur li jitneħħa telaq. Hawn taħt hemm dak li għad tista' tara int.</string>
+    <string name="overview.disk_after">B'hekk id-disk tiegħek imur minn %1$s% għal %2$s% mimli.</string>
+    <string name="overview.found_so_far">misjuba s'issa</string>
+    <string name="overview.full">Id-disk tiegħek huwa %1$s% mimli. B'xiex?</string>
+    <string name="overview.intro">%1$s issib x'hemm fuq il-Mac tiegħek, tgħidlek b'lingwa sempliċi x'inhu u tnaddaf dak li jista' jitneħħa bla periklu. Spiss dawn mhumiex il-fajls tiegħek, iżda fdalijiet ta' programmi, proġetti u mudelli tal-IA.</string>
+    <string name="overview.just_found">Għadu kemm instab: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Il-ħarsa ma tbiddel xejn.</string>
+    <string name="overview.nothing">Ma nstab xejn x'jitnaddaf. Agħżel Mappa, Ċrieki jew Lista biex tara fejn imur l-ispazju tiegħek.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">Dan huwa spazju għal madwar %1$s ritratt tat-telefon.</item>
+        <item quantity="two">Dan huwa spazju għal madwar %1$s ritratti tat-telefon.</item>
+        <item quantity="few">Dan huwa spazju għal madwar %1$s ritratti tat-telefon.</item>
+        <item quantity="many">Dan huwa spazju għal madwar %1$s-il ritratt tat-telefon.</item>
+        <item quantity="other">Dan huwa spazju għal madwar %1$s ritratt tat-telefon.</item>
+    </plurals>
+    <string name="overview.places">Hawn tfittex l-app</string>
+    <string name="overview.review_first">L-ewwel tara eżatt x'jitneħħa.</string>
+    <string name="overview.safe">jistgħu jitneħħew bla periklu</string>
+    <string name="overview.searching">L-app tgħaddi mill-postijiet hawn taħt.</string>
+    <string name="overview.soon">Dalwaqt tara għal kull oġġett x'inhu u jekk jistax jitneħħa bla periklu. Għadu ma nbidel xejn.</string>
+    <string name="overview.tidy">Hawn il-Mac tiegħek diġà ordnat</string>
+    <string name="overview.tidy.why">M'hemm xejn li jista' jitneħħa mingħajr ma taħseb. Hawn taħt hemm dak li tista' tara int.</string>
+    <string name="overview.what">X'qed jieħu dan l-ispazju?</string>
+    <string name="overview.where">Fejn mar l-ispazju tad-disk?</string>
+
+    <string name="own_files.duplicates">f'fajls duplikati</string>
+    <string name="own_files.duplicates.why">Fajls b'kontenut eżattament l-istess.</string>
+    <string name="own_files.grown">aktar f'%1$s</string>
+    <string name="own_files.grown.why">L-akbar żieda minn %1$s.</string>
+    <string name="own_files.map">fuq il-mappa</string>
+    <string name="own_files.map.why">Imxi minn ġol-folders tiegħek u sib x'inhu kbir.</string>
+    <string name="own_files.nas">jistgħu jmorru fuq in-NAS</string>
+    <string name="own_files.nas.why">Ilhom ma jintużaw u x'aktarx ma tħossx in-nuqqas tagħhom.</string>
+    <string name="own_files.search">Fittex issa</string>
+    <string name="own_files.title">U l-fajls tiegħek?</string>
+    <string name="own_files.why">Sib duplikati u fajls kbar li ilek ma tibdel. Dan jieħu aktar ħin, spiss diversi minuti.</string>
+
+    <string name="packages.built">%1$s, riżultati tal-bini</string>
+    <string name="packages.dart">Dart u Flutter</string>
+    <string name="packages.effect">L-installazzjoni li jmiss terġa' tniżżel dan u għalhekk iddum ftit aktar.</string>
+    <string name="packages.modules">Moduli ta' %1$s</string>
+    <string name="packages.shared">Il-proġetti jaqsmu fajls ma' dan il-maħżen, għalhekk spiss jinħeles inqas milli jingħad hawn.</string>
+    <string name="packages.unpacked">%1$s, estratt</string>
+    <string name="packages.versions">Verżjonijiet ta' %1$s</string>
+    <string name="packages.what">Kopji ta' pakketti li xi darba niżżel %1$s.</string>
+
+    <string name="park.already_gone">%1$s diġà telqet mill-Mac.</string>
+    <string name="park.backup_full">M'hemmx biżżejjed spazju liberu fuq id-disk tal-backup għall-kopja l-oħra.</string>
+    <string name="park.backup_same_name">Diġà hemm pakkett b'dan l-isem fuq id-disk tal-backup.</string>
+    <string name="park.changed">%1$s inbidlet wara li nħażnet. Erġa' aħżinha.</string>
+    <string name="park.changed_while_packing">%1$s inbidlet waqt l-ippakkjar. Agħlaq l-app u erġa' pprova.</string>
+    <string name="park.checking">Qed jiċċekkja %1$s, parti %2$s minn %3$s</string>
+    <string name="park.checking_package">Qed jiġi ċċekkjat il-pakkett: %1$s</string>
+    <string name="park.differs">Il-pakkett huwa differenti mill-oriġinal. Ma nbidel xejn fuq il-Mac.</string>
+    <string name="park.failed">L-ippakkjar ma rnexxiex. Forsi Spacio ma tistax taqra kollox minn din l-app.</string>
+    <string name="park.incomplete">Mhux kollox minn din l-app jinsab fil-pakkett. Ma nbidel xejn fuq il-Mac.</string>
+    <string name="park.looking">Qed jiċċekkja %1$s</string>
+    <string name="park.odd_name">Il-folder f'%1$s għandu isem li Spacio ma tistax tippakkja bla periklu.</string>
+    <string name="park.other_nas">Il-pakkett ta' %1$s mhux fil-folder attwali tan-NAS. Erġa' agħżel dak il-folder jew erġa' aħżen l-app.</string>
+    <string name="park.package_changed">Il-pakkett inbidel. %1$s tibqa' fuq il-Mac.</string>
+    <string name="park.packing">Qed jippakkja %1$s, parti %2$s minn %3$s</string>
+    <string name="park.same_name">Diġà jeżisti pakkett b'dan l-isem. Erġa' pprova wara minuta.</string>
+    <string name="park.second_copy">Qed issir kopja oħra</string>
+    <string name="park.second_copy_of">Qed issir kopja oħra ta' %1$s</string>
+    <string name="park.second_copy_wrong">Il-kopja l-oħra mhix tajba.</string>
+    <string name="park.unreadable">Il-pakkett ma jistax jerġa' jinqara sew.</string>
+
+    <string name="part.app">L-app innifisha</string>
+    <string name="part.app.why">Tista' terġa' tiġi installata.</string>
+    <string name="part.cache">Cache</string>
+    <string name="part.cache.why">Ġeneralment jista' jitneħħa, għax l-app terġa' toħolqu.</string>
+    <string name="part.data">Data</string>
+    <string name="part.data.why">L-ewwel iċċekkja. Hawn jista' jkun hemm issettjar, proġetti jew messaġġi.</string>
+
+    <string name="partly_in_cloud">Parti minn dan tinsab biss f'iCloud. It-tneħħija tista' l-ewwel tibda tniżżil.</string>
+
+    <string name="place.can_go">jista' jitneħħa</string>
+    <string name="place.chosen">magħżul</string>
+    <string name="place.mac">Il-Mac tiegħek</string>
+    <string name="place.mac.free">%1$s liberi, dalwaqt %2$s</string>
+    <string name="place.nas">In-NAS tiegħek</string>
+    <string name="place.nas.fits">%1$s liberi, għalhekk joqgħod</string>
+    <string name="place.nas.none">Għadu mhux imqabbad</string>
+    <string name="place.nas.offline">Mhux imqabbad issa</string>
+    <string name="place.nas.too_small">%1$s liberi, ma joqgħodx f'daqqa</string>
+
+    <string name="plan.copy_first">L-ewwel irid jiġi kkupjat u ċċekkjat</string>
+    <string name="plan.duplicate">Duplikat, int tagħżel liema jibqa'</string>
+    <string name="plan.on_nas">Diġà fuq in-NAS</string>
+
+    <string name="pods.what">Pakketti ta' oħrajn għal app tal-iPhone.</string>
+
+    <string name="project.active">Attiv</string>
+    <string name="project.inactive">Mhux attiv</string>
+    <string name="project.pinned">Imwaħħal</string>
+
+    <string name="project_cache">Cache tal-proġett %1$s</string>
+    <string name="project_cache.what">Fajls temporanji ta' %1$s.</string>
+
+    <string name="promise.local">Kollox jibqa' fuq il-Mac tiegħek</string>
+    <string name="promise.local.why">L-app taqra l-folders u ma tibgħat xejn fuq l-internet.</string>
+    <string name="promise.plain">Spjegat b'lingwa sempliċi</string>
+    <string name="promise.plain.why">Għal kull oġġett aqra x'inhu u b'xiex tinduna meta jitlaq.</string>
+    <string name="promise.undo">Dejjem jista' jitpoġġa lura</string>
+    <string name="promise.undo.why">Kollox imur fiż-Żibel. Jekk tibdel fehmtek, tpoġġih lura bi klikk waħda.</string>
+
+    <string name="proposal.backup">Għad hemm bżonn ħaġa waħda: kopja oħra</string>
+    <string name="proposal.backup.why">L-ikkupjar fuq in-NAS diġà jaħdem. L-oriġinal jista' jitneħħa biss meta jkun hemm kopja wkoll fuq mezz ieħor, bħal disk estern. B'hekk ma titlef xejn jekk in-NAS jitħassar.</string>
+    <string name="proposal.can_go">Dan jista' jiċċaqlaq</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">%1$s fajl magħżul, %2$s. L-oriġinal jitneħħa biss meta l-kopja tkun iċċekkjata u int tkun approvajt kull fajl.</item>
+        <item quantity="two">%1$s fajls magħżula, %2$s. L-oriġinal jitneħħa biss meta l-kopja tkun iċċekkjata u int tkun approvajt kull fajl.</item>
+        <item quantity="few">%1$s fajls magħżula, %2$s. L-oriġinal jitneħħa biss meta l-kopja tkun iċċekkjata u int tkun approvajt kull fajl.</item>
+        <item quantity="many">%1$s-il fajl magħżul, %2$s. L-oriġinal jitneħħa biss meta l-kopja tkun iċċekkjata u int tkun approvajt kull fajl.</item>
+        <item quantity="other">%1$s fajl magħżul, %2$s. L-oriġinal jitneħħa biss meta l-kopja tkun iċċekkjata u int tkun approvajt kull fajl.</item>
+    </plurals>
+    <string name="proposal.none">M'hemm xejn x'nipproponu bħalissa</string>
+    <string name="proposal.none.why">Kollox intuża dan l-aħħar, huwa żgħir wisq biex jiswa t-tbatija, jew aħjar jibqa' fuq il-Mac.</string>
+    <string name="proposal.nothing_chosen">Għadu ma ntgħażel xejn. Ma jiċċaqlaq xejn mingħajr il-kunsens tiegħek.</string>
+    <string name="proposal.on_nas">Diġà fuq in-NAS tiegħek</string>
+    <string name="proposal.quiet">Proġetti wieqfa, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s proġett li ilek xhur ma tmiss. L-app għadha ma tistax iċċaqlaq proġett sħiħ. Tindif juri għal kull proġett jekk xogħlok jinsabx ukoll online.</item>
+        <item quantity="two">%1$s proġetti li ilek xhur ma tmiss. L-app għadha ma tistax iċċaqlaq proġett sħiħ. Tindif juri għal kull proġett jekk xogħlok jinsabx ukoll online.</item>
+        <item quantity="few">%1$s proġetti li ilek xhur ma tmiss. L-app għadha ma tistax iċċaqlaq proġett sħiħ. Tindif juri għal kull proġett jekk xogħlok jinsabx ukoll online.</item>
+        <item quantity="many">%1$s-il proġett li ilek xhur ma tmiss. L-app għadha ma tistax iċċaqlaq proġett sħiħ. Tindif juri għal kull proġett jekk xogħlok jinsabx ukoll online.</item>
+        <item quantity="other">%1$s proġett li ilek xhur ma tmiss. L-app għadha ma tistax iċċaqlaq proġett sħiħ. Tindif juri għal kull proġett jekk xogħlok jinsabx ukoll online.</item>
+    </plurals>
+    <string name="proposal.searching">L-app qed tara x'ilek ma tiftaħ.</string>
+    <string name="proposal.stays">Dan inħalluh fuq il-Mac</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Kbar, mhux użati għal mill-inqas %1$s jum, u x'aktarx ma tħossx in-nuqqas tagħhom.</item>
+        <item quantity="two">Kbar, mhux użati għal mill-inqas %1$s ijiem, u x'aktarx ma tħossx in-nuqqas tagħhom.</item>
+        <item quantity="few">Kbar, mhux użati għal mill-inqas %1$s ijiem, u x'aktarx ma tħossx in-nuqqas tagħhom.</item>
+        <item quantity="many">Kbar, mhux użati għal mill-inqas %1$s-il jum, u x'aktarx ma tħossx in-nuqqas tagħhom.</item>
+        <item quantity="other">Kbar, mhux użati għal mill-inqas %1$s jum, u x'aktarx ma tħossx in-nuqqas tagħhom.</item>
+    </plurals>
+    <string name="proposal.title">X'jista' jmur fuq in-NAS tiegħek?</string>
+
+    <string name="protection.cloud">Jinsab biss fil-cloud</string>
+    <string name="protection.hidden">Fajl jew folder inviżibbli ta' programm</string>
+    <string name="protection.library">Parti minn app jew librerija mmaniġġjata</string>
+    <string name="protection.project">Parti mill-fajls interni ta' proġett</string>
+    <string name="protection.synced">Jinsab f'folder issinkronizzat</string>
+    <string name="protection.system">Parti minn macOS jew mid-data tal-apps tiegħek</string>
+
+    <string name="python.title">Pakketti ta' Python</string>
+    <string name="python.what">Python separat bil-pakketti kollha ta' dan il-proġett.</string>
+
+    <string name="question.ask">Għalissa ħares biss u tneħħi xejn. Spjega b'lingwa sempliċi x'inhu dan, jekk għadnix nużah, x'jieqaf jaħdem meta jitlaq, u jekk int kontx tnaddfu.</string>
+    <string name="question.caution">- Attenzjoni: %1$s</string>
+    <string name="question.come_back">- Kif iġġibu lura: %1$s</string>
+    <string name="question.command">- Kmand suġġerit: %1$s</string>
+    <string name="question.explanation">- Spjegazzjoni tal-app tat-tindif tiegħi: %1$s %2$s</string>
+    <string name="question.intro">Nixtieq nillibera spazju fuq il-Mac tiegħi u m'iniex ċert jekk dan jistax jitneħħa:</string>
+    <string name="question.what">- X'inhu: %1$s (%2$s)</string>
+    <string name="question.where">- Fejn: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="two">%1$s commits</item>
+        <item quantity="few">%1$s commits</item>
+        <item quantity="many">%1$s-il commit</item>
+        <item quantity="other">%1$s commit</item>
+    </plurals>
+    <string name="quiet.effect.online">Tista' terġa' tniżżel il-proġett aktar tard. Dan huwa bbażat fuq l-aħħar darba li git kien f'kuntatt mal-internet, għalhekk iċċekkja int stess jekk għadux hemm.</string>
+    <string name="quiet.effect.only_here">Tarmix dan mingħajr kopja. L-assistent tal-IA tiegħek jista' jgħinek l-ewwel tpoġġih online.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s fajl ġdid jew mibdul</item>
+        <item quantity="two">%1$s fajls ġodda jew mibdula</item>
+        <item quantity="few">%1$s fajls ġodda jew mibdula</item>
+        <item quantity="many">%1$s-il fajl ġdid jew mibdul</item>
+        <item quantity="other">%1$s fajl ġdid jew mibdul</item>
+    </plurals>
+    <string name="quiet.here">Fuq dan il-Mac biss: %1$s.</string>
+    <string name="quiet.ignored">Git ma jżommx dawn il-fajls, għalhekk żommhom int stess: %1$s.</string>
+    <string name="quiet.not_all_online">Hawn hemm xogħol li għadu mhux fuq %1$s.</string>
+    <string name="quiet.online">Ix-xogħol li għamilt commit tiegħu jinsab ukoll fuq %1$s.</string>
+    <string name="quiet.only_here">Dan il-proġett jinsab biss fuq dan il-Mac.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s bidla mwarrba (stash)</item>
+        <item quantity="two">%1$s bidliet imwarrba (stash)</item>
+        <item quantity="few">%1$s bidliet imwarrba (stash)</item>
+        <item quantity="many">%1$s-il bidla mwarrba (stash)</item>
+        <item quantity="other">%1$s bidla mwarrba (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Dan il-proġett fih proġetti oħra (submoduli). Iċċekkja int stess jekk dawk ukoll jinsabux online.</string>
+    <string name="quiet.unknown">Git ma setax jgħid jekk xogħlok jinsabx ukoll online.</string>
+
+    <string name="quit_first">L-ewwel agħlaq %1$s.</string>
+
+    <string name="readme.name">Aqrani</string>
+    <string name="readme.part">%1$s\n  post: %2$s\n  estrazzjoni: aa extract -i "%1$s" -d "folder vojt"</string>
+    <string name="readme.text">%1$s, maħżuna minn Spacio.\nPoġġi dan il-pakkett lura f'Spacio, taħt Apps. Mingħajr Spacio tista' tagħmel dan fit-Terminal:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Qed jaġġorna…</string>
+    <string name="refresh.last">L-aħħar aġġornament</string>
+    <string name="refresh.now">Aġġorna issa</string>
+
+    <string name="restore.no_space">M'hemmx biżżejjed spazju liberu biex jinġieb lura %1$s. L-ewwel illibera %2$s.</string>
+
+    <string name="restoring.archived_on">Arkivjat: %1$s</string>
+    <string name="restoring.choose">Agħżel fajl fuq ix-xellug.</string>
+    <string name="restoring.choose_folder">Agħżel folder int stess</string>
+    <string name="restoring.choose_target">Agħżel il-folder fejn jinġieb lura</string>
+    <string name="restoring.nas_copy">Kopja fuq in-NAS</string>
+    <string name="restoring.none">Għadu ma ġie arkivjat xejn</string>
+    <string name="restoring.none.why">Hawn ġib lura fajls li naddaft permezz tal-Arkivju.</string>
+    <string name="restoring.not_found">Ma nstab xejn.</string>
+    <string name="restoring.original">Folder oriġinali</string>
+    <string name="restoring.other">Folder ieħor</string>
+    <string name="restoring.search">Fittex fl-arkivju</string>
+    <string name="restoring.steps">1. L-app issib il-kopja fuq in-NAS.\n2. Il-kopja tieħu isem temporanju fuq il-Mac u tiġi ċċekkjata.\n3. Imbagħad biss il-fajl jieħu ismu. Ma jinkitebx fuq fajl li diġà jeżisti.</string>
+    <string name="restoring.subtitle">Ġib lura fajl arkivjat fuq il-Mac. Il-kopja fuq in-NAS tibqa'.</string>
+    <string name="restoring.was_in">Kien f'%1$s</string>
+    <string name="restoring.where">Fejn għandu jmur?</string>
+
+    <string name="review.no_picture">L-ebda stampa disponibbli</string>
+    <string name="review.no_suggestion">L-app ma tissuġġerixxi xejn sakemm il-fajl ikun tqabbel kollu.</string>
+    <string name="review.none">M'hemm xejn x'tiġġudika</string>
+    <string name="review.none.why">Ma nstabux ritratti jew vidjos li jixxiebhu, u l-fajls kollha setgħu jitqabblu.</string>
+    <string name="review.none_yet">S'issa ma nstab xejn.</string>
+    <string name="review.not_comparable">Ma setax jitqabbel</string>
+    <string name="review.photos">Dawn ir-ritratti jixxiebhu</string>
+    <string name="review.photos.why">Il-kontenut mhux eżattament l-istess. Ħares lejhom int stess qabel ma tagħżel.</string>
+    <string name="review.resembles">Jixbah lil %1$s</string>
+    <string name="review.videos">Dawn il-vidjos jixxiebhu</string>
+    <string name="review.videos.why">Għandhom l-istess tul u juru l-istess stampa f'ħames mumenti. Il-ħoss ma tqabbilx. Ħares lejhom int stess qabel ma tagħżel.</string>
+    <string name="review.why">Għaliex dan mhux ċert?</string>
+
+    <string name="rule.active_project">Parti minn proġett li ħdimt fuqu dan l-aħħar.</string>
+    <string name="rule.hard_link">Hard link għal fajl ieħor.</string>
+    <string name="rule.pinned">Imwaħħal biex jintuża offline.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Mhux mibdul għal inqas minn %1$s jum.</item>
+        <item quantity="two">Mhux mibdul għal inqas minn %1$s ijiem.</item>
+        <item quantity="few">Mhux mibdul għal inqas minn %1$s ijiem.</item>
+        <item quantity="many">Mhux mibdul għal inqas minn %1$s-il jum.</item>
+        <item quantity="other">Mhux mibdul għal inqas minn %1$s jum.</item>
+    </plurals>
+    <string name="rule.too_small">Iżgħar mill-filtru tal-bidu ta' %1$s.</string>
+
+    <string name="rust.title">Riżultat tal-bini ta' Rust</string>
+    <string name="rust.what">Dak kollu li bena Rust, inklużi verżjonijiet qodma.</string>
+
+    <string name="safety.check">L-ewwel iċċekkja</string>
+    <string name="safety.safe">Jista' jitneħħa</string>
+    <string name="safety.tool">Permezz tal-programm innifsu</string>
+
+    <string name="scan.busy">Mument</string>
+    <string name="scan.busy.why">Fuq tara kemm waslet l-app. Sadanittant tista' tara skrins oħra.</string>
+    <string name="scan.choose_folder">L-ewwel agħżel folder</string>
+    <string name="scan.choose_folder.why">Imbagħad l-app taqra liema fajls jieħdu spazju hemm. L-iskennjar ma jbiddel xejn.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">%1$s fajl moqri</item>
+        <item quantity="two">%1$s fajls moqrija</item>
+        <item quantity="few">%1$s fajls moqrija</item>
+        <item quantity="many">%1$s-il fajl moqri</item>
+        <item quantity="other">%1$s fajl moqri</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Il-folder tal-Mac mhux aċċessibbli.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Qed issir il-mappa: %1$s fajl moqri</item>
+        <item quantity="two">Qed issir il-mappa: %1$s fajls moqrija</item>
+        <item quantity="few">Qed issir il-mappa: %1$s fajls moqrija</item>
+        <item quantity="many">Qed issir il-mappa: %1$s-il fajl moqri</item>
+        <item quantity="other">Qed issir il-mappa: %1$s fajl moqri</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: %1$s fajl moqri</item>
+        <item quantity="two">NAS: %1$s fajls moqrija</item>
+        <item quantity="few">NAS: %1$s fajls moqrija</item>
+        <item quantity="many">NAS: %1$s-il fajl moqri</item>
+        <item quantity="other">NAS: %1$s fajl moqri</item>
+    </plurals>
+    <string name="scan.nas_unreachable">In-NAS tiegħek ma kienx aċċessibbli u ma tqabbilx. Il-bqija lest.</string>
+    <string name="scan.need_mac">L-ewwel agħżel il-folder tal-Mac.</string>
+    <string name="scan.none">Għadu mhux skennjat</string>
+    <string name="scan.none.why">L-iskennjar jaqra biss u ma jbiddel xejn fil-fajls tiegħek.</string>
+    <string name="scan.progress">Qed jiskennja</string>
+
+    <string name="screen.advice">Parir tal-IA</string>
+    <string name="screen.apps">Apps</string>
+    <string name="screen.archive">Arkivju</string>
+    <string name="screen.cleanup">Tindif</string>
+    <string name="screen.duplicates">Duplikati</string>
+    <string name="screen.goal">X'jibqa'</string>
+    <string name="screen.history">Storja</string>
+    <string name="screen.overview">Ħarsa ġenerali</string>
+    <string name="screen.proposal">Proposta</string>
+    <string name="screen.restore">Ġib lura</string>
+    <string name="screen.settings">Issettjar</string>
+    <string name="screen.space">Spazju</string>
+
+    <string name="section.free">Illibera spazju</string>
+    <string name="section.look">Skopri</string>
+    <string name="section.nas">Għan-NAS tiegħek</string>
+
+    <string name="select_item">Immarka %1$s</string>
+
+    <string name="selection.check">Iċċekkja l-għażla tiegħek</string>
+    <string name="selection.check.why">Neħħi l-marka biex tħalli fajl barra. Għadu ma ċċaqlaq xejn.</string>
+    <string name="selection.copy_found">Kopja misjuba</string>
+    <string name="selection.from">Mill-Mac</string>
+    <string name="selection.keep">Żomm %1$s fl-għażla</string>
+    <string name="selection.no_nas">L-ewwel agħżel folder tan-NAS</string>
+    <string name="selection.to">Għan-NAS</string>
+    <string name="selection.to_copy">Għad irid jiġi kkupjat</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Aċċess għad-disk tiegħek</string>
+    <string name="settings.access.full">%1$s tista' tħares kullimkien. Tista' titfi dan fl-issettjar tas-sistema (System Settings), taħt Privacy &amp; Security u mbagħad Full Disk Access.</string>
+    <string name="settings.access.per_folder">Issa macOS jistaqsi għal kull folder jekk %1$s tistax tħares fih. Folder mingħajr aċċess ma jingħaddx.</string>
+    <string name="settings.always_skip">Dejjem maqbuż</string>
+    <string name="settings.always_skip.why">Fl-arkivjar u fid-Duplikati, il-fajls tas-sistema, l-apps, id-data tal-apps, il-libreriji tar-ritratti u l-folders inviżibbli dejjem jibqgħu. Dan ma jistax jintefa. Tindif iħares biss f'postijiet li hu magħruf x'fihom.</string>
+    <string name="settings.backup.why">Kopja oħra tan-NAS fuq mezz ieħor. Mingħajr dan il-folder ma jitnaddaf xejn wara l-arkivjar.</string>
+    <string name="settings.days">jiem mhux mibdul</string>
+    <string name="settings.filter">Filtru tal-bidu għall-arkivjar</string>
+    <string name="settings.filter.why">X'jibqa' jissuġġerixxi fajls li huma tal-inqas daqshekk kbar u qodma. Il-proposta tan-NAS tuża l-istess età, iżda tibda minn 100 MB.</string>
+    <string name="settings.full_disk">Disk mimli</string>
+    <string name="settings.gb_and">GB u</string>
+    <string name="settings.language">Lingwa</string>
+    <string name="settings.language.system">Il-lingwa ta' dan il-Mac (%1$s)</string>
+    <string name="settings.language.why">Kelliem nattiv għadu ma qarax it-traduzzjonijiet kollha. Jekk ikun nieqes test, tarah bl-Ingliż.</string>
+    <string name="settings.local_model">Mudell lokali permezz ta' Ollama</string>
+    <string name="settings.local_model.why">L-ismijiet u l-kontenut tal-fajls qatt ma jmorru għand il-mudell. Jekk ma jkunx hemm mudell, japplikaw ir-regoli fissi.</string>
+    <string name="settings.locations">Postijiet</string>
+    <string name="settings.mac.why">Il-folder li tiskennja l-app, pereżempju l-folder personali tiegħek.</string>
+    <string name="settings.min_days">Numru minimu ta' jiem mhux mibdul</string>
+    <string name="settings.min_size">Daqs minimu f'gigabytes</string>
+    <string name="settings.nas.why">Folder kondiviż fuq in-NAS. Il-kopji jmorru hawn. Folder ta' Qsync jew ta' app oħra tas-sinkronizzazzjoni ma jistax jintuża.</string>
+    <string name="settings.no_ai">Mingħajr IA</string>
+    <string name="settings.no_ai.why">Ir-regoli fissi tal-app biss.</string>
+    <string name="settings.no_pins">Xejn mhu mwaħħal. F'Spazju tista' twaħħal fajls u folders.</string>
+    <string name="settings.small_files.why">Fajls taħt %1$s jingħaddu fid-daqs tal-folder tagħhom, iżda ma jintwerewx u ma jitqabblux waħedhom. Għar-ritratti dan il-limitu huwa aktar baxx.</string>
+    <string name="settings.subtitle">%1$s %2$s. Kollox jibqa' fuq dan il-Mac.</string>
+    <string name="settings.trash_only">L-app iċċaqlaq l-affarijiet biss għaż-Żibel u qatt ma tbattlu. L-ispazju jinħeles biss meta int tbattal iż-Żibel.</string>
+    <string name="settings.watch">Għasses l-ispazju liberu tiegħi</string>
+    <string name="settings.watch.why">%1$s tibqa' fil-menu bar u twissik meta jkun hemm inqas minn 10% liberi, anke meta t-tieqa tkun magħluqa.</string>
+
+    <string name="share.cleaned">Naddaft %1$s fuq il-Mac tiegħi b'%2$s.</string>
+    <string name="share.copied">Ikkupjat, waħħlu f'messaġġ</string>
+    <string name="share.found">%1$s jistgħu jitneħħew bla periklu mill-Mac tiegħi, tgħid %2$s.</string>
+    <string name="share.largest">L-akbar postijiet: %1$s.</string>
+
+    <string name="side.different">Kontenut differenti</string>
+    <string name="side.only_mac">Fuq il-Mac biss</string>
+    <string name="side.only_nas">Fuq in-NAS biss</string>
+
+    <string name="simulator_cache.effect">Is-simulatur jibda aktar bil-mod l-ewwel darba.</string>
+    <string name="simulator_cache.title">Cache tas-simulatur</string>
+    <string name="simulator_cache.what">Fajls temporanji tal-iPhones u l-iPads simulati.</string>
+
+    <string name="simulators.effect">Il-kmand ineħħi biss simulaturi li l-verżjoni tal-iOS tagħhom m'għadhiex fuq il-Mac.</string>
+    <string name="simulators.title">Simulaturi tal-iPhone</string>
+    <string name="simulators.what">iPhones u iPads simulati bl-apps u d-data li poġġejt fihom.</string>
+
+    <string name="small_files">Fajls żgħar</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s fajl, żgħar wisq biex jintwerew waħedhom</item>
+        <item quantity="two">%1$s fajls, żgħar wisq biex jintwerew waħedhom</item>
+        <item quantity="few">%1$s fajls, żgħar wisq biex jintwerew waħedhom</item>
+        <item quantity="many">%1$s-il fajl, żgħar wisq biex jintwerew waħedhom</item>
+        <item quantity="other">%1$s fajl, żgħar wisq biex jintwerew waħedhom</item>
+    </plurals>
+    <string name="small_files.locked">Żgħir wisq biex jintwera waħdu.</string>
+
+    <string name="sort.app_data">Data tal-apps u ta' macOS</string>
+    <string name="sort.archive">Arkivji u fajls tal-installazzjoni</string>
+    <string name="sort.audio">Ħoss</string>
+    <string name="sort.by_name">Skont l-isem</string>
+    <string name="sort.by_size">Skont id-daqs</string>
+    <string name="sort.document">Dokumenti</string>
+    <string name="sort.other">Fajls oħra</string>
+    <string name="sort.photo">Ritratti</string>
+    <string name="sort.project">Partijiet ta' proġetti</string>
+    <string name="sort.video">Vidjo</string>
+
+    <string name="space.click">Ikklikkja folder biex tħares fih, jew fajl biex tagħżlu.</string>
+    <string name="space.drawing">Qed titpinġa l-mappa tiegħek</string>
+    <string name="space.free">%1$s liberi</string>
+    <string name="space.in_trash">%1$s fiż-Żibel</string>
+    <string name="space.of">/ %1$s</string>
+    <string name="space.purgeable">Mill-ispazju liberu, macOS bħalissa juża %1$s hu stess. Jekk ikun hemm bżonn, jinħelsu waħedhom.</string>
+    <plurals name="space.selected">
+        <item quantity="one">%1$s fajl immarkat, %2$s. Din hija stima.</item>
+        <item quantity="two">%1$s fajls immarkati, %2$s. Din hija stima.</item>
+        <item quantity="few">%1$s fajls immarkati, %2$s. Din hija stima.</item>
+        <item quantity="many">%1$s-il fajl immarkat, %2$s. Din hija stima.</item>
+        <item quantity="other">%1$s fajl immarkat, %2$s. Din hija stima.</item>
+    </plurals>
+    <string name="space.stays">Jibqa'</string>
+    <string name="space.stays_mixed">Jibqa' għal raġunijiet differenti</string>
+    <string name="space.subtitle">Ara x'jieħu l-aktar spazju.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s fajl. %3$s liberi fuq dan id-disk.</item>
+        <item quantity="two">%1$s, %2$s fajls. %3$s liberi fuq dan id-disk.</item>
+        <item quantity="few">%1$s, %2$s fajls. %3$s liberi fuq dan id-disk.</item>
+        <item quantity="many">%1$s, %2$s fajl. %3$s liberi fuq dan id-disk.</item>
+        <item quantity="other">%1$s, %2$s fajl. %3$s liberi fuq dan id-disk.</item>
+    </plurals>
+    <string name="space.subtitle.less">%1$s liberi fuq dan id-disk, %2$s inqas mill-kejl ta' qabel.</string>
+    <string name="space.subtitle.more">%1$s liberi fuq dan id-disk, %2$s aktar mill-kejl ta' qabel.</string>
+    <string name="space.trash_not_free">%1$s fiż-Żibel għadhom ma nħelsux.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">Ma setgħux jinqraw u mhumiex inklużi: %1$s folder jew fajl.</item>
+        <item quantity="two">Ma setgħux jinqraw u mhumiex inklużi: %1$s folders jew fajls.</item>
+        <item quantity="few">Ma setgħux jinqraw u mhumiex inklużi: %1$s folders jew fajls.</item>
+        <item quantity="many">Ma setgħux jinqraw u mhumiex inklużi: %1$s-il folder jew fajl.</item>
+        <item quantity="other">Ma setgħux jinqraw u mhumiex inklużi: %1$s folder jew fajl.</item>
+    </plurals>
+    <string name="space.visible">%1$s viżibbli</string>
+
+    <string name="stay.databases">Databases, magni virtwali u mudelli tal-IA</string>
+    <string name="stay.databases.why">Il-programmi jistennewhom f'post fiss u mgħaġġel.</string>
+    <string name="stay.libraries">Apps u l-libreriji tagħhom, bħal Photos u Music</string>
+    <string name="stay.libraries.why">Ma jibqgħux jaħdmu sew jekk jitilqu fajls minnhom.</string>
+    <string name="stay.projects">Fajls fi proġetti</string>
+    <string name="stay.projects.why">Proġett jinkiser jekk jitlaq fajl wieħed minnu. Pakketti, bħal node_modules, u caches aħjar jerġgħu jinħolqu.</string>
+    <string name="stay.synced">Folders issinkronizzati man-NAS jew mal-cloud</string>
+    <string name="stay.synced.why">Dak li tneħħi hawn jista' jisparixxi wkoll fuq in-naħa l-oħra. Illibera spazju fl-app stess, bħal Qsync jew iCloud.</string>
+
+    <string name="stays">%1$s jibqa' f'postu. %2$s</string>
+    <string name="stays.sure">%1$s jibqa' f'postu. %2$s Neħħih int stess jekk inti ċert.</string>
+
+    <string name="step.backup">Backup</string>
+    <string name="step.backup.why">Il-kopja l-oħra tinsab fuq mezz ieħor.</string>
+    <string name="step.confirm">Kunsens</string>
+    <string name="step.confirm.why">Int tagħti l-kunsens għal dan il-fajl.</string>
+    <string name="step.copy">Kopja</string>
+    <string name="step.copy.why">Hemm kopja sħiħa fuq in-NAS.</string>
+    <string name="step.destination">Destinazzjoni</string>
+    <string name="step.destination.why">In-NAS huwa aċċessibbli u għandu biżżejjed spazju.</string>
+    <string name="step.not_yet">Għadu le</string>
+    <string name="step.ok">Tajjeb</string>
+    <string name="step.verify">Kontroll</string>
+    <string name="step.verify.why">Il-kontenut tal-kopja huwa eżattament l-istess.</string>
+
+    <string name="still_in_use">%1$s għadu qed jintuża minn %2$s. L-ewwel agħlaq dak il-programm.</string>
+
+    <string name="store.failed">%1$s ma tistax taħżen id-data tagħha. Ġeneralment dan ifisser li d-disk huwa mimli għalkollox.\nBattal iż-Żibel jew ħassar fajl kbir, u erġa' pprova.</string>
+
+    <string name="suggest.active_project">Din il-kopja hija parti minn proġett attiv. Inkella tista' tinkiser xi referenza.</string>
+    <string name="suggest.download">Il-kopja l-oħra tinsab fil-folder tat-tniżżil (Downloads).</string>
+    <string name="suggest.pinned">Dan il-folder huwa mwaħħal. Inkella tista' tinkiser referenza ta' proġett.</string>
+    <string name="suggest.shortest">Din il-kopja għandha l-iqsar mogħdija. Ma nstabet ebda differenza oħra.</string>
+
+    <string name="sync.devices">%1$s tissinkronizza dan il-folder mal-apparati l-oħra tiegħek. Jekk tneħħi dan mill-Mac, jista' jisparixxi hemm ukoll.</string>
+    <string name="sync.nas">%1$s tissinkronizza dan il-folder man-NAS tiegħek. Jekk tneħħi dan mill-Mac, jista' jisparixxi hemm ukoll.</string>
+    <string name="sync.not_a_copy">Dan il-folder jiġi ssinkronizzat man-NAS jew mal-cloud. Folder bħal dan ma jgħoddx bħala kopja sikura, għax dak li jitneħħa fuq naħa jista' jisparixxi wkoll fuq l-oħra.</string>
+    <string name="sync.other">Programm ieħor jissinkronizza dan il-folder ma' post ieħor. Jekk tneħħi dan mill-Mac, jista' jisparixxi hemm ukoll.</string>
+    <string name="sync.qsync_target">Qsync jissinkronizza dan il-folder tan-NAS mal-Mac, għalhekk il-fajls jerġgħu jiġu fuq il-Mac. Agħżel folder kondiviż ieħor.</string>
+    <string name="sync.server">%1$s tissinkronizza dan il-folder mas-server tiegħek. Jekk tneħħi dan mill-Mac, jista' jisparixxi hemm ukoll.</string>
+
+    <string name="system_images.effect">It-telefons simulati jerġgħu jibdew biss wara li terġa' tniżżel il-verżjoni.</string>
+    <string name="system_images.title">Immaġnijiet tas-sistema Android</string>
+    <string name="system_images.what">Il-verżjonijiet ta' Android li fuqhom jaħdmu t-telefons simulati.</string>
+
+    <string name="task.back_in_place">%1$s reġa' f'postu.</string>
+    <string name="task.bring_back">Qed jinġieb lura %1$s</string>
+    <string name="task.brought_back">%1$s inġieb lura u ġie ċċekkjat</string>
+    <string name="task.check">Qed jiċċekkja %1$s</string>
+    <string name="task.compare_again">Qed jerġa' jqabbel %1$s</string>
+    <string name="task.compare_copies">Il-kopji qed jerġgħu jitqabblu</string>
+    <string name="task.done">Fiż-Żibel</string>
+    <string name="task.duplicates_done">Lest. Il-kopji magħżula jinsabu fiż-Żibel. Għadek tista' tpoġġihom lura.</string>
+    <string name="task.failed">Imwaqqaf</string>
+    <string name="task.failed_with">Ma rnexxiex: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s app tinsab fiż-Żibel. L-ispazju jinħeles meta tbattlu.</item>
+        <item quantity="two">%1$s apps jinsabu fiż-Żibel. L-ispazju jinħeles meta tbattlu.</item>
+        <item quantity="few">%1$s apps jinsabu fiż-Żibel. L-ispazju jinħeles meta tbattlu.</item>
+        <item quantity="many">%1$s-il app jinsabu fiż-Żibel. L-ispazju jinħeles meta tbattlu.</item>
+        <item quantity="other">%1$s app jinsabu fiż-Żibel. L-ispazju jinħeles meta tbattlu.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s tinsab fiż-Żibel. L-ispazju jinħeles meta tbattlu.</string>
+    <string name="task.last_check">L-aħħar kontroll: %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">U %1$s ieħor.</item>
+        <item quantity="two">U %1$s oħra.</item>
+        <item quantity="few">U %1$s oħra.</item>
+        <item quantity="many">U %1$s-il oħra.</item>
+        <item quantity="other">U %1$s oħra.</item>
+    </plurals>
+    <string name="task.nas_lost">Il-konnessjoni man-NAS tiegħek intilfet. L-oriġinali kollha għadhom fuq il-Mac. Erġa' qabbad u agħżel Erġa' ċċekkja kollox.</string>
+    <string name="task.one_failed">Oġġett wieħed ma rnexxiex: %1$s.</string>
+    <string name="task.other_gone">%1$s jibqa', għax il-verżjoni l-oħra m'għadhiex teżisti.</string>
+    <string name="task.park">Qed tinħażen %1$s</string>
+    <string name="task.parked">%1$s tinsab fuq in-NAS tiegħek bħala pakkett iċċekkjat. Għadha wkoll fuq il-Mac.</string>
+    <string name="task.parked_twice">%1$s tinsab fuq in-NAS tiegħek bħala pakkett iċċekkjat b'kopja oħra. Issa tista' tneħħiha mill-Mac.</string>
+    <string name="task.put_back">Qed titpoġġa lura %1$s</string>
+    <string name="task.ready">Lest għall-approvazzjoni</string>
+    <string name="task.recheck">Qed jerġa' jiċċekkja</string>
+    <string name="task.running">Għaddej</string>
+    <string name="task.second_copy">Qed issir kopja oħra ta' %1$s</string>
+    <string name="task.share_one">Qed jiċċekkja u jaqsam %1$s</string>
+    <string name="task.shared">Lest. Il-fajls kollha għadhom f'posthom u issa jaqsmu l-ispazju. Il-kopji l-qodma jinsabu fiż-Żibel.</string>
+    <string name="task.sharing">Qed jinqasam l-ispazju</string>
+    <string name="task.stopped">Imwaqqaf. Dak li diġà jinsab fiż-Żibel jista' jitpoġġa lura. Il-bqija għadu f'postu.</string>
+    <string name="task.take_off">Qed titneħħa %1$s mill-Mac</string>
+    <string name="task.taken_off">%1$s inħażnet. L-app u d-data tagħha jinsabu fiż-Żibel, l-ispazju jinħeles meta tbattlu.</string>
+    <string name="task.unparked">%1$s reġgħet f'postha, bid-data tagħha. Il-pakkett jibqa' fuq in-NAS tiegħek.</string>
+    <string name="task.waiting">Qed jistenna l-kontroll</string>
+    <string name="task.waiting_for_backup">Qed jistenna l-backup</string>
+
+    <string name="to_trash">%1$s għaż-Żibel</string>
+
+    <string name="to_trash_label">Għaż-Żibel</string>
+
+    <string name="today">Illum</string>
+
+    <string name="together">%1$s b'kollox</string>
+
+    <string name="torch.effect">Il-programm li għandu bżonnhom jerġa' jniżżilhom. Il-mudelli tiegħek stess ma jerġgħux jiġu lura.</string>
+    <string name="torch.what">Mudelli mniżżla ta' PyTorch.</string>
+
+    <string name="trash.disk_full">%1$s jibqa' f'postu. Id-disk tiegħek tant hu mimli li macOS ma jista' jċaqlaq xejn għaż-Żibel. L-ewwel battal iż-Żibel fil-Finder.</string>
+    <string name="trash.no_register">%1$s jibqa' f'postu. M'hemmx biżżejjed spazju liberu biex jinkiteb x'tnaddaf.</string>
+    <string name="trash.put_back_yourself">%1$s jinsab fiż-Żibel, iżda l-app ma tistax tpoġġih lura waħedha. Ikklikkja fuqu bil-buttuna tal-lemin fiż-Żibel u agħżel “Put Back” (Poġġi lura).</string>
+    <string name="trash.refused">macOS ma setax iċaqlaq %1$s għaż-Żibel. Forsi l-app m'għandhiex aċċess għal dan il-folder, jew l-oġġett huwa msakkar.</string>
+    <string name="trash.waiting">%1$s qed jistennew fiż-Żibel</string>
+    <string name="trash.waiting.why">L-ispazju jinħeles biss meta tbattal iż-Żibel. Sa dakinhar tista' tpoġġi kollox lura.</string>
+
+    <string name="uncertain.changed">Mibdul waqt l-iskennjar</string>
+    <string name="uncertain.no_answer">Maqbuż, għax il-fajl dam wisq ma rrisponda</string>
+    <string name="uncertain.unreadable">Ma setax jinqara waqt l-iskennjar</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Mhux mibdul għal %1$s jum</item>
+        <item quantity="two">Mhux mibdul għal %1$s ijiem</item>
+        <item quantity="few">Mhux mibdul għal %1$s ijiem</item>
+        <item quantity="many">Mhux mibdul għal %1$s-il jum</item>
+        <item quantity="other">Mhux mibdul għal %1$s jum</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Mhux mibdul għal %1$s xahar</item>
+        <item quantity="two">Mhux mibdul għal %1$s xhur</item>
+        <item quantity="few">Mhux mibdul għal %1$s xhur</item>
+        <item quantity="many">Mhux mibdul għal %1$s-il xahar</item>
+        <item quantity="other">Mhux mibdul għal %1$s xahar</item>
+    </plurals>
+    <string name="unchanged.today">Mibdul illum</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Mhux mibdul għal %1$s sena</item>
+        <item quantity="two">Mhux mibdul għal %1$s snin</item>
+        <item quantity="few">Mhux mibdul għal %1$s snin</item>
+        <item quantity="many">Mhux mibdul għal %1$s-il sena</item>
+        <item quantity="other">Mhux mibdul għal %1$s sena</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Parti minn %1$s m'għadhiex fiż-Żibel. Poġġi l-bqija lura mill-Finder.</string>
+    <string name="undelete.occupied">Reġa' hemm xi ħaġa f'%1$s. %2$s jibqa' fiż-Żibel.</string>
+    <string name="undelete.refused">macOS ma ħalliex li %1$s jitpoġġa lura. Iftaħ iż-Żibel u hemm agħżel “Put Back” (Poġġi lura).</string>
+
+    <string name="undo.done">Imqiegħed lura fil-post antik.</string>
+    <string name="undo.gone">%1$s m'għadux fiż-Żibel.</string>
+    <string name="undo.occupied">Reġa' hemm xi ħaġa fil-post antik. %1$s jibqa' fiż-Żibel.</string>
+    <string name="undo.progress">Qed jitpoġġa lura</string>
+    <string name="undo.refused">macOS ma ħalliex li dan jitpoġġa lura. Iftaħ iż-Żibel, ikklikkja %1$s bil-buttuna tal-lemin u agħżel “Put Back” (Poġġi lura).</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s byte</item>
+        <item quantity="two">%1$s bytes</item>
+        <item quantity="few">%1$s bytes</item>
+        <item quantity="many">%1$s-il byte</item>
+        <item quantity="other">%1$s byte</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Mhux magħruf</string>
+
+    <string name="unpark.damaged">Il-pakkett ta' %1$s huwa bil-ħsara. Ma tpoġġa lura xejn.</string>
+    <string name="unpark.mismatch">Il-fajls imqiegħda lura ma jaqblux mal-pakkett. Ma tpoġġa lura xejn.</string>
+    <string name="unpark.no_space">M'hemmx biżżejjed spazju liberu biex titpoġġa lura %1$s. L-ewwel illibera %2$s.</string>
+    <string name="unpark.occupied">Diġà hemm xi ħaġa f'%1$s. Spacio ma tiktibx fuqha. L-ewwel ċaqlaqha int stess u erġa' pprova.</string>
+    <string name="unpark.occupied_now">Issa hemm xi ħaġa f'%1$s. Ma tpoġġa lura xejn.</string>
+    <string name="unpark.progress">Qed titpoġġa lura %1$s, parti %2$s minn %3$s</string>
+    <string name="unpark.signature">Il-firma ta' %1$s m'għadhiex valida. Ma tpoġġa lura xejn.</string>
+    <string name="unpark.unreachable">In-NAS tiegħek mhux aċċessibbli bħalissa. Qabbdu u erġa' pprova.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Mhux użata għal %1$s jum</item>
+        <item quantity="two">Mhux użata għal %1$s ijiem</item>
+        <item quantity="few">Mhux użata għal %1$s ijiem</item>
+        <item quantity="many">Mhux użata għal %1$s-il jum</item>
+        <item quantity="other">Mhux użata għal %1$s jum</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Mhux użata għal %1$s xahar</item>
+        <item quantity="two">Mhux użata għal %1$s xhur</item>
+        <item quantity="few">Mhux użata għal %1$s xhur</item>
+        <item quantity="many">Mhux użata għal %1$s-il xahar</item>
+        <item quantity="other">Mhux użata għal %1$s xahar</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Mhux użata għal %1$s sena</item>
+        <item quantity="two">Mhux użata għal %1$s snin</item>
+        <item quantity="few">Mhux użata għal %1$s snin</item>
+        <item quantity="many">Mhux użata għal %1$s-il sena</item>
+        <item quantity="other">Mhux użata għal %1$s sena</item>
+    </plurals>
+
+    <string name="use.rare">Rari użati</string>
+    <string name="use.regular">Użati dan l-aħħar</string>
+    <string name="use.unknown">L-aħħar użu mhux magħruf</string>
+
+    <string name="verification.identical">Identiku</string>
+    <string name="verification.missing">Nieqes</string>
+    <string name="verification.unknown">Mhux iċċekkjat</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">%1$s fajl magħżul, ara f'Spazju</item>
+        <item quantity="two">%1$s fajls magħżula, ara f'Spazju</item>
+        <item quantity="few">%1$s fajls magħżula, ara f'Spazju</item>
+        <item quantity="many">%1$s-il fajl magħżul, ara f'Spazju</item>
+        <item quantity="other">%1$s fajl magħżul, ara f'Spazju</item>
+    </plurals>
+    <string name="view.count_first">Għal dan l-app l-ewwel trid tgħodd il-fajls tiegħek. Dan ma jbiddel xejn.</string>
+    <string name="view.folder">Folder %1$s, %2$s</string>
+    <string name="view.items">Oġġetti</string>
+    <string name="view.list">Lista</string>
+    <string name="view.map">Mappa</string>
+    <string name="view.map.hint">Aktar ma l-wiċċ ikun kbir, aktar jieħu spazju. Ikklikkja biex tħares fih.</string>
+    <string name="view.map.label">Mappa tad-disk tiegħek</string>
+    <string name="view.no_match">Xejn ma jaqbel ma' dawn il-filtri.</string>
+    <string name="view.other">Il-bqija</string>
+    <string name="view.other_folders">Folders oħra, %1$s</string>
+    <string name="view.own_folders">%1$s fil-folders tiegħek u f'dawk tal-apps tiegħek</string>
+    <string name="view.rings">Ċrieki</string>
+    <string name="view.rings.hint">Minn ġewwa 'l barra, kull ċirku huwa folder wieħed aktar fil-fond. Ikklikkja biex tħares fih.</string>
+    <string name="view.rings.label">Ċrieki ta' %1$s, %2$s</string>
+    <string name="view.up">↑ folder wieħed 'il fuq</string>
+    <string name="view.wait">Dan jidher hawn hekk kif jingħaddu l-fajls tiegħek.</string>
+
+    <string name="waiting.why">Tista' tkompli tikklikkja bla problemi.</string>
+
+    <string name="whisper.effect">Whisper jerġa' jniżżel il-mudell hekk kif tużah.</string>
+    <string name="whisper.what">Mudelli li jbiddlu t-taħdit f'test.</string>
+
+    <string name="worktree.effect">Git ineħħi l-folder minnufih, mingħajr ma jgħaddi miż-Żibel. Jekk għad hemm xogħol mingħajr commit, git jirrifjuta.</string>
+    <string name="worktree.ignored">Fajls li git jinjora, bħal .env, jisparixxu mingħajr twissija.</string>
+    <string name="worktree.no_branch">Dan il-worktree mhu fuq ebda fergħa. Titlef il-commits li jinsabu hawn biss.</string>
+    <string name="worktree.what">Worktree żejjed ta' %1$s. L-assistenti tal-IA spiss joħolqu wieħed għal kull kompitu.</string>
+
+    <string name="xcode.effect">Il-bini li jmiss jieħu aktar ħin.</string>
+    <string name="xcode.title">Fajls tal-bini ta' Xcode</string>
+    <string name="xcode.what">Riżultati intermedji li joħloq Xcode meta jibni app.</string>
+
+    <string name="xcode_archives.effect">Ma tkunx tista' taqra aktar ir-rapporti tal-ħsarat ta' dawn il-verżjonijiet. Dan ma jistax jerġa' jinħoloq.</string>
+    <string name="xcode_archives.title">Arkivji ta' Xcode</string>
+    <string name="xcode_archives.what">Verżjonijiet tal-apps tiegħek li ħriġt jew ippreparajt għall-ħruġ.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s sena</item>
+        <item quantity="two">%1$s snin</item>
+        <item quantity="few">%1$s snin</item>
+        <item quantity="many">%1$s-il sena</item>
+        <item quantity="other">%1$s sena</item>
+    </plurals>
+</resources>

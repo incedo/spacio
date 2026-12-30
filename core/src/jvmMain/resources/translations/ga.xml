@@ -1,0 +1,1557 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Tabhair rochtain arís do %1$s</string>
+    <string name="access.already">Má tá %1$s sa liosta cheana, léim an chéim seo.</string>
+    <string name="access.done">Déanta. Tugann %1$s é seo faoi deara go huathoibríoch agus osclaítear arís í más gá.</string>
+    <string name="access.drag">Tarraing an deilbhín ón bhfuinneog bheag go dtí an liosta.</string>
+    <string name="access.drag_this">Tarraing an deilbhín seo go dtí an liosta</string>
+    <string name="access.icon">%1$s, tarraing é seo go dtí an liosta</string>
+    <string name="access.lost">De bharr leagan nua, tá an rochtain ar do dhiosca imithe in éag. Is féidir í a athbhunú i nóiméad.</string>
+    <string name="access.no_drag">Nach n-oibríonn an tarraingt? Taispeáin in Finder</string>
+    <string name="access.once">Tabhair rochtain uair amháin agus ní bheidh aon cheist eile ann</string>
+    <string name="access.promise">Fiú le rochtain, ní ghlanann %1$s aon rud gan do chead agus ní sheoltar aon rud chuig an idirlíon. Má léimeann tú é seo, oibríonn gach rud, ach cuirfidh macOS ceist faoi gach fillteán. Is féidir é seo a dhéanamh níos déanaí i Socruithe.</string>
+    <string name="access.remove_old">Cliceáil ar an seaniontráil %1$s sa liosta agus bain í leis an gcnaipe lúide.</string>
+    <string name="access.stuck">An bhfuil an lasc air, ach nach dtarlaíonn aon rud?</string>
+    <string name="access.switch">Cuir an lasc in aice le %1$s air. Iarrann macOS do phasfhocal nó do mhéarlorg.</string>
+    <string name="access.then_switch">Ansin cuir an lasc in aice le %1$s air.</string>
+    <string name="access.turn_on">Cuir %1$s air sa liosta</string>
+    <string name="access.usage">Féachann %1$s anseo cé mhéad spáis a úsáideann do chomhaid. Ní athraíonn aon rud gan do chead.</string>
+    <string name="access.why">Murach sin fiafraíonn macOS faoi gach fillteán an bhfuil cead ag %1$s féachaint ann. Is tusa amháin is féidir é seo a chur air, ní féidir le haon aip é a dhéanamh í féin.</string>
+    <string name="access.window">Tabhair rochtain do %1$s</string>
+
+    <string name="advice.app_fills">Cuireann an aip féin na fíorainmneacha isteach. Ní fheiceann an tsamhail iad.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Mar an gcéanna ar an NAS cheana agus gan athrú le %1$s lá.</item>
+        <item quantity="two">Mar an gcéanna ar an NAS cheana agus gan athrú le %1$s lá.</item>
+        <item quantity="few">Mar an gcéanna ar an NAS cheana agus gan athrú le %1$s lá.</item>
+        <item quantity="many">Mar an gcéanna ar an NAS cheana agus gan athrú le %1$s lá.</item>
+        <item quantity="other">Mar an gcéanna ar an NAS cheana agus gan athrú le %1$s lá.</item>
+    </plurals>
+    <string name="advice.ask">Cuir ceist faoi do chomhaid, mar shampla:</string>
+    <string name="advice.collecting">Sonraí á mbailiú</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Gan athrú le %1$s lá, ach níl an chóip ar an NAS deimhnithe.</item>
+        <item quantity="two">Gan athrú le %1$s lá, ach níl an chóip ar an NAS deimhnithe.</item>
+        <item quantity="few">Gan athrú le %1$s lá, ach níl an chóip ar an NAS deimhnithe.</item>
+        <item quantity="many">Gan athrú le %1$s lá, ach níl an chóip ar an NAS deimhnithe.</item>
+        <item quantity="other">Gan athrú le %1$s lá, ach níl an chóip ar an NAS deimhnithe.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Níl an chóip ar an NAS deimhnithe fós.</string>
+    <string name="advice.copy_first_title">Le cóipeáil ar dtús</string>
+    <string name="advice.example">Ba mhaith liom 30 GB a shaoradh. Cé na físeáin a d'fhéadfadh dul chuig an NAS?</string>
+    <string name="advice.example_installers">Cé na comhaid suiteála is féidir a bhaint de mo Mac?</string>
+    <string name="advice.facts">Sonraí a úsáideadh</string>
+    <string name="advice.ignored">Neamhaird déanta de</string>
+    <string name="advice.keep">Ní chomhlíonann sé na rialacha cartlannaithe.</string>
+    <string name="advice.local">Samhail áitiúil</string>
+    <string name="advice.model_failed">Thug an tsamhail áitiúil earráid (%1$s).</string>
+    <string name="advice.model_sees">Ní fhaigheann an tsamhail ach cód sealadach. Ní féidir léi comhaid a athrú.</string>
+    <string name="advice.on_nas">Ar an NAS cheana</string>
+    <string name="advice.on_nas.why">Tá an t-ábhar mar an gcéanna. Tar éis an cúltaca a sheiceáil, is féidir an chóip áitiúil a bhaint.</string>
+    <string name="advice.placeholder">Cuir ceist faoi do chomhaid</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">Níor chomhlíon %1$s mholadh iad agus fágadh ar lár é.</item>
+        <item quantity="two">Níor chomhlíon %1$s mholadh iad agus fágadh ar lár é.</item>
+        <item quantity="few">Níor chomhlíon %1$s mholadh iad agus fágadh ar lár é.</item>
+        <item quantity="many">Níor chomhlíon %1$s moladh iad agus fágadh ar lár é.</item>
+        <item quantity="other">Níor chomhlíon %1$s moladh iad agus fágadh ar lár é.</item>
+    </plurals>
+    <string name="advice.scan_first">Scan fillteán ar dtús.</string>
+    <string name="advice.show_model">Taispeáin cad a fheiceann an tsamhail</string>
+    <string name="advice.show_names">Taispeáin na fíorainmneacha</string>
+    <string name="advice.source">Foinse: %1$s. Seiceálann an aip gach moladh de réir rialacha seasta.</string>
+    <string name="advice.source.model">samhail áitiúil %1$s</string>
+    <string name="advice.source.rules">rialacha seasta</string>
+    <string name="advice.stays">Fanann ar an Mac</string>
+    <string name="advice.stays.why">Pionnáilte, in úsáid nó lasmuigh den scagaire tosaigh.</string>
+    <string name="advice.subtitle">Bailíonn an aip na sonraí, sórtálann agus míníonn an IS.</string>
+    <string name="advice.summary.none">Níl aon cheann de na comhaid seo oiriúnach don NAS faoi láthair.</string>
+    <string name="advice.summary.not_on_nas">Tá %1$s oiriúnach. Níl an chóip ar an NAS deimhnithe fós.</string>
+    <string name="advice.summary.on_nas">As %1$s atá oiriúnach, tá %2$s ar an NAS freisin.</string>
+    <string name="advice.summary.short">D'iarr tú %1$s. Tá %2$s oiriúnach, mar sin ní leor é.</string>
+    <string name="advice.title">Iarr comhairle ar an IS</string>
+    <string name="advice.uncertain">Neamhchinnte.</string>
+    <string name="advice.unusable">Níor thug an tsamhail áitiúil freagra inúsáidte. Tagann an chomhairle seo ó na rialacha seasta.</string>
+    <string name="advice.waiting">Ag fanacht: %1$s</string>
+    <string name="advice.words.archive">suiteáil, suiteálaí, zip, dmg</string>
+    <string name="advice.words.audio">fuaim, ceol, audio</string>
+    <string name="advice.words.document">doiciméad</string>
+    <string name="advice.words.photo">grianghraf, pictiúr, íomhá</string>
+    <string name="advice.words.video">físeán, scannán, easpórtáil</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">%1$s lá ó shin</item>
+        <item quantity="two">%1$s lá ó shin</item>
+        <item quantity="few">%1$s lá ó shin</item>
+        <item quantity="many">%1$s lá ó shin</item>
+        <item quantity="other">%1$s lá ó shin</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">%1$s mhí ó shin</item>
+        <item quantity="two">%1$s mhí ó shin</item>
+        <item quantity="few">%1$s mhí ó shin</item>
+        <item quantity="many">%1$s mí ó shin</item>
+        <item quantity="other">%1$s mí ó shin</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">%1$s bhliain ó shin</item>
+        <item quantity="two">%1$s bhliain ó shin</item>
+        <item quantity="few">%1$s bhliain ó shin</item>
+        <item quantity="many">%1$s mbliana ó shin</item>
+        <item quantity="other">%1$s bliain ó shin</item>
+    </plurals>
+
+    <string name="already_there">Tá comhad ag %1$s cheana.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s agus %2$s eile</item>
+        <item quantity="two">%1$s agus %2$s eile</item>
+        <item quantity="few">%1$s agus %2$s eile</item>
+        <item quantity="many">%1$s agus %2$s eile</item>
+        <item quantity="other">%1$s agus %2$s eile</item>
+    </plurals>
+
+    <string name="android_studio.effect">Déanann Android Studio an t-innéacs arís.</string>
+    <string name="android_studio.what">Innéacs Android Studio.</string>
+
+    <string name="apps.cache_of">Taisce do chuid aipeanna</string>
+    <string name="apps.can_take_off">Is féidir leat an aip agus a cuid sonraí a bhaint den Mac anois.</string>
+    <string name="apps.cannot_park">Ní féidir a stóráil: %1$s</string>
+    <string name="apps.changes_nothing">Ní athraíonn sé seo aon rud.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">%1$s aip roghnaithe, %2$s san iomlán.</item>
+        <item quantity="two">%1$s aip roghnaithe, %2$s san iomlán.</item>
+        <item quantity="few">%1$s aip roghnaithe, %2$s san iomlán.</item>
+        <item quantity="many">%1$s aip roghnaithe, %2$s san iomlán.</item>
+        <item quantity="other">%1$s aip roghnaithe, %2$s san iomlán.</item>
+    </plurals>
+    <string name="apps.counting">Do chuid aipeanna á gcomhaireamh</string>
+    <string name="apps.counting_button">Á chomhaireamh…</string>
+    <string name="apps.data_of">Sonraí aipeanna</string>
+    <string name="apps.data_of_yours">Sonraí do chuid aipeanna</string>
+    <string name="apps.delete.again">Is féidir é a shuiteáil arís.</string>
+    <string name="apps.delete.data">Sonraí agus socruithe</string>
+    <string name="apps.delete.data.why">D'fhéadfadh tionscadail, teachtaireachtaí nó ceadúnais a bheith anseo. Mura dticeálann tú é seo, aimseoidh suiteáil nua gach rud arís.</string>
+    <string name="apps.delete.footer">%1$s san iomlán. Saortar an spás nuair a fholmhaíonn tú an Bruscar.</string>
+    <string name="apps.delete.open">Dún an aip ar dtús, nó fanfaidh sí.</string>
+    <string name="apps.delete.why">Téann gach rud ticeáilte go dtí an Bruscar. Fad is nach bhfolmhaíonn tú é, is féidir leat é a chur ar ais anseo le clic amháin. Fanann fillteáin a roinneann an aip le haipeanna eile.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Bain %1$s aip?</item>
+        <item quantity="two">Bain %1$s aip?</item>
+        <item quantity="few">Bain %1$s aip?</item>
+        <item quantity="many">Bain %1$s aip?</item>
+        <item quantity="other">Bain %1$s aip?</item>
+    </plurals>
+    <string name="apps.delete_one">Bain %1$s?</string>
+    <string name="apps.failed">Theip ar an gcomhaireamh</string>
+    <string name="apps.failed.why">Níor athraíodh aon rud. Bain triail eile as.</string>
+    <string name="apps.in_trash">Sa Bhruscar, %1$s</string>
+    <string name="apps.in_trash.why">Saortar an spás nuair a fholmhaíonn tú an Bruscar. Go dtí sin is féidir gach rud a chur ar ais.</string>
+    <string name="apps.largest">Na cinn is mó</string>
+    <string name="apps.last_changed">Athraithe go deireanach: %1$s</string>
+    <string name="apps.least_used">Is lú úsáid</string>
+    <string name="apps.library">Ag féachaint trí d'fhillteán leabharlainne (Library)</string>
+    <string name="apps.library_folder">D'fhillteán leabharlainne (Library)</string>
+    <string name="apps.name_open">%1$s, oscailte anois</string>
+    <string name="apps.no_date">Níor shábháil macOS dáta dóibh seo. Ní chiallaíonn sé sin nach n-úsáideann tú riamh iad.</string>
+    <string name="apps.no_delete">Ní féidir a bhaint anseo</string>
+    <string name="apps.no_park">Ní féidir an aip seo a stóráil</string>
+    <string name="apps.open_now">Oscailte anois</string>
+    <string name="apps.package_checked">Pacáiste seiceáilte ar do NAS</string>
+    <string name="apps.package_checked_twice">Pacáiste seiceáilte ar do NAS, le dara cóip</string>
+    <string name="apps.package_on_nas">Pacáiste ar do NAS</string>
+    <string name="apps.park.goes">Téann siad seo leis: an aip, a cuid sonraí agus a socruithe</string>
+    <string name="apps.park.not">Ní théann siad seo leis: an taisce, pasfhocail i Keychain agus fillteáin a roinneann sí le haipeanna eile. Tar éis í a chur ar ais, b'fhéidir go mbeidh ort logáil isteach arís nó ceadúnas a iontráil. Ní bhaintear aon rud den Mac go fóill.</string>
+    <string name="apps.park.offer">Nach bhfuil gá leis ar feadh tamaill? Stóráil ar do NAS é</string>
+    <string name="apps.park.offer.why">Téann an aip agus a cuid sonraí le chéile i bpacáiste amháin. Níos déanaí cuireann tú gach rud ar ais le clic amháin.</string>
+    <string name="apps.park_needs_nas">Is féidir aipeanna a stóráil a luaithe a roghnaíonn tú fillteán NAS. Oibríonn baint cheana féin.</string>
+    <string name="apps.parked">Stóráilte ar do NAS, %1$s</string>
+    <string name="apps.parked_at">%1$s, ar %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">%1$s in aipeanna nach n-úsáideann tú go minic</item>
+        <item quantity="two">%1$s in aipeanna nach n-úsáideann tú go minic</item>
+        <item quantity="few">%1$s in aipeanna nach n-úsáideann tú go minic</item>
+        <item quantity="many">%1$s in aipeanna nach n-úsáideann tú go minic</item>
+        <item quantity="other">%1$s in aipeanna nach n-úsáideann tú go minic</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Gan aon rian úsáide le %1$s lá ar a laghad.</item>
+        <item quantity="two">Gan aon rian úsáide le %1$s lá ar a laghad.</item>
+        <item quantity="few">Gan aon rian úsáide le %1$s lá ar a laghad.</item>
+        <item quantity="many">Gan aon rian úsáide le %1$s lá ar a laghad.</item>
+        <item quantity="other">Gan aon rian úsáide le %1$s lá ar a laghad.</item>
+    </plurals>
+    <string name="apps.removed">Bainte: %1$s</string>
+    <string name="apps.searching">Do chuid aipeanna á gcuardach</string>
+    <string name="apps.second_copy_first">Má tá sonraí ann nach féidir leat a chailleadh, déan dara cóip ar mheán eile ar dtús.</string>
+    <string name="apps.subtitle">Cé mhéad spáis a úsáideann do chuid aipeanna, le gach rud a choinníonn siad sa chúlra.</string>
+    <string name="apps.tab">Aipeanna, %1$s</string>
+    <string name="apps.tab_library">Leabharlann</string>
+    <string name="apps.take_off">Bain %1$s den Mac?</string>
+    <string name="apps.take_off.only_nas">Má fholmhaíonn tú é, is é an NAS an t-aon áit a mbeidh sé seo fós.</string>
+    <string name="apps.take_off.second">Tá an dara cóip ar do dhiosca cúltaca freisin.</string>
+    <string name="apps.take_off.why">Léann Spacio an pacáiste uair amháin eile ar dtús. Ansin téann an aip, a cuid sonraí agus a taisce go dtí an Bruscar.</string>
+    <string name="apps.title">Aipeanna agus leabharlann</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">Níor lig macOS do Spacio féachaint i %1$s fhillteán. Níl an méid atá ann san áireamh.</item>
+        <item quantity="two">Níor lig macOS do Spacio féachaint i %1$s fhillteán. Níl an méid atá ann san áireamh.</item>
+        <item quantity="few">Níor lig macOS do Spacio féachaint i %1$s fhillteán. Níl an méid atá ann san áireamh.</item>
+        <item quantity="many">Níor lig macOS do Spacio féachaint i %1$s bhfillteán. Níl an méid atá ann san áireamh.</item>
+        <item quantity="other">Níor lig macOS do Spacio féachaint i %1$s fillteán. Níl an méid atá ann san áireamh.</item>
+    </plurals>
+    <string name="apps.users">De %1$s</string>
+
+    <string name="archive.attribute_missing">Tá aitreabúid Finder (%1$s) ar iarraidh sa chóip ar an NAS.</string>
+    <string name="archive.checking_backup">An cúltaca á sheiceáil</string>
+    <string name="archive.checking_copy">An chóip NAS á seiceáil</string>
+    <string name="archive.checking_destination">An ceann scríbe á sheiceáil</string>
+    <string name="archive.choose_nas">Roghnaigh fillteán NAS ar dtús.</string>
+    <string name="archive.connection_lost">Briseadh an nasc nó an léamh. Tá an bunchomhad fós ar an Mac.</string>
+    <string name="archive.copy_changed">Tá an chóip NAS athraithe.</string>
+    <string name="archive.copy_unreachable">Níl an chóip NAS inrochtana faoi láthair.</string>
+    <string name="archive.copying">Á chóipeáil chuig an NAS</string>
+    <string name="archive.date_differs">Tá dáta athraithe na cóipe NAS difriúil ón mbunchomhad.</string>
+    <string name="archive.hash_mismatch">Ní mheaitseálann an chóip NAS méarlorg sábháilte an ábhair.</string>
+    <string name="archive.interrupted">Stoptha. Tá an bunchomhad fós ar an Mac.</string>
+    <string name="archive.nas_full">Níl go leor spáis saor ar an NAS.</string>
+    <string name="archive.nas_unreachable">Níl an fillteán NAS inrochtana.</string>
+    <string name="archive.no_copy">Níl aon chóip ar an NAS ar eolas don chomhad seo.</string>
+    <string name="archive.not_checked">Níl na seiceálacha críochnaithe fós.</string>
+    <string name="archive.other_file">Tá comhad eile ag an gconair seo ar an NAS cheana. Ní fhorscríobhann an aip é.</string>
+    <string name="archive.other_nas">Ní hé seo an fillteán NAS a nasc tú roimhe seo.</string>
+    <string name="archive.overlap">Tá forluí idir an fillteán NAS agus an fillteán Mac.</string>
+    <string name="archive.pinned">Pionnáladh an fillteán seo idir an dá linn.</string>
+    <string name="archive.read_back_differs">Tá an chóip a léadh ar ais difriúil ón mbunchomhad.</string>
+    <string name="archive.same_disk">Tá an fillteán NAS ar an diosca céanna leis an bhfillteán Mac.</string>
+    <string name="archive.source_changed">Tá an bunchomhad athraithe.</string>
+    <string name="archive.source_changed_rescan">Tá an bunchomhad athraithe. Scan arís.</string>
+    <string name="archive.source_gone">Níl an bunchomhad ag an gconair seo a thuilleadh.</string>
+    <string name="archive.trash_failed">Níorbh fhéidir le macOS an comhad a bhogadh go dtí an Bruscar.</string>
+
+    <string name="archiving.agree">Níl an comhad seo de dhíth orm agus mé ar shiúl</string>
+    <string name="archiving.choose_nas">Roghnaigh fillteán ar do NAS ar dtús.</string>
+    <string name="archiving.compared_again">Díreach roimh an mbogadh, cuirtear na cóipeanna go léir i gcomparáid arís.</string>
+    <string name="archiving.different">Má tá an t-ábhar difriúil, faigheann an chóip a hainm féin. Ní fhorscríobhtar aon rud.</string>
+    <string name="archiving.footer">%1$s roghnaithe, %2$s fós le cóipeáil. Fanann na comhaid ar an Mac go dtí go ndeimhníonn tú iad ceann ar cheann.</string>
+    <string name="archiving.goes_to_trash">Téann go dtí an Bruscar</string>
+    <string name="archiving.no_copy">Níl cóip ann fós</string>
+    <string name="archiving.no_tasks">Níl aon tasc oscailte ann</string>
+    <string name="archiving.no_tasks.why">Tagann comhaid a chóipeálann tú chuig an NAS anseo le seiceáil agus le ceadú.</string>
+    <string name="archiving.none">Níl aon rud roghnaithe fós</string>
+    <string name="archiving.none.why">Taispeánann an moladh cad é nach n-aireoidh tú uait ar an Mac, is dócha. Is féidir roghnú tú féin freisin faoi Spás diosca.</string>
+    <string name="archiving.not_found">Gan aimsiú fós</string>
+    <string name="archiving.second_copy">Dara cóip</string>
+    <string name="archiving.stays_on_nas">Fanann ar an NAS</string>
+    <string name="archiving.subtitle">Cóipeáil, seiceáil, féach ar an gcúltaca agus ná glan go dtí sin.</string>
+    <string name="archiving.tab_confirm">2. Seiceáil agus ceadaigh, %1$s</string>
+    <string name="archiving.tab_copy">1. Cóipeáil chuig an NAS</string>
+    <string name="archiving.unreachable">%1$s, ní raibh sé inrochtana le linn an scanta</string>
+
+    <string name="backup.choose">Roghnaigh an fillteán cúltaca ionas gur féidir an leagan seo a cheadú.</string>
+    <string name="backup.none_yet">Níor aimsíodh cúltaca leis an leagan cruinn seo fós.</string>
+    <string name="backup.overlap">Tá forluí idir an fillteán cúltaca agus an fillteán Mac nó NAS, mar sin ní áirítear mar chúltaca é.</string>
+    <string name="backup.same_storage">Tá an cúltaca ar an meán céanna leis an bhfillteán NAS, mar sin níl sé neamhspleách.</string>
+    <string name="backup.unreachable">Níl an fillteán cúltaca inrochtana.</string>
+
+    <string name="build_result">Toradh tógála ó %1$s</string>
+    <string name="build_result.what">Gach rud a thóg %1$s.</string>
+
+    <string name="built.title">toradh tógála (%1$s)</string>
+    <string name="built.what">Torthaí idirmheánacha a thagann ar ais uathu féin nuair a ritheann nó a thógann tú.</string>
+
+    <string name="busy">In úsáid</string>
+
+    <string name="button.arrange_access">Glan suas d'aon iarracht</string>
+    <string name="button.ask">Cuir ceist</string>
+    <string name="button.back">Ar ais</string>
+    <string name="button.bring_back">Tabhair ar ais chuig an Mac</string>
+    <string name="button.cancel">Cealaigh</string>
+    <string name="button.change">Athraigh</string>
+    <string name="button.check_proposal">Seiceáil an moladh seo</string>
+    <string name="button.choose_all">Roghnaigh gach rud, %1$s</string>
+    <string name="button.choose_backup">Roghnaigh fillteán cúltaca</string>
+    <string name="button.choose_duplicates">Roghnaigh ó dhúblaigh</string>
+    <string name="button.choose_folder">Roghnaigh fillteán</string>
+    <string name="button.choose_suggested">Roghnaigh an moladh i ngach áit</string>
+    <string name="button.clear_choice">Glan an roghnú</string>
+    <string name="button.clear_choices">Glan na roghanna</string>
+    <string name="button.clear_filters">Glan na scagairí</string>
+    <string name="button.clear_selection">Bain gach tic</string>
+    <string name="button.close">Dún</string>
+    <string name="button.connect">Nasc</string>
+    <string name="button.connect_nas">Nasc do NAS</string>
+    <string name="button.continue">Lean ar aghaidh</string>
+    <string name="button.continue_with">Lean ar aghaidh le %1$s</string>
+    <string name="button.copy">Cóipeáil</string>
+    <string name="button.copy_to_nas">Cóipeáil chuig an NAS</string>
+    <string name="button.count_apps">Comhair aipeanna</string>
+    <string name="button.count_files">Comhair mo chomhaid</string>
+    <string name="button.delete">Bain</string>
+    <string name="button.delete_dots">Bain…</string>
+    <string name="button.find">Féach cad is féidir a bhaint</string>
+    <string name="button.find_duplicates">Aimsigh dúblaigh</string>
+    <string name="button.find_first">Féach ar dtús cad is féidir a bhaint</string>
+    <string name="button.give_access">Tabhair rochtain</string>
+    <string name="button.ignore">Déan neamhaird de</string>
+    <string name="button.in_finder">In Finder</string>
+    <string name="button.make_package">Déan pacáiste</string>
+    <string name="button.move_to_trash">Bog go dtí an Bruscar</string>
+    <string name="button.never">Ná glan riamh</string>
+    <string name="button.not_now">Ní anois</string>
+    <string name="button.open_in_space">Oscail i Spás diosca</string>
+    <string name="button.open_page">Oscail an leathanach ceart</string>
+    <string name="button.open_terminal">Oscail Terminal</string>
+    <string name="button.open_trash">Oscail an Bruscar</string>
+    <string name="button.park">Stóráil ar an NAS</string>
+    <string name="button.pin">Pionnáil</string>
+    <string name="button.prepare_archive">Ullmhaigh cartlannú</string>
+    <string name="button.prepare_clean">Ullmhaigh glanadh</string>
+    <string name="button.prepare_copy">Ullmhaigh cóipeáil</string>
+    <string name="button.preview">Réamhamharc</string>
+    <string name="button.put_all_back">Cuir gach rud ar ais</string>
+    <string name="button.put_back">Cuir ar ais</string>
+    <string name="button.recheck">Seiceáil gach rud arís</string>
+    <string name="button.reconnect">Nasc arís</string>
+    <string name="button.recount">Comhair arís</string>
+    <string name="button.remove_task">Bain den liosta</string>
+    <string name="button.reopen">Atosaigh %1$s</string>
+    <string name="button.rescan">Scan arís</string>
+    <string name="button.review_clean">Seiceáil agus glan</string>
+    <string name="button.scan">Scan</string>
+    <string name="button.scan_files">Scan mo chomhaid</string>
+    <string name="button.search_again">Cuardaigh arís</string>
+    <string name="button.second_copy">Déan dara cóip</string>
+    <string name="button.share">Roinn an toradh seo</string>
+    <string name="button.share_space">Coinnigh gach rud, roinn an spás</string>
+    <string name="button.show">Taispeáin</string>
+    <string name="button.show_in_finder">Taispeáin in Finder</string>
+    <string name="button.show_on_map">Taispeáin ar an léarscáil</string>
+    <string name="button.stays_on_mac">Fanann ar an Mac</string>
+    <string name="button.stop">Stop</string>
+    <string name="button.take_off">Bain den Mac</string>
+    <string name="button.to_overview">Ar ais chuig an bhforbhreathnú</string>
+    <string name="button.to_settings">Go dtí Socruithe</string>
+    <string name="button.to_space">Go dtí Spás diosca</string>
+    <string name="button.trash_this">Bog é seo go dtí an Bruscar</string>
+    <string name="button.unpin">Díphionnáil</string>
+    <string name="button.use_this">Úsáid é seo</string>
+    <string name="button.verify_copies">Seiceáil na cóipeanna</string>
+    <string name="button.view">Féach</string>
+    <string name="button.view_app">Féach ar an aip</string>
+    <string name="button.view_in_cleanup">Féach i Glanadh</string>
+    <string name="button.view_per_app">Féach de réir aipe</string>
+    <string name="button.view_proposal">Féach ar an moladh</string>
+    <string name="button.view_selection">Féach ar an roghnú</string>
+
+    <string name="cache.effect">Íoslódálann an aip gach rud arís. Dún í sula nglanann tú.</string>
+    <string name="cache.title">Taisce %1$s</string>
+    <string name="cache.what">Comhaid shealadacha na haipe seo, mar shampla pictiúir agus leathanaigh a lódáladh cheana.</string>
+
+    <string name="changed_during_check">Athraíodh %1$s le linn na seiceála.</string>
+
+    <string name="changed_since_scan">Athraíodh %1$s ó rinneadh an scanadh.</string>
+
+    <string name="changed_since_scan_rescan">Athraíodh %1$s ó rinneadh an scanadh. Scan arís.</string>
+
+    <string name="checking">Á sheiceáil…</string>
+
+    <string name="choose_item">Roghnaigh %1$s</string>
+
+    <string name="clean.changed">Athraíodh %1$s ó rinneadh an cuardach. Cuardaigh arís.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">Athraíodh %1$s mír ón uair dheireanach agus fanann sí. Féach uirthi arís ar dtús.</item>
+        <item quantity="two">Athraíodh %1$s mír ón uair dheireanach agus fanann sí. Féach uirthi arís ar dtús.</item>
+        <item quantity="few">Athraíodh %1$s mír ón uair dheireanach agus fanann sí. Féach uirthi arís ar dtús.</item>
+        <item quantity="many">Athraíodh %1$s mír ón uair dheireanach agus fanann sí. Féach uirthi arís ar dtús.</item>
+        <item quantity="other">Athraíodh %1$s mír ón uair dheireanach agus fanann sí. Féach uirthi arís ar dtús.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Tagann sé ar ais uaidh féin nuair a ritheann nó a thógann tú an tionscadal arís. Tógann sé níos mó ama uair amháin.</string>
+    <string name="clean.effect.packages">Ní thosóidh an tionscadal arís go dtí go n-íoslódálann tú na pacáistí arís.</string>
+    <string name="clean.effect.rebuild">Caithfidh tú féin é seo a thógáil arís.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">%1$s fhillteán seiceáilte</item>
+        <item quantity="two">%1$s fhillteán seiceáilte</item>
+        <item quantity="few">%1$s fhillteán seiceáilte</item>
+        <item quantity="many">%1$s bhfillteán seiceáilte</item>
+        <item quantity="other">%1$s fillteán seiceáilte</item>
+    </plurals>
+    <string name="clean.linked">Úsáideann an tionscadal %1$s an fillteán seo freisin trí nasc.</string>
+    <string name="clean.no_longer_safe">Níl sé cinnte a thuilleadh gur féidir %1$s a bhaint go sábháilte. Cuardaigh arís.</string>
+    <string name="clean.no_package_list">Níor aimsíodh liosta pacáistí, mar sin b'fhéidir nach mbeidh a fhios agat níos déanaí cad a bhí ann.</string>
+    <string name="clean.no_versions">Níl sé scríofa in aon áit cé na leaganacha cruinne atá anseo. Níos déanaí d'fhéadfá cinn níos nuaí a fháil, agus d'fhéadfadh seantionscadal stopadh ag obair.</string>
+    <string name="clean.now_synced">Tá %1$s i bhfillteán atá á shioncronú le háit eile ó rinneadh an cuardach. Cuardaigh arís.</string>
+    <string name="clean.outside_home">Tá %1$s lasmuigh de d'fhillteán baile.</string>
+    <string name="clean.partly_unreadable">Ní raibh cead ag an aip cuid de seo a léamh, mar sin níor seiceáladh gach rud.</string>
+    <string name="clean.pinned">Tá %1$s pionnáilte.</string>
+    <string name="clean.quit_first">Dún %1$s ar dtús. Ansin is féidir %2$s a bhaint.</string>
+    <string name="clean.rechecking">Á sheiceáil an bhfuil gach rud fós ceart</string>
+    <string name="clean.release">Tá leagan de d'aip anseo atá réidh le heisiúint. Coinnigh é má tá sé uait fós.</string>
+    <string name="clean.searching">Ag cuardach rudaí is féidir a bhaint</string>
+    <string name="clean.tracked">Tá an fillteán seo sábháilte in git, mar sin d'fhéadfadh sé a bheith ina níos mó ná toradh tógála.</string>
+    <string name="clean.use_tool">Glan %1$s leis an gclár féin.</string>
+
+    <string name="cleanup.choose_safe">Roghnaigh gach rud sábháilte</string>
+    <string name="cleanup.choose_safe_in">Roghnaigh gach rud sábháilte: %1$s</string>
+    <string name="cleanup.confirm">Téann gach rud go dtí an Bruscar. Má athraíonn tú d'intinn, cuireann tú ar ais é le clic amháin.</string>
+    <string name="cleanup.denied">Níor seiceáladh gach rud</string>
+    <string name="cleanup.denied.one">Níor lig macOS don aip féachaint i ngach áit, mar shampla %1$s. D'fhéadfadh rud éigin a bheith ann fós.</string>
+    <string name="cleanup.goes">Téann sé seo go dtí an Bruscar</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s mír, thart ar %2$s san iomlán. Bain an tic d'aon rud is mian leat a choinneáil.</item>
+        <item quantity="two">%1$s mír, thart ar %2$s san iomlán. Bain an tic d'aon rud is mian leat a choinneáil.</item>
+        <item quantity="few">%1$s mír, thart ar %2$s san iomlán. Bain an tic d'aon rud is mian leat a choinneáil.</item>
+        <item quantity="many">%1$s mír, thart ar %2$s san iomlán. Bain an tic d'aon rud is mian leat a choinneáil.</item>
+        <item quantity="other">%1$s mír, thart ar %2$s san iomlán. Bain an tic d'aon rud is mian leat a choinneáil.</item>
+    </plurals>
+    <string name="cleanup.move">Bog %1$s go dtí an Bruscar</string>
+    <string name="cleanup.not_yet">Gan cuardach fós</string>
+    <string name="cleanup.not_yet.why">Féachann an aip in áiteanna aitheanta agus i do thionscadail. Ní athraíonn féachaint aon rud.</string>
+    <string name="cleanup.nothing.why">Níl aon rud mór sna háiteanna aitheanta. Tá do Mac glan anseo cheana.</string>
+    <string name="cleanup.subtitle">An méid a choinnigh cláir, agus tionscadail nach n-oibríonn tú orthu a thuilleadh.</string>
+
+    <string name="column.file">Comhad</string>
+    <string name="column.freed">Saortar</string>
+    <string name="column.name">Ainm</string>
+    <string name="column.nas_copy">Cóip NAS</string>
+    <string name="column.project">Tionscadal</string>
+    <string name="column.share">Cion</string>
+    <string name="column.size">Méid</string>
+    <string name="column.type">Cineál</string>
+    <string name="column.unchanged">Gan athrú</string>
+    <string name="column.which_stays">Cén chóip a fhanann?</string>
+
+    <string name="compare.photos">Grianghraif chosúla á gcuardach: %1$s as %2$s, ag %3$s</string>
+    <string name="compare.progress">%1$s, %2$s as %3$s comhad, ag %4$s</string>
+    <string name="compare.quick">Comparáid thapa</string>
+    <string name="compare.quick_nas">Comparáid thapa leis an NAS</string>
+    <string name="compare.read">%1$s as %2$s i gcomparáid</string>
+    <string name="compare.videos">Físeáin chosúla á gcuardach: %1$s as %2$s, ag %3$s</string>
+
+    <string name="connection_lost">Briseadh an nasc nó an léamh. Bain triail eile as.</string>
+
+    <string name="copied">Cóipeáilte</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s lá</item>
+        <item quantity="two">%1$s lá</item>
+        <item quantity="few">%1$s lá</item>
+        <item quantity="many">%1$s lá</item>
+        <item quantity="other">%1$s lá</item>
+    </plurals>
+
+    <string name="derived_data.what">Torthaí idirmheánacha Xcode.</string>
+
+    <string name="device_support.effect">Íoslódálann Xcode é seo arís nuair a nascann tú gléas leis an leagan seo.</string>
+    <string name="device_support.title">Tacaíocht do %1$s</string>
+    <string name="device_support.version">Tacaíocht do %1$s %2$s</string>
+    <string name="device_support.what">Comhaid chabhracha chun fabhtanna a aimsiú ar ghléas nasctha, do gach leagan den chóras.</string>
+
+    <string name="disk.free">Saor</string>
+    <string name="disk.label">Diosca: %1$s</string>
+    <string name="disk.other">Eile in úsáid</string>
+    <string name="disk.safe">Is féidir a bhaint</string>
+    <string name="disk.used">In úsáid</string>
+
+    <string name="docker.effect">Ná caith an comhad seo amach tú féin, mar chaillfeá do bhunachair shonraí freisin. Baineann an t-ordú coimeádáin stoptha agus íomhánna gan úsáid, agus fiafraíonn sé díot ar dtús.</string>
+    <string name="docker.what">Gach rud a choinníonn Docker: íomhánna, coimeádáin agus sonraí, mar shampla bunachair shonraí.</string>
+
+    <string name="duplicate.not_equal">Níl na comhaid mar an gcéanna a thuilleadh.</string>
+    <string name="duplicate.one_gone">Níl ceann den dá chomhad ann a thuilleadh.</string>
+    <string name="duplicate.only_apfs">Ní oibríonn roinnt spáis ach ar an diosca céanna de do Mac (APFS).</string>
+    <string name="duplicate.same_file">Téann an dá chonair chuig an gcomhad céanna.</string>
+
+    <string name="duplicates.all_stay">Fanann gach comhad</string>
+    <string name="duplicates.always_stays">Fanann i gcónaí: %1$s</string>
+    <string name="duplicates.busy.why">Feiceann tú thuas cé chomh fada is atá an aip. Tá an léarscáil i Spás diosca réidh.</string>
+    <string name="duplicates.can_free">D'fhéadfadh thart ar %1$s a shaoradh má choinníonn tú cóip amháin de gach grúpa.</string>
+    <string name="duplicates.choose">Roghnaigh do gach grúpa cén chóip a fhanann.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">%1$s chomhad roghnaithe le glanadh, %2$s san iomlán.</item>
+        <item quantity="two">%1$s chomhad roghnaithe le glanadh, %2$s san iomlán.</item>
+        <item quantity="few">%1$s chomhad roghnaithe le glanadh, %2$s san iomlán.</item>
+        <item quantity="many">%1$s gcomhad roghnaithe le glanadh, %2$s san iomlán.</item>
+        <item quantity="other">%1$s comhad roghnaithe le glanadh, %2$s san iomlán.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Cuirtear gach péire i gcomparáid arís ar dtús. Téann an tseanchóip go dtí an Bruscar.</string>
+    <string name="duplicates.confirm_trash">Cuirtear gach péire i gcomparáid arís díreach roimh an mbogadh. Ní fholmhaíonn an aip an Bruscar.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s chóip de %2$s</item>
+        <item quantity="two">%1$s chóip de %2$s</item>
+        <item quantity="few">%1$s chóip de %2$s</item>
+        <item quantity="many">%1$s gcóip de %2$s</item>
+        <item quantity="other">%1$s cóip de %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">An bhfuil sé seo ceart?</string>
+    <string name="duplicates.none">Gan comhaid dhúblacha</string>
+    <string name="duplicates.none.why">Níor aimsíodh aon chomhaid leis an ábhar céanna go díreach.</string>
+    <string name="duplicates.none_cost">Níl aon dúblaigh ann a úsáideann spás.</string>
+    <string name="duplicates.not_all">Níor cuireadh gach rud i gcomparáid fós</string>
+    <string name="duplicates.not_all.why">Cuardaíonn an aip cóipeanna leis an ábhar céanna go díreach. Coinnítear a bhfuil i gcomparáid cheana.</string>
+    <string name="duplicates.review">Déan breithiúnas tú féin, %1$s</string>
+    <string name="duplicates.share.why">Is féidir le macOS ábhar comhad comhionann a stóráil uair amháin. Ní thabharfaidh tú aon rud faoi deara: má athraíonn tú ceann amháin níos déanaí, ní athraíonn an ceann eile leis.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Roinn spás do %1$s chomhad</item>
+        <item quantity="two">Roinn spás do %1$s chomhad</item>
+        <item quantity="few">Roinn spás do %1$s chomhad</item>
+        <item quantity="many">Roinn spás do %1$s gcomhad</item>
+        <item quantity="other">Roinn spás do %1$s comhad</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">Tá an t-ábhar céanna ag %1$s ghrúpa, ach tá spás á roinnt ar an diosca cheana. Ní fiú glanadh.</item>
+        <item quantity="two">Tá an t-ábhar céanna ag %1$s ghrúpa, ach tá spás á roinnt ar an diosca cheana. Ní fiú glanadh.</item>
+        <item quantity="few">Tá an t-ábhar céanna ag %1$s ghrúpa, ach tá spás á roinnt ar an diosca cheana. Ní fiú glanadh.</item>
+        <item quantity="many">Tá an t-ábhar céanna ag %1$s ngrúpa, ach tá spás á roinnt ar an diosca cheana. Ní fiú glanadh.</item>
+        <item quantity="other">Tá an t-ábhar céanna ag %1$s grúpa, ach tá spás á roinnt ar an diosca cheana. Ní fiú glanadh.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Tá %1$s ghrúpa eile ag roinnt spáis cheana agus níl siad liostaithe anseo.</item>
+        <item quantity="two">Tá %1$s ghrúpa eile ag roinnt spáis cheana agus níl siad liostaithe anseo.</item>
+        <item quantity="few">Tá %1$s ghrúpa eile ag roinnt spáis cheana agus níl siad liostaithe anseo.</item>
+        <item quantity="many">Tá %1$s ngrúpa eile ag roinnt spáis cheana agus níl siad liostaithe anseo.</item>
+        <item quantity="other">Tá %1$s grúpa eile ag roinnt spáis cheana agus níl siad liostaithe anseo.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Roinneann spás le</string>
+    <string name="duplicates.similar_stopped">Seo iad na cóipeanna cruinne go léir. Stopadh cuardach grianghraf agus físeán cosúil.</string>
+    <string name="duplicates.still_similar">Seo iad na cóipeanna cruinne go léir. Tá an aip fós ag cuardach grianghraf agus físeán cosúil. Nach bhfuil gá leis? Cliceáil Stop thuas agus is féidir leat leanúint ar aghaidh anseo láithreach.</string>
+    <string name="duplicates.subtitle">Aimsigh cóipeanna leis an ábhar céanna go díreach.</string>
+    <string name="duplicates.suggestion">Moladh: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Díreach mar an gcéanna, %1$s ghrúpa</item>
+        <item quantity="two">Díreach mar an gcéanna, %1$s ghrúpa</item>
+        <item quantity="few">Díreach mar an gcéanna, %1$s ghrúpa</item>
+        <item quantity="many">Díreach mar an gcéanna, %1$s ngrúpa</item>
+        <item quantity="other">Díreach mar an gcéanna, %1$s grúpa</item>
+    </plurals>
+    <string name="duplicates.title">Comhaid dhúblacha</string>
+    <string name="duplicates.trash.why">Ar chlé tá an méid a théann go dtí an Bruscar, ar dheis an méid a fhanann.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Bog %1$s chomhad go dtí an Bruscar</item>
+        <item quantity="two">Bog %1$s chomhad go dtí an Bruscar</item>
+        <item quantity="few">Bog %1$s chomhad go dtí an Bruscar</item>
+        <item quantity="many">Bog %1$s gcomhad go dtí an Bruscar</item>
+        <item quantity="other">Bog %1$s comhad go dtí an Bruscar</item>
+    </plurals>
+    <string name="duplicates.unfinished">Tá an aip fós ag comparáid nó stop sí de.</string>
+    <string name="duplicates.up_to">suas le %1$s</string>
+
+    <string name="editor.cache">%1$s, taisce</string>
+    <string name="editor.code">%1$s, cód sábháilte</string>
+    <string name="editor.code_cache">%1$s, taisce cóid</string>
+    <string name="editor.effect">Déanann %1$s é seo arís agus tosaíonn sí níos moille uair amháin.</string>
+    <string name="editor.extensions">%1$s, eisínteachtaí</string>
+    <string name="editor.what">Comhaid shealadacha %1$s. Tá do shocruithe agus do chomhráite in áit eile.</string>
+
+    <string name="emulator.effect">Imíonn an guthán agus gach rud atá air. Is féidir ceann nua a dhéanamh in Android Studio.</string>
+    <string name="emulator.name">Guthán Android %1$s</string>
+    <string name="emulator.title">Aithriseoir Android</string>
+    <string name="emulator.what">Guthán Android insamhalta leis na haipeanna agus na sonraí a chuir tú air.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s chomhad</item>
+        <item quantity="two">%1$s chomhad</item>
+        <item quantity="few">%1$s chomhad</item>
+        <item quantity="many">%1$s gcomhad</item>
+        <item quantity="other">%1$s comhad</item>
+    </plurals>
+
+    <string name="filter.any_age">Aois ar bith</string>
+    <string name="filter.any_nas">Stádas NAS ar bith</string>
+    <string name="filter.any_size">Méid ar bith</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Ó %1$s lá</item>
+        <item quantity="two">Ó %1$s lá</item>
+        <item quantity="few">Ó %1$s lá</item>
+        <item quantity="many">Ó %1$s lá</item>
+        <item quantity="other">Ó %1$s lá</item>
+    </plurals>
+    <string name="filter.from_size">Ó %1$s</string>
+    <string name="filter.name">Cuardaigh ainm</string>
+    <string name="filter.one_year">Ó 1 bhliain</string>
+    <string name="filter.sort">Cineál: %1$s</string>
+
+    <string name="folder.build">Go minic toradh tógála aipe.</string>
+    <string name="folder.cache">Comhaid shealadacha clár sa Terminal, mar shampla samhlacha IS ó Hugging Face.</string>
+    <string name="folder.cargo">Pacáistí agus uirlisí Rust.</string>
+    <string name="folder.claude">Comhráite agus socruithe Claude Code.</string>
+    <string name="folder.codex">Comhráite agus socruithe Codex.</string>
+    <string name="folder.cursor">Eisínteachtaí agus socruithe Cursor.</string>
+    <string name="folder.deriveddata">Torthaí idirmheánacha Xcode. Déanann Xcode arís iad.</string>
+    <string name="folder.dist">Go minic an leagan tógtha d'aip nó de shuíomh gréasáin.</string>
+    <string name="folder.docker">Socruithe Docker. Tá na híomhánna in áit eile.</string>
+    <string name="folder.downloads">Gach rud a d'íoslódáil tú riamh. Go minic tá go leor anseo nach raibh uait ach uair amháin.</string>
+    <string name="folder.ds_store">Cuimhníonn Finder leis seo ar an gcuma atá ar fhillteán.</string>
+    <string name="folder.git">Stair an tionscadail. Má bhaineann tú an fillteán seo, cailleann tú gach seanleagan.</string>
+    <string name="folder.gradle">Íoslódálacha agus torthaí idirmheánacha Gradle. Tógann Gradle aipeanna Android agus Kotlin.</string>
+    <string name="folder.library">Coinníonn do chuid aipeanna a sonraí, a socruithe agus a dtaisce anseo. Is fearr roghnú i Glanadh ná oibriú san fhillteán seo tú féin.</string>
+    <string name="folder.library_android">An Android SDK, atá riachtanach chun aipeanna Android a thógáil.</string>
+    <string name="folder.library_application_support">Sonraí do chuid aipeanna, mar shampla bunachair shonraí, comhráite agus tionscadail. Ná bain leis.</string>
+    <string name="folder.library_caches">Comhaid shealadacha aipeanna. Taispeánann Glanadh cad is féidir a bhaint.</string>
+    <string name="folder.library_cloudstorage">Do chomhaid ó Google Drive, Dropbox nó OneDrive, mar shampla.</string>
+    <string name="folder.library_containers">Sonraí cosanta aipeanna aonair. Ná bain leis.</string>
+    <string name="folder.library_developer">Gach rud ó Xcode: insamhlóirí, torthaí tógála agus comhaid chabhracha.</string>
+    <string name="folder.library_group_containers">Sonraí a roinneann aipeanna ón déantúsóir céanna eatarthu. Ná bain leis.</string>
+    <string name="folder.library_mail">Do ríomhphost leis na ceangaltáin go léir.</string>
+    <string name="folder.library_messages">Do theachtaireachtaí leis na grianghraif agus na físeáin go léir a fuair tú.</string>
+    <string name="folder.library_mobile_documents">Do chomhaid in iCloud Drive. An rud a chaitheann tú amach anseo, imíonn sé ó do ghléasanna eile freisin.</string>
+    <string name="folder.library_photos">Comhaid chabhracha Photos.</string>
+    <string name="folder.lmstudio">Samhlacha IS agus comhráite LM Studio.</string>
+    <string name="folder.m2">Leabharlanna do thionscadail Java agus Kotlin.</string>
+    <string name="folder.next">Torthaí idirmheánacha suíomh gréasáin Next.js.</string>
+    <string name="folder.node_modules">Pacáistí ó dhaoine eile a bhfuil tionscadal JavaScript ag brath orthu. Íoslódáil arís iad le npm install.</string>
+    <string name="folder.npm">Íoslódálacha a choinníonn npm.</string>
+    <string name="folder.nvm">Leaganacha suiteáilte de Node.js.</string>
+    <string name="folder.ollama">Samhlacha IS a d'íoslódáil tú le Ollama.</string>
+    <string name="folder.pods">Pacáistí ó dhaoine eile d'aip iPhone.</string>
+    <string name="folder.rustup">Leaganacha suiteáilte de Rust.</string>
+    <string name="folder.ssh">D'eochracha chun logáil isteach ar fhreastalaithe agus GitHub. Ná bain leo riamh.</string>
+    <string name="folder.target">Go minic toradh tógála tionscadal Rust nó Java.</string>
+    <string name="folder.trash">An Bruscar. Saortar an spás nuair a fholmhaíonn tú é.</string>
+    <string name="folder.venv">Python ar leith le pacáistí do thionscadal amháin.</string>
+    <string name="folder.vscode">Eisínteachtaí Visual Studio Code.</string>
+
+    <string name="folder_name.backup">Fillteán cúltaca</string>
+    <string name="folder_name.choose.backup">Roghnaigh an fillteán cúltaca</string>
+    <string name="folder_name.choose.mac">Roghnaigh an fillteán Mac</string>
+    <string name="folder_name.choose.nas">Roghnaigh an fillteán NAS</string>
+    <string name="folder_name.mac">Fillteán Mac</string>
+    <string name="folder_name.nas">Fillteán NAS</string>
+
+    <string name="goal.clean">Glan an méid is féidir a bhaint go sábháilte</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Glan suas agus ansin %1$s chomhad, %2$s san iomlán</item>
+        <item quantity="two">Glan suas agus ansin %1$s chomhad, %2$s san iomlán</item>
+        <item quantity="few">Glan suas agus ansin %1$s chomhad, %2$s san iomlán</item>
+        <item quantity="many">Glan suas agus ansin %1$s gcomhad, %2$s san iomlán</item>
+        <item quantity="other">Glan suas agus ansin %1$s comhad, %2$s san iomlán</item>
+    </plurals>
+    <string name="goal.easy">Baineann tú amach é gan baint le do chomhaid</string>
+    <plurals name="goal.enough">
+        <item quantity="one">Is leor %1$s chomhad, %2$s san iomlán</item>
+        <item quantity="two">Is leor %1$s chomhad, %2$s san iomlán</item>
+        <item quantity="few">Is leor %1$s chomhad, %2$s san iomlán</item>
+        <item quantity="many">Is leor %1$s gcomhad, %2$s san iomlán</item>
+        <item quantity="other">Is leor %1$s comhad, %2$s san iomlán</item>
+    </plurals>
+    <string name="goal.footer">Is moladh é seo. Níl aon rud ticeáilte ná bogtha. D'fhéadfadh an fíorghnóthachan a bheith níos lú.</string>
+    <string name="goal.label">Sprioc</string>
+    <string name="goal.max">Is é %1$s uasmhéid an scanta seo</string>
+    <string name="goal.maybe">B'fhéidir nach mbeidh ort baint le do chomhaid.</string>
+    <string name="goal.none">Gan mholtaí</string>
+    <string name="goal.none.why">Níl aon dúblaigh ann ná comhaid laistigh den scagaire tosaigh. Is féidir an scagaire a leathnú i Socruithe.</string>
+    <string name="goal.not_needed">gan ghá</string>
+    <string name="goal.order">Ord: ar dtús an méid a dhéanann cláir arís iad féin, ansin an méid atá ar an NAS cheana, ansin an méid le cóipeáil, agus ar deireadh dúblaigh.</string>
+    <string name="goal.subtitle">Sórtálann an aip na comhaid. Is tusa a chinneann.</string>
+    <string name="goal.title">Cé mhéad spáis is mian leat a shaoradh?</string>
+
+    <string name="gone">Níl %1$s ann a thuilleadh.</string>
+
+    <string name="group.ai_models">Samhlacha IS</string>
+    <string name="group.ai_models.why">Samhlacha a ritheann go háitiúil, go minic roinnt gigibheart an ceann. Is féidir iad a íoslódáil arís níos déanaí.</string>
+    <string name="group.app_building">Aipeanna á ndéanamh</string>
+    <string name="group.app_building.why">Comhaid Xcode agus Android Studio, mar shampla torthaí tógála agus gutháin insamhalta.</string>
+    <string name="group.caches">Comhaid shealadacha aipeanna</string>
+    <string name="group.caches.why">Tugtar taisce orthu freisin. Déanann an aip arís iad í féin.</string>
+    <string name="group.containers">Docker agus meaisíní fíorúla</string>
+    <string name="group.containers.why">Comhad mór amháin ina gcoinníonn Docker gach rud: íomhánna, coimeádáin agus bunachair shonraí.</string>
+    <string name="group.editors">Eagarthóirí agus cúntóirí IS</string>
+    <string name="group.editors.why">Comhaid shealadacha na gclár ina scríobhann tú cód.</string>
+    <string name="group.installers">Comhaid suiteála</string>
+    <string name="group.installers.why">Íomhánna diosca agus suiteálaithe i d'fhillteán íoslódálacha (Downloads). Nuair atá an aip suiteáilte, ní bhíonn siad de dhíth de ghnáth.</string>
+    <string name="group.packages">Íoslódálacha npm, pip agus eile</string>
+    <string name="group.packages.why">Pacáistí a íoslódáladh roimhe seo. Déanann siad an chéad suiteáil eile níos tapúla agus sin é.</string>
+    <string name="group.projects">Pacáistí agus torthaí tógála</string>
+    <string name="group.projects.why">Cód daoine eile agus torthaí idirmheánacha tógála. Níl do chód féin ann.</string>
+    <string name="group.quiet">Tionscadail ina stad</string>
+    <string name="group.quiet.why">Tionscadail nár bhain tú leo le míonna. Seiceálann an aip an bhfuil do chuid oibre ar líne freisin, mar shampla ar GitHub.</string>
+    <string name="group.worktrees">Crainn oibre bhreise git</string>
+    <string name="group.worktrees.why">Cóipeanna de thionscadal inar oibrigh tú féin nó cúntóir IS ar thasc ar leith.</string>
+
+    <string name="history.app_all">An aip le sonraí agus taisce</string>
+    <string name="history.app_gone">Imithe den Mac</string>
+    <string name="history.app_new">Nua ar an Mac</string>
+    <string name="history.comparing">Tomhais á gcur i gcomparáid</string>
+    <string name="history.elsewhere">In áit eile: %1$s</string>
+    <string name="history.first">Seo an chéad tomhas</string>
+    <string name="history.first.why">As seo amach cuimhníonn Spacio gach lá ar mhéid gach ruda. Tar éis an chéad scanadh eile feicfidh tú anseo cad a tháinig agus cad a d'imigh.</string>
+    <string name="history.folders">Fillteáin</string>
+    <string name="history.from_to">Ó %1$s go %2$s.</string>
+    <string name="history.gone">Níl sé ann a thuilleadh.</string>
+    <string name="history.in_folder">in %1$s</string>
+    <string name="history.in_home">i d'fhillteán baile</string>
+    <string name="history.larger">Méadaithe</string>
+    <string name="history.loose">Comhaid aonair agus fillteáin bheaga</string>
+    <plurals name="history.more">
+        <item quantity="one">Agus %1$s cheann níos lú, %2$s san iomlán.</item>
+        <item quantity="two">Agus %1$s cheann níos lú, %2$s san iomlán.</item>
+        <item quantity="few">Agus %1$s cheann níos lú, %2$s san iomlán.</item>
+        <item quantity="many">Agus %1$s gcinn níos lú, %2$s san iomlán.</item>
+        <item quantity="other">Agus %1$s ceann níos lú, %2$s san iomlán.</item>
+    </plurals>
+    <string name="history.new">Nua</string>
+    <string name="history.no_app">Níor mhéadaigh ná níor laghdaigh aon aip go suntasach.</string>
+    <string name="history.no_apps_then">Níor comhairíodh do chuid aipeanna an uair sin. Beidh siad anseo i gcomparáid níos déanaí.</string>
+    <string name="history.no_folder">Níor mhéadaigh ná níor laghdaigh aon fhillteán go suntasach.</string>
+    <string name="history.no_sort">Níor mhéadaigh ná níor laghdaigh aon chineál go suntasach.</string>
+    <string name="history.no_sorts_then">Níl aon mhiondealú de réir cineáil sábháilte don scanadh seo.</string>
+    <string name="history.only_top">Níl ach méid na bpríomhfhillteán sábháilte don scanadh seo. As seo amach cuimhníonn Spacio ar a bhfuil iontu freisin.</string>
+    <string name="history.outside">lasmuigh den fhillteán scanta</string>
+    <string name="history.outside.unknown">Níor sábháladh an spás saor sa tomhas roimhe seo.</string>
+    <string name="history.outside.why">Ní féidir le Spacio é seo a roinnt níos mionsonraithe. D'fhéadfadh sé a bheith ina macOS féin, nuashonruithe, cóipeanna Time Machine agus úsáideoirí eile.</string>
+    <string name="history.same">mar an gcéanna</string>
+    <string name="history.since">Ó %1$s</string>
+    <string name="history.smaller">Laghdaithe</string>
+    <string name="history.sorts">Cineálacha</string>
+    <string name="history.subtitle">Féach cé na fillteáin, aipeanna agus comhaid a mhéadaigh nó a laghdaigh.</string>
+    <string name="history.title">Cad as a dtagann an fás?</string>
+    <string name="history.was">%1$s a bhí ann</string>
+
+    <string name="home_folder">Fillteán baile</string>
+
+    <string name="huggingface.what">Samhail nó tacar sonraí a d'íoslódáil clár Python.</string>
+
+    <string name="in_use_by">Tá %1$s in úsáid ag %2$s. Dún an clár sin ar dtús.</string>
+
+    <string name="in_use_now">Tá %1$s in úsáid ag %2$s faoi láthair. Stop é ar dtús.</string>
+
+    <string name="installer.effect">Leanann aip atá suiteáilte cheana ag obair mar is gnách.</string>
+    <string name="installer.what">Comhad chun aip nó córas a shuiteáil.</string>
+
+    <string name="is_link">Is nasc le háit eile é %1$s.</string>
+
+    <string name="item.ask">Cóipeáil ceist do do chúntóir IS</string>
+    <string name="item.caution">Aire</string>
+    <string name="item.changed">Athraithe go deireanach</string>
+    <string name="item.come_back">Seo mar a fhaigheann tú ar ais é níos déanaí:</string>
+    <string name="item.come_back_project">Seo mar a fhaigheann tú ar ais é i bhfillteán an tionscadail:</string>
+    <string name="item.comeback_short">Conas é a fháil ar ais: %1$s</string>
+    <string name="item.command">Greamaigh an t-ordú seo in Terminal agus brúigh Return:</string>
+    <string name="item.copied">Cóipeáilte, greamaigh é in Claude Code, mar shampla</string>
+    <string name="item.effect">Cad a thabharfaidh tú faoi deara?</string>
+    <string name="item.project_changed">Athraíodh an tionscadal</string>
+    <string name="item.recent">Sábháilte, ach úsáidte le déanaí</string>
+    <string name="item.what">Cad é seo?</string>
+    <string name="item.where">Cá bhfuil sé?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s mhír</item>
+        <item quantity="two">%1$s mhír</item>
+        <item quantity="few">%1$s mhír</item>
+        <item quantity="many">%1$s mír</item>
+        <item quantity="other">%1$s mír</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">%1$s mhír roghnaithe, thart ar %2$s san iomlán.</item>
+        <item quantity="two">%1$s mhír roghnaithe, thart ar %2$s san iomlán.</item>
+        <item quantity="few">%1$s mhír roghnaithe, thart ar %2$s san iomlán.</item>
+        <item quantity="many">%1$s mír roghnaithe, thart ar %2$s san iomlán.</item>
+        <item quantity="other">%1$s mír roghnaithe, thart ar %2$s san iomlán.</item>
+    </plurals>
+    <string name="items.safe">%1$s, agus is féidir %2$s de a bhaint go sábháilte</string>
+
+    <string name="jetbrains.effect">Déanann an clár an t-innéacs arís, agus tógann sé cúpla nóiméad. Imíonn stair áitiúil do chomhad freisin.</string>
+    <string name="jetbrains.name">Innéacs %1$s</string>
+    <string name="jetbrains.what">An t-innéacs lena gcuardaíonn clár JetBrains do chód go tapa.</string>
+
+    <string name="keep.duplicate">Dúblach</string>
+    <string name="keep.mac">Coinnigh ar an Mac</string>
+    <string name="keep.nas">Chuig an NAS?</string>
+
+    <string name="keep_item">Coinnigh %1$s</string>
+
+    <string name="kind.archive">Cartlann</string>
+    <string name="kind.document">Doiciméad</string>
+    <string name="kind.other">Eile</string>
+    <string name="kind.photo">Grianghraf</string>
+
+    <string name="konan.effect">Íoslódálfar arís é sa chéad tógáil eile.</string>
+    <string name="konan.what">Tiomsaitheoirí agus leabharlanna d'aipeanna Kotlin ar iPhone agus Mac.</string>
+
+    <string name="library.leftover">Fuílleach dóchúil</string>
+    <string name="library.leftover.why">Is cosúil go mbaineann siad seo le haipeanna nach bhfuil ar an Mac a thuilleadh, agus níor athraíodh iad le 180 lá ar a laghad. Féach orthu sula mbaineann tú iad.</string>
+    <string name="library.shared">Roinnte ag aipeanna</string>
+    <string name="library.shared.why">Úsáideann níos mó ná aip amháin an fillteán seo. Sin an fáth nach n-áirítear le haon cheann acu é.</string>
+    <string name="library.system">macOS agus uirlisí</string>
+    <string name="library.system.why">Ná bain leis seo. Tá an méid is féidir a bhaint fós faoi Glanadh.</string>
+    <string name="library.unknown">Anaithnid</string>
+    <string name="library.unknown.why">Níl Spacio cinnte cén clár lena mbaineann sé seo. D'fhéadfadh sé a bheith ina chuid de bhreiseán, de chlár cúlra nó d'ordú Terminal.</string>
+
+    <string name="limit.app_store">tríd an App Store</string>
+    <string name="limit.app_store.why">Shuiteáil an App Store nó riarthóir an aip seo. Níl cead ag Spacio í a bhogadh.</string>
+    <string name="limit.apple">ó Apple</string>
+    <string name="limit.apple.why">Is le Apple an aip seo agus tá sí ceangailte le macOS. Is fearr í a fháil arís ón App Store níos déanaí.</string>
+    <string name="limit.finder">trí Finder</string>
+    <string name="limit.finder.why">Shuiteáil an App Store nó riarthóir an aip seo. Bain in Finder í, mar iarrann macOS do phasfhocal chuige sin.</string>
+    <string name="limit.finder_apple.why">Is le Apple an aip seo. Bain in Finder í mura bhfuil sí uait dáiríre.</string>
+    <string name="limit.maker">tríd an déantúsóir</string>
+    <string name="limit.maker.why">Tá codanna ag an aip seo lasmuigh den aip féin, mar atá ag VPN nó ag frithvíreas. Úsáid díshuiteálaí an déantúsóra, nó fanfaidh rud éigin ag rith.</string>
+    <string name="limit.place">áit eile</string>
+    <string name="limit.place.why">Níl an aip seo san áit is gnách.</string>
+    <string name="limit.self">seo é Spacio</string>
+    <string name="limit.self.why">Ní féidir le Spacio í féin a bhaint.</string>
+    <string name="limit.service">seirbhís chúlra</string>
+    <string name="limit.service.why">Shuiteáil déantúsóir na haipe seo seirbhís chúlra lasmuigh den aip. Ní théann sí sin isteach sa phacáiste.</string>
+    <string name="limit.shielded">cosanta</string>
+    <string name="limit.shielded.why">Cosnaíonn macOS sonraí na haipe seo. Níl sé cinnte ansin gur féidir í a chur ar ais, mar sin ní thairgeann Spacio é.</string>
+    <string name="limit.sync_app">sioncronaíonn fillteáin</string>
+    <string name="limit.sync_app.why">Sioncronaíonn an aip seo fillteáin le háit eile. Múch é sin san aip féin ar dtús, agus bain an aip in Finder ansin.</string>
+    <string name="limit.synced">á shioncronú</string>
+    <string name="limit.synced.why">Tá cuid den aip seo i bhfillteán atá á shioncronú le háit eile.</string>
+    <string name="limit.system">domhain i macOS</string>
+    <string name="limit.system.why">Tá cuid den aip seo domhain i macOS, mar shampla VPN, frithvíreas nó nasc diosca. Ní théann an chuid sin leis agus ní féidir í a chur ar ais go simplí.</string>
+    <string name="limit.unknown">níorbh fhéidir a sheiceáil</string>
+    <string name="limit.unknown.why">Níorbh fhéidir le Spacio an aip seo a sheiceáil, mar sin ní bhaineann sí léi.</string>
+
+    <string name="link.address">Ainm nó seoladh IP do NAS</string>
+    <string name="link.connected">Nasctha. Déanann an aip an fillteán %1$s ann.</string>
+    <string name="link.example">mar shampla 192.168.1.20</string>
+    <string name="link.lost">Níl do NAS nasctha</string>
+    <string name="link.lost.why">Ní féidir %1$s a aimsiú faoi láthair. An bhfuil an NAS ar siúl agus an bhfuil tú ar an líonra céanna?</string>
+    <string name="link.no_folder">Ní féidir fillteán a dhéanamh in %1$s. Seiceáil an bhfuil cead scríofa agat ann.</string>
+    <string name="link.other">Fillteán eile</string>
+    <string name="link.password">Iarrann macOS d'ainm agus do phasfhocal agus is féidir leis iad a shábháil in Keychain. Ní fheiceann %1$s iad. Níl fillteán Qsync oiriúnach, mar fanann sé ar an Mac freisin.</string>
+    <string name="link.share">%1$s ar %2$s</string>
+    <string name="link.why">Oibríonn sé seo trí fhillteán roinnte. Ina dhiaidh sin níl an comhad ach ar an NAS, mar sin faigheann do Mac an spás ar ais i ndáiríre.</string>
+
+    <string name="lmstudio.what">Samhail IS a d'íoslódáil tú in LM Studio.</string>
+
+    <string name="maven.effect">Íoslódálfar arís é. Caithfidh tú leabharlanna a rinne tú féin le “mvn install” a thógáil arís.</string>
+    <string name="maven.what">Leabharlanna do thionscadail Java agus Kotlin.</string>
+
+    <string name="menu.free_of">%1$s saor as %2$s</string>
+    <string name="menu.full">Tá do dhiosca ag líonadh</string>
+    <string name="menu.full.why">Níl ach %1$s saor. Oscail %2$s chun a fheiceáil cad is féidir a bhaint.</string>
+    <string name="menu.open">Oscail %1$s</string>
+    <string name="menu.quit">Dún %1$s</string>
+
+    <string name="model.effect">Más mian leat é a úsáid arís, íoslódáil arís é. Ní thagann samhail a d'oil tú féin ar ais.</string>
+
+    <string name="moment.date">%1$s ag %2$s</string>
+    <string name="moment.today">inniu ag %1$s</string>
+    <string name="moment.yesterday">inné ag %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s mhí</item>
+        <item quantity="two">%1$s mhí</item>
+        <item quantity="few">%1$s mhí</item>
+        <item quantity="many">%1$s mí</item>
+        <item quantity="other">%1$s mí</item>
+    </plurals>
+
+    <string name="move.archives">Comhaid zip</string>
+    <string name="move.archives.why">Níl comhad comhbhrúite uait arís ach nuair a dhíphacálann tú é.</string>
+    <string name="move.documents">Doiciméid mhóra</string>
+    <string name="move.documents.why">Is féidir iad a oscailt díreach ón NAS freisin.</string>
+    <string name="move.exports">Easpórtálacha</string>
+    <string name="move.exports.why">Is toradh críochnaithe é seo. Níl sé uait ach nuair is mian leat féachaint air arís nó é a roinnt.</string>
+    <string name="move.installers.why">Leanann aipeanna atá suiteáilte cheana ag obair. Go minic is féidir na comhaid seo a íoslódáil arís freisin, agus is leor glanadh ansin.</string>
+    <string name="move.media">Grianghraif mhóra agus fuaim</string>
+    <string name="move.media.why">Comhaid aonair lasmuigh de do leabharlanna Photos agus Music.</string>
+    <string name="move.other">Féach orthu seo tú féin</string>
+    <string name="move.other.why">Ní aithníonn an aip an cineál comhaid seo. Ná bog é ach amháin má tá a fhios agat nach bhfuil sé ag teastáil ó aon chlár.</string>
+    <string name="move.videos">Seanfhíseáin agus taifeadtaí</string>
+    <string name="move.videos.why">Is féidir féachaint orthu díreach ón NAS. Má tá ceann in úsáid agat fós in eagarthóireacht, fág anseo é.</string>
+
+    <string name="nas.checking">NAS: á sheiceáil…</string>
+    <string name="nas.copy">Ar an NAS freisin</string>
+    <string name="nas.free">NAS: %1$s saor</string>
+    <string name="nas.no_copy">Níl ar an NAS</string>
+    <string name="nas.not_connected">NAS: gan nascadh anois</string>
+    <string name="nas.unknown">NAS gan seiceáil</string>
+
+    <string name="nas_no_answer">Níl an NAS nó an diosca cúltaca ag freagairt a thuilleadh. Tá an bunchomhad fós ar an Mac. Seiceáil an nasc agus bain triail eile as.</string>
+
+    <string name="never_clean">Tá %1$s faoi Ná glan riamh.</string>
+
+    <string name="no_access">Gan rochtain ar %1$s.</string>
+
+    <string name="no_answer">Níor fhreagair %1$s.</string>
+
+    <string name="node.effect">Ní thosóidh tionscadail a úsáideann an leagan seo go dtí go suiteálann tú arís é.</string>
+    <string name="node.what">Leagan de Node.js a shuiteáil tú le nvm, lena uirlisí.</string>
+
+    <string name="node_modules.what">Na pacáistí go léir ó dhaoine eile a bhfuil an tionscadal seo ag brath orthu.</string>
+
+    <string name="not_chosen">Gan roghnú fós</string>
+
+    <string name="nothing_chosen">Níl aon rud roghnaithe fós.</string>
+
+    <string name="nothing_found">Níor aimsíodh aon rud</string>
+
+    <string name="ollama.effect">Níos déanaí faigheann tú ar ais é le “ollama pull %1$s”.</string>
+    <string name="ollama.what">Samhail IS a d'íoslódáil tú le Ollama.</string>
+
+    <string name="only_in_cloud">Níl %1$s ach in iCloud agus níl sé ar an Mac seo.</string>
+
+    <string name="only_in_cloud_download">Níl %1$s ach in iCloud. Íoslódáil é in Finder ar dtús.</string>
+
+    <string name="open_files.unknown">Níorbh fhéidir le macOS a rá cé na comhaid atá in úsáid. Bain triail eile as ar ball.</string>
+
+    <string name="opening.title">Do thoradh deireanach á oscailt</string>
+
+    <string name="overview.can_remake">Is féidir é seo go léir a dhéanamh nó a íoslódáil arís.</string>
+    <string name="overview.cleaned">Go hiontach, %1$s glanta</string>
+    <string name="overview.cleaned.why">Tá gach rud a bhí sábháilte le baint imithe. Thíos tá an méid is féidir leat féachaint air tú féin fós.</string>
+    <string name="overview.disk_after">Leis seo téann do dhiosca ó %1$s% go %2$s% lán.</string>
+    <string name="overview.found_so_far">aimsithe go dtí seo</string>
+    <string name="overview.full">Tá do dhiosca %1$s% lán. Cad leis?</string>
+    <string name="overview.intro">Faigheann %1$s amach cad atá ar do Mac, insíonn sí i ngnáthchaint cad é agus glanann sí an méid is féidir a bhaint go sábháilte. Go minic ní hiad do chomhaid iad, ach fuílleach ó chláir, tionscadail agus samhlacha IS.</string>
+    <string name="overview.just_found">Díreach aimsithe: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Ní athraíonn féachaint aon rud.</string>
+    <string name="overview.nothing">Níor aimsíodh aon rud le glanadh. Roghnaigh Léarscáil, Fáinní nó Liosta chun a fheiceáil cá dtéann do spás.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">Is spás é sin do thart ar %1$s ghrianghraf ó ghuthán.</item>
+        <item quantity="two">Is spás é sin do thart ar %1$s ghrianghraf ó ghuthán.</item>
+        <item quantity="few">Is spás é sin do thart ar %1$s ghrianghraf ó ghuthán.</item>
+        <item quantity="many">Is spás é sin do thart ar %1$s ngrianghraf ó ghuthán.</item>
+        <item quantity="other">Is spás é sin do thart ar %1$s grianghraf ó ghuthán.</item>
+    </plurals>
+    <string name="overview.places">Cuardaíonn an aip anseo</string>
+    <string name="overview.review_first">Feiceann tú go díreach ar dtús cad a bhaintear.</string>
+    <string name="overview.safe">sábháilte le baint</string>
+    <string name="overview.searching">Téann an aip trí na háiteanna thíos.</string>
+    <string name="overview.soon">Go luath feicfidh tú do gach mír cad é agus an féidir é a bhaint go sábháilte. Níor athraíodh aon rud fós.</string>
+    <string name="overview.tidy">Tá do Mac slachtmhar anseo cheana</string>
+    <string name="overview.tidy.why">Níl aon rud ann is féidir a bhaint gan smaoineamh. Thíos tá an méid is féidir leat féachaint air tú féin.</string>
+    <string name="overview.what">Cad atá ag úsáid an spáis seo?</string>
+    <string name="overview.where">Cár imigh spás an diosca?</string>
+
+    <string name="own_files.duplicates">i gcomhaid dhúblacha</string>
+    <string name="own_files.duplicates.why">Comhaid leis an ábhar céanna go díreach.</string>
+    <string name="own_files.grown">breis ag %1$s</string>
+    <string name="own_files.grown.why">An méadú is mó ó %1$s.</string>
+    <string name="own_files.map">ar an léarscáil</string>
+    <string name="own_files.map.why">Siúil trí d'fhillteáin agus aimsigh cad atá mór.</string>
+    <string name="own_files.nas">is féidir dul chuig do NAS</string>
+    <string name="own_files.nas.why">Gan úsáid le fada, agus is dócha nach n-aireoidh tú uait é.</string>
+    <string name="own_files.search">Cuardaigh anois</string>
+    <string name="own_files.title">Agus do chomhaid féin?</string>
+    <string name="own_files.why">Aimsigh dúblaigh agus comhaid mhóra nár athraigh tú le fada. Tógann sé seo níos mó ama, go minic roinnt nóiméad.</string>
+
+    <string name="packages.built">%1$s, torthaí tógála</string>
+    <string name="packages.dart">Dart agus Flutter</string>
+    <string name="packages.effect">Íoslódálann an chéad suiteáil eile é seo arís agus tógann sí beagán níos mó ama dá bharr.</string>
+    <string name="packages.modules">Modúil %1$s</string>
+    <string name="packages.shared">Roinneann tionscadail comhaid leis an stóras seo, mar sin is minic a shaortar níos lú ná mar atá luaite anseo.</string>
+    <string name="packages.unpacked">%1$s, díphacáilte</string>
+    <string name="packages.versions">Leaganacha %1$s</string>
+    <string name="packages.what">Cóipeanna de phacáistí a d'íoslódáil %1$s tráth.</string>
+
+    <string name="park.already_gone">Tá %1$s imithe den Mac cheana.</string>
+    <string name="park.backup_full">Níl go leor spáis saor ar an diosca cúltaca don dara cóip.</string>
+    <string name="park.backup_same_name">Tá pacáiste leis an ainm seo ar an diosca cúltaca cheana.</string>
+    <string name="park.changed">Athraíodh %1$s ó stóráladh í. Stóráil arís í.</string>
+    <string name="park.changed_while_packing">Athraíodh %1$s le linn an phacála. Dún an aip agus bain triail eile as.</string>
+    <string name="park.checking">%1$s á seiceáil, cuid %2$s as %3$s</string>
+    <string name="park.checking_package">An pacáiste á sheiceáil: %1$s</string>
+    <string name="park.differs">Tá an pacáiste difriúil ón mbunchóip. Níor athraíodh aon rud ar an Mac.</string>
+    <string name="park.failed">Theip ar an bpacáil. B'fhéidir nach bhfuil cead ag Spacio gach cuid den aip seo a léamh.</string>
+    <string name="park.incomplete">Níl gach cuid den aip seo sa phacáiste. Níor athraíodh aon rud ar an Mac.</string>
+    <string name="park.looking">%1$s á seiceáil</string>
+    <string name="park.odd_name">Tá ainm ar an bhfillteán in %1$s nach féidir le Spacio a phacáil go sábháilte.</string>
+    <string name="park.other_nas">Níl pacáiste %1$s san fhillteán NAS atá agat anois. Roghnaigh an fillteán sin arís nó stóráil an aip arís.</string>
+    <string name="park.package_changed">Athraíodh an pacáiste. Fanann %1$s ar an Mac.</string>
+    <string name="park.packing">%1$s á pacáil, cuid %2$s as %3$s</string>
+    <string name="park.same_name">Tá pacáiste leis an ainm seo ann cheana. Bain triail eile as i gceann nóiméid.</string>
+    <string name="park.second_copy">Dara cóip á déanamh</string>
+    <string name="park.second_copy_of">Dara cóip de %1$s á déanamh</string>
+    <string name="park.second_copy_wrong">Níl an dara cóip ceart.</string>
+    <string name="park.unreadable">Ní féidir an pacáiste a léamh ar ais i gceart.</string>
+
+    <string name="part.app">An aip féin</string>
+    <string name="part.app.why">Is féidir í a shuiteáil arís.</string>
+    <string name="part.cache">Taisce</string>
+    <string name="part.cache.why">Is féidir é a bhaint de ghnáth, mar déanann an aip arís é.</string>
+    <string name="part.data">Sonraí</string>
+    <string name="part.data.why">Seiceáil é seo ar dtús. D'fhéadfadh socruithe, tionscadail nó teachtaireachtaí a bheith ann.</string>
+
+    <string name="partly_in_cloud">Níl cuid de seo ach in iCloud. D'fhéadfadh baint íoslódáil a thosú ar dtús.</string>
+
+    <string name="place.can_go">is féidir a bhaint</string>
+    <string name="place.chosen">roghnaithe</string>
+    <string name="place.mac">Do Mac</string>
+    <string name="place.mac.free">%1$s saor, %2$s go luath</string>
+    <string name="place.nas">Do NAS</string>
+    <string name="place.nas.fits">%1$s saor, mar sin tá spás ann dó</string>
+    <string name="place.nas.none">Gan nascadh fós</string>
+    <string name="place.nas.offline">Gan nascadh anois</string>
+    <string name="place.nas.too_small">%1$s saor, níl spás ann dó in aon turas amháin</string>
+
+    <string name="plan.copy_first">Le cóipeáil agus seiceáil ar dtús</string>
+    <string name="plan.duplicate">Dúblach, roghnaíonn tú féin cé acu a fhanann</string>
+    <string name="plan.on_nas">Ar an NAS cheana</string>
+
+    <string name="pods.what">Pacáistí ó dhaoine eile d'aip iPhone.</string>
+
+    <string name="project.active">Gníomhach</string>
+    <string name="project.inactive">Neamhghníomhach</string>
+    <string name="project.pinned">Pionnáilte</string>
+
+    <string name="project_cache">Taisce tionscadail %1$s</string>
+    <string name="project_cache.what">Comhaid shealadacha %1$s.</string>
+
+    <string name="promise.local">Fanann gach rud ar do Mac</string>
+    <string name="promise.local.why">Léann an aip d'fhillteáin agus ní sheolann sí aon rud chuig an idirlíon.</string>
+    <string name="promise.plain">Mínithe i ngnáthchaint</string>
+    <string name="promise.plain.why">Do gach mír, léigh cad é agus cad a thabharfaidh tú faoi deara nuair a bheidh sé imithe.</string>
+    <string name="promise.undo">Is féidir é a chur ar ais i gcónaí</string>
+    <string name="promise.undo.why">Téann gach rud go dtí an Bruscar. Má athraíonn tú d'intinn, cuireann tú ar ais é le clic amháin.</string>
+
+    <string name="proposal.backup">Tá rud amháin eile de dhíth: dara cóip</string>
+    <string name="proposal.backup.why">Oibríonn cóipeáil chuig an NAS cheana. Ní féidir an bunchomhad a bhaint go dtí go bhfuil cóip ar mheán eile freisin, mar shampla diosca seachtrach. Mar sin ní chaillfidh tú aon rud má bhriseann an NAS.</string>
+    <string name="proposal.can_go">Is féidir é seo a bhogadh</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">%1$s chomhad roghnaithe, %2$s. Ní bhaintear an bunchomhad go dtí go seiceáiltear an chóip agus go gceadaíonn tú gach comhad.</item>
+        <item quantity="two">%1$s chomhad roghnaithe, %2$s. Ní bhaintear an bunchomhad go dtí go seiceáiltear an chóip agus go gceadaíonn tú gach comhad.</item>
+        <item quantity="few">%1$s chomhad roghnaithe, %2$s. Ní bhaintear an bunchomhad go dtí go seiceáiltear an chóip agus go gceadaíonn tú gach comhad.</item>
+        <item quantity="many">%1$s gcomhad roghnaithe, %2$s. Ní bhaintear an bunchomhad go dtí go seiceáiltear an chóip agus go gceadaíonn tú gach comhad.</item>
+        <item quantity="other">%1$s comhad roghnaithe, %2$s. Ní bhaintear an bunchomhad go dtí go seiceáiltear an chóip agus go gceadaíonn tú gach comhad.</item>
+    </plurals>
+    <string name="proposal.none">Níl aon rud le moladh anois</string>
+    <string name="proposal.none.why">Úsáideadh gach rud le déanaí, tá sé róbheag le go mb'fhiú é, nó is fearr é a fhágáil ar an Mac.</string>
+    <string name="proposal.nothing_chosen">Níl aon rud roghnaithe fós. Ní bhogtar aon rud gan do chead.</string>
+    <string name="proposal.on_nas">Ar do NAS cheana</string>
+    <string name="proposal.quiet">Tionscadail ina stad, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s thionscadal nár bhain tú leo le míonna. Ní féidir leis an aip tionscadal iomlán a bhogadh fós. Taispeánann Glanadh do gach tionscadal an bhfuil do chuid oibre ar líne freisin.</item>
+        <item quantity="two">%1$s thionscadal nár bhain tú leo le míonna. Ní féidir leis an aip tionscadal iomlán a bhogadh fós. Taispeánann Glanadh do gach tionscadal an bhfuil do chuid oibre ar líne freisin.</item>
+        <item quantity="few">%1$s thionscadal nár bhain tú leo le míonna. Ní féidir leis an aip tionscadal iomlán a bhogadh fós. Taispeánann Glanadh do gach tionscadal an bhfuil do chuid oibre ar líne freisin.</item>
+        <item quantity="many">%1$s dtionscadal nár bhain tú leo le míonna. Ní féidir leis an aip tionscadal iomlán a bhogadh fós. Taispeánann Glanadh do gach tionscadal an bhfuil do chuid oibre ar líne freisin.</item>
+        <item quantity="other">%1$s tionscadal nár bhain tú leo le míonna. Ní féidir leis an aip tionscadal iomlán a bhogadh fós. Taispeánann Glanadh do gach tionscadal an bhfuil do chuid oibre ar líne freisin.</item>
+    </plurals>
+    <string name="proposal.searching">Tá an aip ag fáil amach cad é nár oscail tú le fada.</string>
+    <string name="proposal.stays">Fágaimid é seo ar an Mac</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Mór, gan úsáid le %1$s lá ar a laghad, agus is dócha nach n-aireoidh tú uait é.</item>
+        <item quantity="two">Mór, gan úsáid le %1$s lá ar a laghad, agus is dócha nach n-aireoidh tú uait é.</item>
+        <item quantity="few">Mór, gan úsáid le %1$s lá ar a laghad, agus is dócha nach n-aireoidh tú uait é.</item>
+        <item quantity="many">Mór, gan úsáid le %1$s lá ar a laghad, agus is dócha nach n-aireoidh tú uait é.</item>
+        <item quantity="other">Mór, gan úsáid le %1$s lá ar a laghad, agus is dócha nach n-aireoidh tú uait é.</item>
+    </plurals>
+    <string name="proposal.title">Cad is féidir dul chuig do NAS?</string>
+
+    <string name="protection.cloud">Níl sé ach sa scamall</string>
+    <string name="protection.hidden">Comhad nó fillteán dofheicthe ó chlár</string>
+    <string name="protection.library">Baineann sé le haip nó le leabharlann bhainistithe</string>
+    <string name="protection.project">Baineann sé le comhaid inmheánacha tionscadail</string>
+    <string name="protection.synced">Tá sé i bhfillteán sioncronaithe</string>
+    <string name="protection.system">Baineann sé le macOS nó le sonraí do chuid aipeanna</string>
+
+    <string name="python.title">Pacáistí Python</string>
+    <string name="python.what">Python ar leith le pacáistí uile an tionscadail seo.</string>
+
+    <string name="question.ask">Ná déan ach féachaint go fóill agus ná bain aon rud. Mínigh i ngnáthchaint cad é seo, an bhfuil sé in úsáid agam fós, cad a stopfaidh ag obair nuair a bheidh sé imithe agus an nglanfása é.</string>
+    <string name="question.caution">- Aire: %1$s</string>
+    <string name="question.come_back">- Conas é a fháil ar ais: %1$s</string>
+    <string name="question.command">- Ordú molta: %1$s</string>
+    <string name="question.explanation">- Míniú ó m'aip ghlantacháin: %1$s %2$s</string>
+    <string name="question.intro">Ba mhaith liom spás a shaoradh ar mo Mac agus nílim cinnte an féidir é seo a bhaint:</string>
+    <string name="question.what">- Cad: %1$s (%2$s)</string>
+    <string name="question.where">- Cá háit: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="two">%1$s commit</item>
+        <item quantity="few">%1$s commit</item>
+        <item quantity="many">%1$s commit</item>
+        <item quantity="other">%1$s commit</item>
+    </plurals>
+    <string name="quiet.effect.online">Is féidir an tionscadal a íoslódáil arís níos déanaí. Tá sé seo bunaithe ar an uair dheireanach a bhí git i dteagmháil leis an idirlíon, mar sin seiceáil tú féin an bhfuil sé ann fós.</string>
+    <string name="quiet.effect.only_here">Ná caith é seo amach gan chóip. Is féidir le do chúntóir IS cabhrú leat é a chur ar líne ar dtús.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s chomhad nua nó athraithe</item>
+        <item quantity="two">%1$s chomhad nua nó athraithe</item>
+        <item quantity="few">%1$s chomhad nua nó athraithe</item>
+        <item quantity="many">%1$s gcomhad nua nó athraithe</item>
+        <item quantity="other">%1$s comhad nua nó athraithe</item>
+    </plurals>
+    <string name="quiet.here">Ar an Mac seo amháin: %1$s.</string>
+    <string name="quiet.ignored">Ní choinníonn git na comhaid seo, mar sin coinnigh iad tú féin: %1$s.</string>
+    <string name="quiet.not_all_online">Tá obair anseo nach bhfuil ar %1$s fós.</string>
+    <string name="quiet.online">Tá an obair a ndearna tú commit uirthi ar %1$s freisin.</string>
+    <string name="quiet.only_here">Níl an tionscadal seo ach ar an Mac seo.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s athrú curtha i leataobh (stash)</item>
+        <item quantity="two">%1$s athrú curtha i leataobh (stash)</item>
+        <item quantity="few">%1$s athrú curtha i leataobh (stash)</item>
+        <item quantity="many">%1$s athrú curtha i leataobh (stash)</item>
+        <item quantity="other">%1$s athrú curtha i leataobh (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Tá tionscadail eile (fomhodúil) sa tionscadal seo. Seiceáil tú féin an bhfuil siad sin ar líne freisin.</string>
+    <string name="quiet.unknown">Níorbh fhéidir le git a rá an bhfuil do chuid oibre ar líne freisin.</string>
+
+    <string name="quit_first">Dún %1$s ar dtús.</string>
+
+    <string name="readme.name">Léigh mé</string>
+    <string name="readme.part">%1$s\n  áit: %2$s\n  díphacáil: aa extract -i "%1$s" -d "fillteán folamh"</string>
+    <string name="readme.text">%1$s, stóráilte ag Spacio.\nCuir an pacáiste seo ar ais in Spacio, faoi Aipeanna. Gan Spacio is féidir é a dhéanamh sa Terminal:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Á nuashonrú…</string>
+    <string name="refresh.last">Nuashonraithe</string>
+    <string name="refresh.now">Nuashonraigh anois</string>
+
+    <string name="restore.no_space">Níl go leor spáis saor chun %1$s a aisghabháil. Saor %2$s ar dtús.</string>
+
+    <string name="restoring.archived_on">Cartlannaithe: %1$s</string>
+    <string name="restoring.choose">Roghnaigh comhad ar chlé.</string>
+    <string name="restoring.choose_folder">Roghnaigh fillteán tú féin</string>
+    <string name="restoring.choose_target">Roghnaigh an fillteán ina n-aisghabhfar é</string>
+    <string name="restoring.nas_copy">Cóip ar an NAS</string>
+    <string name="restoring.none">Níl aon rud cartlannaithe fós</string>
+    <string name="restoring.none.why">Aisghabh anseo comhaid a ghlan tú tríd an gCartlann.</string>
+    <string name="restoring.not_found">Níor aimsíodh aon rud.</string>
+    <string name="restoring.original">Fillteán bunaidh</string>
+    <string name="restoring.other">Fillteán eile</string>
+    <string name="restoring.search">Cuardaigh sa chartlann</string>
+    <string name="restoring.steps">1. Aimsíonn an aip an chóip ar an NAS.\n2. Faigheann an chóip ainm sealadach ar an Mac agus seiceáiltear í.\n3. Ní fhaigheann an comhad a ainm féin go dtí sin. Ní fhorscríobhtar comhad atá ann cheana.</string>
+    <string name="restoring.subtitle">Aisghabh comhad cartlannaithe chuig an Mac. Fanann an chóip ar an NAS.</string>
+    <string name="restoring.was_in">Bhí sé in %1$s</string>
+    <string name="restoring.where">Cá rachaidh sé?</string>
+
+    <string name="review.no_picture">Níl aon phictiúr ar fáil</string>
+    <string name="review.no_suggestion">Ní mholann an aip aon rud go dtí go bhfuil an comhad curtha i gcomparáid go hiomlán.</string>
+    <string name="review.none">Níl aon rud le measúnú</string>
+    <string name="review.none.why">Níor aimsíodh grianghraif ná físeáin chosúla, agus bhíothas in ann na comhaid go léir a chur i gcomparáid.</string>
+    <string name="review.none_yet">Níor aimsíodh aon rud go dtí seo.</string>
+    <string name="review.not_comparable">Níorbh fhéidir a chur i gcomparáid</string>
+    <string name="review.photos">Tá na grianghraif seo cosúil lena chéile</string>
+    <string name="review.photos.why">Níl an t-ábhar mar an gcéanna go díreach. Féach orthu tú féin sula roghnaíonn tú.</string>
+    <string name="review.resembles">Cosúil le %1$s</string>
+    <string name="review.videos">Tá na físeáin seo cosúil lena chéile</string>
+    <string name="review.videos.why">Tá siad ar comhfhad agus taispeánann siad an íomhá chéanna ag cúig phointe. Níor cuireadh an fhuaim i gcomparáid. Féach orthu tú féin sula roghnaíonn tú.</string>
+    <string name="review.why">Cén fáth a bhfuil sé seo neamhchinnte?</string>
+
+    <string name="rule.active_project">Baineann sé le tionscadal ar oibrigh tú air le déanaí.</string>
+    <string name="rule.hard_link">Nasc crua le comhad eile.</string>
+    <string name="rule.pinned">Pionnáilte le húsáid as líne.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Gan athrú le níos lú ná %1$s lá.</item>
+        <item quantity="two">Gan athrú le níos lú ná %1$s lá.</item>
+        <item quantity="few">Gan athrú le níos lú ná %1$s lá.</item>
+        <item quantity="many">Gan athrú le níos lú ná %1$s lá.</item>
+        <item quantity="other">Gan athrú le níos lú ná %1$s lá.</item>
+    </plurals>
+    <string name="rule.too_small">Níos lú ná an scagaire tosaigh %1$s.</string>
+
+    <string name="rust.title">Toradh tógála Rust</string>
+    <string name="rust.what">Gach rud a thóg Rust, seanleaganacha san áireamh.</string>
+
+    <string name="safety.check">Seiceáil é seo ar dtús</string>
+    <string name="safety.safe">Is féidir a bhaint</string>
+    <string name="safety.tool">Tríd an gclár féin</string>
+
+    <string name="scan.busy">Nóiméad amháin</string>
+    <string name="scan.busy.why">Feiceann tú thuas cé chomh fada is atá an aip. Is féidir leat féachaint ar scáileáin eile idir an dá linn.</string>
+    <string name="scan.choose_folder">Roghnaigh fillteán ar dtús</string>
+    <string name="scan.choose_folder.why">Ansin léann an aip cé na comhaid atá ag úsáid spáis ann. Ní athraíonn scanadh aon rud.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">%1$s chomhad léite</item>
+        <item quantity="two">%1$s chomhad léite</item>
+        <item quantity="few">%1$s chomhad léite</item>
+        <item quantity="many">%1$s gcomhad léite</item>
+        <item quantity="other">%1$s comhad léite</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Níl an fillteán Mac inrochtana.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">An léarscáil á déanamh: %1$s chomhad léite</item>
+        <item quantity="two">An léarscáil á déanamh: %1$s chomhad léite</item>
+        <item quantity="few">An léarscáil á déanamh: %1$s chomhad léite</item>
+        <item quantity="many">An léarscáil á déanamh: %1$s gcomhad léite</item>
+        <item quantity="other">An léarscáil á déanamh: %1$s comhad léite</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: %1$s chomhad léite</item>
+        <item quantity="two">NAS: %1$s chomhad léite</item>
+        <item quantity="few">NAS: %1$s chomhad léite</item>
+        <item quantity="many">NAS: %1$s gcomhad léite</item>
+        <item quantity="other">NAS: %1$s comhad léite</item>
+    </plurals>
+    <string name="scan.nas_unreachable">Ní raibh do NAS inrochtana agus níor cuireadh i gcomparáid é. Tá an chuid eile déanta.</string>
+    <string name="scan.need_mac">Roghnaigh an fillteán Mac ar dtús.</string>
+    <string name="scan.none">Gan scanadh fós</string>
+    <string name="scan.none.why">Ní dhéanann scanadh ach léamh agus ní athraíonn sé aon rud i do chomhaid.</string>
+    <string name="scan.progress">Á scanadh</string>
+
+    <string name="screen.advice">Comhairle IS</string>
+    <string name="screen.apps">Aipeanna</string>
+    <string name="screen.archive">Cartlann</string>
+    <string name="screen.cleanup">Glanadh</string>
+    <string name="screen.duplicates">Dúblaigh</string>
+    <string name="screen.goal">Cad a fhanann</string>
+    <string name="screen.history">Stair</string>
+    <string name="screen.overview">Forbhreathnú</string>
+    <string name="screen.proposal">Moladh</string>
+    <string name="screen.restore">Aisghabháil</string>
+    <string name="screen.settings">Socruithe</string>
+    <string name="screen.space">Spás diosca</string>
+
+    <string name="section.free">Saor spás</string>
+    <string name="section.look">Fionn</string>
+    <string name="section.nas">Chuig do NAS</string>
+
+    <string name="select_item">Ticeáil %1$s</string>
+
+    <string name="selection.check">Seiceáil do roghnú</string>
+    <string name="selection.check.why">Bain an tic chun comhad a fhágáil amach. Níor bogadh aon rud fós.</string>
+    <string name="selection.copy_found">Cóip aimsithe</string>
+    <string name="selection.from">Ón Mac</string>
+    <string name="selection.keep">Coinnigh %1$s sa roghnú</string>
+    <string name="selection.no_nas">Roghnaigh fillteán NAS ar dtús</string>
+    <string name="selection.to">Chuig an NAS</string>
+    <string name="selection.to_copy">Le cóipeáil fós</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Rochtain ar do dhiosca</string>
+    <string name="settings.access.full">Tá cead ag %1$s féachaint i ngach áit. Is féidir é sin a mhúchadh i socruithe an chórais (System Settings), faoi Privacy &amp; Security agus ansin Full Disk Access.</string>
+    <string name="settings.access.per_folder">Anois fiafraíonn macOS faoi gach fillteán an bhfuil cead ag %1$s féachaint ann. Ní áirítear fillteán gan rochtain.</string>
+    <string name="settings.always_skip">Léimtear i gcónaí</string>
+    <string name="settings.always_skip.why">Agus tú ag cartlannú agus i nDúblaigh, fanann comhaid chórais, aipeanna, sonraí aipeanna, leabharlanna grianghraf agus fillteáin dhofheicthe i gcónaí. Ní féidir é seo a mhúchadh. Ní fhéachann Glanadh ach in áiteanna ina bhfuil a fhios cad atá iontu.</string>
+    <string name="settings.backup.why">Dara cóip den NAS ar mheán eile. Gan an fillteán seo ní ghlantar aon rud tar éis cartlannú.</string>
+    <string name="settings.days">lá gan athrú</string>
+    <string name="settings.filter">Scagaire tosaigh don chartlannú</string>
+    <string name="settings.filter.why">Molann Cad a fhanann comhaid atá chomh mór agus chomh sean seo ar a laghad. Úsáideann an moladh NAS an aois chéanna, ach tosaíonn sé ag 100 MB.</string>
+    <string name="settings.full_disk">Diosca lán</string>
+    <string name="settings.gb_and">GB agus</string>
+    <string name="settings.language">Teanga</string>
+    <string name="settings.language.system">Teanga an Mac seo (%1$s)</string>
+    <string name="settings.language.why">Níl gach aistriúchán léite ag cainteoir dúchais fós. Má tá téacs ar iarraidh, feiceann tú é i mBéarla.</string>
+    <string name="settings.local_model">Samhail áitiúil trí Ollama</string>
+    <string name="settings.local_model.why">Ní théann ainmneacha ná ábhar comhad chuig an tsamhail riamh. Mura bhfuil samhail ann, bíonn na rialacha seasta i bhfeidhm.</string>
+    <string name="settings.locations">Suíomhanna</string>
+    <string name="settings.mac.why">An fillteán a scanann an aip, mar shampla d'fhillteán baile.</string>
+    <string name="settings.min_days">Íoslíon laethanta gan athrú</string>
+    <string name="settings.min_size">Íosmhéid i ngigibhearta</string>
+    <string name="settings.nas.why">Fillteán roinnte ar an NAS. Téann cóipeanna anseo. Ní féidir fillteán ó Qsync nó ó aip sioncronaithe eile a úsáid.</string>
+    <string name="settings.no_ai">Gan IS</string>
+    <string name="settings.no_ai.why">Rialacha seasta na haipe amháin.</string>
+    <string name="settings.no_pins">Níl aon rud pionnáilte. Is féidir comhaid agus fillteáin a phionnáil i Spás diosca.</string>
+    <string name="settings.small_files.why">Áirítear comhaid faoi bhun %1$s i méid a bhfillteáin, ach ní thaispeántar iad ná ní chuirtear i gcomparáid iad ar leithligh. Tá an teorainn seo níos ísle do ghrianghraif.</string>
+    <string name="settings.subtitle">%1$s %2$s. Fanann gach rud ar an Mac seo.</string>
+    <string name="settings.trash_only">Ní bhogann an aip rudaí ach go dtí an Bruscar agus ní fholmhaíonn sí riamh é. Ní shaortar an spás go dtí go bhfolmhaíonn tusa do Bhruscar.</string>
+    <string name="settings.watch">Coinnigh súil ar mo spás saor</string>
+    <string name="settings.watch.why">Fanann %1$s sa bharra roghchláir agus tugann sí rabhadh nuair atá níos lú ná 10% saor, fiú nuair atá an fhuinneog dúnta.</string>
+
+    <string name="share.cleaned">Ghlan mé %1$s ar mo Mac le %2$s.</string>
+    <string name="share.copied">Cóipeáilte, greamaigh é i dteachtaireacht</string>
+    <string name="share.found">Is féidir %1$s a bhaint de mo Mac go sábháilte, a deir %2$s.</string>
+    <string name="share.largest">Na háiteanna is mó: %1$s.</string>
+
+    <string name="side.different">Ábhar difriúil</string>
+    <string name="side.only_mac">Ar an Mac amháin</string>
+    <string name="side.only_nas">Ar an NAS amháin</string>
+
+    <string name="simulator_cache.effect">Tosaíonn an t-insamhlóir níos moille an chéad uair.</string>
+    <string name="simulator_cache.title">Taisce an insamhlóra</string>
+    <string name="simulator_cache.what">Comhaid shealadacha na iPhone agus iPad insamhalta.</string>
+
+    <string name="simulators.effect">Ní bhaineann an t-ordú ach insamhlóirí nach bhfuil a leagan iOS ar an Mac a thuilleadh.</string>
+    <string name="simulators.title">Insamhlóirí iPhone</string>
+    <string name="simulators.what">iPhone agus iPad insamhalta leis na haipeanna agus na sonraí a chuir tú orthu.</string>
+
+    <string name="small_files">Comhaid bheaga</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s chomhad, róbheag le taispeáint ar leithligh</item>
+        <item quantity="two">%1$s chomhad, róbheag le taispeáint ar leithligh</item>
+        <item quantity="few">%1$s chomhad, róbheag le taispeáint ar leithligh</item>
+        <item quantity="many">%1$s gcomhad, róbheag le taispeáint ar leithligh</item>
+        <item quantity="other">%1$s comhad, róbheag le taispeáint ar leithligh</item>
+    </plurals>
+    <string name="small_files.locked">Róbheag le taispeáint ar leithligh.</string>
+
+    <string name="sort.app_data">Sonraí aipeanna agus macOS</string>
+    <string name="sort.archive">Cartlanna agus comhaid suiteála</string>
+    <string name="sort.audio">Fuaim</string>
+    <string name="sort.by_name">De réir ainm</string>
+    <string name="sort.by_size">De réir méide</string>
+    <string name="sort.document">Doiciméid</string>
+    <string name="sort.other">Comhaid eile</string>
+    <string name="sort.photo">Grianghraif</string>
+    <string name="sort.project">Codanna tionscadal</string>
+    <string name="sort.video">Físeáin</string>
+
+    <string name="space.click">Cliceáil fillteán chun féachaint ann, nó comhad chun é a roghnú.</string>
+    <string name="space.drawing">Do léarscáil á tarraingt</string>
+    <string name="space.free">%1$s saor</string>
+    <string name="space.in_trash">%1$s sa Bhruscar</string>
+    <string name="space.of">/ %1$s</string>
+    <string name="space.purgeable">Tá %1$s den spás saor in úsáid ag macOS féin anois. Saorfar é uaidh féin más gá.</string>
+    <plurals name="space.selected">
+        <item quantity="one">%1$s chomhad ticeáilte, %2$s. Is meastachán é seo.</item>
+        <item quantity="two">%1$s chomhad ticeáilte, %2$s. Is meastachán é seo.</item>
+        <item quantity="few">%1$s chomhad ticeáilte, %2$s. Is meastachán é seo.</item>
+        <item quantity="many">%1$s gcomhad ticeáilte, %2$s. Is meastachán é seo.</item>
+        <item quantity="other">%1$s comhad ticeáilte, %2$s. Is meastachán é seo.</item>
+    </plurals>
+    <string name="space.stays">Fanann</string>
+    <string name="space.stays_mixed">Fanann ar chúiseanna éagsúla</string>
+    <string name="space.subtitle">Féach cad a úsáideann an spás is mó.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s chomhad. %3$s saor ar an diosca seo.</item>
+        <item quantity="two">%1$s, %2$s chomhad. %3$s saor ar an diosca seo.</item>
+        <item quantity="few">%1$s, %2$s chomhad. %3$s saor ar an diosca seo.</item>
+        <item quantity="many">%1$s, %2$s gcomhad. %3$s saor ar an diosca seo.</item>
+        <item quantity="other">%1$s, %2$s comhad. %3$s saor ar an diosca seo.</item>
+    </plurals>
+    <string name="space.subtitle.less">%1$s saor ar an diosca seo, %2$s níos lú ná an tomhas roimhe.</string>
+    <string name="space.subtitle.more">%1$s saor ar an diosca seo, %2$s níos mó ná an tomhas roimhe.</string>
+    <string name="space.trash_not_free">Níl %1$s sa Bhruscar saortha fós.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">Níorbh fhéidir %1$s fhillteán nó chomhad a léamh agus níl siad san áireamh.</item>
+        <item quantity="two">Níorbh fhéidir %1$s fhillteán nó chomhad a léamh agus níl siad san áireamh.</item>
+        <item quantity="few">Níorbh fhéidir %1$s fhillteán nó chomhad a léamh agus níl siad san áireamh.</item>
+        <item quantity="many">Níorbh fhéidir %1$s bhfillteán nó gcomhad a léamh agus níl siad san áireamh.</item>
+        <item quantity="other">Níorbh fhéidir %1$s fillteán nó comhad a léamh agus níl siad san áireamh.</item>
+    </plurals>
+    <string name="space.visible">%1$s le feiceáil</string>
+
+    <string name="stay.databases">Bunachair shonraí, meaisíní fíorúla agus samhlacha IS</string>
+    <string name="stay.databases.why">Bíonn cláir ag súil leo in áit sheasta thapa.</string>
+    <string name="stay.libraries">Aipeanna agus a leabharlanna, mar shampla Photos agus Music</string>
+    <string name="stay.libraries.why">Ní oibríonn siad i gceart a thuilleadh má imíonn comhaid astu.</string>
+    <string name="stay.projects">Comhaid i dtionscadail</string>
+    <string name="stay.projects.why">Briseann tionscadal má imíonn comhad amháin as. Is fearr pacáistí, mar shampla node_modules, agus taiscí a dhéanamh arís.</string>
+    <string name="stay.synced">Fillteáin a shioncronaítear le do NAS nó leis an scamall</string>
+    <string name="stay.synced.why">An rud a bhaineann tú anseo, d'fhéadfadh sé imeacht ar an taobh eile freisin. Saor spás san aip féin, mar shampla Qsync nó iCloud.</string>
+
+    <string name="stays">Fanann %1$s mar atá. %2$s</string>
+    <string name="stays.sure">Fanann %1$s mar atá. %2$s Bain tú féin é má tá tú cinnte.</string>
+
+    <string name="step.backup">Cúltaca</string>
+    <string name="step.backup.why">Tá an dara cóip ar mheán eile.</string>
+    <string name="step.confirm">Cead</string>
+    <string name="step.confirm.why">Tugann tusa cead don chomhad seo.</string>
+    <string name="step.copy">Cóip</string>
+    <string name="step.copy.why">Tá cóip iomlán ar an NAS.</string>
+    <string name="step.destination">Ceann scríbe</string>
+    <string name="step.destination.why">Tá an NAS inrochtana agus tá go leor spáis aige.</string>
+    <string name="step.not_yet">Níl fós</string>
+    <string name="step.ok">Ceart</string>
+    <string name="step.verify">Seiceáil</string>
+    <string name="step.verify.why">Tá ábhar na cóipe díreach mar an gcéanna.</string>
+
+    <string name="still_in_use">Tá %1$s in úsáid ag %2$s fós. Dún an clár sin ar dtús.</string>
+
+    <string name="store.failed">Ní féidir le %1$s a cuid sonraí a shábháil. De ghnáth bíonn an diosca lán go hiomlán ansin.\nFolmhaigh an Bruscar nó scrios comhad mór, agus bain triail eile as.</string>
+
+    <string name="suggest.active_project">Baineann an chóip seo le tionscadal gníomhach. Murach sin d'fhéadfadh tagairt briseadh.</string>
+    <string name="suggest.download">Tá an chóip eile i d'fhillteán íoslódálacha (Downloads).</string>
+    <string name="suggest.pinned">Tá an fillteán seo pionnáilte. Murach sin d'fhéadfadh tagairt tionscadail briseadh.</string>
+    <string name="suggest.shortest">Tá an chonair is giorra ag an gcóip seo. Níor aimsíodh aon difríocht eile.</string>
+
+    <string name="sync.devices">Sioncronaíonn %1$s an fillteán seo le do ghléasanna eile. Má bhaineann tú é seo den Mac, d'fhéadfadh sé imeacht ansin freisin.</string>
+    <string name="sync.nas">Sioncronaíonn %1$s an fillteán seo le do NAS. Má bhaineann tú é seo den Mac, d'fhéadfadh sé imeacht ansin freisin.</string>
+    <string name="sync.not_a_copy">Sioncronaítear an fillteán seo le do NAS nó leis an scamall. Ní áirítear fillteán mar sin mar chóip shábháilte, mar an rud a bhaintear ar thaobh amháin, d'fhéadfadh sé imeacht ar an taobh eile freisin.</string>
+    <string name="sync.other">Sioncronaíonn clár eile an fillteán seo le háit eile. Má bhaineann tú é seo den Mac, d'fhéadfadh sé imeacht ansin freisin.</string>
+    <string name="sync.qsync_target">Sioncronaíonn Qsync an fillteán NAS seo leis an Mac, mar sin thiocfadh na comhaid ar ais ar an Mac. Roghnaigh fillteán roinnte eile.</string>
+    <string name="sync.server">Sioncronaíonn %1$s an fillteán seo le do fhreastalaí. Má bhaineann tú é seo den Mac, d'fhéadfadh sé imeacht ansin freisin.</string>
+
+    <string name="system_images.effect">Ní thosóidh gutháin insamhalta arís go dtí go n-íoslódálann tú an leagan arís.</string>
+    <string name="system_images.title">Íomhánna córais Android</string>
+    <string name="system_images.what">Na leaganacha Android ar a ritheann gutháin insamhalta.</string>
+
+    <string name="task.back_in_place">Tá %1$s ar ais ina áit.</string>
+    <string name="task.bring_back">%1$s á aisghabháil</string>
+    <string name="task.brought_back">%1$s aisghafa agus seiceáilte</string>
+    <string name="task.check">%1$s á sheiceáil</string>
+    <string name="task.compare_again">%1$s á chur i gcomparáid arís</string>
+    <string name="task.compare_copies">Cóipeanna á gcur i gcomparáid arís</string>
+    <string name="task.done">Sa Bhruscar</string>
+    <string name="task.duplicates_done">Déanta. Tá na cóipeanna roghnaithe sa Bhruscar. Is féidir iad a chur ar ais fós.</string>
+    <string name="task.failed">Stoptha</string>
+    <string name="task.failed_with">Theip air: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">Tá %1$s aip sa Bhruscar. Saortar an spás nuair a fholmhaíonn tú é.</item>
+        <item quantity="two">Tá %1$s aip sa Bhruscar. Saortar an spás nuair a fholmhaíonn tú é.</item>
+        <item quantity="few">Tá %1$s aip sa Bhruscar. Saortar an spás nuair a fholmhaíonn tú é.</item>
+        <item quantity="many">Tá %1$s aip sa Bhruscar. Saortar an spás nuair a fholmhaíonn tú é.</item>
+        <item quantity="other">Tá %1$s aip sa Bhruscar. Saortar an spás nuair a fholmhaíonn tú é.</item>
+    </plurals>
+    <string name="task.in_trash_one">Tá %1$s sa Bhruscar. Saortar an spás nuair a fholmhaíonn tú é.</string>
+    <string name="task.last_check">Seiceáil dheireanach: %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">Agus %1$s eile.</item>
+        <item quantity="two">Agus %1$s eile.</item>
+        <item quantity="few">Agus %1$s eile.</item>
+        <item quantity="many">Agus %1$s eile.</item>
+        <item quantity="other">Agus %1$s eile.</item>
+    </plurals>
+    <string name="task.nas_lost">Tá an nasc le do NAS briste. Tá na bunchomhaid go léir fós ar an Mac. Nasc arís agus roghnaigh Seiceáil gach rud arís.</string>
+    <string name="task.one_failed">Theip ar mhír amháin: %1$s.</string>
+    <string name="task.other_gone">Fanann %1$s, mar níl an leagan eile ann a thuilleadh.</string>
+    <string name="task.park">%1$s á stóráil</string>
+    <string name="task.parked">Tá %1$s ar do NAS mar phacáiste seiceáilte. Tá sí fós ar an Mac freisin.</string>
+    <string name="task.parked_twice">Tá %1$s ar do NAS mar phacáiste seiceáilte le dara cóip. Is féidir leat í a bhaint den Mac anois.</string>
+    <string name="task.put_back">%1$s á cur ar ais</string>
+    <string name="task.ready">Réidh le ceadú</string>
+    <string name="task.recheck">Á sheiceáil arís</string>
+    <string name="task.running">Ar siúl</string>
+    <string name="task.second_copy">Dara cóip de %1$s á déanamh</string>
+    <string name="task.share_one">%1$s á sheiceáil agus á roinnt</string>
+    <string name="task.shared">Déanta. Tá na comhaid go léir fós ina n-áit agus roinneann siad an spás anois. Tá na seanchóipeanna sa Bhruscar.</string>
+    <string name="task.sharing">Spás á roinnt</string>
+    <string name="task.stopped">Stoptha. Is féidir a bhfuil sa Bhruscar cheana a chur ar ais. Tá an chuid eile fós ina háit.</string>
+    <string name="task.take_off">%1$s á baint den Mac</string>
+    <string name="task.taken_off">Tá %1$s stóráilte. Tá an aip agus a cuid sonraí sa Bhruscar, saortar an spás nuair a fholmhaíonn tú é.</string>
+    <string name="task.unparked">Tá %1$s ar ais ina háit, lena cuid sonraí. Fanann an pacáiste ar do NAS.</string>
+    <string name="task.waiting">Ag fanacht le seiceáil</string>
+    <string name="task.waiting_for_backup">Ag fanacht le cúltaca</string>
+
+    <string name="to_trash">%1$s go dtí an Bruscar</string>
+
+    <string name="to_trash_label">Go dtí an Bruscar</string>
+
+    <string name="today">Inniu</string>
+
+    <string name="together">%1$s san iomlán</string>
+
+    <string name="torch.effect">Íoslódálann an clár a bhfuil siad uaidh arís iad. Ní thagann samhlacha a rinne tú féin ar ais.</string>
+    <string name="torch.what">Samhlacha a d'íoslódáil PyTorch.</string>
+
+    <string name="trash.disk_full">Fanann %1$s mar atá. Tá do dhiosca chomh lán sin nach féidir le macOS aon rud a bhogadh go dtí an Bruscar. Folmhaigh an Bruscar in Finder ar dtús.</string>
+    <string name="trash.no_register">Fanann %1$s mar atá. Níl go leor spáis saor chun a nótáil cad a glanadh.</string>
+    <string name="trash.put_back_yourself">Tá %1$s sa Bhruscar, ach ní féidir leis an aip féin é a chur ar ais. Deaschliceáil air sa Bhruscar agus roghnaigh “Put Back” (Cuir ar ais).</string>
+    <string name="trash.refused">Níorbh fhéidir le macOS %1$s a bhogadh go dtí an Bruscar. B'fhéidir nach bhfuil rochtain ag an aip ar an bhfillteán seo, nó go bhfuil an mhír faoi ghlas.</string>
+    <string name="trash.waiting">Tá %1$s ag fanacht sa Bhruscar</string>
+    <string name="trash.waiting.why">Ní shaortar an spás go dtí go bhfolmhaíonn tú an Bruscar. Go dtí sin is féidir gach rud a chur ar ais.</string>
+
+    <string name="uncertain.changed">Athraithe le linn an scanta</string>
+    <string name="uncertain.no_answer">Léimthe, mar níor fhreagair an comhad ar feadh rófhada</string>
+    <string name="uncertain.unreadable">Níorbh fhéidir a léamh le linn an scanta</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Gan athrú le %1$s lá</item>
+        <item quantity="two">Gan athrú le %1$s lá</item>
+        <item quantity="few">Gan athrú le %1$s lá</item>
+        <item quantity="many">Gan athrú le %1$s lá</item>
+        <item quantity="other">Gan athrú le %1$s lá</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Gan athrú le %1$s mhí</item>
+        <item quantity="two">Gan athrú le %1$s mhí</item>
+        <item quantity="few">Gan athrú le %1$s mhí</item>
+        <item quantity="many">Gan athrú le %1$s mí</item>
+        <item quantity="other">Gan athrú le %1$s mí</item>
+    </plurals>
+    <string name="unchanged.today">Athraithe inniu</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Gan athrú le %1$s bhliain</item>
+        <item quantity="two">Gan athrú le %1$s bhliain</item>
+        <item quantity="few">Gan athrú le %1$s bhliain</item>
+        <item quantity="many">Gan athrú le %1$s mbliana</item>
+        <item quantity="other">Gan athrú le %1$s bliain</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Níl cuid de %1$s sa Bhruscar a thuilleadh. Cuir an chuid eile ar ais ó Finder.</string>
+    <string name="undelete.occupied">Tá rud éigin ag %1$s arís. Fanann %2$s sa Bhruscar.</string>
+    <string name="undelete.refused">Níor lig macOS %1$s a chur ar ais. Oscail an Bruscar agus roghnaigh “Put Back” (Cuir ar ais) ann.</string>
+
+    <string name="undo.done">Curtha ar ais san áit ina raibh sé.</string>
+    <string name="undo.gone">Níl %1$s sa Bhruscar a thuilleadh.</string>
+    <string name="undo.occupied">Tá rud éigin san áit ina raibh sé arís. Fanann %1$s sa Bhruscar.</string>
+    <string name="undo.progress">Á chur ar ais</string>
+    <string name="undo.refused">Níor lig macOS é seo a chur ar ais. Oscail an Bruscar, deaschliceáil ar %1$s agus roghnaigh “Put Back” (Cuir ar ais).</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s bheart</item>
+        <item quantity="two">%1$s bheart</item>
+        <item quantity="few">%1$s bheart</item>
+        <item quantity="many">%1$s mbeart</item>
+        <item quantity="other">%1$s beart</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Anaithnid</string>
+
+    <string name="unpark.damaged">Tá pacáiste %1$s damáistithe. Níor cuireadh aon rud ar ais.</string>
+    <string name="unpark.mismatch">Ní mheaitseálann na comhaid a cuireadh ar ais an pacáiste. Níor cuireadh aon rud ar ais.</string>
+    <string name="unpark.no_space">Níl go leor spáis saor chun %1$s a chur ar ais. Saor %2$s ar dtús.</string>
+    <string name="unpark.occupied">Tá rud éigin in %1$s cheana. Ní fhorscríobhann Spacio é. Bog tú féin é ar dtús agus bain triail eile as.</string>
+    <string name="unpark.occupied_now">Tá rud éigin in %1$s anois. Níor cuireadh aon rud ar ais.</string>
+    <string name="unpark.progress">%1$s á cur ar ais, cuid %2$s as %3$s</string>
+    <string name="unpark.signature">Níl síniú %1$s bailí a thuilleadh. Níor cuireadh aon rud ar ais.</string>
+    <string name="unpark.unreachable">Níl do NAS inrochtana faoi láthair. Nasc é agus bain triail eile as.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Gan úsáid le %1$s lá</item>
+        <item quantity="two">Gan úsáid le %1$s lá</item>
+        <item quantity="few">Gan úsáid le %1$s lá</item>
+        <item quantity="many">Gan úsáid le %1$s lá</item>
+        <item quantity="other">Gan úsáid le %1$s lá</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Gan úsáid le %1$s mhí</item>
+        <item quantity="two">Gan úsáid le %1$s mhí</item>
+        <item quantity="few">Gan úsáid le %1$s mhí</item>
+        <item quantity="many">Gan úsáid le %1$s mí</item>
+        <item quantity="other">Gan úsáid le %1$s mí</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Gan úsáid le %1$s bhliain</item>
+        <item quantity="two">Gan úsáid le %1$s bhliain</item>
+        <item quantity="few">Gan úsáid le %1$s bhliain</item>
+        <item quantity="many">Gan úsáid le %1$s mbliana</item>
+        <item quantity="other">Gan úsáid le %1$s bliain</item>
+    </plurals>
+
+    <string name="use.rare">Annamh in úsáid</string>
+    <string name="use.regular">Úsáidte le déanaí</string>
+    <string name="use.unknown">Níl an úsáid dheireanach ar eolas</string>
+
+    <string name="verification.identical">Mar an gcéanna</string>
+    <string name="verification.missing">Ar iarraidh</string>
+    <string name="verification.unknown">Gan seiceáil</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">%1$s chomhad roghnaithe, féach i Spás diosca</item>
+        <item quantity="two">%1$s chomhad roghnaithe, féach i Spás diosca</item>
+        <item quantity="few">%1$s chomhad roghnaithe, féach i Spás diosca</item>
+        <item quantity="many">%1$s gcomhad roghnaithe, féach i Spás diosca</item>
+        <item quantity="other">%1$s comhad roghnaithe, féach i Spás diosca</item>
+    </plurals>
+    <string name="view.count_first">Chuige seo caithfidh an aip do chomhaid a chomhaireamh ar dtús. Ní athraíonn sé sin aon rud.</string>
+    <string name="view.folder">Fillteán %1$s, %2$s</string>
+    <string name="view.items">Míreanna</string>
+    <string name="view.list">Liosta</string>
+    <string name="view.map">Léarscáil</string>
+    <string name="view.map.hint">Dá mhéad an limistéar, is ea is mó an spás. Cliceáil chun féachaint ann.</string>
+    <string name="view.map.label">Léarscáil do dhiosca</string>
+    <string name="view.no_match">Ní mheaitseálann aon rud na scagairí seo.</string>
+    <string name="view.other">An chuid eile</string>
+    <string name="view.other_folders">Fillteáin eile, %1$s</string>
+    <string name="view.own_folders">%1$s i d'fhillteáin féin agus i bhfillteáin do chuid aipeanna</string>
+    <string name="view.rings">Fáinní</string>
+    <string name="view.rings.hint">Ón taobh istigh amach, tá gach fáinne fillteán amháin níos doimhne. Cliceáil chun féachaint ann.</string>
+    <string name="view.rings.label">Fáinní de %1$s, %2$s</string>
+    <string name="view.up">↑ fillteán amháin suas</string>
+    <string name="view.wait">Beidh sé seo anseo nuair a bheidh do chomhaid comhairthe.</string>
+
+    <string name="waiting.why">Is féidir leat leanúint ort ag cliceáil.</string>
+
+    <string name="whisper.effect">Íoslódálann Whisper an tsamhail arís nuair a úsáideann tú í.</string>
+    <string name="whisper.what">Samhlacha a athraíonn caint go téacs.</string>
+
+    <string name="worktree.effect">Baineann git an fillteán láithreach, gan é a chur sa Bhruscar. Má tá obair ann fós gan commit, diúltaíonn git.</string>
+    <string name="worktree.ignored">Imíonn comhaid a ndéanann git neamhaird díobh, mar shampla .env, gan rabhadh.</string>
+    <string name="worktree.no_branch">Níl an crann oibre seo ar aon bhrainse. Cailleann tú na commit nach bhfuil ach anseo.</string>
+    <string name="worktree.what">Crann oibre breise de %1$s. Is minic a dhéanann cúntóirí IS ceann do gach tasc.</string>
+
+    <string name="xcode.effect">Tógann an chéad tógáil eile níos mó ama.</string>
+    <string name="xcode.title">Comhaid tógála Xcode</string>
+    <string name="xcode.what">Torthaí idirmheánacha a dhéanann Xcode agus aip á tógáil.</string>
+
+    <string name="xcode_archives.effect">Ní féidir tuairiscí tuairteála do na leaganacha seo a léamh a thuilleadh. Ní féidir é seo a dhéanamh arís.</string>
+    <string name="xcode_archives.title">Cartlanna Xcode</string>
+    <string name="xcode_archives.what">Leaganacha de d'aipeanna a d'eisigh tú nó a d'ullmhaigh tú le heisiúint.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s bhliain</item>
+        <item quantity="two">%1$s bhliain</item>
+        <item quantity="few">%1$s bhliain</item>
+        <item quantity="many">%1$s mbliana</item>
+        <item quantity="other">%1$s bliain</item>
+    </plurals>
+</resources>

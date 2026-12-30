@@ -10,7 +10,7 @@
     <string name="access.lost">Az új verzió miatt lejárt a lemezhozzáférés. Egy pillanat alatt visszaállíthatja.</string>
     <string name="access.no_drag">Nem működik a húzás? Megjelenítés a Finderben</string>
     <string name="access.once">Adjon hozzáférést egyszer, és nem lesz több kérdés</string>
-    <string name="access.promise">A(z) %1$s hozzáféréssel sem töröl semmit az Ön jóváhagyása nélkül, és semmi sem kerül az internetre. Ha ezt kihagyja, minden működik, de a macOS mappánként fog kérdezni. Később a Beállításokban is megteheti.</string>
+    <string name="access.promise">A(z) %1$s hozzáféréssel sem távolít el semmit az Ön jóváhagyása nélkül, és semmi sem kerül az internetre. Ha ezt kihagyja, minden működik, de a macOS mappánként fog kérdezni. Később a Beállításokban is megteheti.</string>
     <string name="access.remove_old">Kattintson a listában a régi %1$s elemre, és távolítsa el a mínusz gombbal.</string>
     <string name="access.stuck">Be van kapcsolva, de nem történik semmi?</string>
     <string name="access.switch">Kapcsolja be a(z) %1$s melletti kapcsolót. A macOS a jelszavát vagy az ujjlenyomatát kéri.</string>
@@ -34,7 +34,7 @@
     <string name="advice.copy_first.why">A NAS-másolat még nincs megerősítve.</string>
     <string name="advice.copy_first_title">Előbb másolni kell</string>
     <string name="advice.example">30 GB-ot szeretnék felszabadítani. Mely videók mehetnek a NAS-ra?</string>
-    <string name="advice.example_installers">Mely telepítőfájlokat törölhetem a Macemről?</string>
+    <string name="advice.example_installers">Mely telepítőfájlokat távolíthatom el a Macemről?</string>
     <string name="advice.facts">Felhasznált adatok</string>
     <string name="advice.ignored">Figyelmen kívül hagyva</string>
     <string name="advice.keep">Nem felel meg az archiválás szabályainak.</string>
@@ -42,7 +42,7 @@
     <string name="advice.model_failed">A helyi modell hibát adott (%1$s).</string>
     <string name="advice.model_sees">A modell csak ideiglenes kódot kap. Fájlokat nem módosíthat.</string>
     <string name="advice.on_nas">Már a NAS-on</string>
-    <string name="advice.on_nas.why">A tartalom azonos. A biztonsági másolat ellenőrzése után a helyi példány törölhető.</string>
+    <string name="advice.on_nas.why">A tartalom azonos. A biztonsági másolat ellenőrzése után a helyi példány eltávolítható.</string>
     <string name="advice.placeholder">Kérdezzen a fájljairól</string>
     <plurals name="advice.rejected">
         <item quantity="one">%1$s javaslat nem felelt meg, ezért kimaradt.</item>
@@ -95,7 +95,7 @@
     <string name="android_studio.what">Az Android Studio indexe.</string>
 
     <string name="apps.cache_of">Az appok gyorsítótára</string>
-    <string name="apps.can_take_off">Az appot és az adatait most már törölheti a Macről.</string>
+    <string name="apps.can_take_off">Az appot és az adatait most már eltávolíthatja a Macről.</string>
     <string name="apps.cannot_park">Nem tehető félre: %1$s</string>
     <string name="apps.changes_nothing">Ez semmit sem módosít.</string>
     <plurals name="apps.chosen">
@@ -113,10 +113,10 @@
     <string name="apps.delete.open">Előbb lépjen ki az appból, különben a helyén marad.</string>
     <string name="apps.delete.why">Minden kijelölt elem a kukába kerül. Amíg nem üríti ki, itt egy kattintással visszateheti. A más appokkal közös mappák maradnak.</string>
     <plurals name="apps.delete_many">
-        <item quantity="one">Törli ezt a(z) %1$s appot?</item>
-        <item quantity="other">Törli ezt a(z) %1$s appot?</item>
+        <item quantity="one">Eltávolít %1$s appot?</item>
+        <item quantity="other">Eltávolít %1$s appot?</item>
     </plurals>
-    <string name="apps.delete_one">Törli ezt: %1$s?</string>
+    <string name="apps.delete_one">Eltávolítja ezt: %1$s?</string>
     <string name="apps.failed">A számolás nem sikerült</string>
     <string name="apps.failed.why">Semmi sem változott. Próbálja újra.</string>
     <string name="apps.in_trash">A kukában, %1$s</string>
@@ -128,17 +128,17 @@
     <string name="apps.library_folder">A Könyvtár mappa</string>
     <string name="apps.name_open">%1$s, most nyitva</string>
     <string name="apps.no_date">Ezekhez a macOS nem tárolt dátumot. Ez nem jelenti azt, hogy sosem használja őket.</string>
-    <string name="apps.no_delete">Itt nem törölhető</string>
+    <string name="apps.no_delete">Itt nem távolítható el</string>
     <string name="apps.no_park">Ez az app nem tehető félre</string>
     <string name="apps.open_now">Most nyitva</string>
     <string name="apps.package_checked">Ellenőrzött csomag van a NAS-on</string>
     <string name="apps.package_checked_twice">Ellenőrzött csomag van a NAS-on, második másolattal</string>
     <string name="apps.package_on_nas">Csomag van a NAS-on</string>
     <string name="apps.park.goes">Ez vele megy: az app, az adatai és a beállításai</string>
-    <string name="apps.park.not">Ez nem megy vele: a gyorsítótár, a kulcskarikában lévő jelszavak és a más appokkal közös mappák. A visszatétel után lehet, hogy újra be kell jelentkeznie, vagy meg kell adnia a licencet. A Macről egyelőre semmi sem törlődik.</string>
+    <string name="apps.park.not">Ez nem megy vele: a gyorsítótár, a kulcskarikában lévő jelszavak és a más appokkal közös mappák. A visszatétel után lehet, hogy újra be kell jelentkeznie, vagy meg kell adnia a licencet. A Macről egyelőre semmi sem eltávolításra kerül.</string>
     <string name="apps.park.offer">Egy ideig nem kell? Tegye félre a NAS-ra</string>
     <string name="apps.park.offer.why">Az app és az adatai egyetlen csomagba kerülnek. Később egy kattintással mindent visszatehet.</string>
-    <string name="apps.park_needs_nas">Amint kiválasztott egy NAS-mappát, félretehet appokat. A törlés már működik.</string>
+    <string name="apps.park_needs_nas">Amint kiválasztott egy NAS-mappát, félretehet appokat. Az eltávolítás már működik.</string>
     <string name="apps.parked">Félretéve a NAS-on, %1$s</string>
     <string name="apps.parked_at">%1$s, itt: %2$s</string>
     <plurals name="apps.rare">
@@ -149,13 +149,13 @@
         <item quantity="one">Legalább %1$s napja nincs jele használatnak.</item>
         <item quantity="other">Legalább %1$s napja nincs jele használatnak.</item>
     </plurals>
-    <string name="apps.removed">Törölve: %1$s</string>
+    <string name="apps.removed">Eltávolítva: %1$s</string>
     <string name="apps.searching">Az appok keresése</string>
     <string name="apps.second_copy_first">Ha pótolhatatlan adatok vannak benne, előbb készítsen második másolatot egy másik adathordozóra.</string>
     <string name="apps.subtitle">Mennyi helyet foglalnak az appjai, mindennel együtt, amit a háttérben tárolnak.</string>
     <string name="apps.tab">Appok, %1$s</string>
     <string name="apps.tab_library">Könyvtár</string>
-    <string name="apps.take_off">Törli a Macről: %1$s?</string>
+    <string name="apps.take_off">Eltávolítja a Macről: %1$s?</string>
     <string name="apps.take_off.only_nas">Ha kiüríti, ez már csak a NAS-on lesz meg.</string>
     <string name="apps.take_off.second">A biztonsági mentések lemezén is van egy második másolat.</string>
     <string name="apps.take_off.why">A Spacio előbb visszaolvassa a csomagot. Ezután az app, az adatai és a gyorsítótára a kukába kerül.</string>
@@ -251,11 +251,11 @@
     <string name="button.copy_to_nas">Másolás a NAS-ra</string>
     <string name="button.count_apps">Appjaim összeszámolása</string>
     <string name="button.count_files">Fájljaim összeszámolása</string>
-    <string name="button.delete">Törlés</string>
-    <string name="button.delete_dots">Törlés…</string>
-    <string name="button.find">Mi törölhető?</string>
+    <string name="button.delete">Eltávolítás</string>
+    <string name="button.delete_dots">Eltávolítás…</string>
+    <string name="button.find">Mi távolítható el?</string>
     <string name="button.find_duplicates">Duplikátumok keresése</string>
-    <string name="button.find_first">Előbb nézzük, mi törölhető</string>
+    <string name="button.find_first">Előbb nézzük, mi távolítható el</string>
     <string name="button.give_access">Hozzáférés megadása</string>
     <string name="button.ignore">Figyelmen kívül hagyás</string>
     <string name="button.in_finder">A Finderben</string>
@@ -293,7 +293,7 @@
     <string name="button.show_on_map">Megjelenítés a térképen</string>
     <string name="button.stays_on_mac">A Macen marad</string>
     <string name="button.stop">Leállítás</string>
-    <string name="button.take_off">Törlés a Macről</string>
+    <string name="button.take_off">Eltávolítás a Macről</string>
     <string name="button.to_overview">Vissza az áttekintéshez</string>
     <string name="button.to_settings">Ugrás a Beállításokhoz</string>
     <string name="button.to_space">Ugrás a Tárhelyhez</string>
@@ -335,17 +335,17 @@
         <item quantity="other">%1$s mappa ellenőrizve</item>
     </plurals>
     <string name="clean.linked">Ezt a mappát hivatkozáson keresztül ez a projekt is használja: %1$s.</string>
-    <string name="clean.no_longer_safe">Már nem biztos, hogy ez biztonsággal törölhető: %1$s. Keressen újra.</string>
+    <string name="clean.no_longer_safe">Már nem biztos, hogy ez biztonsággal eltávolítható: %1$s. Keressen újra.</string>
     <string name="clean.no_package_list">Nem található csomaglista, ezért később talán nem fogja tudni, mi volt itt.</string>
     <string name="clean.no_versions">Sehol sincs leírva, pontosan milyen verziók vannak itt. Később újabbakat kaphat, amelyek miatt egy régi projekt nem működik tovább.</string>
     <string name="clean.now_synced">%1$s olyan mappában van, amelyet a keresés óta egy másik hellyel szinkronizálnak. Keressen újra.</string>
     <string name="clean.outside_home">%1$s a saját mappáján kívül van.</string>
     <string name="clean.partly_unreadable">Ennek egy részét az app nem olvashatta, ezért nem minden lett ellenőrizve.</string>
     <string name="clean.pinned">%1$s rögzítve van.</string>
-    <string name="clean.quit_first">Előbb lépjen ki ebből: %1$s. Utána ez törölhető: %2$s.</string>
+    <string name="clean.quit_first">Előbb lépjen ki ebből: %1$s. Utána ez eltávolítható: %2$s.</string>
     <string name="clean.rechecking">Ellenőrzés, hogy még minden stimmel-e</string>
     <string name="clean.release">Itt az appja kiadásra kész verziója van. Tartsa meg, ha még szüksége van rá.</string>
-    <string name="clean.searching">A törölhető elemek keresése</string>
+    <string name="clean.searching">Az eltávolítható elemek keresése</string>
     <string name="clean.tracked">Ez a mappa a gitben van tárolva, tehát több is lehet, mint fordítási eredmény.</string>
     <string name="clean.use_tool">Ezt magával a programmal takarítsa: %1$s.</string>
 
@@ -402,7 +402,7 @@
     <string name="disk.free">Szabad</string>
     <string name="disk.label">Lemez: %1$s</string>
     <string name="disk.other">Egyéb foglalt</string>
-    <string name="disk.safe">Törölhető</string>
+    <string name="disk.safe">Eltávolítható</string>
     <string name="disk.used">Foglalt</string>
 
     <string name="docker.effect">Ezt a fájlt ne dobja ki saját maga, mert az adatbázisokat is elveszítené. A parancs a leállított konténereket és a nem használt lemezképeket távolítja el, és előbb megkérdezi Önt.</string>
@@ -506,12 +506,12 @@
     <string name="folder.docker">A Docker beállításai. A lemezképek máshol vannak.</string>
     <string name="folder.downloads">Minden, amit valaha letöltött. Gyakran sok olyan dolog van itt, amelyre csak egyszer volt szükség.</string>
     <string name="folder.ds_store">A Finder ebben jegyzi meg, hogyan néz ki egy mappa.</string>
-    <string name="folder.git">Egy projekt előzményei. Ha törli ezt a mappát, az összes régi verzió elvész.</string>
+    <string name="folder.git">Egy projekt előzményei. Ha eltávolítja ezt a mappát, az összes régi verzió elvész.</string>
     <string name="folder.gradle">A Gradle letöltései és köztes eredményei. A Gradle Android- és Kotlin-appokat fordít.</string>
     <string name="folder.library">Itt tárolják az appok az adataikat, a beállításaikat és a gyorsítótárukat. Jobb a Takarításban választani, mint saját kezűleg ebbe a mappába nyúlni.</string>
     <string name="folder.library_android">Az Android SDK, amely Android-appok fordításához kell.</string>
     <string name="folder.library_application_support">Az appok adatai, például adatbázisok, beszélgetések és projektek. Ehhez ne nyúljon.</string>
-    <string name="folder.library_caches">Appok ideiglenes fájljai. A Takarítás képernyő megmutatja, mi törölhető.</string>
+    <string name="folder.library_caches">Appok ideiglenes fájljai. A Takarítás képernyő megmutatja, mi távolítható el.</string>
     <string name="folder.library_cloudstorage">A fájljai például a Google Drive-ban, a Dropboxban vagy a OneDrive-ban.</string>
     <string name="folder.library_containers">Egyes appok védett adatai. Ehhez ne nyúljon.</string>
     <string name="folder.library_developer">Minden, ami az Xcode-hoz tartozik: szimulátorok, fordítási eredmények és segédfájlok.</string>
@@ -542,7 +542,7 @@
     <string name="folder_name.mac">Mac-mappa</string>
     <string name="folder_name.nas">NAS-mappa</string>
 
-    <string name="goal.clean">A biztonsággal törölhető elemek takarítása</string>
+    <string name="goal.clean">A biztonsággal eltávolítható elemek takarítása</string>
     <plurals name="goal.clean_then">
         <item quantity="one">Takarítás, majd %1$s fájl, összesen %2$s</item>
         <item quantity="other">Takarítás, majd %1$s fájl, összesen %2$s</item>
@@ -657,7 +657,7 @@
         <item quantity="one">%1$s elem kijelölve, összesen kb. %2$s.</item>
         <item quantity="other">%1$s elem kijelölve, összesen kb. %2$s.</item>
     </plurals>
-    <string name="items.safe">%1$s, ebből biztonsággal törölhető: %2$s</string>
+    <string name="items.safe">%1$s, ebből biztonsággal eltávolítható: %2$s</string>
 
     <string name="jetbrains.effect">A program újra elkészíti az indexet, ez néhány percig tart. A fájlok helyi előzményei is eltűnnek.</string>
     <string name="jetbrains.name">%1$s indexe</string>
@@ -678,11 +678,11 @@
     <string name="konan.what">Fordítóprogramok és könyvtárak iPhone-ra és Macre készülő Kotlin-appokhoz.</string>
 
     <string name="library.leftover">Valószínűleg maradványok</string>
-    <string name="library.leftover.why">Ezek olyan appokhoz tartozhatnak, amelyek már nincsenek a Macen, és legalább 180 napja nem változtak. Nézzen beléjük, mielőtt bármit töröl.</string>
+    <string name="library.leftover.why">Ezek olyan appokhoz tartozhatnak, amelyek már nincsenek a Macen, és legalább 180 napja nem változtak. Nézzen beléjük, mielőtt bármit eltávolít.</string>
     <string name="library.shared">Appok közös mappái</string>
     <string name="library.shared.why">Ezt a mappát több app is használja. Ezért egyikhez sem számoljuk hozzá.</string>
     <string name="library.system">macOS és eszközök</string>
-    <string name="library.system.why">Ehhez ne nyúljon. Ami mégis törölhető, azt a Takarításban találja.</string>
+    <string name="library.system.why">Ehhez ne nyúljon. Ami mégis eltávolítható, azt a Takarításban találja.</string>
     <string name="library.unknown">Ismeretlen</string>
     <string name="library.unknown.why">A Spacio nem tudja biztosan, melyik programhoz tartozik. Lehet egy bővítmény, egy háttérprogram vagy egy Terminal-parancs része.</string>
 
@@ -691,20 +691,20 @@
     <string name="limit.apple">az Apple-től</string>
     <string name="limit.apple.why">Ez az app az Apple-é, és a macOS-hez tartozik. Jobb később újra letölteni az App Store-ból.</string>
     <string name="limit.finder">a Finderben</string>
-    <string name="limit.finder.why">Ezt az appot az App Store vagy egy rendszergazda telepítette. A Finderben törölje, mert a macOS ehhez a jelszavát kéri.</string>
-    <string name="limit.finder_apple.why">Ez az app az Apple-é. Ha tényleg nincs rá szüksége, a Finderben törölje.</string>
+    <string name="limit.finder.why">Ezt az appot az App Store vagy egy rendszergazda telepítette. A Finderben távolítsa el, mert a macOS ehhez a jelszavát kéri.</string>
+    <string name="limit.finder_apple.why">Ez az app az Apple-é. Ha tényleg nincs rá szüksége, a Finderben távolítsa el.</string>
     <string name="limit.maker">a gyártó programjával</string>
     <string name="limit.maker.why">Ennek az appnak részei vannak az appon kívül, például egy VPN-nek vagy víruskeresőnek. Használja a gyártó eltávolítóját, különben valami tovább fut.</string>
     <string name="limit.place">más hely</string>
     <string name="limit.place.why">Ez az app nem a szokásos helyen van.</string>
     <string name="limit.self">ez a Spacio</string>
-    <string name="limit.self.why">A Spacio nem tudja saját magát törölni.</string>
+    <string name="limit.self.why">A Spacio nem tudja saját magát eltávolítani.</string>
     <string name="limit.service">háttérszolgáltatás</string>
     <string name="limit.service.why">Az app gyártója háttérszolgáltatást telepített az appon kívül. Ez nem kerül be a csomagba.</string>
     <string name="limit.shielded">védett</string>
     <string name="limit.shielded.why">Ennek az appnak az adatait a macOS védi. Így a visszatétel nem biztos, ezért a Spacio nem kínálja fel.</string>
     <string name="limit.sync_app">mappákat szinkronizál</string>
-    <string name="limit.sync_app.why">Ez az app mappákat szinkronizál egy másik hellyel. Előbb kapcsolja ki ezt magában az appban, majd törölje a Finderben.</string>
+    <string name="limit.sync_app.why">Ez az app mappákat szinkronizál egy másik hellyel. Előbb kapcsolja ki ezt magában az appban, majd távolítsa el a Finderben.</string>
     <string name="limit.synced">szinkronizálás alatt</string>
     <string name="limit.synced.why">Az app egy része olyan mappában van, amelyet egy másik hellyel szinkronizálnak.</string>
     <string name="limit.system">mélyen a macOS-ben</string>
@@ -730,7 +730,7 @@
 
     <string name="menu.free_of">%1$s szabad, összesen %2$s</string>
     <string name="menu.full">Kezd megtelni a lemez</string>
-    <string name="menu.full.why">%1$s szabad. Nyissa meg: %2$s, és nézze meg, mi törölhető.</string>
+    <string name="menu.full.why">%1$s szabad. Nyissa meg: %2$s, és nézze meg, mi távolítható el.</string>
     <string name="menu.open">%1$s megnyitása</string>
     <string name="menu.quit">Kilépés: %1$s</string>
 
@@ -798,11 +798,11 @@
 
     <string name="overview.can_remake">Ez mind újra elkészíthető vagy letölthető.</string>
     <string name="overview.cleaned">Szép munka, %1$s kitakarítva</string>
-    <string name="overview.cleaned.why">Minden eltűnt, ami biztonsággal törölhető volt. Alul az van, amit még saját maga megnézhet.</string>
+    <string name="overview.cleaned.why">Minden eltűnt, ami biztonsággal eltávolítható volt. Alul az van, amit még saját maga megnézhet.</string>
     <string name="overview.disk_after">A lemez telítettsége így változik: %1$s% helyett %2$s%.</string>
     <string name="overview.found_so_far">eddigi találat</string>
     <string name="overview.full">A lemez %1$s%-ban tele van. Mivel?</string>
-    <string name="overview.intro">A(z) %1$s kideríti, mi van a Macen, közérthetően elmondja, mi az, és kitakarítja, ami biztonsággal törölhető. Ez gyakran nem a saját fájljai, hanem programok, projektek és MI-modellek maradványai.</string>
+    <string name="overview.intro">A(z) %1$s kideríti, mi van a Macen, közérthetően elmondja, mi az, és kitakarítja, ami biztonsággal eltávolítható. Ez gyakran nem a saját fájljai, hanem programok, projektek és MI-modellek maradványai.</string>
     <string name="overview.just_found">Épp most találta: %1$s, %2$s.</string>
     <string name="overview.looking_is_safe">A keresés semmit sem módosít.</string>
     <string name="overview.nothing">Nincs mit takarítani. Válassza a Térkép, a Gyűrűk vagy a Lista nézetet, hogy lássa, mire megy el a hely.</string>
@@ -811,12 +811,12 @@
         <item quantity="other">Ez kb. %1$s telefonos fotónak elég hely.</item>
     </plurals>
     <string name="overview.places">Itt keres az app</string>
-    <string name="overview.review_first">Előbb pontosan láthatja, mi törlődik.</string>
-    <string name="overview.safe">biztonsággal törölhető</string>
+    <string name="overview.review_first">Előbb pontosan láthatja, mi kerül eltávolításra.</string>
+    <string name="overview.safe">biztonsággal eltávolítható</string>
     <string name="overview.searching">Az app az alábbi helyeket nézi át.</string>
-    <string name="overview.soon">Hamarosan minden elemnél látja, mi az, és biztonsággal törölhető-e. Még semmi sem változott.</string>
+    <string name="overview.soon">Hamarosan minden elemnél látja, mi az, és biztonsággal eltávolítható-e. Még semmi sem változott.</string>
     <string name="overview.tidy">Itt a Mac már rendben van</string>
-    <string name="overview.tidy.why">Nincs semmi, ami gondolkodás nélkül törölhető. Alul az van, amit saját maga megnézhet.</string>
+    <string name="overview.tidy.why">Nincs semmi, ami gondolkodás nélkül eltávolítható. Alul az van, amit saját maga megnézhet.</string>
     <string name="overview.what">Mi foglalja a helyet?</string>
     <string name="overview.where">Hová lett a tárhely?</string>
 
@@ -865,13 +865,13 @@
     <string name="part.app">Maga az app</string>
     <string name="part.app.why">Újratelepíthető.</string>
     <string name="part.cache">Gyorsítótár</string>
-    <string name="part.cache.why">Általában törölhető, mert az app újra elkészíti.</string>
+    <string name="part.cache.why">Általában eltávolítható, mert az app újra elkészíti.</string>
     <string name="part.data">Adatok</string>
     <string name="part.data.why">Előbb ellenőrizze. Itt beállítások, projektek vagy üzenetek lehetnek.</string>
 
-    <string name="partly_in_cloud">Ennek egy része csak az iCloudban van. A törlés előbb letöltést indíthat el.</string>
+    <string name="partly_in_cloud">Ennek egy része csak az iCloudban van. Az eltávolítás előbb letöltést indíthat el.</string>
 
-    <string name="place.can_go">törölhető</string>
+    <string name="place.can_go">eltávolítható</string>
     <string name="place.chosen">kijelölve</string>
     <string name="place.mac">A Mac</string>
     <string name="place.mac.free">%1$s szabad, hamarosan %2$s</string>
@@ -902,11 +902,11 @@
     <string name="promise.undo.why">Minden a kukába kerül. Ha megbánta, egy kattintással visszateheti.</string>
 
     <string name="proposal.backup">Még egy dolog kell: egy második másolat</string>
-    <string name="proposal.backup.why">A másolás a NAS-ra már működik. Az eredeti csak akkor törölhető, ha egy másik adathordozón, például külső lemezen is van másolat. Így semmit sem veszít, ha a NAS elromlik.</string>
+    <string name="proposal.backup.why">A másolás a NAS-ra már működik. Az eredeti csak akkor távolítható el, ha egy másik adathordozón, például külső lemezen is van másolat. Így semmit sem veszít, ha a NAS elromlik.</string>
     <string name="proposal.can_go">Ez mehet</string>
     <plurals name="proposal.chosen">
-        <item quantity="one">%1$s fájl kijelölve, %2$s. Az eredeti csak akkor törlődik, ha a másolat ellenőrizve van, és Ön minden fájlt jóváhagyott.</item>
-        <item quantity="other">%1$s fájl kijelölve, %2$s. Az eredeti csak akkor törlődik, ha a másolat ellenőrizve van, és Ön minden fájlt jóváhagyott.</item>
+        <item quantity="one">%1$s fájl kijelölve, %2$s. Az eredeti csak akkor kerül eltávolításra, ha a másolat ellenőrizve van, és Ön minden fájlt jóváhagyott.</item>
+        <item quantity="other">%1$s fájl kijelölve, %2$s. Az eredeti csak akkor kerül eltávolításra, ha a másolat ellenőrizve van, és Ön minden fájlt jóváhagyott.</item>
     </plurals>
     <string name="proposal.none">Most nincs mit javasolni</string>
     <string name="proposal.none.why">Mindent nemrég használt, túl kicsi ahhoz, hogy megérje, vagy jobb helyen van a Macen.</string>
@@ -935,12 +935,12 @@
     <string name="python.title">Python-csomagok</string>
     <string name="python.what">Különálló Python a projekt összes csomagjával.</string>
 
-    <string name="question.ask">Egyelőre csak nézd meg, és ne törölj semmit. Magyarázd el közérthetően, mi ez, használom-e még, mi nem fog működni, ha eltűnik, és te kitakarítanád-e.</string>
+    <string name="question.ask">Egyelőre csak nézd meg, és ne távolíts el semmit. Magyarázd el közérthetően, mi ez, használom-e még, mi nem fog működni, ha eltűnik, és te kitakarítanád-e.</string>
     <string name="question.caution">- Figyelem: %1$s</string>
     <string name="question.come_back">- Visszaszerzés: %1$s</string>
     <string name="question.command">- Javasolt parancs: %1$s</string>
     <string name="question.explanation">- A takarítóappom magyarázata: %1$s %2$s</string>
-    <string name="question.intro">Helyet szeretnék felszabadítani a Macemen, és nem vagyok biztos benne, hogy ez törölhető-e:</string>
+    <string name="question.intro">Helyet szeretnék felszabadítani a Macemen, és nem vagyok biztos benne, hogy ez eltávolítható-e:</string>
     <string name="question.what">- Mi: %1$s (%2$s)</string>
     <string name="question.where">- Hol: %1$s</string>
 
@@ -1020,7 +1020,7 @@
     <string name="rust.what">Minden, amit a Rust fordított, a régi verziókkal együtt.</string>
 
     <string name="safety.check">Előbb ellenőrizze</string>
-    <string name="safety.safe">Törölhető</string>
+    <string name="safety.safe">Eltávolítható</string>
     <string name="safety.tool">Magával a programmal</string>
 
     <string name="scan.busy">Egy pillanat</string>
@@ -1108,7 +1108,7 @@
 
     <string name="share.cleaned">A Macemen kitakarítva: %1$s, ezzel: %2$s.</string>
     <string name="share.copied">Másolva, illessze be egy üzenetbe</string>
-    <string name="share.found">A Macemen biztonsággal törölhető: %1$s, ezt mondja: %2$s.</string>
+    <string name="share.found">A Macemen biztonsággal eltávolítható: %1$s, ezt mondja: %2$s.</string>
     <string name="share.largest">A legnagyobb helyek: %1$s.</string>
 
     <string name="side.different">Eltérő tartalom</string>
@@ -1174,10 +1174,10 @@
     <string name="stay.projects">Projektekben lévő fájlok</string>
     <string name="stay.projects.why">Egy projekt már egyetlen fájl eltűnésétől is elromlik. A csomagokat, például a node_modules mappát, és a gyorsítótárakat jobb újra elkészíteni.</string>
     <string name="stay.synced">A NAS-szal vagy felhővel szinkronizált mappák</string>
-    <string name="stay.synced.why">Amit itt töröl, a másik oldalon is eltűnhet. Magában az appban szabadítson fel helyet, például a Qsyncben vagy az iCloudban.</string>
+    <string name="stay.synced.why">Amit itt eltávolít, a másik oldalon is eltűnhet. Magában az appban szabadítson fel helyet, például a Qsyncben vagy az iCloudban.</string>
 
     <string name="stays">%1$s a helyén marad. %2$s</string>
-    <string name="stays.sure">%1$s a helyén marad. %2$s Ha biztos benne, törölje saját maga.</string>
+    <string name="stays.sure">%1$s a helyén marad. %2$s Ha biztos benne, távolítsa el saját maga.</string>
 
     <string name="step.backup">Biztonsági másolat</string>
     <string name="step.backup.why">A második másolat másik adathordozón van.</string>
@@ -1201,12 +1201,12 @@
     <string name="suggest.pinned">Ez a mappa rögzítve van. Különben egy projekt hivatkozása megszakadhatna.</string>
     <string name="suggest.shortest">Ennek a példánynak a legrövidebb az útvonala. Más különbség nem található.</string>
 
-    <string name="sync.devices">Ezt a mappát a(z) %1$s a többi eszközével szinkronizálja. Ha a Macről törli, ott is eltűnhet.</string>
-    <string name="sync.nas">Ezt a mappát a(z) %1$s a NAS-szal szinkronizálja. Ha a Macről törli, ott is eltűnhet.</string>
-    <string name="sync.not_a_copy">Ez a mappa a NAS-szal vagy a felhővel szinkronizálódik. Az ilyen mappa nem számít biztonságos másolatnak, mert amit az egyik oldalon töröl, a másikon is eltűnhet.</string>
-    <string name="sync.other">Ezt a mappát egy másik program egy másik hellyel szinkronizálja. Ha a Macről törli, ott is eltűnhet.</string>
+    <string name="sync.devices">Ezt a mappát a(z) %1$s a többi eszközével szinkronizálja. Ha a Macről eltávolítja, ott is eltűnhet.</string>
+    <string name="sync.nas">Ezt a mappát a(z) %1$s a NAS-szal szinkronizálja. Ha a Macről eltávolítja, ott is eltűnhet.</string>
+    <string name="sync.not_a_copy">Ez a mappa a NAS-szal vagy a felhővel szinkronizálódik. Az ilyen mappa nem számít biztonságos másolatnak, mert amit az egyik oldalon eltávolít, a másikon is eltűnhet.</string>
+    <string name="sync.other">Ezt a mappát egy másik program egy másik hellyel szinkronizálja. Ha a Macről eltávolítja, ott is eltűnhet.</string>
     <string name="sync.qsync_target">Ezt a NAS-mappát a Qsync a Mackel szinkronizálja, ezért a fájlok visszakerülnének a Macre. Válasszon másik megosztott mappát.</string>
-    <string name="sync.server">Ezt a mappát a(z) %1$s a szerverével szinkronizálja. Ha a Macről törli, ott is eltűnhet.</string>
+    <string name="sync.server">Ezt a mappát a(z) %1$s a szerverével szinkronizálja. Ha a Macről eltávolítja, ott is eltűnhet.</string>
 
     <string name="system_images.effect">A szimulált telefonok csak akkor indulnak el, ha újra letölti a verziót.</string>
     <string name="system_images.title">Android-rendszerképek</string>
@@ -1237,7 +1237,7 @@
     <string name="task.other_gone">%1$s marad, mert a másik verzió már nem létezik.</string>
     <string name="task.park">%1$s félretétele</string>
     <string name="task.parked">%1$s ellenőrzött csomagként a NAS-on van. Továbbra is megvan a Macen is.</string>
-    <string name="task.parked_twice">%1$s ellenőrzött csomagként a NAS-on van, második másolattal. Most már törölheti a Macről.</string>
+    <string name="task.parked_twice">%1$s ellenőrzött csomagként a NAS-on van, második másolattal. Most már eltávolíthatja a Macről.</string>
     <string name="task.put_back">Visszatevés: %1$s</string>
     <string name="task.ready">Jóváhagyásra kész</string>
     <string name="task.recheck">Újraellenőrzés</string>
@@ -1247,7 +1247,7 @@
     <string name="task.shared">Kész. Minden fájl továbbra is a helyén van, és most közös helyet használ. A régi példányok a kukában vannak.</string>
     <string name="task.sharing">Közös helyre tevés</string>
     <string name="task.stopped">Leállítva. Ami már a kukában van, visszatehető. A többi továbbra is a helyén van.</string>
-    <string name="task.take_off">Törlés a Macről: %1$s</string>
+    <string name="task.take_off">Eltávolítás a Macről: %1$s</string>
     <string name="task.taken_off">%1$s félretéve. Az app és az adatai a kukában vannak, a hely az ürítésekor szabadul fel.</string>
     <string name="task.unparked">%1$s ismét a helyén van, az adataival együtt. A csomag a NAS-on marad.</string>
     <string name="task.waiting">Ellenőrzésre vár</string>

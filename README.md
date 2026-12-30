@@ -34,6 +34,22 @@ Nodig: macOS op Apple Silicon en JDK 21.
 - `./gradlew :app:run` start de app zonder te bouwen.
 - `scripts/try.sh` start de gebouwde app met nagemaakte bestanden, los van je eigen bestanden.
 
+## Talen
+
+De app spreekt alle 24 officiële talen van de EU. Hij volgt de taal van macOS en je kunt zelf kiezen in Instellingen.
+
+- Elke taal is één bestand in `core/src/jvmMain/resources/translations`, bijvoorbeeld `nl.xml`. In de code staan geen teksten.
+- Ontbreekt een tekst in een taal, dan toont de app die in het Engels.
+- Een taal toevoegen: kopieer `en.xml` naar de code van de nieuwe taal, vertaal de teksten en zet de code in
+  `Translations.languages` in `Translation.kt`. Gebruik de meervoudsvormen die de taal nodig heeft.
+- `TranslationTest` controleert of elke taal compleet is. `LanguagesTest` controleert per taal op 24 schermen of de teksten passen.
+- Noem de prullenmand en "Zet terug" zoals de Finder dat in die taal doet. Heeft macOS de taal niet, laat dan "Put Back" staan
+  met de vertaling erachter.
+
+Nog niet nagelezen door iemand met die taal als moedertaal: Bulgaars, Deens, Duits, Engels, Ests, Fins, Frans, Grieks,
+Hongaars, Iers, Italiaans, Kroatisch, Lets, Litouws, Maltees, Pools, Portugees, Roemeens, Sloveens, Slowaaks, Spaans,
+Tsjechisch en Zweeds. Verbeteringen zijn welkom, vooral voor Iers en Maltees.
+
 ## Testen
 
 - `./gradlew :core:jvmTest :app:test` draait alle tests op tijdelijke bestanden.
