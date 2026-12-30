@@ -59,7 +59,8 @@ object MacImages {
     private val api by lazy { Native.load(PATH, Frameworks::class.java) }
     private fun constant(name: String): Pointer = library.getGlobalVariableAddress(name).getPointer(0)
 
-    /** Null als macOS dit bestand niet als beeld kent. */
+    /** Null als macOS dit bestand niet als beeld kent. Elke aanroep van macOS kan null geven. */
+    @Suppress("ReturnCount")
     fun read(path: String, maxPixels: Int): Picture? {
         val owned = ArrayList<Pointer>()
         fun Pointer?.own(): Pointer? = this?.also(owned::add)

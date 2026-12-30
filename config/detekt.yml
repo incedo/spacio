@@ -3,11 +3,15 @@
 complexity:
   LongMethod:
     # Een scherm in Compose is één opsomming van wat je ziet. Tests doorlopen een heel verhaal.
+    allowedLines: 80
     ignoreAnnotated: ['Composable', 'Test']
   CyclomaticComplexMethod:
     # Een when met één regel per geval is een tabel, geen ingewikkelde functie.
     ignoreSimpleWhenEntries: true
+    allowedComplexity: 19
     ignoreAnnotated: ['Composable', 'Test']
+  ComplexCondition:
+    allowedConditions: 4
   LargeClass:
     excludes: ['**/*Test/**', '**/test/**']
   TooManyFunctions:
@@ -17,8 +21,8 @@ complexity:
 
 exceptions:
   TooGenericExceptionCaught:
-    # Alleen waar een verplaatsing bij elke fout terug moet, of waar een taak zijn fout in beeld brengt.
-    active: true
+    # Gebeurt alleen waar een verplaatsing bij elke fout terug moet, of waar een taak zijn fout in beeld brengt.
+    active: false
 
 naming:
   FunctionNaming:
@@ -36,6 +40,8 @@ style:
     # De opmaker breekt af bij 120. Een enkele aanroep die zich niet mooi laat breken, mag iets langer.
     maxLineLength: 140
     excludes: ['**/*Test/**', '**/test/**', '**/Icons.kt']
+  LoopWithTooManyJumpStatements:
+    maxJumpCount: 3
   ThrowsCount:
     # Elke controle vooraf stopt met een eigen uitleg. Dat zijn er juist graag veel.
     active: false

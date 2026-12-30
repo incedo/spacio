@@ -43,10 +43,8 @@ object SimilarVideos {
         val chosen = files
             .filter { it.name.substringAfterLast('.', "").lowercase() in readable && it.path !in extras }
             .sortedByDescending { it.size }.take(MAX_VIDEOS)
-        val videos =
-            media.read(chosen, "duur", "compare.videos", PARALLEL) { answer.seconds(it)?.toString() }.map { (file, seconds) ->
-                Video(file, seconds.toDouble())
-            }.sortedBy { it.seconds }
+        val lengths = media.read(chosen, "duur", "compare.videos", PARALLEL) { answer.seconds(it)?.toString() }
+        val videos = lengths.map { (file, seconds) -> Video(file, seconds.toDouble()) }.sortedBy { it.seconds }
 
         // Beelden lezen kost het meest, dus dat gebeurt alleen bij video's die even lang zijn.
         val candidates = ArrayList<Pair<Video, Video>>()

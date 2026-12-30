@@ -95,9 +95,9 @@ internal class CleanPlaces(private val home: String, private val meter: FolderMe
         knownPlaces.none { isWithin("$home/${it.path}", path) }
 
     suspend fun appCaches(): List<CleanItem> = coroutineScope {
-        meter.list(cacheFolder).filter { it.type == Item.Type.Folder && isAppCache("$cacheFolder/${it.name}") }.map {
-                item,
-            ->
+        val caches = meter.list(cacheFolder)
+            .filter { it.type == Item.Type.Folder && isAppCache("$cacheFolder/${it.name}") }
+        caches.map { item ->
             async {
                 val size = meter.measure("$cacheFolder/${item.name}")
                 CleanItem(

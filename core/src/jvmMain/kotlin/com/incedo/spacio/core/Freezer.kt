@@ -390,7 +390,7 @@ class Freezer(
     private suspend fun <T> guarded(block: suspend (Pulse) -> T): T = try {
         watched(dispatcher, patienceMillis, block)
     } catch (failure: FileChangedException) {
-        throw CheckFailed(failure.explanation)
+        throw CheckFailed(failure.explanation, failure)
     } catch (failure: IOException) {
         throw CheckFailed(
             when (failure) {
@@ -398,6 +398,7 @@ class Freezer(
                 is java.nio.file.AccessDeniedException -> msg("no_access", failure.file)
                 else -> msg("connection_lost")
             },
+            failure,
         )
     }
 

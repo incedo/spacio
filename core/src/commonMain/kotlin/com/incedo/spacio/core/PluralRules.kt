@@ -5,6 +5,8 @@ enum class Plural { Zero, One, Two, Few, Many, Other }
 
 /** Welke vorm een taal bij een aantal gebruikt. Een test vergelijkt dit met de officiële regels in ICU. */
 object PluralRules {
+    // Eén tabel met de regels van alle talen naast elkaar is beter na te lezen dan een functie per taal.
+    @Suppress("CyclomaticComplexMethod", "LongMethod")
     fun of(language: String, count: Long): Plural {
         val n = if (count < 0) -count else count
         val tens = n % 100

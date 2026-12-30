@@ -150,9 +150,9 @@ class AppsModel(
             msg("task.parked", app.name)
         } else {
             msg(
-            "task.parked_twice",
-            app.name,
-        )
+                "task.parked_twice",
+                app.name,
+            )
         }
     }
 

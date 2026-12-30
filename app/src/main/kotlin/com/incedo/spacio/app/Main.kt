@@ -1,6 +1,7 @@
 package com.incedo.spacio.app
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,6 +29,8 @@ import kotlinx.coroutines.delay
 import java.awt.FileDialog
 import java.awt.Frame
 import java.io.File
+import java.nio.file.Path
+import javax.swing.JOptionPane
 import kotlin.io.path.Path
 
 fun main() {
@@ -39,17 +42,7 @@ fun main() {
     // De toegang hoort bij de app zelf, dus die controle gaat ook bij testen over de echte thuismap. Er wordt niets
     // gelezen.
     val userHome = Path(System.getProperty("user.home"))
-    val store = try {
-        Store(data.resolve("index.sqlite"))
-    } catch (failure: Exception) {
-        javax.swing.JOptionPane.showMessageDialog(
-            null,
-            tr("store.failed", AppInfo.name),
-            AppInfo.name,
-            javax.swing.JOptionPane.WARNING_MESSAGE,
-        )
-        return
-    }
+    val store = openStore(data.resolve("index.sqlite")) ?: return
     Language.load(store)
     application {
         val model = remember {
@@ -98,21 +91,7 @@ fun main() {
         val helperPosition = mainWindow.position.takeIf { it.isSpecified }?.let {
             WindowPosition(it.x + 264.dp, it.y + 400.dp)
         } ?: WindowPosition(Alignment.Center)
-        if (model.access.isHelping) {
-            Window(
-                onCloseRequest = model.access::stopHelping,
-                title = tr("access.window", AppInfo.name),
-                alwaysOnTop = true,
-                resizable = false,
-                state = rememberWindowState(size = DpSize(420.dp, 170.dp), position = helperPosition),
-            ) {
-                AccessHelper(AppInfo.bundle, isSystemInDarkTheme()) {
-                    AppInfo.bundle?.let {
-                        MacFileActions { null }.reveal(it.path)
-                    }
-                }
-            }
-        }
+        if (model.access.isHelping) AccessWindow(model.access, helperPosition)
         // In de menubalk blijft de app ook na het sluiten van het venster draaien.
         if (model.settings.watchSpace) MenuBar(model.space) { open = true }
         if (open) {
@@ -132,6 +111,29 @@ fun main() {
         }
     }
     store.close()
+}
+
+/** Het kleine venster dat naast Systeeminstellingen blijft staan terwijl de gebruiker toegang geeft. */
+@Composable
+private fun AccessWindow(access: AccessModel, position: WindowPosition) = Window(
+    onCloseRequest = access::stopHelping,
+    title = tr("access.window", AppInfo.name),
+    alwaysOnTop = true,
+    resizable = false,
+    state = rememberWindowState(size = DpSize(420.dp, 170.dp), position = position),
+) {
+    AccessHelper(AppInfo.bundle, isSystemInDarkTheme()) {
+        AppInfo.bundle?.let { MacFileActions { null }.reveal(it.path) }
+    }
+}
+
+/** Zonder register kan de app niets veilig verplaatsen. Dan legt hij uit wat er mis is en stopt. */
+private fun openStore(file: Path): Store? = try {
+    Store(file)
+} catch (failure: Exception) {
+    System.err.println("Register niet te openen: $failure")
+    JOptionPane.showMessageDialog(null, tr("store.failed", AppInfo.name), AppInfo.name, JOptionPane.WARNING_MESSAGE)
+    null
 }
 
 /** Opent de app zodra dit proces weg is. Via open, zodat macOS hem als een gewone start ziet. */

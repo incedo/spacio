@@ -113,34 +113,32 @@ object FileTree {
         }
         for (file in scan.counted) {
             val relative = file.path.removePrefix(prefix)
-            if (query.isNotEmpty() && !relative.contains(query, ignoreCase = true)) continue
-            if (file.allocated < filter.minBytes || rules.ageDays(file) < filter.minAgeDays) continue
-            if (filter.sort != null && Sort.of(file) != filter.sort) continue
-            if (filter.nas != null && comparison.nasStatus(file) != filter.nas) continue
-            folder(relative.substringBeforeLast('/', "")).files += file
+            val named = query.isEmpty() || relative.contains(query, ignoreCase = true)
+            if (named && filter.accepts(file, comparison, rules)) {
+                folder(relative.substringBeforeLast('/', "")).files += file
+            }
         }
         // Van kleine bestanden is niet bekend hoe ze heten of hoe oud ze zijn, dus een filter laat ze weg.
         if (!filter.isActive) {
             for ((path, small) in scan.small) {
-                folder(if (path == scan.root) "" else path.removePrefix(prefix)).small =
-                    small
+                folder(if (path == scan.root) "" else path.removePrefix(prefix)).small = small
             }
         }
         return node(root, rules)
     }
+
+    /** Alles behalve de naam, want die vergelijkt de boom met het pad vanaf de gescande map. */
+    private fun ViewFilter.accepts(file: FileEntry, comparison: Comparison, rules: Rules): Boolean =
+        file.allocated >= minBytes && rules.ageDays(file) >= minAgeDays &&
+            (sort == null || Sort.of(file) == sort) &&
+            (nas == null || comparison.nasStatus(file) == nas)
 
     private fun node(folder: Folder, rules: Rules): Node {
         val children = folder.folders.map { node(it, rules) } +
             folder.files.map { Node(it.path, it, rules.selectionBlocker(it), emptyList()) } +
             listOfNotNull(
                 folder.small?.let {
-                    Node(
-                        folder.path + "/" + SMALL_FILES,
-                        null,
-                        msg("small_files.locked"),
-                        emptyList(),
-                        it,
-                    )
+                    Node("${folder.path}/$SMALL_FILES", null, msg("small_files.locked"), emptyList(), it)
                 },
             )
         val reasons = children.mapTo(HashSet()) { it.lockedReason }

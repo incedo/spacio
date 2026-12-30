@@ -110,8 +110,8 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
     LazyColumn(Modifier.weight(1f).padding(horizontal = 24.dp), scroll) {
         if (model.cleaning.removals.isNotEmpty()) {
             item {
-            Box(Modifier.padding(top = 16.dp)) { TrashNote(model, actions) }
-        }
+                Box(Modifier.padding(top = 16.dp)) { TrashNote(model, actions) }
+            }
         }
         if (found.unreadable.isNotEmpty()) {
             item {

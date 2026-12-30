@@ -108,27 +108,16 @@ data class NasProposal(val items: List<MoveItem>, val stays: List<Pair<StayReaso
                 val reason = stay(file.path, file.protection)
                 if (reason != null) {
                     stays.merge(reason, file.allocated, Long::plus)
-                    continue
+                } else if (file.size >= minimum && file.path !in extras && rules.isSettled(file)) {
+                    // Een dubbel exemplaar hoef je niet te verplaatsen, dat kan weg. Alleen wat blijft telt mee.
+                    val used = maxOf(lastUsed(file), file.modifiedMillis)
+                    val isQuiet = rules.nowMillis - used >= rules.filter.minAgeDays * DAY_MILLIS
+                    if (isQuiet) items += MoveItem(file, kindOf(file), used, file.path in comparison.nasCopies)
                 }
-                if (file.size < minimum || rules.ageDays(file) < rules.filter.minAgeDays ||
-                    extension(file.name) in unfinished
-                ) {
-                    continue
-                }
-                // Een dubbel exemplaar hoef je niet te verplaatsen, dat kan weg. Alleen het exemplaar dat blijft telt
-                // mee.
-                if (rules.selectionBlocker(file) != null || file.path in extras) continue
-                val used = maxOf(lastUsed(file), file.modifiedMillis)
-                if (rules.nowMillis - used < rules.filter.minAgeDays * DAY_MILLIS) continue
-                items += MoveItem(file, kindOf(file), used, file.path in comparison.nasCopies)
             }
             for ((folder, small) in scan.small) {
                 stay("$folder/x", scan.smallProtection(folder, home))?.let {
-                    stays.merge(
-                        it,
-                        small.bytes,
-                        Long::plus,
-                    )
+                    stays.merge(it, small.bytes, Long::plus)
                 }
             }
             return NasProposal(
@@ -136,6 +125,10 @@ data class NasProposal(val items: List<MoveItem>, val stays: List<Pair<StayReaso
                 StayReason.entries.mapNotNull { reason -> stays[reason]?.let { reason to it } },
             )
         }
+
+        /** Oud genoeg, helemaal binnen, en volgens de regels te kiezen. */
+        private fun Rules.isSettled(file: FileEntry): Boolean = ageDays(file) >= filter.minAgeDays &&
+            extension(file.name) !in unfinished && selectionBlocker(file) == null
 
         private fun ScanResult.smallProtection(folder: String, home: String): Protection? =
             PathProtection.of("$folder/x", home) ?: if (synced.any { isWithin(folder, it) }) Protection.Synced else null

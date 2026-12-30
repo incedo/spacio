@@ -427,14 +427,11 @@ class AppFinder(
         /** De tekstwaarden op het hoogste niveau van een plist. */
         internal fun plist(file: Path): Map<String, String>? = runCatching {
             val dict = readPlist(file).documentElement.children("dict").first()
-            val nodes = (0 until dict.childNodes.length).map(dict.childNodes::item).filter {
-                it.nodeName != "#text" &&
-                    it.nodeName != "#comment"
-            }
-            nodes.zipWithNext().filter { (key, value) -> key.nodeName == "key" && value.nodeName == "string" }.associate { (key, value) ->
-                key.textContent to
-                    value.textContent
-            }
+            val nodes = (0 until dict.childNodes.length).map(dict.childNodes::item)
+                .filter { it.nodeName != "#text" && it.nodeName != "#comment" }
+            nodes.zipWithNext()
+                .filter { (key, value) -> key.nodeName == "key" && value.nodeName == "string" }
+                .associate { (key, value) -> key.textContent to value.textContent }
         }.getOrNull()
     }
 }

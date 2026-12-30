@@ -38,8 +38,8 @@ fun interface Trash {
 data class Places(val mac: Path, val nas: Path?, val backup: Path?)
 
 /** Een controle klopt niet, en [explanation] vertelt de gebruiker waarom. */
-class CheckFailed(override val explanation: Message) :
-    Exception(explanation.toString()),
+class CheckFailed(override val explanation: Message, cause: Throwable? = null) :
+    Exception(explanation.toString(), cause),
     Explained
 
 private class BackupMissing(val explanation: Message) : Exception(explanation.toString())
@@ -337,25 +337,9 @@ class Archiver(
         Files.createDirectories(target.parent)
         val part = target.resolveSibling(".${UUID.randomUUID()}.deel")
         try {
-            val digest = MessageDigest.getInstance("SHA-256")
-            Content.requireLocal(source)
-            FileChannel.open(source, READ).use { input ->
-                FileChannel.open(part, CREATE_NEW, WRITE).use { output ->
-                    val buffer = ByteBuffer.allocate(1 shl 20)
-                    while (input.read(buffer) >= 0) {
-                        coroutineContext.ensureActive()
-                        coroutineContext[Pulse]?.beat()
-                        buffer.flip()
-                        digest.update(buffer.duplicate())
-                        while (buffer.hasRemaining()) output.write(buffer)
-                        buffer.clear()
-                    }
-                    output.force(true)
-                }
-            }
+            val hash = write(source, part)
             copyAttributes(source, part)
             onCopied()
-            val hash = digest.digest().toHex()
             if (expectedHash != null && hash != expectedHash) throw CheckFailed(msg("archive.hash_mismatch"))
             if (Content.hash(part) != hash) throw CheckFailed(msg("archive.read_back_differs"))
             requireRequiredAttributes(source, part)
@@ -368,6 +352,27 @@ class Archiver(
             // Bij een verbroken verbinding lukt opruimen niet. De bron blijft hoe dan ook staan.
             runCatching { Files.deleteIfExists(part) }
         }
+    }
+
+    /** Kopieert de inhoud tot die echt op de schijf staat, en geeft de hash van wat er gelezen is. */
+    private suspend fun write(source: Path, part: Path): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        Content.requireLocal(source)
+        FileChannel.open(source, READ).use { input ->
+            FileChannel.open(part, CREATE_NEW, WRITE).use { output ->
+                val buffer = ByteBuffer.allocate(1 shl 20)
+                while (input.read(buffer) >= 0) {
+                    coroutineContext.ensureActive()
+                    coroutineContext[Pulse]?.beat()
+                    buffer.flip()
+                    digest.update(buffer.duplicate())
+                    while (buffer.hasRemaining()) output.write(buffer)
+                    buffer.clear()
+                }
+                output.force(true)
+            }
+        }
+        return digest.digest().toHex()
     }
 
     private suspend fun findBackup(task: ArchiveTask, places: Places): Path {
@@ -392,7 +397,7 @@ class Archiver(
     internal fun requireBackup(places: Places): Path = try {
         backupFolder(places)
     } catch (missing: BackupMissing) {
-        throw CheckFailed(missing.explanation)
+        throw CheckFailed(missing.explanation, missing)
     }
 
     private fun backupFolder(places: Places): Path {

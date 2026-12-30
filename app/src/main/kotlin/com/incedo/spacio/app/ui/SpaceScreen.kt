@@ -111,7 +111,7 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
     var focused by remember { mutableStateOf<String?>(null) }
 
     Column(
-        Modifier.weight(1f).padding(horizontal = 24.dp, vertical = 16.dp).focusRequester(focus).focusable().onPreviewKeyEvent { event ->
+        Modifier.weight(1f).padding(24.dp, 16.dp).focusRequester(focus).focusable().onPreviewKeyEvent { event ->
             val path = focused
             when {
                 path == null || event.type != KeyEventType.KeyDown -> false
