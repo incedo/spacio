@@ -61,6 +61,7 @@ class LastScan(private val file: Path) {
         }
 
         private fun text(value: String) = value.toByteArray().let { out.writeInt(it.size); out.write(it) }
+        private fun message(value: Message) = text(MessageFormat.write(value))
         private fun <T> list(items: Collection<T>, write: (T) -> Unit) { out.writeInt(items.size); items.forEach(write) }
         private fun <T : Any> optional(value: T?, write: (T) -> Unit) { out.writeBoolean(value != null); value?.let(write) }
 
@@ -78,20 +79,21 @@ class LastScan(private val file: Path) {
 
         private fun comparison(it: Comparison) {
             list(it.duplicates) { group ->
-                text(group.hash); list(group.files, ::entry); out.writeInt(group.files.indexOf(group.suggestedKeep)); text(group.suggestionReason)
+                text(group.hash); list(group.files, ::entry); out.writeInt(group.files.indexOf(group.suggestedKeep)); message(group.suggestionReason)
                 list(group.ownBytes.entries) { (path, bytes) -> text(path); out.writeLong(bytes) }
             }
             list(it.similar) { pair -> entry(pair.first); entry(pair.second); text(pair.firstLabel); text(pair.secondLabel) }
-            list(it.uncertain) { item -> text(item.path); text(item.reason) }
+            list(it.uncertain) { item -> text(item.path); message(item.reason) }
             list(it.nasCopies.entries) { (mac, nas) -> text(mac); text(nas) }
             out.writeBoolean(it.nasChecked); list(it.nasFiles, ::entry); out.writeBoolean(it.exactDone); out.writeBoolean(it.similarDone)
         }
 
         private fun cleanup(it: CleanupResult) {
             list(it.items) { item ->
-                text(item.path); text(item.group.name); text(item.title); text(item.what); text(item.effect); text(item.safety.name)
+                text(item.path); text(item.group.name); message(item.title); message(item.what); message(item.effect); text(item.safety.name)
                 out.writeLong(item.bytes); out.writeInt(item.fileCount); optional(item.lastUsedMillis, out::writeLong)
-                for (extra in listOf(item.comeBack, item.toolCommand, item.app, item.caution)) optional(extra, ::text)
+                for (extra in listOf(item.comeBack, item.toolCommand, item.app)) optional(extra, ::text)
+                optional(item.caution, ::message)
             }
             out.writeLong(it.diskBytes); out.writeLong(it.freeBytes); out.writeLong(it.atMillis); list(it.unreadable, ::text)
         }
@@ -116,6 +118,7 @@ class LastScan(private val file: Path) {
         }
 
         private fun text() = String(input.readNBytes(input.readInt()))
+        private fun message() = MessageFormat.read(text())
         private fun <T> list(read: () -> T): List<T> { val size = input.readInt(); return ArrayList<T>(size.coerceIn(0, 1_000_000)).apply { repeat(size) { add(read()) } } }
         private fun <T> optional(read: () -> T): T? = if (input.readBoolean()) read() else null
 
@@ -134,9 +137,9 @@ class LastScan(private val file: Path) {
         private fun comparison() = Comparison(
             duplicates = list {
                 val hash = text(); val files = list(::entry)
-                DuplicateGroup(hash, files, files[input.readInt()], text(), list { text() to input.readLong() }.toMap())
+                DuplicateGroup(hash, files, files[input.readInt()], message(), list { text() to input.readLong() }.toMap())
             },
-            similar = list { SimilarPair(entry(), entry(), text(), text()) }, uncertain = list { UncertainFile(text(), text()) },
+            similar = list { SimilarPair(entry(), entry(), text(), text()) }, uncertain = list { UncertainFile(text(), message()) },
             nasCopies = list { text() to text() }.toMap(), nasChecked = input.readBoolean(), nasFiles = list(::entry),
             exactDone = input.readBoolean(), similarDone = input.readBoolean(),
         )
@@ -144,9 +147,9 @@ class LastScan(private val file: Path) {
         private fun cleanup() = CleanupResult(
             items = list {
                 CleanItem(
-                    path = text(), group = CleanGroup.valueOf(text()), title = text(), what = text(), effect = text(), safety = Safety.valueOf(text()),
+                    path = text(), group = CleanGroup.valueOf(text()), title = message(), what = message(), effect = message(), safety = Safety.valueOf(text()),
                     bytes = input.readLong(), fileCount = input.readInt(), lastUsedMillis = optional(input::readLong),
-                    comeBack = optional(::text), toolCommand = optional(::text), app = optional(::text), caution = optional(::text),
+                    comeBack = optional(::text), toolCommand = optional(::text), app = optional(::text), caution = optional(::message),
                 )
             },
             diskBytes = input.readLong(), freeBytes = input.readLong(), atMillis = input.readLong(), unreadable = list(::text),
@@ -155,7 +158,7 @@ class LastScan(private val file: Path) {
 
     private companion object {
         /** Ophogen als de vorm of de betekenis van de gegevens verandert. Een oud bestand telt dan niet meer. */
-        const val FORMAT = 0x53500001
+        const val FORMAT = 0x53500002
         const val APPS_FORMAT = 1
         const val BUFFER = 1 shl 16
     }

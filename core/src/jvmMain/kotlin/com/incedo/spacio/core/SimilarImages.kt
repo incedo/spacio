@@ -20,7 +20,7 @@ internal object SimilarImages {
             .filter { it.name.substringAfterLast('.', "").lowercase() in readable && it.path !in extras }
             .sortedByDescending { it.size }
             .take(MAX_IMAGES)
-        val pictures = media.read(chosen, "beeld", "foto's", Scanner.PARALLEL, ::read).map { (file, answer) ->
+        val pictures = media.read(chosen, "beeld", "compare.photos", Scanner.PARALLEL, ::read).map { (file, answer) ->
             val (width, height, hash) = answer.split(' ')
             Picture(file, width.toInt(), height.toInt(), hash.toLong())
         }

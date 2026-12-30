@@ -1,7 +1,7 @@
 package com.incedo.spacio.core
 
-enum class PlanAction(val label: String) {
-    OnNas("Staat al op de NAS"), CopyFirst("Eerst kopiëren en controleren"), Duplicate("Dubbel, jij kiest welke blijft")
+enum class PlanAction(val label: Message) {
+    OnNas(msg("plan.on_nas")), CopyFirst(msg("plan.copy_first")), Duplicate(msg("plan.duplicate"))
 }
 
 data class PlanItem(val file: FileEntry, val action: PlanAction)
@@ -28,8 +28,8 @@ object Plan {
     }
 }
 
-enum class SideState(val sign: String, val label: String) {
-    Identical("=", "Identiek"), OnlyMac("→", "Alleen op Mac"), Different("≠", "Andere inhoud"), OnlyNas("←", "Alleen op NAS")
+enum class SideState(val sign: String, val label: Message) {
+    Identical("=", msg("verification.identical")), OnlyMac("→", msg("side.only_mac")), Different("≠", msg("side.different")), OnlyNas("←", msg("side.only_nas"))
 }
 
 data class SideRow(val state: SideState, val mac: FileEntry?, val nas: FileEntry?)

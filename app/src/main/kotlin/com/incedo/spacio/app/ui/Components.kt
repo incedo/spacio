@@ -46,6 +46,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.incedo.spacio.app.Language
+import com.incedo.spacio.app.tr
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import kotlinx.coroutines.delay
 
 private val corner = RoundedCornerShape(8.dp)
@@ -168,17 +172,17 @@ fun Empty(title: String, text: String, action: @Composable () -> Unit = {}) =
 fun Working(size: Int = 16) {
     var visible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { delay(200); visible = true }
-    if (visible) CircularProgressIndicator(Modifier.size(size.dp).semantics { contentDescription = "Bezig" }, strokeWidth = (size / 8).coerceAtLeast(2).dp)
+    if (visible) CircularProgressIndicator(Modifier.size(size.dp).semantics { contentDescription = tr("busy") }, strokeWidth = (size / 8).coerceAtLeast(2).dp)
 }
 
 /** Op de plek waar straks iets verschijnt. De rest van de app blijft te gebruiken. */
 @Composable
-fun Waiting(title: String, modifier: Modifier = Modifier, text: String = "Je kunt gewoon verder klikken.") {
+fun Waiting(title: String, modifier: Modifier = Modifier, text: String = tr("waiting.why")) {
     var visible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { delay(200); visible = true }
     Box(modifier.fillMaxWidth().heightIn(min = 260.dp), contentAlignment = Alignment.Center) {
         if (visible) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            CircularProgressIndicator(Modifier.size(40.dp).semantics { contentDescription = "Bezig" }, strokeWidth = 4.dp)
+            CircularProgressIndicator(Modifier.size(40.dp).semantics { contentDescription = tr("busy") }, strokeWidth = 4.dp)
             Strong(title, Modifier.padding(top = 10.dp), size = 18)
             Text(text, color = Palette.muted, maxLines = 1)
         }
@@ -194,25 +198,30 @@ fun TableHead(vararg columns: Pair<String, Float>) {
 }
 
 fun shortPath(path: String, home: String = System.getProperty("user.home")): String =
-    if (path == home) "Thuismap" else if (path.startsWith("$home/")) "~" + path.removePrefix(home) else path
+    if (path == home) tr("home_folder") else if (path.startsWith("$home/")) "~" + path.removePrefix(home) else path
 
-fun daysText(days: Long): String = when {
-    days >= 730 -> "${days / 365} jaar"
-    days >= 90 -> "${days / 30} maanden"
-    days == 1L -> "1 dag"
-    else -> "$days dagen"
-}
+/** Lange tijden in maanden of jaren, want dan zegt een aantal dagen weinig. */
+private fun period(days: Long, daysKey: String, monthsKey: String, yearsKey: String): String =
+    if (days >= 730) tr(yearsKey, days / 365) else if (days >= 90) tr(monthsKey, days / 30) else tr(daysKey, days)
 
-fun filesText(count: Int): String = if (count == 1) "1 bestand" else "$count bestanden"
+fun daysText(days: Long): String = period(days, "days", "months", "years")
+fun agoText(days: Long): String = if (days <= 0) tr("today") else period(days, "ago.days", "ago.months", "ago.years")
+fun unchangedText(days: Long): String = if (days <= 0) tr("unchanged.today") else period(days, "unchanged.days", "unchanged.months", "unchanged.years")
+fun unusedText(days: Long): String = period(days, "unused.days", "unused.months", "unused.years")
 
-/** Een tijdstip in gewone taal, zoals vandaag om 12:07. */
-fun momentText(millis: Long): String {
-    val zone = java.time.ZoneId.systemDefault()
-    val at = java.time.Instant.ofEpochMilli(millis).atZone(zone)
-    val day = when (java.time.temporal.ChronoUnit.DAYS.between(at.toLocalDate(), java.time.LocalDate.now(zone))) {
-        0L -> "Vandaag"
-        1L -> "Gisteren"
-        else -> at.format(java.time.format.DateTimeFormatter.ofPattern("d MMMM", java.util.Locale.of("nl")))
+fun filesText(count: Int): String = tr("files", count)
+
+/** Een dag en tijd voor midden in een zin. */
+fun moment(millis: Long): String {
+    val at = java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault())
+    val locale = Language.texts.locale
+    val time = at.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale))
+    return when (java.time.temporal.ChronoUnit.DAYS.between(at.toLocalDate(), java.time.LocalDate.now())) {
+        0L -> tr("moment.today", time)
+        1L -> tr("moment.yesterday", time)
+        else -> tr("moment.date", at.format(DateTimeFormatter.ofLocalizedPattern("MMMMd").withLocale(locale)), time)
     }
-    return "$day om ${at.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))}"
 }
+
+/** Een dag en tijd die op zichzelf staan. */
+fun momentText(millis: Long): String = moment(millis).replaceFirstChar { it.titlecase(Language.texts.locale) }

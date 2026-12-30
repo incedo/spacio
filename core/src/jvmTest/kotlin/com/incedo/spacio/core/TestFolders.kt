@@ -8,6 +8,9 @@ import kotlin.io.path.createDirectory
 import kotlin.io.path.name
 import kotlin.io.path.writeBytes
 
+/** De Nederlandse tekst van een melding. */
+val Message?.nl: String get() = this?.let { Translations.of("nl").text(it) }.orEmpty()
+
 /** Losse mappen in een tijdelijke map. De tests raken nooit bestanden van de gebruiker en nooit de echte prullenmand. */
 class TestFolders : AutoCloseable {
     val base: Path = Files.createTempDirectory("spacio-test").toRealPath()

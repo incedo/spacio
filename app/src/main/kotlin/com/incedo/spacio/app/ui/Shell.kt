@@ -4,14 +4,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -36,29 +34,36 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.incedo.spacio.app.AppInfo
 import com.incedo.spacio.app.AppModel
 import com.incedo.spacio.app.FileActions
 import com.incedo.spacio.app.Folder
+import com.incedo.spacio.app.formatBytes
+import com.incedo.spacio.app.text
+import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.CleanGroup
+import com.incedo.spacio.core.DiskSpace
 import com.incedo.spacio.core.LibraryKind
+import com.incedo.spacio.core.Message
+import com.incedo.spacio.core.Size
 import com.incedo.spacio.core.TaskState
 import com.incedo.spacio.core.ViewFilter
-import com.incedo.spacio.core.DiskSpace
-import com.incedo.spacio.core.formatBytes
+import com.incedo.spacio.core.msg
+import com.incedo.spacio.core.plain
 
-enum class Screen(val label: String, val section: String) {
-    Overview("Overzicht", "Bekijken"),
-    Space("Schijfruimte", "Bekijken"),
-    History("Historie", "Bekijken"),
-    Apps("Apps", "Bekijken"),
-    Cleanup("Opruimen", "Ruimte vrijmaken"),
-    Duplicates("Dubbel", "Ruimte vrijmaken"),
-    Goal("Bewaarkeuze", "Ruimte vrijmaken"),
-    Proposal("Voorstel", "Naar je NAS"),
-    Advice("AI-advies", "Naar je NAS"),
-    Archive("Archiveren", "Naar je NAS"),
-    Restore("Terughalen", "Naar je NAS"),
-    Settings("Instellingen", "Spacio"),
+enum class Screen(val label: Message, val section: Message) {
+    Overview(msg("screen.overview"), msg("section.look")),
+    Space(msg("screen.space"), msg("section.look")),
+    History(msg("screen.history"), msg("section.look")),
+    Apps(msg("screen.apps"), msg("section.look")),
+    Cleanup(msg("screen.cleanup"), msg("section.free")),
+    Duplicates(msg("screen.duplicates"), msg("section.free")),
+    Goal(msg("screen.goal"), msg("section.free")),
+    Proposal(msg("screen.proposal"), msg("section.nas")),
+    Advice(msg("screen.advice"), msg("section.nas")),
+    Archive(msg("screen.archive"), msg("section.nas")),
+    Restore(msg("screen.restore"), msg("section.nas")),
+    Settings(msg("screen.settings"), plain(AppInfo.name)),
 }
 
 /** Wat de gebruiker bekijkt. Dit blijft staan bij het wisselen van scherm. */
@@ -124,7 +129,7 @@ fun AppScreen(model: AppModel, actions: FileActions, ui: UiState = remember { Ui
 private fun Sidebar(model: AppModel, ui: UiState) {
     Column(Modifier.width(224.dp).fillMaxHeight().background(Palette.sidebar).padding(start = 12.dp, end = 12.dp, top = 34.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         for ((section, screens) in Screen.entries.groupBy { it.section }) {
-            Strong(section, Modifier.padding(start = 12.dp, top = 12.dp, bottom = 4.dp), color = Palette.muted, size = 12)
+            Strong(text(section), Modifier.padding(start = 12.dp, top = 12.dp, bottom = 4.dp), color = Palette.muted, size = 12)
             for (screen in screens) {
                 val on = ui.screen == screen
                 Row(
@@ -133,7 +138,7 @@ private fun Sidebar(model: AppModel, ui: UiState) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icons.screens.getValue(screen), null, Modifier.size(18.dp), tint = if (on) Palette.blue else Palette.muted)
-                    Text(screen.label, Modifier.weight(1f).padding(start = 10.dp), fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
+                    Text(text(screen.label), Modifier.weight(1f).padding(start = 10.dp), fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
                     Small(badge(model, screen))
                 }
             }
@@ -141,16 +146,16 @@ private fun Sidebar(model: AppModel, ui: UiState) {
         Spacer(Modifier.weight(1f))
         model.scan?.let { scan ->
             Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
-                Strong(if (model.isRefreshing) "Wordt bijgewerkt…" else "Laatst bijgewerkt", size = 12)
+                Strong(if (model.isRefreshing) tr("refresh.busy") else tr("refresh.last"), size = 12)
                 Small(momentText(scan.finishedAtMillis))
-                if (!model.isRefreshing && !model.isBusy) Text("Werk nu bij", Modifier.clip(RoundedCornerShape(4.dp)).clickable { model.refresh() }.padding(vertical = 2.dp), color = Palette.blue, fontSize = 12.sp)
+                if (!model.isRefreshing && !model.isBusy) Text(tr("refresh.now"), Modifier.clip(RoundedCornerShape(4.dp)).clickable { model.refresh() }.padding(vertical = 2.dp), color = Palette.blue, fontSize = 12.sp)
             }
         }
-        if (model.space.total > 0) SpaceNote(formatBytes(model.space.free) + " vrij", model.space, model.trashBytes?.takeIf { it >= 1_000_000 }?.let { "${formatBytes(it)} in de prullenmand" })
+        if (model.space.total > 0) SpaceNote(tr("space.free", Size(model.space.free)), model.space, model.trashBytes?.takeIf { it >= 1_000_000 }?.let { tr("space.in_trash", Size(it)) })
         if (model.folders[Folder.Nas] != null) {
             val nas = model.nasLink.space
-            if (nas != null && nas.total > 0) SpaceNote("NAS: ${formatBytes(nas.free)} vrij", nas, null)
-            else Small(if (model.nasLink.reachable == false) "NAS: nu niet verbonden" else "NAS: even kijken…", Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
+            if (nas != null && nas.total > 0) SpaceNote(tr("nas.free", Size(nas.free)), nas, null)
+            else Small(if (model.nasLink.reachable == false) tr("nas.not_connected") else tr("nas.checking"), Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
         }
     }
 }
@@ -158,7 +163,7 @@ private fun Sidebar(model: AppModel, ui: UiState) {
 /** Altijd in beeld, want hier gaat het om. */
 @Composable
 private fun SpaceNote(title: String, space: DiskSpace, note: String?) = Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-    Row(verticalAlignment = Alignment.CenterVertically) { Strong(title, Modifier.weight(1f), size = 14, maxLines = 1); Small("van ${formatBytes(space.total)}") }
+    Row(verticalAlignment = Alignment.CenterVertically) { Strong(title, Modifier.weight(1f), size = 14, maxLines = 1); Small(tr("space.of", Size(space.total))) }
     Bar(1f - space.free.toFloat() / space.total, if (space.isLow) Palette.orange else Palette.blue, Modifier.fillMaxWidth())
     note?.let { Small(it, maxLines = 1) }
 }
@@ -185,11 +190,11 @@ private fun Status(model: AppModel) {
     ) {
         if (progress != null) {
             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-            Text(progress, Modifier.weight(1f), maxLines = 1)
-            PlainButton("Stoppen") { model.cancel() }
+            Text(text(progress), Modifier.weight(1f), maxLines = 1)
+            PlainButton(tr("button.stop")) { model.cancel() }
         } else {
-            Text(message.orEmpty(), Modifier.weight(1f))
-            PlainButton("Sluiten") { model.dismissMessage() }
+            Text(message?.let(::text).orEmpty(), Modifier.weight(1f))
+            PlainButton(tr("button.close")) { model.dismissMessage() }
         }
     }
 }
@@ -197,15 +202,15 @@ private fun Status(model: AppModel) {
 /** Voor schermen die pas na een scan iets te tonen hebben. */
 @Composable
 fun NeedsScan(model: AppModel, ui: UiState) {
-    if (model.isOpening) Waiting("Je laatste resultaat wordt geopend") else if (model.folders[Folder.Mac] == null) {
-        Empty("Kies eerst een map", "Daarna leest de app welke bestanden daar ruimte innemen. Scannen wijzigt niets.") {
-            PrimaryButton("Naar instellingen") { ui.screen = Screen.Settings }
+    if (model.isOpening) Waiting(tr("opening.title")) else if (model.folders[Folder.Mac] == null) {
+        Empty(tr("scan.choose_folder"), tr("scan.choose_folder.why")) {
+            PrimaryButton(tr("button.to_settings")) { ui.screen = Screen.Settings }
         }
     } else if (model.isBusy) {
-        Empty("Even geduld", "Bovenaan zie je hoe ver de app is. Je kunt ondertussen gewoon andere schermen bekijken.") {}
+        Empty(tr("scan.busy"), tr("scan.busy.why")) {}
     } else {
-        Empty("Nog niet gescand", "Scannen leest alleen en wijzigt niets aan je bestanden.") {
-            PrimaryButton("Scannen", enabled = !model.isBusy) { model.startScan() }
+        Empty(tr("scan.none"), tr("scan.none.why")) {
+            PrimaryButton(tr("button.scan"), enabled = !model.isBusy) { model.startScan() }
         }
     }
 }

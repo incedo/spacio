@@ -81,6 +81,7 @@ class ScreensTest {
     private val work = SupervisorJob()
 
     init {
+        Language.show("nl")
         // Zo staan paden in de beelden net zo kort als bij een echte gebruiker.
         System.setProperty("user.home", base.resolve("mac").toString())
         if (demo != null) {
@@ -483,7 +484,7 @@ class ScreensTest {
         press("Gebruik deze")
         waitUntil(timeoutMillis = 10_000) { model.folders[Folder.Nas] != null && model.nasLink.reachable == true }
         waitForIdle()
-        assertTrue(base.resolve("nas/Spacio-archief").exists())
+        assertTrue(base.resolve("nas/Spacio archive").exists())
         assertTrue(model.scan != null, "De scan blijft staan na het koppelen")
         onNode(hasText("Kies alles", substring = true) and hasClickAction()).performClick()
         onNodeWithText("Exports").performClick()
@@ -501,10 +502,10 @@ class ScreensTest {
         onNode(hasText("Verder met", substring = true) and hasClickAction()).performClick()
         press("Kopieer naar NAS")
         await(model)
-        assertTrue(base.resolve("nas/Spacio-archief/Movies/Exports/verjaardag-opa-1080p.mp4").exists())
+        assertTrue(base.resolve("nas/Spacio archive/Movies/Exports/verjaardag-opa-1080p.mp4").exists())
         assertTrue(home.resolve("Movies/Exports/verjaardag-opa-1080p.mp4").exists() && model.tasks.none { it.state == TaskState.Done })
 
-        base.resolve("nas/Spacio-archief").toFile().renameTo(base.resolve("weg").toFile())
+        base.resolve("nas/Spacio archive").toFile().renameTo(base.resolve("weg").toFile())
         press("Voorstel")
         mainClock.advanceTimeBy(5_000)
         waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("Verbind opnieuw").fetchSemanticsNodes().isNotEmpty() }

@@ -42,7 +42,7 @@ class CleanerTest {
         val result = find()
         assertEquals(setOf("code/shop/node_modules", "code/shop/.next", "kotlin/build"), result.items.map { it.path.removePrefix("$home/") }.toSet())
         assertEquals("pnpm install", result.at("code/shop/node_modules")!!.comeBack)
-        assertEquals("shop: node_modules", result.at("code/shop/node_modules")!!.title)
+        assertEquals("shop: node_modules", result.at("code/shop/node_modules")!!.title.nl)
         assertEquals(result.items.size, result.easy.size)
     }
 
@@ -141,7 +141,7 @@ class CleanerTest {
     fun geopendeAppHoudtOpruimenTegen() = runBlocking {
         val build = file("Library/Developer/Xcode/DerivedData/Winkel-abcdef/a.o")
         val item = find().items.single()
-        assertEquals("Xcode: Winkel", item.title)
+        assertEquals("Xcode: Winkel", item.title.nl)
         open = setOf("Xcode")
         assertFailsWith<CheckFailed> { cleaner.trash(item) }
         assertTrue(build.exists())
@@ -157,7 +157,7 @@ class CleanerTest {
         file(".ollama/models/manifests/registry.ollama.ai/library/llama3.2/3b", """{"layers":[{"size":2000000000},{"size":100}]}""")
         file(".ollama/models/blobs/sha256-a")
         val result = find()
-        assertEquals(setOf("openai/whisper-large", "qwen/Qwen3-8B", "llama3.2:3b"), result.items.map { it.title }.toSet())
+        assertEquals(setOf("openai/whisper-large", "qwen/Qwen3-8B", "llama3.2:3b"), result.items.map { it.title.nl }.toSet())
         val llama = result.items.first()
         assertEquals("ollama rm llama3.2:3b", llama.toolCommand)
         assertEquals(2_000_000_100, llama.bytes)
@@ -184,12 +184,12 @@ class CleanerTest {
         file("app/.claude/worktrees/taak/node_modules/a.js")
         val result = find()
         val tree = result.items.single { it.group == CleanGroup.Worktrees }
-        assertEquals("taak", tree.title)
+        assertEquals("taak", tree.title.nl)
         assertEquals("git -C '$home/app' worktree remove '$home/app/.claude/worktrees/taak'", tree.toolCommand)
         assertNotNull(result.at("app/.claude/worktrees/taak/node_modules"))
-        assertTrue(".env" in tree.caution!! && "branch" !in tree.caution!!)
+        assertTrue(".env" in tree.caution.nl && "branch" !in tree.caution.nl)
         git("-C", "$home/app/.claude/worktrees/taak", "checkout", "--detach")
-        assertTrue("branch" in find().items.single { it.group == CleanGroup.Worktrees }.caution!!)
+        assertTrue("branch" in find().items.single { it.group == CleanGroup.Worktrees }.caution.nl)
         assertFailsWith<CheckFailed> { cleaner.trash(tree) }
         Unit
     }
@@ -200,7 +200,7 @@ class CleanerTest {
         file("Library/Caches/com.apple.Safari/a", big)
         repeat(51) { file("Library/Caches/com.spotify.client/a$it", big) }
         val item = find().items.single()
-        assertEquals("Cache van Spotify", item.title)
+        assertEquals("Cache van Spotify", item.title.nl)
         assertEquals(Safety.Check, item.safety)
         cleaner.trash(item)
         assertTrue(!home.resolve("Library/Caches/com.spotify.client").exists())
@@ -226,14 +226,14 @@ class CleanerTest {
         git("half", "commit", "--allow-empty", "-m", "later")
         assertTrue(find().items.none { it.group == CleanGroup.QuietProjects })
 
-        val quiet = later.find(minimumBytes = 1).items.filter { it.group == CleanGroup.QuietProjects }.associateBy { it.title }
+        val quiet = later.find(minimumBytes = 1).items.filter { it.group == CleanGroup.QuietProjects }.associateBy { it.title.nl }
         assertEquals(setOf("online", "lokaal", "half"), quiet.keys)
         assertTrue(quiet.values.all { it.safety == Safety.Check })
-        assertEquals("Je vastgelegde werk staat ook op github.com/iemand/online.", quiet.getValue("online").what)
-        assertTrue(".env" in quiet.getValue("online").caution!! && "node_modules" !in quiet.getValue("online").caution!!)
+        assertEquals("Je vastgelegde werk staat ook op github.com/iemand/online.", quiet.getValue("online").what.nl)
+        assertTrue(".env" in quiet.getValue("online").caution.nl && "node_modules" !in quiet.getValue("online").caution.nl)
         assertEquals(null, quiet.getValue("online").comeBack, "Een adres met een sleutel erin hoort niet op het scherm")
-        assertTrue("alleen op deze Mac" in quiet.getValue("lokaal").what)
-        assertEquals("Alleen op deze Mac: 1 nieuw of gewijzigd bestand, 1 vastgelegde wijziging.", quiet.getValue("half").caution)
+        assertTrue("alleen op deze Mac" in quiet.getValue("lokaal").what.nl)
+        assertEquals("Alleen op deze Mac: 1 nieuw of gewijzigd bestand, 1 vastgelegde wijziging.", quiet.getValue("half").caution.nl)
         assertTrue(quiet.values.none { "sleutel" in it.toString() })
 
         file("online/nog-iets.js")
@@ -268,8 +268,8 @@ class CleanerTest {
 
     @Test
     fun vraagVoorDeAssistentNoemtDeThuismapNiet() {
-        val item = CleanItem("$home/x", CleanGroup.Worktrees, "x", "Een map.", "Weg is weg.", Safety.Tool, 5, 1, toolCommand = "git -C '$home/y' worktree remove '$home/x'")
-        val question = item.question(home.toString())
+        val item = CleanItem("$home/x", CleanGroup.Worktrees, plain("x"), plain("Een map."), plain("Weg is weg."), Safety.Tool, 5, 1, toolCommand = "git -C '$home/y' worktree remove '$home/x'")
+        val question = item.question(home.toString(), Translations.of("nl")::text)
         assertTrue(home.toString() !in question && "~/x" in question && "verwijder niets" in question)
     }
 
@@ -282,7 +282,7 @@ class CleanerTest {
     @Test
     fun alleVastePlekkenHebbenUitlegEnWijzenNietNaarEigenWerk() {
         for (place in knownPlaces) {
-            assertTrue(place.what.endsWith('.') && place.effect.endsWith('.'), place.path)
+            assertTrue(place.what.nl.endsWith('.') && place.effect.nl.endsWith('.'), place.path)
             assertEquals(place.safety == Safety.Tool, place.toolCommand != null, place.path)
             assertTrue(place.path.first() == '.' || place.path.startsWith("Library/") || place.path == "go/pkg/mod", place.path)
         }

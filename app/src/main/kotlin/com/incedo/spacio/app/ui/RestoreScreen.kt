@@ -29,16 +29,17 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.incedo.spacio.app.AppModel
 import com.incedo.spacio.app.FileActions
+import com.incedo.spacio.app.Language
+import com.incedo.spacio.app.formatBytes
+import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.TaskState
-import com.incedo.spacio.core.formatBytes
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import java.time.format.FormatStyle
 import kotlin.io.path.Path
 
-private val dateFormat = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("nl"))
-fun dateText(millis: Long): String = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).format(dateFormat)
+fun dateText(millis: Long): String = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Language.texts.locale))
 
 @Composable
 fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
@@ -46,22 +47,22 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
     var chosen by remember { mutableStateOf<Long?>(null) }
     var other by remember { mutableStateOf<String?>(null) }
     val done = model.tasks.filter { it.state == TaskState.Done }.sortedByDescending { it.finishedAtMillis }
-    Header("Terughalen", "Zet een gearchiveerd bestand terug op de Mac. De kopie op de NAS blijft staan.") {
-        Input(query, "Zoek in het archief", Modifier.width(240.dp)) { query = it }
+    Header(tr("screen.restore"), tr("restoring.subtitle")) {
+        Input(query, tr("restoring.search"), Modifier.width(240.dp)) { query = it }
     }
-    if (done.isEmpty()) return Empty("Nog niets gearchiveerd", "Bestanden die je via Archiveren hebt opgeruimd, kun je hier terughalen.")
+    if (done.isEmpty()) return Empty(tr("restoring.none"), tr("restoring.none.why"))
     val shown = done.filter { it.source.contains(query.trim(), ignoreCase = true) }
     val task = shown.find { it.id == chosen }
     Row(Modifier.weight(1f).padding(24.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
         LazyColumn(Modifier.weight(1.3f).fillMaxHeight()) {
-            if (shown.isEmpty()) item { Text("Niets gevonden.", color = Palette.muted) }
+            if (shown.isEmpty()) item { Text(tr("restoring.not_found"), color = Palette.muted) }
             items(shown, key = { it.id }) { item ->
                 Row(Modifier.fillMaxWidth().selectable(item.id == task?.id, role = Role.RadioButton) { chosen = item.id; other = null }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     RadioButton(item.id == task?.id, null)
                     Column(Modifier.weight(1f)) {
                         Strong(item.name, maxLines = 1)
-                        Small("Stond in ${shortPath(item.source.substringBeforeLast('/'))}", maxLines = 1)
-                        item.finishedAtMillis?.let { Small("Gearchiveerd op ${dateText(it)}") }
+                        Small(tr("restoring.was_in", shortPath(item.source.substringBeforeLast('/'))), maxLines = 1)
+                        item.finishedAtMillis?.let { Small(tr("restoring.archived_on", dateText(it))) }
                     }
                     Text(formatBytes(item.size))
                 }
@@ -70,19 +71,19 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
         }
         Column(Modifier.weight(1f).fillMaxHeight().background(Palette.panel, RoundedCornerShape(10.dp)).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (task == null) {
-                Text("Kies links een bestand.", color = Palette.muted)
+                Text(tr("restoring.choose"), color = Palette.muted)
                 return@Column
             }
             val original = task.source.substringBeforeLast('/')
             val target = other ?: original
             Strong(task.name, size = 18)
-            Small("Kopie op de NAS"); Text(shortPath(task.nasPath.orEmpty()))
-            Strong("Waar moet het heen?")
-            Target("Oorspronkelijke map", shortPath(original), other == null) { other = null }
-            Target("Andere map", other?.let(::shortPath) ?: "Kies zelf een map", other != null) { actions.chooseFolder("Kies een map om naar terug te halen")?.let { other = it } }
+            Small(tr("restoring.nas_copy")); Text(shortPath(task.nasPath.orEmpty()))
+            Strong(tr("restoring.where"))
+            Target(tr("restoring.original"), shortPath(original), other == null) { other = null }
+            Target(tr("restoring.other"), other?.let(::shortPath) ?: tr("restoring.choose_folder"), other != null) { actions.chooseFolder(tr("restoring.choose_target"))?.let { other = it } }
             HorizontalDivider(color = Palette.line)
-            Text("1. De app zoekt de kopie op de NAS.\n2. De kopie komt onder een tijdelijke naam op de Mac en wordt gecontroleerd.\n3. Pas daarna krijgt het bestand zijn eigen naam. Een bestaand bestand wordt niet overschreven.")
-            PrimaryButton("Haal terug naar de Mac", enabled = !model.isBusy) { model.restore(task, Path(target)) }
+            Text(tr("restoring.steps"))
+            PrimaryButton(tr("button.bring_back"), enabled = !model.isBusy) { model.restore(task, Path(target)) }
         }
     }
 }

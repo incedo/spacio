@@ -37,7 +37,7 @@ import kotlinx.serialization.json.long
 import kotlinx.serialization.json.put
 
 /** Waarom iets niet kan: [label] past in een regel, [reason] is de hele uitleg. */
-data class Limit(val label: String, val reason: String)
+data class Limit(val label: Message, val reason: Message)
 
 data class AppLimits(val park: Limit?, val delete: Limit?)
 
@@ -74,6 +74,8 @@ class Freezer(
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val patienceMillis: Long = 120_000,
     private val serviceFolders: List<Path> = listOf(Path("/Library/LaunchDaemons"), Path("/Library/PrivilegedHelperTools")),
+    /** De taal van het bestand met uitleg in een pakket. */
+    private val text: (Message) -> String = Translations.of(Translations.FALLBACK)::text,
 ) {
     private val home = home.toString()
 
@@ -102,38 +104,38 @@ class Freezer(
         val parts = app.parts.map { it.path }
         val synced = SyncFolders.read(home).let { folders -> parts.firstNotNullOfOrNull(folders::touching) }
         val both = when {
-            app.id == "com.incedo.spacio" -> Limit("dit is Spacio", "Spacio kan zichzelf niet weghalen.")
-            appFolders.none { path.startsWith(it) } || !Files.isDirectory(path, LinkOption.NOFOLLOW_LINKS) -> Limit("andere plek", "Deze app staat niet op een gewone plek.")
-            app.id in syncApps -> Limit("houdt mappen gelijk", "Deze app houdt mappen gelijk met een andere plek. Zet dat eerst uit in de app zelf en verwijder hem daarna in Finder.")
-            synced != null -> Limit("loopt gelijk", "Een deel van deze app staat in een map die gelijkloopt met ${synced.otherSide}.")
+            app.id == "com.incedo.spacio" -> Limit(msg("limit.self"), msg("limit.self.why"))
+            appFolders.none { path.startsWith(it) } || !Files.isDirectory(path, LinkOption.NOFOLLOW_LINKS) -> Limit(msg("limit.place"), msg("limit.place.why"))
+            app.id in syncApps -> Limit(msg("limit.sync_app"), msg("limit.sync_app.why"))
+            synced != null -> Limit(msg("limit.synced"), msg("limit.synced.why"))
             else -> null
         }
         AppLimits(
             park = both ?: when {
-                app.id.startsWith("com.apple.", ignoreCase = true) -> Limit("van Apple", "Deze app is van Apple en hangt samen met macOS. Haal hem later liever opnieuw uit de App Store.")
-                system -> Limit("zit diep in macOS", "Deze app heeft een onderdeel dat diep in macOS zit, zoals een VPN, virusscanner of schijfkoppeling. Dat gaat niet mee en kan niet zomaar terug.")
-                service -> Limit("achtergronddienst", "De maker van deze app installeerde een achtergronddienst buiten de app. Die gaat niet mee in een pakket.")
+                app.id.startsWith("com.apple.", ignoreCase = true) -> Limit(msg("limit.apple"), msg("limit.apple.why"))
+                system -> Limit(msg("limit.system"), msg("limit.system.why"))
+                service -> Limit(msg("limit.service"), msg("limit.service.why"))
                 parts.any { isWithin(it, "$home/Library/Containers") || isWithin(it, "$home/Library/Group Containers") } || Files.exists(Path(home, "Library/Containers", app.id)) ->
-                    Limit("afgeschermd", "macOS schermt de gegevens van deze app af. Terugzetten is dan niet zeker, dus dat biedt Spacio niet aan.")
-                foreign -> Limit("via App Store", "Deze app is door de App Store of een beheerder geïnstalleerd. Spacio mag hem niet verplaatsen.")
+                    Limit(msg("limit.shielded"), msg("limit.shielded.why"))
+                foreign -> Limit(msg("limit.app_store"), msg("limit.app_store.why"))
                 else -> null
             },
             delete = both ?: when {
-                system || service -> Limit("via de maker", "Deze app heeft onderdelen buiten de app zelf, zoals een VPN of virusscanner die heeft. Gebruik het verwijderprogramma van de maker, anders blijft er iets draaien.")
-                foreign -> Limit("via Finder", "Deze app is door de App Store of een beheerder geïnstalleerd. Verwijder hem in Finder, want macOS wil daarvoor je wachtwoord.")
-                app.id.startsWith("com.apple.", ignoreCase = true) -> Limit("via Finder", "Deze app is van Apple. Verwijder hem in Finder als je hem echt niet nodig hebt.")
+                system || service -> Limit(msg("limit.maker"), msg("limit.maker.why"))
+                foreign -> Limit(msg("limit.finder"), msg("limit.finder.why"))
+                app.id.startsWith("com.apple.", ignoreCase = true) -> Limit(msg("limit.finder"), msg("limit.finder_apple.why"))
                 else -> null
             },
         )
     }
 
     /** Maakt het pakket en vergelijkt het met de bron. Er verandert niets aan de app of zijn gegevens. */
-    suspend fun freeze(app: InstalledApp, places: Places, onProgress: (String) -> Unit = {}): FrozenApp = withContext(dispatcher) {
+    suspend fun freeze(app: InstalledApp, places: Places, onProgress: (Message) -> Unit = {}): FrozenApp = withContext(dispatcher) {
         limits(app).park?.let { throw CheckFailed(it.reason) }
         guarded { pulse ->
             val sources = sources(app)
             requireClosed(app.name, app.path, sources.map { it.path })
-            onProgress("${app.name} nakijken")
+            onProgress(msg("park.looking", app.name))
             val before = sources.map { list(it, pulse) }
             val bytes = before.sumOf { it.bytes }
             val nas = archiver.checkDestination(places, bytes, creating = true)
@@ -142,8 +144,8 @@ class Freezer(
             val signed = isSigned(app.path)
             val at = now()
             val key = "${safeName(app.name)} ${DateTimeFormatter.ofPattern("yyyy-MM-dd HHmmss").withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(at))}"
-            val final = nas.resolve(FOLDER).resolve(key)
-            if (Files.exists(final)) throw CheckFailed("Er staat al een pakket met deze naam. Probeer het over een minuut opnieuw.")
+            val final = shelf(nas).resolve(key)
+            if (Files.exists(final)) throw CheckFailed(msg("park.same_name"))
             Files.createDirectories(final.parent)
             val part = Files.createDirectory(final.resolveSibling(".${UUID.randomUUID()}.deel"))
             var copy: Path? = null
@@ -151,21 +153,21 @@ class Freezer(
                 val parts = sources.mapIndexed { index, source ->
                     val seen = before[index]
                     val file = "${index + 1}-${safeName(Path(source.path).name)}.aar"
-                    onProgress("${app.name} inpakken, deel ${index + 1} van ${sources.size}")
+                    onProgress(msg("park.packing", app.name, index + 1, sources.size))
                     val hash = pack(source, seen, part.resolve(file), pulse)
-                    onProgress("${app.name} controleren, deel ${index + 1} van ${sources.size}")
+                    onProgress(msg("park.checking", app.name, index + 1, sources.size))
                     check(part.resolve(file), hash, source, seen, pulse)
-                    if (list(source, pulse).mark != seen.mark) throw CheckFailed("${app.name} veranderde tijdens het inpakken. Sluit de app en probeer het opnieuw.")
+                    if (list(source, pulse).mark != seen.mark) throw CheckFailed(msg("park.changed_while_packing", app.name))
                     FrozenPart(source.path, file, hash, seen.bytes, seen.mark, seen.skipped, source.isFile)
                 }
                 var frozen = FrozenApp(key, app.id, app.name, parts, app.looseCaches("$home/Library").map { it.path }, final.toString(), null, at, signed)
                 describe(frozen, part)
                 if (backup != null) {
-                    val second = backup.resolve(FOLDER).resolve(key)
-                    if (Files.exists(second)) throw CheckFailed("Op de back-upschijf staat al een pakket met deze naam.")
+                    val second = shelf(backup).resolve(key)
+                    if (Files.exists(second)) throw CheckFailed(msg("park.backup_same_name"))
                     Files.createDirectories(second.parent)
                     copy = Files.createDirectory(second.resolveSibling(".${UUID.randomUUID()}.deel"))
-                    onProgress("Tweede kopie maken")
+                    onProgress(msg("park.second_copy"))
                     for (item in parts) copyChecked(part.resolve(item.file), copy!!.resolve(item.file), item.hash, pulse)
                     describe(frozen, copy!!)
                     archiver.requireBackup(places)
@@ -186,19 +188,19 @@ class Freezer(
     }
 
     /** Maakt later alsnog een tweede kopie van een pakket dat al op de NAS staat. */
-    suspend fun addBackup(frozen: FrozenApp, places: Places, onProgress: (String) -> Unit = {}): FrozenApp = withContext(dispatcher) {
+    suspend fun addBackup(frozen: FrozenApp, places: Places, onProgress: (Message) -> Unit = {}): FrozenApp = withContext(dispatcher) {
         guarded { pulse ->
             archiver.checkDestination(places, 0, creating = false)
             val backup = archiver.requireBackup(places)
             val from = Path(frozen.nasFolder)
             val size = frozen.parts.sumOf { Files.size(from.resolve(it.file)) }
-            if (freeSpace(backup) < size + size / 20) throw CheckFailed("Er is te weinig vrije ruimte op de back-upschijf voor een tweede kopie.")
-            val second = backup.resolve(FOLDER).resolve(frozen.key)
-            if (Files.exists(second)) throw CheckFailed("Op de back-upschijf staat al een pakket met deze naam.")
+            if (freeSpace(backup) < size + size / 20) throw CheckFailed(msg("park.backup_full"))
+            val second = shelf(backup).resolve(frozen.key)
+            if (Files.exists(second)) throw CheckFailed(msg("park.backup_same_name"))
             Files.createDirectories(second.parent)
             val copy = Files.createDirectory(second.resolveSibling(".${UUID.randomUUID()}.deel"))
             try {
-                onProgress("Tweede kopie van ${frozen.name} maken")
+                onProgress(msg("park.second_copy_of", frozen.name))
                 for (item in frozen.parts) copyChecked(from.resolve(item.file), copy.resolve(item.file), item.hash, pulse)
                 describe(frozen, copy)
                 archiver.requireBackup(places)
@@ -215,26 +217,26 @@ class Freezer(
      * Pas na toestemming. Leest het pakket op de NAS opnieuw en verplaatst dan de app en zijn gegevens naar de prullenmand.
      * Anders dan bij archiveren is een tweede kopie hier niet verplicht. Is die er wel, dan moet hij ook kloppen.
      */
-    suspend fun remove(frozen: FrozenApp, places: Places, rules: Rules, onProgress: (String) -> Unit = {}): FrozenApp = withContext(dispatcher) {
+    suspend fun remove(frozen: FrozenApp, places: Places, rules: Rules, onProgress: (Message) -> Unit = {}): FrozenApp = withContext(dispatcher) {
         guarded { pulse ->
-            if (frozen.state == FrozenState.Removed) throw CheckFailed("${frozen.name} is al van je Mac.")
+            if (frozen.state == FrozenState.Removed) throw CheckFailed(msg("park.already_gone", frozen.name))
             val sources = frozen.parts.map { Source(it.path, it.isFile, keepCaches = it.path == frozen.parts[0].path) }
             val caches = frozen.caches.filter { Files.isDirectory(Path(it), LinkOption.NOFOLLOW_LINKS) }
             val paths = sources.map { it.path } + caches
-            rules.pins.find { pin -> paths.any { isWithin(pin, it) || isWithin(it, pin) } }?.let { throw CheckFailed("${frozen.name} staat bij Nooit opruimen.") }
+            rules.pins.find { pin -> paths.any { isWithin(pin, it) || isWithin(it, pin) } }?.let { throw CheckFailed(msg("never_clean", frozen.name)) }
             requireClosed(frozen.name, frozen.parts[0].path, paths)
             archiver.checkDestination(places, 0, creating = false)
             val nas = Path(frozen.nasFolder)
-            if (!nas.startsWith(places.nas!!)) throw CheckFailed("Het pakket van ${frozen.name} staat niet in je huidige NAS-map. Kies die map weer of parkeer de app opnieuw.")
-            onProgress("Het pakket van ${frozen.name} controleren")
+            if (!nas.startsWith(places.nas!!)) throw CheckFailed(msg("park.other_nas", frozen.name))
+            onProgress(msg("park.checking_package", frozen.name))
             for (folder in listOfNotNull(nas, frozen.backupFolder?.let(::Path)?.takeIf { Files.isDirectory(it) })) for (item in frozen.parts) {
-                if (Content.hash(folder.resolve(item.file)) != item.hash) throw CheckFailed("Het pakket is veranderd. ${frozen.name} blijft op je Mac.")
+                if (Content.hash(folder.resolve(item.file)) != item.hash) throw CheckFailed(msg("park.package_changed", frozen.name))
             }
             sources.forEachIndexed { index, source ->
-                if (list(source, pulse).mark != frozen.parts[index].mark) throw CheckFailed("${frozen.name} is veranderd sinds het parkeren. Parkeer hem opnieuw.")
+                if (list(source, pulse).mark != frozen.parts[index].mark) throw CheckFailed(msg("park.changed", frozen.name))
             }
             requireClosed(frozen.name, frozen.parts[0].path, paths)
-            onProgress("${frozen.name} naar de prullenmand")
+            onProgress(msg("to_trash", frozen.name))
             pulse.commit {
                 // Eerst het register, zodat terugzetten ook lukt als Spacio hierna stopt.
                 val result = frozen.copy(state = FrozenState.Removed)
@@ -256,7 +258,7 @@ class Freezer(
         val moved = ArrayList<String>()
         try {
             items.forEachIndexed { index, (path, bytes) ->
-                store.moveToTrash(trash, if (index == 0) name else "$name: ${Path(path).name}", Path(path), bytes, at)
+                store.moveToTrash(trash, plain(if (index == 0) name else "$name: ${Path(path).name}"), Path(path), bytes, at)
                 moved += path
             }
         } catch (failure: Exception) {
@@ -273,12 +275,12 @@ class Freezer(
      */
     suspend fun delete(app: InstalledApp, withCache: Boolean, withData: Boolean, rules: Rules): Unit = withContext(dispatcher) {
         guarded { pulse ->
-            limits(app).delete?.let { throw CheckFailed("${app.name} blijft staan. ${it.reason}") }
+            limits(app).delete?.let { throw CheckFailed(msg("stays", app.name, it.reason)) }
             val data = if (withData) sources(app).drop(1).map { source -> source.path to (app.parts.filter { it.path == source.path }.sumOf { it.bytes }) } else emptyList()
             val caches = if (withCache) app.looseCaches("$home/Library").map { it.path to it.bytes }.filter { Files.isDirectory(Path(it.first), LinkOption.NOFOLLOW_LINKS) } else emptyList()
             val items = listOf(app.path to app.bytes(PartKind.App)) + data + caches
-            for ((path, _) in items) if (Path(path).toRealPath() != Path(path)) throw CheckFailed("$path is een koppeling naar een andere plek.")
-            rules.pins.find { pin -> items.any { isWithin(pin, it.first) || isWithin(it.first, pin) } }?.let { throw CheckFailed("${app.name} staat bij Nooit opruimen.") }
+            for ((path, _) in items) if (Path(path).toRealPath() != Path(path)) throw CheckFailed(msg("is_link", path))
+            rules.pins.find { pin -> items.any { isWithin(pin, it.first) || isWithin(it.first, pin) } }?.let { throw CheckFailed(msg("never_clean", app.name)) }
             requireClosed(app.name, app.path, items.map { it.first })
             pulse.commit { trashTogether(app.name, items) }
         }
@@ -287,8 +289,8 @@ class Freezer(
     /** Zet een verwijderde app met alles wat er tegelijk mee wegging terug uit de prullenmand. Overschrijft niets. */
     suspend fun undelete(removals: List<Removal>): Unit = withContext(dispatcher) {
         val name = removals.first().title
-        removals.find { Files.exists(Path(it.path), LinkOption.NOFOLLOW_LINKS) }?.let { throw CheckFailed("Er staat alweer iets op ${it.path}. $name blijft in de prullenmand.") }
-        if (removals.any { !Files.exists(Path(it.trashedPath), LinkOption.NOFOLLOW_LINKS) }) throw CheckFailed("Een deel van $name ligt niet meer in de prullenmand. Zet de rest terug vanuit Finder.")
+        removals.find { Files.exists(Path(it.path), LinkOption.NOFOLLOW_LINKS) }?.let { throw CheckFailed(msg("undelete.occupied", it.path, name)) }
+        if (removals.any { !Files.exists(Path(it.trashedPath), LinkOption.NOFOLLOW_LINKS) }) throw CheckFailed(msg("undelete.incomplete", name))
         val back = ArrayList<Removal>()
         try {
             // De app zelf als laatste, zodat hij er pas staat als zijn gegevens er zijn.
@@ -299,34 +301,34 @@ class Freezer(
             }
         } catch (_: IOException) {
             for (removal in back.reversed()) runCatching { Files.move(Path(removal.path), Path(removal.trashedPath)) }
-            throw CheckFailed("macOS liet het terugzetten van $name niet toe. Open de prullenmand en kies daar 'Zet terug'.")
+            throw CheckFailed(msg("undelete.refused", name))
         }
         back.forEach { store.deleteRemoval(it.id) }
     }
 
     /** Zet alles terug op de oude plek. Staat daar al iets, dan gebeurt er niets. */
-    suspend fun restore(frozen: FrozenApp, onProgress: (String) -> Unit = {}): FrozenApp = withContext(dispatcher) {
+    suspend fun restore(frozen: FrozenApp, onProgress: (Message) -> Unit = {}): FrozenApp = withContext(dispatcher) {
         guarded { pulse ->
-            val folder = listOfNotNull(frozen.nasFolder, frozen.backupFolder).map(::Path).find { Files.isDirectory(it) } ?: throw CheckFailed("Je NAS is nu niet bereikbaar. Verbind hem en probeer het opnieuw.")
+            val folder = listOfNotNull(frozen.nasFolder, frozen.backupFolder).map(::Path).find { Files.isDirectory(it) } ?: throw CheckFailed(msg("unpark.unreachable"))
             val taken = frozen.parts.filter { Files.exists(Path(it.path), LinkOption.NOFOLLOW_LINKS) }
-            if (taken.isNotEmpty()) throw CheckFailed("Er staat al iets op ${taken[0].path}. Spacio overschrijft dat niet. Verplaats het eerst zelf en probeer het opnieuw.")
+            if (taken.isNotEmpty()) throw CheckFailed(msg("unpark.occupied", taken[0].path))
             val left = freeSpace(Path(home)) - frozen.bytes
-            if (left < SPARE_BYTES) throw CheckFailed("Er is te weinig vrije ruimte om ${frozen.name} terug te zetten. Maak eerst ${formatBytes(SPARE_BYTES - left)} vrij.")
+            if (left < SPARE_BYTES) throw CheckFailed(msg("unpark.no_space", frozen.name, Size(SPARE_BYTES - left)))
             val ready = ArrayList<Pair<Path, Path>>()
             val temporary = ArrayList<Path>()
             try {
                 frozen.parts.forEachIndexed { index, item ->
-                    onProgress("${frozen.name} terugzetten, deel ${index + 1} van ${frozen.parts.size}")
+                    onProgress(msg("unpark.progress", frozen.name, index + 1, frozen.parts.size))
                     val target = Path(item.path)
                     Files.createDirectories(target.parent)
-                    if (target.parent.toRealPath() != target.parent) throw CheckFailed("${target.parent} is een koppeling naar een andere plek.")
+                    if (target.parent.toRealPath() != target.parent) throw CheckFailed(msg("is_link", target.parent))
                     val space = Files.createDirectory(target.resolveSibling(".spacio-${UUID.randomUUID()}"))
                     temporary.add(space)
                     val archive = folder.resolve(item.file)
-                    if (feed(archive, pulse, "extract", "-d", space.toString()) != item.hash) throw CheckFailed("Het pakket van ${frozen.name} is beschadigd. Er is niets teruggezet.")
+                    if (feed(archive, pulse, "extract", "-d", space.toString()) != item.hash) throw CheckFailed(msg("unpark.damaged", frozen.name))
                     val only = if (item.isFile) arrayOf("-include-path", target.name) else emptyArray()
-                    if (feed(archive, pulse, "verify", "-d", space.toString(), *only) != item.hash) throw CheckFailed("De teruggezette bestanden kloppen niet met het pakket. Er is niets teruggezet.")
-                    if (index == 0 && frozen.signed && !isSigned(space.toString())) throw CheckFailed("De handtekening van ${frozen.name} klopt niet meer. Er is niets teruggezet.")
+                    if (feed(archive, pulse, "verify", "-d", space.toString(), *only) != item.hash) throw CheckFailed(msg("unpark.mismatch"))
+                    if (index == 0 && frozen.signed && !isSigned(space.toString())) throw CheckFailed(msg("unpark.signature", frozen.name))
                     ready += (if (item.isFile) space.resolve(target.name) else space) to target
                 }
                 pulse.commit {
@@ -334,7 +336,7 @@ class Freezer(
                     try {
                         // De app zelf als laatste, zodat hij er pas staat als zijn gegevens er zijn.
                         for ((from, to) in ready.reversed()) {
-                            if (Files.exists(to, LinkOption.NOFOLLOW_LINKS)) throw CheckFailed("Er staat intussen iets op $to. Er is niets teruggezet.")
+                            if (Files.exists(to, LinkOption.NOFOLLOW_LINKS)) throw CheckFailed(msg("unpark.occupied_now", to))
                             Files.move(from, to)
                             done += from to to
                         }
@@ -353,13 +355,13 @@ class Freezer(
     private suspend fun <T> guarded(block: suspend (Pulse) -> T): T = try {
         watched(dispatcher, patienceMillis, block)
     } catch (failure: FileChangedException) {
-        throw CheckFailed(failure.message!!)
+        throw CheckFailed(failure.explanation)
     } catch (failure: IOException) {
         throw CheckFailed(
             when (failure) {
-                is CloudOnlyException -> failure.message!!
-                is java.nio.file.AccessDeniedException -> "Geen toegang tot ${failure.file}."
-                else -> "De verbinding of het lezen is onderbroken. Probeer het opnieuw."
+                is CloudOnlyException -> failure.explanation
+                is java.nio.file.AccessDeniedException -> msg("no_access", failure.file)
+                else -> msg("connection_lost")
             },
         )
     }
@@ -370,7 +372,7 @@ class Freezer(
         val file = if (Files.isRegularFile(Path(settings), LinkOption.NOFOLLOW_LINKS)) listOf(Source(settings, isFile = true, keepCaches = true)) else emptyList()
         val all = listOf(Source(app.path, isFile = false, keepCaches = true)) + data + file
         // Een koppeling kan naar iets anders wijzen dan wat er is opgeteld.
-        for (source in all) if (Path(source.path).toRealPath() != Path(source.path)) throw CheckFailed("${source.path} is een koppeling naar een andere plek.")
+        for (source in all) if (Path(source.path).toRealPath() != Path(source.path)) throw CheckFailed(msg("is_link", source.path))
         return all
     }
 
@@ -385,7 +387,7 @@ class Freezer(
             for (item in FolderReader.read(folder)) {
                 if (source.only != null && item.name != source.only) continue
                 val path = if (relative.isEmpty()) item.name else "$relative/${item.name}"
-                if (item.cloudOnly) throw CheckFailed("$path staat alleen in iCloud. Download het eerst in Finder.")
+                if (item.cloudOnly) throw CheckFailed(msg("only_in_cloud_download", path))
                 if (item.type == Item.Type.Folder && !source.keepCaches && item.name in AppFinder.cacheNames) { skipped += path; continue }
                 // Een aansluitpunt van een programma dat gesloten is, heeft geen inhoud.
                 if (item.type == Item.Type.Other) continue
@@ -396,7 +398,7 @@ class Freezer(
             }
         }
         walk(source.base, "")
-        if (source.isFile && paths.isEmpty()) throw CheckFailed("${source.path} staat er niet meer.")
+        if (source.isFile && paths.isEmpty()) throw CheckFailed(msg("gone", source.path))
         val digest = MessageDigest.getInstance("SHA-256")
         for (line in lines.sorted()) digest.update((line + "\n").toByteArray())
         return Listing(paths, skipped, bytes, digest.digest().toHex())
@@ -409,13 +411,13 @@ class Freezer(
     }
 
     private suspend fun pack(source: Source, seen: Listing, target: Path, pulse: Pulse): String {
-        if (seen.skipped.any { '\n' in it }) throw CheckFailed("Een map in ${source.path} heeft een naam die Spacio niet veilig kan inpakken.")
+        if (seen.skipped.any { '\n' in it }) throw CheckFailed(msg("park.odd_name", source.path))
         val lists = Files.createTempFile("spacio", ".txt")
         val process = ProcessBuilder(listOf(AA, "archive", "-d", source.base) + options(source, seen, lists)).redirectError(ProcessBuilder.Redirect.DISCARD).start()
         try {
             process.outputStream.close()
             val hash = Files.newOutputStream(target, CREATE_NEW, WRITE).use { copy(process.inputStream, it, pulse) }
-            finish(process, pulse, "Inpakken lukte niet. Misschien mag Spacio niet alles van deze app lezen.")
+            finish(process, pulse, msg("park.failed"))
             return hash
         } finally {
             process.destroyForcibly()
@@ -427,11 +429,11 @@ class Freezer(
     private suspend fun check(archive: Path, hash: String, source: Source, seen: Listing, pulse: Pulse) {
         val lists = Files.createTempFile("spacio", ".txt")
         try {
-            if (feed(archive, pulse, "verify", "-d", source.base, *options(source, seen, lists).toTypedArray()) != hash) throw CheckFailed("Het pakket verschilt van de bron. Er is niets veranderd op je Mac.")
+            if (feed(archive, pulse, "verify", "-d", source.base, *options(source, seen, lists).toTypedArray()) != hash) throw CheckFailed(msg("park.differs"))
             val names = ArrayList<String>()
-            if (feed(archive, pulse, "list", onLine = { names += it }) != hash) throw CheckFailed("Het pakket is niet goed terug te lezen.")
+            if (feed(archive, pulse, "list", onLine = { names += it }) != hash) throw CheckFailed(msg("park.unreadable"))
             // Een naam kan een regeleinde bevatten, dus vergelijk per regel.
-            if (names.filter { it.isNotEmpty() }.sorted() != seen.paths.flatMap { it.split('\n') }.filter { it.isNotEmpty() }.sorted()) throw CheckFailed("Niet alles van deze app zit in het pakket. Er is niets veranderd op je Mac.")
+            if (names.filter { it.isNotEmpty() }.sorted() != seen.paths.flatMap { it.split('\n') }.filter { it.isNotEmpty() }.sorted()) throw CheckFailed(msg("park.incomplete"))
         } finally {
             Files.deleteIfExists(lists)
         }
@@ -458,7 +460,7 @@ class Freezer(
         }
     }
 
-    private suspend fun finish(process: Process, pulse: Pulse, problem: String) {
+    private suspend fun finish(process: Process, pulse: Pulse, problem: Message) {
         while (!process.waitFor(200, TimeUnit.MILLISECONDS)) coroutineContext.ensureActive()
         pulse.beat()
         if (process.exitValue() != 0) throw CheckFailed(problem)
@@ -480,12 +482,12 @@ class Freezer(
 
     private suspend fun copyChecked(from: Path, to: Path, hash: String, pulse: Pulse) {
         val written = Content.open(from).use { input -> Files.newOutputStream(to, CREATE_NEW, WRITE).use { copy(input, it, pulse) } }
-        if (written != hash || Content.hash(to) != hash) throw CheckFailed("De tweede kopie klopt niet.")
+        if (written != hash || Content.hash(to) != hash) throw CheckFailed(msg("park.second_copy_wrong"))
     }
 
     private fun requireClosed(name: String, app: String, paths: List<String>) {
-        if (facts.openPrograms().any { it.startsWith("$app/") }) throw CheckFailed("Sluit $name eerst af.")
-        openFiles().find { file -> paths.any { isWithin(file.path, it) } }?.let { throw CheckFailed("$name is nog in gebruik door ${it.program}. Sluit dat eerst.") }
+        if (facts.openPrograms().any { it.startsWith("$app/") }) throw CheckFailed(msg("quit_first", name))
+        openFiles().find { file -> paths.any { isWithin(file.path, it) } }?.let { throw CheckFailed(msg("still_in_use", name, it.program)) }
     }
 
     private fun isSigned(app: String): Boolean = run("/usr/bin/codesign", "--verify", "--deep", "--strict", app).first == 0
@@ -510,8 +512,8 @@ class Freezer(
     /** Wat er in het pakket zit en hoe het zonder Spacio terug te halen is. */
     private fun describe(frozen: FrozenApp, folder: Path) {
         Files.writeString(folder.resolve("pakket.json"), Json { prettyPrint = true }.encodeToString(JsonObject.serializer(), toJson(frozen)), CREATE_NEW, WRITE)
-        val lines = frozen.parts.joinToString("\n") { "${it.file}\n  hoort op: ${it.path}\n  uitpakken: aa extract -i \"${it.file}\" -d \"een lege map\"" }
-        Files.writeString(folder.resolve("Lees mij.txt"), "${frozen.name}, geparkeerd met Spacio.\nZet dit pakket terug in Spacio, bij Apps. Zonder Spacio kan het met Terminal:\n\n$lines\n", CREATE_NEW, WRITE)
+        val parts = joined(frozen.parts.map { msg("readme.part", it.file, it.path) }, "\n")!!
+        Files.writeString(folder.resolve(text(msg("readme.name")) + ".txt"), text(msg("readme.text", frozen.name, parts)), CREATE_NEW, WRITE)
     }
 
     /**
@@ -529,7 +531,9 @@ class Freezer(
     }
 
     companion object {
-        const val FOLDER = "Geparkeerde apps"
+        /** De map met pakketten. Tot en met versie 1.9 had die een Nederlandse naam, en die blijft dan in gebruik. */
+        internal fun shelf(root: Path): Path = root.resolve("Geparkeerde apps").takeIf { Files.isDirectory(it) } ?: root.resolve("Parked apps")
+
         private const val AA = "/usr/bin/aa"
         private const val SPARE_BYTES = 1_000_000_000L
         private val syncApps = setOf("com.qnap.qsync", "com.google.drivefs", "com.microsoft.OneDrive", "com.microsoft.OneDrive-mac", "com.getdropbox.dropbox", "com.github.xor-gate.syncthing-macosx", "com.nextcloud.desktopclient", "com.synology.CloudStationUI")

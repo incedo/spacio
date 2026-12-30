@@ -14,7 +14,8 @@ import kotlin.io.path.Path
 data class NasShare(val server: String, val share: String, val path: String, val address: String)
 
 object NasShares {
-    const val FOLDER = "Spacio-archief"
+    /** De eigen map op een gedeelde map. Tot en met versie 1.9 had die een Nederlandse naam, en die blijft dan in gebruik. */
+    fun archiveFolder(share: Path): Path = share.resolve("Spacio-archief").takeIf { Files.isDirectory(it) } ?: share.resolve("Spacio archive")
 
     /** Vraagt alleen aan macOS wat er verbonden is en raakt de NAS zelf niet aan, dus dit blijft nooit hangen op een weggevallen NAS. */
     fun connected(): List<NasShare> = try {
@@ -45,16 +46,16 @@ object NasShares {
     }
 
     /** Waarom [folder] niet geschikt is voor het archief of de back-up, of null als er niets op tegen is. */
-    fun syncProblem(folder: Path, home: String, shares: List<NasShare> = connected()): String? {
+    fun syncProblem(folder: Path, home: String, shares: List<NasShare> = connected()): Message? {
         val path = folder.toString()
         if (SyncFolders.read(home).touching(path) != null) {
-            return "Deze map loopt gelijk met je NAS of de cloud. Zo'n map telt niet als veilige kopie, want weghalen aan de ene kant kan ook aan de andere kant weghalen."
+            return msg("sync.not_a_copy")
         }
         val share = shares.filter { isWithin(path, it.path) }.maxByOrNull { it.path.length } ?: return null
         val remote = "/" + share.share.trim('/') + path.removePrefix(share.path)
         // Hoofdletters maken voor een gedeelde map niet uit.
         if (Qsync.remoteFolders(home).any { isWithin(remote.lowercase(), it.lowercase()) || isWithin(it.lowercase(), remote.lowercase()) }) {
-            return "Qsync houdt deze map op je NAS gelijk met je Mac. Bestanden zouden dus terugkomen op je Mac. Kies een andere gedeelde map."
+            return msg("sync.qsync_target")
         }
         return null
     }

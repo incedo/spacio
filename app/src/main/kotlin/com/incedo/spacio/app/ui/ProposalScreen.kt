@@ -45,12 +45,16 @@ import com.incedo.spacio.app.AppInfo
 import com.incedo.spacio.app.AppModel
 import com.incedo.spacio.app.FileActions
 import com.incedo.spacio.app.Folder
+import com.incedo.spacio.app.formatBytes
+import com.incedo.spacio.app.text
+import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.CleanGroup
 import com.incedo.spacio.core.DAY_MILLIS
 import com.incedo.spacio.core.MoveItem
 import com.incedo.spacio.core.MoveKind
 import com.incedo.spacio.core.NasShares
-import com.incedo.spacio.core.formatBytes
+import com.incedo.spacio.core.Size
+import kotlin.io.path.Path
 import kotlinx.coroutines.delay
 
 private val moving = Color(0xFFE8913A)
@@ -58,7 +62,7 @@ private val moving = Color(0xFFE8913A)
 /** Wat er zonder veel last naar de NAS kan. Er is niets vooraf gekozen en deze pagina verplaatst zelf niets. */
 @Composable
 fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileActions) {
-    Header("Wat kan er naar je NAS?", "Groot, minstens ${model.filter.minAgeDays} dagen niet gebruikt, en waarschijnlijk mis je het niet.")
+    Header(tr("proposal.title"), tr("proposal.subtitle", model.filter.minAgeDays))
     if (model.scan == null) {
         LazyColumn(Modifier.weight(1f)) {
             item { NeedsScan(model, ui) }
@@ -66,7 +70,7 @@ fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileAction
         }
         return
     }
-    val proposal = model.proposal ?: return Empty("Even kijken…", "De app zoekt uit wat je lang niet hebt geopend.")
+    val proposal = model.proposal ?: return Empty(tr("checking"), tr("proposal.searching"))
     val chosen = proposal.items.filter { it.file.path in model.selection }
     val sure = proposal.items.filter { it.kind.sure }
     var open by remember { mutableStateOf<Set<MoveKind>>(emptySet()) }
@@ -79,21 +83,21 @@ fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileAction
             Panel {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(1f)) {
-                        Strong("Nog één ding nodig: een tweede kopie")
-                        Text("Kopiëren naar je NAS kan al. Een origineel mag pas weg als er ook een kopie op andere opslag staat, zoals een externe schijf. Zo raak je niets kwijt als je NAS stukgaat.")
+                        Strong(tr("proposal.backup"))
+                        Text(tr("proposal.backup.why"))
                     }
-                    PlainButton("Kies back-upmap", enabled = !model.isBusy) { actions.chooseFolder("Kies de ${Folder.Backup.label}")?.let { model.chooseFolder(Folder.Backup, it) } }
+                    PlainButton(tr("button.choose_backup"), enabled = !model.isBusy) { actions.chooseFolder(text(Folder.Backup.choose))?.let { model.chooseFolder(Folder.Backup, it) } }
                 }
             }
         }
         if (proposal.items.isEmpty()) item(key = "leeg") {
-            Panel { Strong("Er is nu niets om voor te stellen"); Text("Alles is kort geleden nog gebruikt, te klein om de moeite waard te zijn, of blijft beter op je Mac.") }
+            Panel { Strong(tr("proposal.none")); Text(tr("proposal.none.why")) }
         } else item(key = "kop") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Strong("Dit kan mee", Modifier.weight(1f), size = 20)
+                Strong(tr("proposal.can_go"), Modifier.weight(1f), size = 20)
                 if (sure.isNotEmpty()) {
                     val all = sure.all { it.file.path in model.selection }
-                    PlainButton(if (all) "Wis keuze" else "Kies alles, ${formatBytes(proposal.bytes)}") { model.select(sure.map { it.file.path }, !all) }
+                    PlainButton(if (all) tr("button.clear_choice") else tr("button.choose_all", Size(proposal.bytes))) { model.select(sure.map { it.file.path }, !all) }
                 }
             }
         }
@@ -103,19 +107,19 @@ fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileAction
         if (quiet.isNotEmpty()) item(key = "projecten") {
             Row(Modifier.fillMaxWidth().border(1.dp, Palette.line, RoundedCornerShape(12.dp)).padding(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Strong("Stille projecten, ${formatBytes(quiet.sumOf { it.bytes })}", size = 15)
-                    Text("${if (quiet.size == 1) "1 project" else "${quiet.size} projecten"} waar je al maanden niets in deed. Een heel project verplaatsen kan de app nog niet. In Opruimen zie je per project of je werk ook online staat.", color = Palette.muted)
+                    Strong(tr("proposal.quiet", Size(quiet.sumOf { it.bytes })), size = 15)
+                    Text(tr("proposal.quiet.why", quiet.size), color = Palette.muted)
                 }
-                PlainButton("Bekijk") { ui.openGroups = setOf(CleanGroup.QuietProjects); ui.cleanupConfirm = false; ui.screen = Screen.Cleanup }
+                PlainButton(tr("button.view")) { ui.openGroups = setOf(CleanGroup.QuietProjects); ui.cleanupConfirm = false; ui.screen = Screen.Cleanup }
             }
         }
         if (proposal.stays.isNotEmpty()) item(key = "blijft") {
             Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Strong("Dit laten we op je Mac", size = 20)
+                Strong(tr("proposal.stays"), size = 20)
                 for ((reason, bytes) in proposal.stays) {
                     HorizontalDivider(color = Palette.line)
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Column(Modifier.weight(1f)) { Strong(reason.label); Text(reason.why, color = Palette.muted) }
+                        Column(Modifier.weight(1f)) { Strong(text(reason.label)); Text(text(reason.why), color = Palette.muted) }
                         Text(formatBytes(bytes), textAlign = TextAlign.End)
                     }
                 }
@@ -123,8 +127,8 @@ fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileAction
         }
     }
     val size = formatBytes(chosen.sumOf { it.file.allocated })
-    Footer(if (chosen.isEmpty()) "Nog niets gekozen. Er wordt niets verplaatst zonder jouw akkoord." else "${filesText(chosen.size)} gekozen, $size. Het origineel gaat pas weg na controle van de kopie en jouw akkoord per bestand.") {
-        PrimaryButton(if (chosen.isEmpty()) "Verder" else "Verder met $size", enabled = chosen.isNotEmpty()) {
+    Footer(if (chosen.isEmpty()) tr("proposal.nothing_chosen") else tr("proposal.chosen", chosen.size, size)) {
+        PrimaryButton(if (chosen.isEmpty()) tr("button.continue") else tr("button.continue_with", size), enabled = chosen.isNotEmpty()) {
             model.replaceSelection(chosen.map { it.file.path })
             ui.archiveTab = 0
             ui.screen = Screen.Archive
@@ -140,14 +144,14 @@ private fun MacAndNas(model: AppModel, possible: Long, chosen: Long) {
     val (total, free) = model.space
     val nas = model.nasLink.space
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Place("Je Mac", "${formatBytes(free)} vrij, straks ${formatBytes(free + move)}", total, (total - free - move).coerceAtLeast(0), move, Modifier.weight(1f))
+        Place(tr("place.mac"), tr("place.mac.free", Size(free), Size(free + move)), total, (total - free - move).coerceAtLeast(0), move, Modifier.weight(1f))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Strong(formatBytes(move), size = 26, color = Palette.orange)
             Strong("→", size = 26, color = Palette.orange)
-            Small(if (chosen > 0) "gekozen" else "kan mee")
+            Small(if (chosen > 0) tr("place.chosen") else tr("place.can_go"))
         }
-        if (nas == null) Place("Je NAS", if (model.folders[Folder.Nas] == null) "Nog niet gekoppeld" else if (model.nasLink.reachable == false) "Nu niet verbonden" else "Even kijken…", 0, 0, move, Modifier.weight(1f))
-        else Place("Je NAS", if (nas.free > move) "${formatBytes(nas.free)} vrij, dus dit past" else "${formatBytes(nas.free)} vrij, dit past niet in één keer", nas.total, nas.total - nas.free, move, Modifier.weight(1f))
+        if (nas == null) Place(tr("place.nas"), if (model.folders[Folder.Nas] == null) tr("place.nas.none") else if (model.nasLink.reachable == false) tr("place.nas.offline") else tr("checking"), 0, 0, move, Modifier.weight(1f))
+        else Place(tr("place.nas"), if (nas.free > move) tr("place.nas.fits", Size(nas.free)) else tr("place.nas.too_small", Size(nas.free)), nas.total, nas.total - nas.free, move, Modifier.weight(1f))
     }
 }
 
@@ -174,11 +178,11 @@ private fun KindCard(model: AppModel, actions: FileActions, kind: MoveKind, foun
         Row(Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             TriStateCheckbox(
                 if (count == 0) ToggleableState.Off else if (count == found.size) ToggleableState.On else ToggleableState.Indeterminate,
-                { model.select(found.map { it.file.path }, count < found.size) }, Modifier.size(24.dp).semantics { contentDescription = "Kies ${kind.label}" },
+                { model.select(found.map { it.file.path }, count < found.size) }, Modifier.size(24.dp).semantics { contentDescription = tr("choose_item", kind.label) },
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Strong(kind.label, size = 15)
-                Text(kind.why, color = if (kind.sure) Palette.muted else Palette.orange)
+                Strong(text(kind.label), size = 15)
+                Text(text(kind.why), color = if (kind.sure) Palette.muted else Palette.orange)
             }
             Column(horizontalAlignment = Alignment.End) { Strong(formatBytes(found.sumOf { it.file.allocated }), size = 18); Small(filesText(found.size)) }
             Text(if (open) "⌄" else "›", Modifier.width(14.dp), color = Palette.muted, textAlign = TextAlign.Center)
@@ -187,14 +191,14 @@ private fun KindCard(model: AppModel, actions: FileActions, kind: MoveKind, foun
             HorizontalDivider(color = Palette.track)
             val on = item.file.path in model.selection
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 18.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                TriStateCheckbox(if (on) ToggleableState.On else ToggleableState.Off, { model.select(listOf(item.file.path), !on) }, Modifier.size(24.dp).semantics { contentDescription = "Kies ${item.file.name}" })
+                TriStateCheckbox(if (on) ToggleableState.On else ToggleableState.Off, { model.select(listOf(item.file.path), !on) }, Modifier.size(24.dp).semantics { contentDescription = tr("choose_item", item.file.name) })
                 Column(Modifier.weight(1f)) { Text(item.file.name, maxLines = 1); Small(shortPath(item.file.parent), maxLines = 1) }
                 Column(Modifier.width(190.dp)) {
-                    Text("${daysText((now - item.lastUsedMillis) / DAY_MILLIS)} niet gebruikt")
-                    if (item.onNas) Small("Staat al op je NAS", color = Palette.green)
+                    Text(unusedText((now - item.lastUsedMillis) / DAY_MILLIS))
+                    if (item.onNas) Small(tr("proposal.on_nas"), color = Palette.green)
                 }
-                LinkText("Toon") { actions.reveal(item.file.path) }
-                LinkText("Blijft op Mac") { model.setPinned(item.file.path, true) }
+                LinkText(tr("button.show")) { actions.reveal(item.file.path) }
+                LinkText(tr("button.stays_on_mac")) { model.setPinned(item.file.path, true) }
                 Strong(formatBytes(item.file.allocated), Modifier.width(66.dp))
             }
         }
@@ -210,33 +214,33 @@ fun NasLink(model: AppModel, actions: FileActions) {
     if (folder != null && nas.reachable != false) return
     if (folder != null) return Panel {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f)) { Strong("Je NAS is niet verbonden"); Text("${shortPath(folder)} is nu niet te vinden. Staat de NAS aan en zit je op hetzelfde netwerk?") }
-            nas.address?.let { address -> PrimaryButton("Verbind opnieuw") { actions.connect(address) } }
+            Column(Modifier.weight(1f)) { Strong(tr("link.lost")); Text(tr("link.lost.why", shortPath(folder))) }
+            nas.address?.let { address -> PrimaryButton(tr("button.reconnect")) { actions.connect(address) } }
         }
     }
     Panel {
-        Strong("Koppel je NAS", size = 16)
-        Text("Dit gaat via een gedeelde map. Een bestand staat daarna alleen op de NAS, dus je Mac krijgt echt ruimte terug.")
+        Strong(tr("button.connect_nas"), size = 16)
+        Text(tr("link.why"))
         for (share in nas.shares) {
             val problem = remember(share, nas.shares) { nas.problem(share) }
             HorizontalDivider(color = Palette.line)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(9.dp).background(if (problem == null) Palette.green else Palette.orange, CircleShape))
                 Column(Modifier.weight(1f)) {
-                    Strong("${share.share} op ${share.server}")
-                    Small(problem ?: "Verbonden. De app maakt er een map ${NasShares.FOLDER} in.", color = if (problem == null) Palette.muted else Palette.orange)
+                    Strong(tr("link.share", share.share, share.server))
+                    Small(problem?.let(::text) ?: tr("link.connected", NasShares.archiveFolder(Path(share.path)).fileName.toString()), color = if (problem == null) Palette.muted else Palette.orange)
                 }
-                if (problem == null) PrimaryButton("Gebruik deze", enabled = !model.isBusy) { model.useShare(share) }
+                if (problem == null) PrimaryButton(tr("button.use_this"), enabled = !model.isBusy) { model.useShare(share) }
             }
         }
         HorizontalDivider(color = Palette.line)
         var input by remember { mutableStateOf("") }
         val address = NasShares.address(input)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(if (nas.shares.isEmpty()) "Naam of IP-adres van je NAS" else "Een andere map", Modifier.weight(1f))
-            Input(input, "bijvoorbeeld 192.168.1.20", Modifier.width(230.dp), onSubmit = { address?.let(actions::connect) }) { input = it }
-            PlainButton("Verbind", enabled = address != null) { address?.let(actions::connect) }
+            Text(if (nas.shares.isEmpty()) tr("link.address") else tr("link.other"), Modifier.weight(1f))
+            Input(input, tr("link.example"), Modifier.width(230.dp), onSubmit = { address?.let(actions::connect) }) { input = it }
+            PlainButton(tr("button.connect"), enabled = address != null) { address?.let(actions::connect) }
         }
-        Small("macOS vraagt je naam en wachtwoord en kan ze in je Sleutelhanger bewaren. ${AppInfo.name} ziet ze niet. Een map van Qsync is niet geschikt, want die blijft ook op je Mac staan.")
+        Small(tr("link.password", AppInfo.name))
     }
 }

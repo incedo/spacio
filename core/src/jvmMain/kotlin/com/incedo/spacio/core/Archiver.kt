@@ -35,10 +35,10 @@ fun interface Trash {
 /** De mappen waarmee de archiefstappen werken. */
 data class Places(val mac: Path, val nas: Path?, val backup: Path?)
 
-/** Een controle klopt niet. De tekst is bedoeld voor de gebruiker. */
-class CheckFailed(message: String) : Exception(message)
+/** Een controle klopt niet, en [explanation] vertelt de gebruiker waarom. */
+class CheckFailed(override val explanation: Message) : Exception(explanation.toString()), Explained
 
-private class BackupMissing(message: String) : Exception(message)
+private class BackupMissing(val explanation: Message) : Exception(explanation.toString())
 
 /**
  * Doorloopt de vijf stappen voordat een lokale kopie weg mag. Bij elke fout, wijziging of verbroken verbinding
@@ -70,39 +70,39 @@ class Archiver(
             if (task.state == TaskState.Done) return@withContext task
             try { watched(dispatcher, patienceMillis) { pulse ->
                 fun record(next: ArchiveTask) = pulse.alive { pulse.beat(); save(next) }
-                record(task.copy(stepsDone = 0, state = TaskState.Running, message = "Bestemming controleren", backupPath = null))
+                record(task.copy(stepsDone = 0, state = TaskState.Running, message = msg("archive.checking_destination"), backupPath = null))
                 val source = Path(task.source)
                 requireUnchanged(source, task)
                 requireNotSynced(source)
                 val nas = checkDestination(places, task.size, creating = true)
-                record(current.copy(stepsDone = 1, message = "Kopiëren naar NAS"))
+                record(current.copy(stepsDone = 1, message = msg("archive.copying")))
 
                 val knownCopy = (task.nasPath ?: nasCopy)?.let(::Path)?.takeIf { it.startsWith(nas) && Files.isRegularFile(it) }
                 val target = nas.resolve(places.mac.relativize(source).toString())
                 val existing = knownCopy ?: target.takeIf { Files.exists(it) }
                 if (existing != null) {
-                    record(current.copy(stepsDone = 2, message = "NAS-kopie wordt gecontroleerd"))
+                    record(current.copy(stepsDone = 2, message = msg("archive.checking_copy")))
                     val hash = Content.hash(source)
                     if (Content.hash(existing) != hash || !Content.sameBytes(source, existing)) {
-                        throw CheckFailed("Op de NAS staat al een ander bestand op dit pad. De app overschrijft dat niet.")
+                        throw CheckFailed(msg("archive.other_file"))
                     }
                     requireRequiredAttributes(source, existing)
                     record(current.copy(nasPath = existing.toString(), hash = hash))
                 } else {
-                    val hash = copyVerified(source, target, task, places, onCopied = { record(current.copy(stepsDone = 2, message = "NAS-kopie wordt gecontroleerd")) })
+                    val hash = copyVerified(source, target, task, places, onCopied = { record(current.copy(stepsDone = 2, message = msg("archive.checking_copy"))) })
                     record(current.copy(nasPath = target.toString(), hash = hash))
                 }
                 requireUnchanged(source, task)
                 checkDestination(places, bytes = 0, creating = false)
-                record(current.copy(stepsDone = 3, message = "Back-up controleren"))
+                record(current.copy(stepsDone = 3, message = msg("archive.checking_backup")))
 
                 val backup = findBackup(current, places)
-                record(current.copy(stepsDone = 4, state = TaskState.Ready, backupPath = backup.toString(), message = ""))
+                record(current.copy(stepsDone = 4, state = TaskState.Ready, backupPath = backup.toString(), message = null))
             } } catch (missing: BackupMissing) {
-                save(current.copy(state = TaskState.WaitingForBackup, message = missing.message!!))
+                save(current.copy(state = TaskState.WaitingForBackup, message = missing.explanation))
             } catch (failure: Exception) {
                 if (failure is kotlinx.coroutines.CancellationException) {
-                    withContext(NonCancellable) { save(current.copy(state = TaskState.Waiting, message = "Onderbroken. De bron staat nog op de Mac.")) }
+                    withContext(NonCancellable) { save(current.copy(state = TaskState.Waiting, message = msg("archive.interrupted"))) }
                     throw failure
                 }
                 save(current.copy(state = TaskState.Failed, message = describe(failure)))
@@ -113,25 +113,25 @@ class Archiver(
     /** Stap 5, pas na toestemming. Leest bron, NAS-kopie en back-up opnieuw voordat er iets naar de prullenmand gaat. */
     suspend fun confirm(task: ArchiveTask, places: Places, rules: Rules): ArchiveTask = withContext(dispatcher) {
         val result = try { watched(dispatcher, patienceMillis) { pulse ->
-            if (task.state != TaskState.Ready) throw CheckFailed("De controles zijn nog niet afgerond.")
-            if (rules.isPinned(task.source)) throw CheckFailed("Deze map is intussen vastgezet.")
+            if (task.state != TaskState.Ready) throw CheckFailed(msg("archive.not_checked"))
+            if (rules.isPinned(task.source)) throw CheckFailed(msg("archive.pinned"))
             val source = Path(task.source)
             requireUnchanged(source, task)
             requireNotSynced(source)
             checkDestination(places, bytes = 0, creating = false)
-            if (Content.hash(Path(task.nasPath!!)) != task.hash) throw CheckFailed("De NAS-kopie is veranderd.")
+            if (Content.hash(Path(task.nasPath!!)) != task.hash) throw CheckFailed(msg("archive.copy_changed"))
             findBackup(task, places)
-            if (Content.hash(source) != task.hash) throw CheckFailed("De bron is gewijzigd.")
+            if (Content.hash(source) != task.hash) throw CheckFailed(msg("archive.source_changed"))
             requireNoWriter(source)
             requireUnchanged(source, task)
             pulse.commit {
                 // Eerst het register, zodat terughalen ook lukt als de app hierna stopt.
-                store.saveTask(task.copy(stepsDone = 5, state = TaskState.Done, message = "", finishedAtMillis = now()))
-                if (!moveToTrash(source)) throw CheckFailed("macOS kon het bestand niet naar de prullenmand verplaatsen.")
+                store.saveTask(task.copy(stepsDone = 5, state = TaskState.Done, message = null, finishedAtMillis = now()))
+                if (!moveToTrash(source)) throw CheckFailed(msg("archive.trash_failed"))
             }
-            task.copy(stepsDone = 5, state = TaskState.Done, message = "", finishedAtMillis = now())
+            task.copy(stepsDone = 5, state = TaskState.Done, message = null, finishedAtMillis = now())
         } } catch (missing: BackupMissing) {
-            task.copy(stepsDone = 3, state = TaskState.WaitingForBackup, message = missing.message!!)
+            task.copy(stepsDone = 3, state = TaskState.WaitingForBackup, message = missing.explanation)
         } catch (failure: Exception) {
             if (failure is kotlinx.coroutines.CancellationException) throw failure
             task.copy(stepsDone = 0, state = TaskState.Failed, message = describe(failure))
@@ -142,12 +142,12 @@ class Archiver(
 
     /** Zet een gearchiveerd bestand terug in [folder]. Het archief op de NAS blijft staan. */
     suspend fun restore(task: ArchiveTask, folder: Path): Path = withContext(dispatcher) {
-        val archived = Path(task.nasPath ?: throw CheckFailed("Van dit bestand is geen NAS-kopie bekend."))
-        if (!Files.isRegularFile(archived)) throw CheckFailed("De NAS-kopie is nu niet bereikbaar.")
+        val archived = Path(task.nasPath ?: throw CheckFailed(msg("archive.no_copy")))
+        if (!Files.isRegularFile(archived)) throw CheckFailed(msg("archive.copy_unreachable"))
         val target = folder.resolve(task.name)
         // Een Mac zonder vrije ruimte loopt vast, dus er moet altijd wat overblijven.
         val left = freeSpace(folder) - Files.size(archived)
-        if (left < SPARE_BYTES) throw CheckFailed("Er is te weinig vrije ruimte om ${task.name} terug te halen. Maak eerst ${formatBytes(SPARE_BYTES - left)} vrij.")
+        if (left < SPARE_BYTES) throw CheckFailed(msg("restore.no_space", task.name, Size(SPARE_BYTES - left)))
         try {
             copyTo(archived, target, expectedHash = task.hash)
         } catch (failure: IOException) {
@@ -164,15 +164,15 @@ class Archiver(
         val keepPath = Path(keep.path)
         val before = Fingerprint.of(extraPath)
         val keepBefore = Fingerprint.of(keepPath)
-        if (before == null || keepBefore == null) throw CheckFailed("Een van de twee bestanden staat er niet meer.")
+        if (before == null || keepBefore == null) throw CheckFailed(msg("duplicate.one_gone"))
         if (before.size != extra.size || before.modifiedNanos / 1_000_000 != extra.modifiedMillis) {
-            throw CheckFailed("${extra.name} is gewijzigd sinds de scan.")
+            throw CheckFailed(msg("changed_since_scan", extra.name))
         }
-        if (Files.isSameFile(extraPath, keepPath)) throw CheckFailed("Beide paden wijzen naar hetzelfde bestand.")
-        if (!Content.sameBytes(extraPath, keepPath)) throw CheckFailed("De bestanden zijn niet meer gelijk.")
+        if (Files.isSameFile(extraPath, keepPath)) throw CheckFailed(msg("duplicate.same_file"))
+        if (!Content.sameBytes(extraPath, keepPath)) throw CheckFailed(msg("duplicate.not_equal"))
         if (Fingerprint.of(extraPath) != before || Fingerprint.of(keepPath) != keepBefore) throw FileChangedException(extraPath)
         requireNoWriter(extraPath)
-        store.moveToTrash(trash, extra.name, extraPath, extra.allocated, now())
+        store.moveToTrash(trash, plain(extra.name), extraPath, extra.allocated, now())
     }
 
     /**
@@ -185,26 +185,26 @@ class Archiver(
         requireNotSynced(extraPath)
         val keepPath = Path(keep.path)
         val temporary = extraPath.resolveSibling(".${extraPath.fileName}.${UUID.randomUUID().toString().take(8)}.deel")
-        val before = Fingerprint.of(extraPath) ?: throw CheckFailed("${extra.name} staat er niet meer.")
+        val before = Fingerprint.of(extraPath) ?: throw CheckFailed(msg("gone", extra.name))
         if (before.size != extra.size || before.modifiedNanos / 1_000_000 != extra.modifiedMillis) {
-            throw CheckFailed("${extra.name} is gewijzigd sinds de scan.")
+            throw CheckFailed(msg("changed_since_scan", extra.name))
         }
-        if (Files.isSameFile(extraPath, keepPath)) throw CheckFailed("Beide paden wijzen naar hetzelfde bestand.")
+        if (Files.isSameFile(extraPath, keepPath)) throw CheckFailed(msg("duplicate.same_file"))
         Content.requireLocal(extraPath)
         Content.requireLocal(keepPath)
         try {
-            if (!MacClone.clone(keepPath, temporary)) throw CheckFailed("Ruimte delen kan alleen binnen dezelfde Mac-schijf (APFS).")
+            if (!MacClone.clone(keepPath, temporary)) throw CheckFailed(msg("duplicate.only_apfs"))
             // De kloon krijgt de datum, rechten en kenmerken van het bestand dat hij vervangt, niet die van het origineel.
             attributeView(temporary)?.let { view -> view.list().forEach { name -> runCatching { view.delete(name) } } }
             copyAttributes(extraPath, temporary)
             requireRequiredAttributes(extraPath, temporary)
             Files.setPosixFilePermissions(temporary, Files.getPosixFilePermissions(extraPath))
             // De kloon wordt vergeleken met het bestand dat hij vervangt, dus dit vangt ook een intussen gewijzigd origineel.
-            if (!Content.sameBytes(extraPath, temporary)) throw CheckFailed("De bestanden zijn niet meer gelijk.")
+            if (!Content.sameBytes(extraPath, temporary)) throw CheckFailed(msg("duplicate.not_equal"))
             requireNoWriter(extraPath)
             if (Fingerprint.of(extraPath) != before) throw FileChangedException(extraPath)
             // Eerst onthouden waar het oude exemplaar ligt. Stopt de app hierna, dan is het nog terug te zetten.
-            val removal = store.moveToTrash(trash, extra.name, extraPath, extra.allocated, now())
+            val removal = store.moveToTrash(trash, plain(extra.name), extraPath, extra.allocated, now())
             try {
                 Files.move(temporary, extraPath)
             } catch (failure: IOException) {
@@ -219,26 +219,26 @@ class Archiver(
 
     /** Een programma dat het bestand nog kan wijzigen, zou daarna in de prullenmand verder schrijven. */
     private fun requireNoWriter(path: Path) {
-        OpenFiles.writer(path.toString(), openFiles())?.let { throw CheckFailed("${path.fileName} is in gebruik door $it. Sluit dat eerst.") }
+        OpenFiles.writer(path.toString(), openFiles())?.let { throw CheckFailed(msg("in_use_by", path.fileName, it)) }
     }
 
     private fun moveToTrash(path: Path): Boolean = trash.move(path) != null && !Files.exists(path)
 
     /** Een map kan na de scan nog aan een andere plek gekoppeld zijn. Dan verdwijnt het bestand daar misschien ook. */
     private fun requireNotSynced(source: Path) {
-        SyncFolders.read(home).serviceOf(source.toString())?.let { throw CheckFailed("${source.fileName} blijft staan. ${it.caution}") }
+        SyncFolders.read(home).serviceOf(source.toString())?.let { throw CheckFailed(msg("stays", source.fileName, it.caution)) }
     }
 
     private fun requireUnchanged(source: Path, task: ArchiveTask) {
-        val now = Fingerprint.of(source) ?: throw CheckFailed("De bron staat niet meer op dit pad.")
-        if (now != Fingerprint(task.size, task.modifiedNanos, task.fileId)) throw CheckFailed("De bron is gewijzigd. Scan opnieuw.")
+        val now = Fingerprint.of(source) ?: throw CheckFailed(msg("archive.source_gone"))
+        if (now != Fingerprint(task.size, task.modifiedNanos, task.fileId)) throw CheckFailed(msg("archive.source_changed_rescan"))
     }
 
     internal fun checkDestination(places: Places, bytes: Long, creating: Boolean): Path {
-        val nas = places.nas ?: throw CheckFailed("Kies eerst een NAS-map.")
-        if (!nas.isPlainDirectory()) throw CheckFailed("De NAS-map is niet bereikbaar.")
-        if (nas.startsWith(places.mac) || places.mac.startsWith(nas)) throw CheckFailed("De NAS-map en de Mac-map overlappen.")
-        if (storageOf(nas) == storageOf(places.mac)) throw CheckFailed("De NAS-map staat op dezelfde schijf als de Mac-map.")
+        val nas = places.nas ?: throw CheckFailed(msg("archive.choose_nas"))
+        if (!nas.isPlainDirectory()) throw CheckFailed(msg("archive.nas_unreachable"))
+        if (nas.startsWith(places.mac) || places.mac.startsWith(nas)) throw CheckFailed(msg("archive.overlap"))
+        if (storageOf(nas) == storageOf(places.mac)) throw CheckFailed(msg("archive.same_disk"))
         NasShares.syncProblem(nas, home, shares())?.let { throw CheckFailed(it) }
 
         val marker = nas.resolve(MARKER)
@@ -246,7 +246,7 @@ class Archiver(
         val known = store.setting(setting)
         val found = if (Files.isRegularFile(marker)) Files.readString(marker).trim() else null
         when {
-            known != null && known != found -> throw CheckFailed("Dit is niet de NAS-map die je eerder koppelde.")
+            known != null && known != found -> throw CheckFailed(msg("archive.other_nas"))
             known == null && found != null -> store.saveSetting(setting, found)
             known == null && creating -> {
                 val id = UUID.randomUUID().toString()
@@ -259,7 +259,7 @@ class Archiver(
             val probe = nas.resolve(".schrijftest-${UUID.randomUUID()}")
             Files.write(probe, byteArrayOf(1), CREATE_NEW, WRITE)
             Files.delete(probe)
-            if (Files.getFileStore(nas).usableSpace < bytes + bytes / 20) throw CheckFailed("Er is te weinig vrije ruimte op de NAS.")
+            if (Files.getFileStore(nas).usableSpace < bytes + bytes / 20) throw CheckFailed(msg("archive.nas_full"))
         }
         return nas
     }
@@ -279,7 +279,7 @@ class Archiver(
         onCopied: () -> Unit = {},
         beforeRename: () -> Unit = {},
     ): String {
-        if (Files.exists(target)) throw CheckFailed("Er staat al een bestand op ${target}.")
+        if (Files.exists(target)) throw CheckFailed(msg("already_there", target))
         Files.createDirectories(target.parent)
         val part = target.resolveSibling(".${UUID.randomUUID()}.deel")
         try {
@@ -302,8 +302,8 @@ class Archiver(
             copyAttributes(source, part)
             onCopied()
             val hash = digest.digest().toHex()
-            if (expectedHash != null && hash != expectedHash) throw CheckFailed("De NAS-kopie klopt niet met de bewaarde inhoudshash.")
-            if (Content.hash(part) != hash) throw CheckFailed("De teruggelezen kopie verschilt van de bron.")
+            if (expectedHash != null && hash != expectedHash) throw CheckFailed(msg("archive.hash_mismatch"))
+            if (Content.hash(part) != hash) throw CheckFailed(msg("archive.read_back_differs"))
             requireRequiredAttributes(source, part)
             beforeRename()
             coroutineContext.ensureActive()
@@ -326,24 +326,24 @@ class Archiver(
             if (fingerprint.size == task.size && runCatching { Content.hash(candidate) }.getOrNull() == task.hash) return candidate
         }
         coroutineContext.ensureActive()
-        throw BackupMissing("Nog geen back-up gevonden die precies deze versie bevat.")
+        throw BackupMissing(msg("backup.none_yet"))
     }
 
     /** De back-upmap, als die echt op andere opslag staat dan de NAS. */
     internal fun requireBackup(places: Places): Path = try {
         backupFolder(places)
     } catch (missing: BackupMissing) {
-        throw CheckFailed(missing.message!!)
+        throw CheckFailed(missing.explanation)
     }
 
     private fun backupFolder(places: Places): Path {
-        val backup = places.backup ?: throw BackupMissing("Kies een back-upmap om deze versie te kunnen bevestigen.")
-        if (!backup.isPlainDirectory()) throw BackupMissing("De back-upmap is niet bereikbaar.")
+        val backup = places.backup ?: throw BackupMissing(msg("backup.choose"))
+        if (!backup.isPlainDirectory()) throw BackupMissing(msg("backup.unreachable"))
         val nas = places.nas!!
         if (listOf(nas, places.mac).any { backup.startsWith(it) || it.startsWith(backup) }) {
-            throw BackupMissing("De back-upmap overlapt met de Mac- of NAS-map en telt daarom niet als back-up.")
+            throw BackupMissing(msg("backup.overlap"))
         }
-        if (storageOf(backup) == storageOf(nas)) throw BackupMissing("De back-up staat op dezelfde opslag als de NAS-map en is dus niet onafhankelijk.")
+        if (storageOf(backup) == storageOf(nas)) throw BackupMissing(msg("backup.same_storage"))
         NasShares.syncProblem(backup, home, shares())?.let { throw BackupMissing(it) }
         return backup
     }
@@ -377,7 +377,7 @@ class Archiver(
     /** Wijzigingstijd, Finder-info, labels en resource fork moeten mee. Sommige netwerkschijven kunnen dat niet. */
     private fun requireRequiredAttributes(source: Path, copy: Path) {
         val difference = abs(Files.getLastModifiedTime(source).to(TimeUnit.MILLISECONDS) - Files.getLastModifiedTime(copy).to(TimeUnit.MILLISECONDS))
-        if (difference > 2_000) throw CheckFailed("De wijzigingsdatum van de NAS-kopie wijkt af van de bron.")
+        if (difference > 2_000) throw CheckFailed(msg("archive.date_differs"))
         val from = attributeView(source) ?: return
         val required = from.list().filter { it in requiredAttributes }
         if (required.isEmpty()) return
@@ -385,7 +385,7 @@ class Archiver(
         val present = to?.list().orEmpty()
         for (name in required) {
             if (name !in present || !from.bytes(name).contentEquals(to!!.bytes(name))) {
-                throw CheckFailed("Een Finder-kenmerk ($name) ontbreekt op de NAS-kopie.")
+                throw CheckFailed(msg("archive.attribute_missing", name))
             }
         }
     }
@@ -399,11 +399,11 @@ class Archiver(
         return buffer.array()
     }
 
-    private fun describe(failure: Exception): String = when (failure) {
-        is CheckFailed, is FileChangedException, is CloudOnlyException -> failure.message!!
-        is java.nio.file.AccessDeniedException -> "Geen toegang tot ${failure.file}."
-        is java.nio.file.FileAlreadyExistsException -> "Er staat al een bestand op ${failure.file}."
-        else -> "De verbinding of het lezen is onderbroken. De bron staat nog op de Mac."
+    private fun describe(failure: Exception): Message = when (failure) {
+        is Explained -> failure.explanation
+        is java.nio.file.AccessDeniedException -> msg("no_access", failure.file)
+        is java.nio.file.FileAlreadyExistsException -> msg("already_there", failure.file)
+        else -> msg("archive.connection_lost")
     }
 
     companion object {

@@ -61,7 +61,7 @@ class GrowthTest {
         val home = Files.createTempDirectory("spacio-ruimte").toRealPath()
         val space = MacSpace.of(home.toString())
         assertTrue(space.total > 0 && space.free in 1..space.total && space.purgeable in 0..space.free)
-        println("vrij volgens Finder ${formatBytes(space.free)}, waarvan wisbaar ${formatBytes(space.purgeable)}")
+        println("vrij volgens Finder ${Translations.of("nl").bytes(space.free)}, waarvan wisbaar ${Translations.of("nl").bytes(space.purgeable)}")
         assertEquals(0, MacSpace.trashBytes(home.toString()))
         Files.write(Files.createDirectories(home.resolve(".Trash/map")).resolve("x"), ByteArray(100_000))
         assertTrue(MacSpace.trashBytes(home.toString())!! >= 100_000)

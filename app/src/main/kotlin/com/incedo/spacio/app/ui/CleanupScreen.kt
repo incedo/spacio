@@ -41,33 +41,36 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.incedo.spacio.app.AppModel
 import com.incedo.spacio.app.FileActions
+import com.incedo.spacio.app.formatBytes
+import com.incedo.spacio.app.text
+import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.CleanGroup
 import com.incedo.spacio.core.CleanItem
 import com.incedo.spacio.core.DAY_MILLIS
 import com.incedo.spacio.core.Safety
-import com.incedo.spacio.core.formatBytes
+import com.incedo.spacio.core.Size
 import com.incedo.spacio.core.question
 import kotlinx.coroutines.delay
 
 @Composable
 fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions) {
     val found = model.cleanup
-    Header("Opruimen", "Wat programma’s hebben bewaard, en projecten waar je niets meer mee doet.") {
-        if (found != null) PlainButton("Opnieuw zoeken", enabled = !model.isBusy) { model.findCleanup() }
+    Header(tr("screen.cleanup"), tr("cleanup.subtitle")) {
+        if (found != null) PlainButton(tr("button.search_again"), enabled = !model.isBusy) { model.findCleanup() }
     }
     if (found == null) {
-        return Empty("Nog niet gekeken", "De app kijkt op bekende plekken en in je projecten. Kijken wijzigt niets.") {
+        return Empty(tr("cleanup.not_yet"), tr("cleanup.not_yet.why")) {
             // Het Overzicht laat zien wat er tijdens het zoeken gevonden wordt.
-            PrimaryButton("Kijk wat er weg kan", enabled = !model.isBusy) { model.findCleanup(); ui.screen = Screen.Overview }
+            PrimaryButton(tr("button.find"), enabled = !model.isBusy) { model.findCleanup(); ui.screen = Screen.Overview }
         }
     }
     val chosen = model.chosenCleanup()
     val bytes = chosen.sumOf { it.bytes }
     if (ui.cleanupConfirm && chosen.isNotEmpty()) {
         Confirm(chosen, model, Modifier.weight(1f))
-        Footer("Alles gaat naar de prullenmand. Bedenk je je, dan zet je het met één klik terug.") {
-            PlainButton("Terug") { ui.cleanupConfirm = false }
-            PrimaryButton("Verplaats ${formatBytes(bytes)} naar de prullenmand", enabled = !model.isBusy) {
+        Footer(tr("cleanup.confirm")) {
+            PlainButton(tr("button.back")) { ui.cleanupConfirm = false }
+            PrimaryButton(tr("cleanup.move", Size(bytes)), enabled = !model.isBusy) {
                 model.trashCleanup(chosen)
                 ui.cleanupConfirm = false
                 ui.screen = Screen.Overview
@@ -78,8 +81,8 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
 
     val groups = remember(found) { found.items.groupBy { it.group }.toList().sortedByDescending { (_, items) -> items.sumOf { it.bytes } } }
     if (groups.isEmpty()) {
-        if (found.unreadable.isEmpty()) return Empty("Niets gevonden", "Er staat niets groots op de bekende plekken. Je Mac is hier al opgeruimd.")
-        return Empty("Niet alles is bekeken", deniedText(found.unreadable)) { if (model.access.granted == false) PrimaryButton("Geef toegang") { model.access.ask() } }
+        if (found.unreadable.isEmpty()) return Empty(tr("nothing_found"), tr("cleanup.nothing.why"))
+        return Empty(tr("cleanup.denied"), deniedText(found.unreadable)) { if (model.access.granted == false) PrimaryButton(tr("button.give_access")) { model.access.ask() } }
     }
     // Wie vanaf het Overzicht één groep opent, begint bij die groep.
     val start = groups.indexOfFirst { (group, _) -> group == ui.openGroups.singleOrNull() }.coerceAtLeast(0)
@@ -90,7 +93,7 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
         if (found.unreadable.isNotEmpty()) item {
             Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(deniedText(found.unreadable), Modifier.weight(1f), color = Palette.orange)
-                if (model.access.granted == false) LinkText("Geef toegang") { model.access.ask() }
+                if (model.access.granted == false) LinkText(tr("button.give_access")) { model.access.ask() }
             }
         }
         for ((group, items) in groups) {
@@ -102,20 +105,19 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
             item(key = "$group-lijn") { HorizontalDivider(color = Palette.line) }
         }
     }
-    Footer(if (chosen.isEmpty()) "Nog niets gekozen." else "${partsText(chosen.size)} gekozen, samen ongeveer ${formatBytes(bytes)}.") {
-        if (chosen.isEmpty()) PlainButton("Kies alles wat veilig is", enabled = found.easy.isNotEmpty()) { model.chooseCleanup(found.easy.map { it.id }, true) }
-        else PlainButton("Wis keuze") { model.chooseCleanup(chosen.map { it.id }, false) }
-        PrimaryButton("Bekijk en ruim op", enabled = chosen.isNotEmpty() && !model.isBusy) { ui.cleanupConfirm = true }
+    Footer(if (chosen.isEmpty()) tr("nothing_chosen") else tr("items.chosen", chosen.size, Size(bytes))) {
+        if (chosen.isEmpty()) PlainButton(tr("cleanup.choose_safe"), enabled = found.easy.isNotEmpty()) { model.chooseCleanup(found.easy.map { it.id }, true) }
+        else PlainButton(tr("button.clear_choice")) { model.chooseCleanup(chosen.map { it.id }, false) }
+        PrimaryButton(tr("button.review_clean"), enabled = chosen.isNotEmpty() && !model.isBusy) { ui.cleanupConfirm = true }
     }
 }
 
 private fun deniedText(folders: List<String>): String {
-    val names = folders.take(2).joinToString(" en ", transform = ::shortPath)
-    val more = if (folders.size > 2) " en nog ${folders.size - 2}" else ""
-    return "macOS liet de app niet overal kijken, zoals in $names$more. Daar kan nog meer staan."
+    val names = folders.take(2).joinToString(", ", transform = ::shortPath)
+    return tr("cleanup.denied.one", if (folders.size > 2) tr("and_more", names, folders.size - 2) else names)
 }
 
-private fun partsText(count: Int) = if (count == 1) "1 onderdeel" else "$count onderdelen"
+private fun partsText(count: Int) = tr("items", count)
 
 @Composable
 private fun GroupHeader(group: CleanGroup, items: List<CleanItem>, open: Boolean, model: AppModel, onToggle: () -> Unit) {
@@ -125,12 +127,12 @@ private fun GroupHeader(group: CleanGroup, items: List<CleanItem>, open: Boolean
         if (safe.isEmpty()) Box(Modifier.width(24.dp)) else TriStateCheckbox(
             if (chosen == 0) ToggleableState.Off else if (chosen == safe.size) ToggleableState.On else ToggleableState.Indeterminate,
             { model.chooseCleanup(safe.map { it.id }, chosen != safe.size) },
-            Modifier.size(24.dp).semantics { contentDescription = "Kies alles wat veilig is in ${group.label}" },
+            Modifier.size(24.dp).semantics { contentDescription = tr("cleanup.choose_safe_in", group.label) },
         )
         GroupIcon(group)
         Column(Modifier.weight(1f)) {
-            Strong(group.label, size = 16)
-            Text(group.explanation, color = Palette.muted)
+            Strong(text(group.label), size = 16)
+            Text(text(group.explanation), color = Palette.muted)
         }
         Column(horizontalAlignment = Alignment.End) {
             Strong(formatBytes(items.sumOf { it.bytes }), size = 16)
@@ -149,28 +151,28 @@ private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
         Row(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 50.dp).padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (item.safety == Safety.Tool) Box(Modifier.width(24.dp)) else TriStateCheckbox(
                 if (chosen) ToggleableState.On else ToggleableState.Off, { model.chooseCleanup(listOf(item.id), !chosen) },
-                Modifier.size(24.dp).semantics { contentDescription = "Kies ${item.title}" },
+                Modifier.size(24.dp).semantics { contentDescription = tr("choose_item", item.title) },
             )
             Column(Modifier.weight(1f)) {
-                Strong(item.title, maxLines = 1)
-                Small(item.what, maxLines = 1)
+                Strong(text(item.title), maxLines = 1)
+                Small(text(item.what), maxLines = 1)
             }
             SafetyMark(item, now)
             Text(formatBytes(item.bytes), Modifier.width(76.dp), textAlign = TextAlign.End)
             Text(if (open) "⌄" else "›", Modifier.width(14.dp), color = Palette.muted, textAlign = TextAlign.Center)
         }
         if (open) Column(Modifier.padding(start = 48.dp, end = 16.dp, top = 8.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Fact("Wat is dit?", item.what)
-            Fact("Wat merk je ervan?", item.effect)
-            item.caution?.let { Fact("Let op", it, Palette.orange) }
-            item.lastUsedMillis?.let { Fact(if (item.group == CleanGroup.Projects || item.group == CleanGroup.QuietProjects) "Project gewijzigd" else "Laatst gewijzigd", ago(now - it)) }
-            Fact("Waar staat het?", shortPath(item.path))
-            item.toolCommand?.let { Command("Plak deze opdracht in de app Terminal en druk op Enter:", it, actions) { actions.openTerminal() } }
-            if (item.toolCommand == null) item.comeBack?.let { Command(if (item.group == CleanGroup.Projects) "Zo haal je het terug, in de map van het project:" else "Zo haal je het later terug:", it, actions) }
+            Fact(tr("item.what"), text(item.what))
+            Fact(tr("item.effect"), text(item.effect))
+            item.caution?.let { Fact(tr("item.caution"), text(it), Palette.orange) }
+            item.lastUsedMillis?.let { Fact(if (item.group == CleanGroup.Projects || item.group == CleanGroup.QuietProjects) tr("item.project_changed") else tr("item.changed"), ago(now - it)) }
+            Fact(tr("item.where"), shortPath(item.path))
+            item.toolCommand?.let { Command(tr("item.command"), it, actions) { actions.openTerminal() } }
+            if (item.toolCommand == null) item.comeBack?.let { Command(if (item.group == CleanGroup.Projects) tr("item.come_back_project") else tr("item.come_back"), it, actions) }
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                LinkText("Toon in Finder") { actions.reveal(item.path) }
-                CopyLink("Kopieer vraag voor je AI-assistent") { actions.copy(item.question(System.getProperty("user.home"))) }
-                if (item.safety != Safety.Tool) LinkText(if (item.path in model.pins) "Maak los" else "Nooit opruimen") { model.setPinned(item.path, item.path !in model.pins) }
+                LinkText(tr("button.show_in_finder")) { actions.reveal(item.path) }
+                CopyLink(tr("item.ask")) { actions.copy(item.question(System.getProperty("user.home"), ::text)) }
+                if (item.safety != Safety.Tool) LinkText(if (item.path in model.pins) tr("button.unpin") else tr("button.never")) { model.setPinned(item.path, item.path !in model.pins) }
             }
         }
     }
@@ -178,7 +180,7 @@ private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
 
 private fun ago(millis: Long): String {
     val days = millis / DAY_MILLIS
-    return if (days <= 0) "Vandaag" else "${daysText(days)} geleden"
+    return agoText(days)
 }
 
 @Composable
@@ -189,7 +191,7 @@ private fun SafetyMark(item: CleanItem, now: Long) {
         item.safety == Safety.Tool -> Palette.muted
         else -> Palette.orange
     }
-    val label = if (item.safety == Safety.Safe && recent) "Veilig, maar net gebruikt" else item.safety.label
+    val label = if (item.safety == Safety.Safe && recent) tr("item.recent") else text(item.safety.label)
     Text(label, Modifier.background(color.copy(alpha = .1f), RoundedCornerShape(20.dp)).padding(horizontal = 10.dp, vertical = 2.dp), color = color, fontSize = 12.sp, maxLines = 1)
 }
 
@@ -201,7 +203,7 @@ private fun Fact(label: String, text: String, color: Color = Color.Unspecified) 
 
 /** Een link die iets kopieert en dat even laat zien. */
 @Composable
-fun CopyLink(label: String, done: String = "Gekopieerd, plak hem in bijvoorbeeld Claude Code", onCopy: () -> Unit) {
+fun CopyLink(label: String, done: String = tr("item.copied"), onCopy: () -> Unit) {
     var copied by remember { mutableStateOf(false) }
     LaunchedEffect(copied) { if (copied) { delay(1500); copied = false } }
     LinkText(if (copied) done else label) { onCopy(); copied = true }
@@ -215,8 +217,8 @@ private fun Command(label: String, command: String, actions: FileActions, onOpen
         Text(label, color = Palette.muted)
         Row(Modifier.fillMaxWidth().background(Palette.surface, RoundedCornerShape(8.dp)).border(1.dp, Palette.line, RoundedCornerShape(8.dp)).padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             SelectionContainer(Modifier.weight(1f)) { Text(command, fontFamily = FontFamily.Monospace, fontSize = 13.sp) }
-            if (onOpen != null) LinkText("Open Terminal") { onOpen() }
-            LinkText(if (copied) "Gekopieerd" else "Kopieer") { actions.copy(command); copied = true }
+            if (onOpen != null) LinkText(tr("button.open_terminal")) { onOpen() }
+            LinkText(if (copied) tr("copied") else tr("button.copy")) { actions.copy(command); copied = true }
         }
     }
 }
@@ -226,18 +228,18 @@ private fun Confirm(items: List<CleanItem>, model: AppModel, modifier: Modifier)
     LazyColumn(modifier.padding(horizontal = 24.dp)) {
         item {
             Column(Modifier.padding(vertical = 20.dp)) {
-                Strong("Dit gaat naar de prullenmand", size = 20)
-                Text("${partsText(items.size)}, samen ongeveer ${formatBytes(items.sumOf { it.bytes })}. Haal een vinkje weg om iets te houden.", color = Palette.muted)
+                Strong(tr("cleanup.goes"), size = 20)
+                Text(tr("cleanup.goes.why", items.size, Size(items.sumOf { it.bytes })), color = Palette.muted)
             }
         }
         items(items, key = { it.id }) { item ->
             HorizontalDivider(color = Palette.line)
             Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                TriStateCheckbox(ToggleableState.On, { model.chooseCleanup(listOf(item.id), false) }, Modifier.size(24.dp).semantics { contentDescription = "Houd ${item.title}" })
-                Column(Modifier.weight(1f)) { Strong(item.title, maxLines = 1); Small(shortPath(item.path), maxLines = 1) }
+                TriStateCheckbox(ToggleableState.On, { model.chooseCleanup(listOf(item.id), false) }, Modifier.size(24.dp).semantics { contentDescription = tr("keep_item", item.title) })
+                Column(Modifier.weight(1f)) { Strong(text(item.title), maxLines = 1); Small(shortPath(item.path), maxLines = 1) }
                 Column(Modifier.weight(1.1f)) {
-                    Text(item.caution ?: item.effect, color = if (item.safety == Safety.Safe) Color.Unspecified else Palette.orange)
-                    item.comeBack?.let { Small("Terughalen: $it") }
+                    Text(text(item.caution ?: item.effect), color = if (item.safety == Safety.Safe) Color.Unspecified else Palette.orange)
+                    item.comeBack?.let { Small(tr("item.comeback_short", it)) }
                 }
                 Strong(formatBytes(item.bytes), Modifier.width(76.dp))
             }

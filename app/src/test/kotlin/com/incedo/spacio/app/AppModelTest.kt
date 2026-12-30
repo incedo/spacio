@@ -10,6 +10,7 @@ import com.incedo.spacio.core.Fact
 import com.incedo.spacio.core.Group
 import com.incedo.spacio.core.ModelAnswer
 import com.incedo.spacio.core.Proposal
+import com.incedo.spacio.core.plain
 import com.incedo.spacio.core.LastScan
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Store
@@ -40,6 +41,10 @@ import kotlinx.coroutines.cancelAndJoin
 
 /** Test de hele route op zelfgemaakte bestanden, met een nagemaakte prullenmand. */
 class AppModelTest {
+    init {
+        Language.show("nl")
+    }
+
     private val base: Path = Files.createTempDirectory("spacio-app-test").toRealPath()
     private val mac = base.resolve("mac").createDirectory()
     private val nas = base.resolve("nas").createDirectory()
@@ -101,7 +106,7 @@ class AppModelTest {
 
         model.prepareArchive(listOf(old.toString()))
         model.await()
-        assertEquals(TaskState.Ready, model.tasks.single().state, model.tasks.single().message)
+        assertEquals(TaskState.Ready, model.tasks.single().state, model.tasks.single().message?.let(::text))
         assertTrue(old.exists())
 
         model.confirmArchive(model.tasks.single())
@@ -149,16 +154,16 @@ class AppModelTest {
     fun modelMagAlleenBekendeCodesEnToegestaneVoorstellenDoen() {
         file(mac, "Exports/oud.mov", "oude export")
         val model = model(object : AdviceModel {
-            override val label = "testmodel"
+            override val label = plain("testmodel")
             override suspend fun advise(question: String, facts: List<Fact>) = ModelAnswer(
-                "Antwoord",
-                listOf(Suggestion(facts.single().code, Proposal.ArchiveNow, "", false), Suggestion("verzonnen", Proposal.Keep, "", false)),
+                plain("Antwoord"),
+                listOf(Suggestion(facts.single().code, Proposal.ArchiveNow, plain(""), false), Suggestion("verzonnen", Proposal.Keep, plain(""), false)),
             )
         })
         model.setUp()
         model.askAdvice("Welke video's?")
         model.await()
-        assertEquals("testmodel", model.advice!!.source)
+        assertEquals("testmodel", text(model.advice!!.source))
         assertEquals(2, model.advice!!.rejected)
     }
 
@@ -166,13 +171,13 @@ class AppModelTest {
     fun kapotModelValtTerugOpVasteRegels() {
         file(mac, "Exports/oud.mov", "oude export")
         val model = model(object : AdviceModel {
-            override val label = "testmodel"
+            override val label = plain("testmodel")
             override suspend fun advise(question: String, facts: List<Fact>): ModelAnswer = error("stuk")
         })
         model.setUp()
         model.askAdvice("Welke video's?")
         model.await()
-        assertEquals("vaste regels", model.advice!!.source)
+        assertEquals("vaste regels", text(model.advice!!.source))
         assertEquals(Proposal.CopyFirst, model.advice!!.suggestions.single().proposal)
     }
 
@@ -195,7 +200,7 @@ class AppModelTest {
         model.await()
         assertEquals(1, model.removals.size)
         assertEquals(2, listOf("een", "twee", "drie").count { mac.resolve("$it/node_modules/a.js").exists() })
-        assertTrue("terugzetten" in model.message!!)
+        assertTrue("terugzetten" in text(model.message!!))
         model.undoCleanup(model.removals)
         model.await()
         assertEquals(3, listOf("een", "twee", "drie").count { mac.resolve("$it/node_modules/a.js").exists() })

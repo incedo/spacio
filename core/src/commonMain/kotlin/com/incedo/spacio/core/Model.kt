@@ -1,7 +1,7 @@
 package com.incedo.spacio.core
 
-enum class FileKind(val label: String) {
-    Video("Video"), Photo("Foto"), Audio("Audio"), Archive("Archief"), Document("Document"), Other("Overig");
+enum class FileKind(val label: Message) {
+    Video(msg("sort.video")), Photo(msg("kind.photo")), Audio(msg("sort.audio")), Archive(msg("kind.archive")), Document(msg("kind.document")), Other(msg("kind.other"));
 
     companion object {
         private val byExtension = buildMap {
@@ -17,13 +17,13 @@ enum class FileKind(val label: String) {
 }
 
 /** Waarom de app een bestand nooit voor archiveren of opruimen voorstelt. */
-enum class Protection(val label: String) {
-    System("Hoort bij macOS of de gegevens van je apps"),
-    ManagedLibrary("Hoort bij een app of beheerde bibliotheek"),
-    Synced("Staat in een gesynchroniseerde map"),
-    ProjectInternals("Hoort bij de interne bestanden van een project"),
-    Hidden("Verborgen bestand of map van een programma"),
-    CloudOnly("Staat alleen in de cloud"),
+enum class Protection(val label: Message) {
+    System(msg("protection.system")),
+    ManagedLibrary(msg("protection.library")),
+    Synced(msg("protection.synced")),
+    ProjectInternals(msg("protection.project")),
+    Hidden(msg("protection.hidden")),
+    CloudOnly(msg("protection.cloud")),
 }
 
 /**
@@ -74,7 +74,7 @@ data class DuplicateGroup(
     val hash: String,
     val files: List<FileEntry>,
     val suggestedKeep: FileEntry,
-    val suggestionReason: String,
+    val suggestionReason: Message,
     /** Per pad de ruimte die alleen dat bestand gebruikt, als dat minder is dan de toegewezen ruimte. */
     val ownBytes: Map<String, Long> = emptyMap(),
 ) {
@@ -86,7 +86,7 @@ data class DuplicateGroup(
 
 data class SimilarPair(val first: FileEntry, val second: FileEntry, val firstLabel: String, val secondLabel: String)
 
-data class UncertainFile(val path: String, val reason: String)
+data class UncertainFile(val path: String, val reason: Message)
 
 data class Comparison(
     val duplicates: List<DuplicateGroup> = emptyList(),
@@ -106,20 +106,6 @@ data class Comparison(
 
 fun isWithin(path: String, folder: String): Boolean =
     path == folder || path.startsWith(folder.trimEnd('/') + "/")
-
-fun formatBytes(bytes: Long): String {
-    val units = listOf("bytes", "kB", "MB", "GB", "TB")
-    var value = bytes.toDouble()
-    var unit = 0
-    while (value >= 999.5 && unit < units.lastIndex) {
-        value /= 1000
-        unit++
-    }
-    if (unit == 0) return "$bytes bytes"
-    val tenths = kotlin.math.round(value * 10).toLong()
-    val text = if (tenths >= 100 || tenths % 10 == 0L) "${kotlin.math.round(value).toLong()}" else "${tenths / 10},${tenths % 10}"
-    return "$text ${units[unit]}"
-}
 
 /** Wat er van een vergelijking bij [before] nog klopt voor [scan]. Alles wat weg of gewijzigd is, valt eruit. */
 fun Comparison.keepFor(before: ScanResult, scan: ScanResult, rules: Rules): Comparison {

@@ -49,13 +49,17 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.incedo.spacio.app.AppModel
+import com.incedo.spacio.app.formatBytes
+import com.incedo.spacio.app.text
+import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.Arc
 import com.incedo.spacio.core.Comparison
 import com.incedo.spacio.core.FileTree
-import com.incedo.spacio.core.ScanResult
+import com.incedo.spacio.core.Message
 import com.incedo.spacio.core.Node
+import com.incedo.spacio.core.ScanResult
 import com.incedo.spacio.core.ViewFilter
-import com.incedo.spacio.core.formatBytes
+import com.incedo.spacio.core.msg
 import com.incedo.spacio.core.rings
 import com.incedo.spacio.core.treemap
 import kotlin.math.atan2
@@ -67,18 +71,21 @@ import kotlinx.coroutines.withContext
 private const val FOLDERS = 14
 private const val INSIDE = 12
 
-enum class DiskView(val label: String) { Map("Kaart"), Rings("Ringen"), Tree("Lijst") }
+/** Een groep kleine bestanden heeft geen echte naam op de schijf. */
+val Node.shownName: String get() = if (isSmallFiles) tr("small_files") else name
+
+enum class DiskView(val label: Message) { Map(msg("view.map")), Rings(msg("view.rings")), Tree(msg("view.list")) }
 
 @Composable
 fun ViewSwitch(ui: UiState) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    for (view in DiskView.entries) PlainButton(view.label, on = ui.view == view) { ui.view = view }
+    for (view in DiskView.entries) PlainButton(text(view.label), on = ui.view == view) { ui.view = view }
 }
 
 /** Op Overzicht staan de onderdelen voorop. De andere weergaven zijn dezelfde als in Schijfruimte. */
 @Composable
 fun OverviewSwitch(model: AppModel, ui: UiState) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    PlainButton("Onderdelen", on = overviewView(model) == null) { model.changeOverviewView("") }
-    for (view in DiskView.entries) PlainButton(view.label, on = overviewView(model) == view) { model.changeOverviewView(view.name); ui.view = view }
+    PlainButton(tr("view.items"), on = overviewView(model) == null) { model.changeOverviewView("") }
+    for (view in DiskView.entries) PlainButton(text(view.label), on = overviewView(model) == view) { model.changeOverviewView(view.name); ui.view = view }
 }
 
 fun overviewView(model: AppModel): DiskView? = DiskView.entries.find { it.name == model.overviewView }
@@ -136,12 +143,12 @@ fun DiskOverview(model: AppModel, ui: UiState, view: DiskView) {
     val scan = model.scan
     if (scan == null) {
         Panel {
-            Text(if (model.isBusy) "Dit beeld komt hier zodra je bestanden geteld zijn." else "Hiervoor moet de app eerst je bestanden tellen. Dat wijzigt niets.")
-            if (!model.isBusy) PlainButton("Tel mijn bestanden") { model.startScan() }
+            Text(if (model.isBusy) tr("view.wait") else tr("view.count_first"))
+            if (!model.isBusy) PlainButton(tr("button.count_files")) { model.startScan() }
         }
         return
     }
-    val root = rememberTree(model, ui) ?: return Waiting("Je kaart wordt getekend", Modifier.height(400.dp))
+    val root = rememberTree(model, ui) ?: return Waiting(tr("space.drawing"), Modifier.height(400.dp))
     val folder = root.find(ui.folder ?: root.path) ?: root
     val colors = folderColors(root)
     val pick: (Node) -> Unit = { node ->
@@ -152,10 +159,10 @@ fun DiskOverview(model: AppModel, ui: UiState, view: DiskView) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Crumbs(root, folder, ui, Modifier)
-            Text("${formatBytes(folder.bytes)} in je eigen mappen en die van je apps".takeIf { folder === root } ?: formatBytes(folder.bytes), Modifier.weight(1f), color = Palette.muted, maxLines = 1)
-            if (ui.filter.isActive) LinkText("Wis filters") { ui.filter = ViewFilter() }
+            Text(tr("view.own_folders", Size(folder.bytes)).takeIf { folder === root } ?: formatBytes(folder.bytes), Modifier.weight(1f), color = Palette.muted, maxLines = 1)
+            if (ui.filter.isActive) LinkText(tr("button.clear_filters")) { ui.filter = ViewFilter() }
             val chosen = model.selection.size
-            LinkText(if (chosen > 0) "${filesText(chosen)} gekozen, bekijk in Schijfruimte" else "Open in Schijfruimte") { ui.screen = Screen.Space }
+            LinkText(if (chosen > 0) tr("view.chosen", chosen) else tr("button.open_in_space")) { ui.screen = Screen.Space }
         }
         when (view) {
             DiskView.Map -> NestedMap(model, folder, scan.root, colors, Modifier.fillMaxWidth().height(400.dp), pick)
@@ -171,7 +178,7 @@ fun DiskOverview(model: AppModel, ui: UiState, view: DiskView) {
 /** Het pad naar de geopende map, om stap voor stap terug te gaan. */
 @Composable
 fun Crumbs(root: Node, folder: Node, ui: UiState, modifier: Modifier) = Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-    val home = if (shortPath(root.path) == "Thuismap") "Thuismap" else root.name
+    val home = if (root.path == System.getProperty("user.home")) tr("home_folder") else root.name
     if (folder !== root) {
         LinkText(home) { ui.folder = null }
         Text("›")
@@ -192,7 +199,7 @@ fun NestedMap(model: AppModel, folder: Node, root: String, colors: FolderColors,
     val shown = remember(folder) { folder.children.filter { it.bytes > 0 }.take(FOLDERS) }
     val rest = folder.bytes - shown.sumOf { it.bytes }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).semantics { contentDescription = "Kaart van je schijf" }) {
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).semantics { contentDescription = tr("view.map.label") }) {
             val areas = remember(folder, maxWidth, maxHeight) { treemap(shown.map { it.bytes.toDouble() } + listOfNotNull(rest.takeIf { it > 0 }?.toDouble()), maxWidth.value.toDouble(), maxHeight.value.toDouble()) }
             areas.forEachIndexed { i, area ->
                 val node = shown.getOrNull(i)
@@ -202,9 +209,9 @@ fun NestedMap(model: AppModel, folder: Node, root: String, colors: FolderColors,
                     FolderTile(model, node, rest, if (node == null) Palette.rest else colorOf(node.path, root, colors), width - 4.dp, height - 4.dp, { pointed = it }, onPick)
                 }
             }
-            if (areas.isEmpty()) Text("Niets voldoet aan deze filters.", color = Palette.muted)
+            if (areas.isEmpty()) Text(tr("view.no_match"), color = Palette.muted)
         }
-        Small(pointed?.let { "${shortPath(it.path)}, ${formatBytes(it.bytes)}" } ?: "Hoe groter het vlak, hoe meer ruimte. Klik om erin te kijken.", maxLines = 1)
+        Small(pointed?.let { "${shortPath(it.path)}, ${formatBytes(it.bytes)}" } ?: tr("view.map.hint"), maxLines = 1)
     }
 }
 
@@ -237,7 +244,7 @@ fun Rings(model: AppModel, folder: Node, root: Node, colors: FolderColors, modif
             }
             fun isMiddle(at: Offset, size: IntSize) = hypot(at.x - size.width / 2f, at.y - size.height / 2f) < minOf(size.width, size.height) / 2f * RINGS[0].start
             Canvas(
-                Modifier.fillMaxSize().semantics { contentDescription = "Ringen van ${folder.name}, ${formatBytes(folder.bytes)}" }
+                Modifier.fillMaxSize().semantics { contentDescription = tr("view.rings.label", folder.name, Size(folder.bytes)) }
                     .pointerInput(folder) {
                         detectTapGestures { at ->
                             if (isMiddle(at, size)) { if (folder !== root) onUp(folder.path.substringBeforeLast('/').takeIf { it != root.path }) }
@@ -272,11 +279,11 @@ fun Rings(model: AppModel, folder: Node, root: Node, colors: FolderColors, modif
             val shown = pointed
             Column(Modifier.width(130.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Strong(formatBytes(shown?.bytes ?: folder.bytes), size = 24, maxLines = 1)
-                Small(if (shown != null) shown.node?.name ?: "Overige" else if (folder === root) shortPath(root.path) else folder.name, maxLines = 1)
-                if (shown == null && folder !== root) Small("↑ map terug", color = palette.blue)
+                Small(if (shown != null) shown.node?.shownName ?: tr("view.other") else if (folder === root) shortPath(root.path) else folder.name, maxLines = 1)
+                if (shown == null && folder !== root) Small(tr("view.up"), color = palette.blue)
             }
         }
-        Small(pointed?.node?.let { shortPath(it.path) } ?: "Van binnen naar buiten steeds een map dieper. Klik om erin te kijken.", maxLines = 1)
+        Small(pointed?.node?.let { shortPath(it.path) } ?: tr("view.rings.hint"), maxLines = 1)
     }
 }
 
@@ -287,7 +294,7 @@ private val RINGS = listOf(0.36f..0.60f, 0.60f..0.80f, 0.80f..0.98f)
 private fun FolderTile(model: AppModel, node: Node?, rest: Long, colors: Pair<Color, Color>, width: Dp, height: Dp, onPoint: (Node) -> Unit, onOpen: (Node) -> Unit) {
     val named = width > 70.dp && height > 34.dp
     val shape = RoundedCornerShape(if (named) 10.dp else 3.dp)
-    val label = node?.let { "Map ${it.name}, ${formatBytes(it.bytes)}" } ?: "Overige mappen, ${formatBytes(rest)}"
+    val label = node?.let { tr("view.folder", it.shownName, Size(it.bytes)) } ?: tr("view.other_folders", Size(rest))
     Column(Modifier.size(width, height).clip(shape).background(colors.first).pointed(node, onPoint).clickable(enabled = node != null) { onOpen(node!!) }.semantics { contentDescription = label }) {
         if (!named) return@Column
         if (node != null && node.children.isEmpty()) {
@@ -298,7 +305,7 @@ private fun FolderTile(model: AppModel, node: Node?, rest: Long, colors: Pair<Co
             return@Column
         }
         Row(Modifier.fillMaxWidth().height(28.dp).padding(horizontal = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(node?.name ?: "Overige", Modifier.weight(1f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(node?.shownName ?: tr("view.other"), Modifier.weight(1f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (width > 130.dp) Strong(formatBytes(node?.bytes ?: rest), size = 13, maxLines = 1)
         }
         val parts = node?.children.orEmpty().filter { it.bytes > 0 }

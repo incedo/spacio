@@ -15,7 +15,9 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /** macOS of een netwerkschijf gaf te lang geen antwoord op één bestand. */
-class NoAnswerException(path: String) : Exception("${path.substringAfterLast('/')} gaf geen antwoord.")
+class NoAnswerException(path: String) : Exception(path), Explained {
+    override val explanation = msg("no_answer", path.substringAfterLast('/'))
+}
 
 /**
  * Voert werk aan één bestand uit op een eigen thread. Komt daar niets meer uit, dan gaat de app verder zonder die thread.
@@ -90,7 +92,7 @@ internal suspend fun <T> watched(dispatcher: CoroutineDispatcher, patience: Long
         while (withTimeoutOrNull(minOf(1000, patience)) { work.join() } == null) {
             if (pulse.idleMillis() >= patience && pulse.giveUp()) {
                 work.cancel()
-                throw CheckFailed("De NAS of back-upschijf geeft geen antwoord meer. Het origineel staat nog op je Mac. Controleer de verbinding en probeer het opnieuw.")
+                throw CheckFailed(msg("nas_no_answer"))
             }
         }
         return work.await()

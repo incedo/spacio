@@ -48,8 +48,8 @@ class SyncFoldersTest {
         iCloud()
         val items = runBlocking { cleaner.find(minimumBytes = 1) }.items
         val item = items.single { it.group == CleanGroup.QuietProjects }
-        assertTrue(item.caution!!.startsWith(SyncService.ICloud.caution), item.caution)
-        assertEquals(1, item.caution.split(SyncService.ICloud.caution).size - 1)
+        assertTrue(item.caution.nl.startsWith(SyncService.ICloud.caution.nl), item.caution.nl)
+        assertEquals(1, item.caution.nl.split(SyncService.ICloud.caution.nl).size - 1)
         // Pakketten zijn opnieuw te maken, dus daar is geen waarschuwing nodig.
         assertNull(items.single { it.group == CleanGroup.Projects }.caution)
         runBlocking { cleaner.trash(item) }
@@ -69,7 +69,7 @@ class SyncFoldersTest {
     fun projectMetEenGekoppeldeMapErinWaarschuwtOok() {
         project("werk")
         settings(".dropbox/info.json", """{"personal": {"path": "$home/werk/gedeeld", "host": 1}}""")
-        assertTrue(quiet().caution!!.startsWith(SyncService.Dropbox.caution))
+        assertTrue(quiet().caution.nl.startsWith(SyncService.Dropbox.caution.nl))
     }
 
     @Test
@@ -87,7 +87,7 @@ class SyncFoldersTest {
             { archiver.trashDuplicate(entry, keep, folders.rules) },
             { archiver.shareDuplicate(entry, keep, folders.rules) },
         )) {
-            assertTrue("iCloud" in assertFailsWith<CheckFailed> { runBlocking { attempt() } }.message!!)
+            assertTrue("iCloud" in assertFailsWith<CheckFailed> { runBlocking { attempt() } }.explanation.nl)
         }
         assertTrue(film.exists() && folders.trashFolder.listDirectoryEntries().isEmpty())
     }

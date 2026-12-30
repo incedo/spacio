@@ -40,7 +40,7 @@ class Store(file: Path) : HashCache, AutoCloseable {
     init {
         // Stopte de app midden in een kopie, dan begint die taak straks gewoon opnieuw. De bron is nooit aangeraakt.
         ifPossible {
-            update("UPDATE task SET state = ?, steps = 0, message = 'Onderbroken. De bron staat nog op de Mac.' WHERE state = ?", TaskState.Waiting.name, TaskState.Running.name)
+            update("UPDATE task SET state = ?, steps = 0, message = ? WHERE state = ?", TaskState.Waiting.name, MessageFormat.write(msg("archive.interrupted")), TaskState.Running.name)
         }
     }
 
@@ -134,23 +134,23 @@ class Store(file: Path) : HashCache, AutoCloseable {
         """UPDATE task SET size = ?, modified = ?, file_id = ?, nas_path = ?, hash = ?, backup_path = ?, steps = ?, state = ?,
            message = ?, finished = ? WHERE id = ?""",
         task.size, task.modifiedNanos, task.fileId, task.nasPath, task.hash, task.backupPath, task.stepsDone, task.state.name,
-        task.message, task.finishedAtMillis, task.id,
+        task.message?.let(MessageFormat::write).orEmpty(), task.finishedAtMillis, task.id,
     )
 
     /** Haalt een taak uit de wachtrij. Afgeronde taken blijven, want die vormen het register voor terughalen. */
     fun removeTask(id: Long) = update("DELETE FROM task WHERE id = ? AND state <> ?", id, TaskState.Done.name)
 
-    fun addRemoval(title: String, path: String, trashed: String, bytes: Long, atMillis: Long) =
-        update("INSERT INTO removal (title, path, trashed, bytes, at) VALUES (?, ?, ?, ?, ?)", title, path, trashed, bytes, atMillis)
+    fun addRemoval(title: Message, path: String, trashed: String, bytes: Long, atMillis: Long) =
+        update("INSERT INTO removal (title, path, trashed, bytes, at) VALUES (?, ?, ?, ?, ?)", MessageFormat.write(title), path, trashed, bytes, atMillis)
 
     /** Verplaatst naar de prullenmand en onthoudt waar het ligt. Lukt onthouden niet, bijvoorbeeld op een volle schijf, dan gaat het meteen terug. */
-    fun moveToTrash(trash: Trash, title: String, path: java.nio.file.Path, bytes: Long, atMillis: Long): Removal {
+    fun moveToTrash(trash: Trash, title: Message, path: java.nio.file.Path, bytes: Long, atMillis: Long): Removal {
         val trashed = trash.move(path)
         if (trashed == null || java.nio.file.Files.exists(path, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
             if (java.nio.file.Files.getFileStore(path.parent).usableSpace < FULL_BYTES) {
-                throw CheckFailed("$title blijft staan. Je schijf is zo vol dat macOS niets meer naar de prullenmand kan verplaatsen. Leeg eerst de prullenmand in Finder.")
+                throw CheckFailed(msg("trash.disk_full", title))
             }
-            throw CheckFailed("macOS kon $title niet naar de prullenmand verplaatsen. Misschien heeft de app geen toegang tot deze map, of staat het op slot.")
+            throw CheckFailed(msg("trash.refused", title))
         }
         try {
             addRemoval(title, path.toString(), trashed.toString(), bytes, atMillis)
@@ -158,15 +158,15 @@ class Store(file: Path) : HashCache, AutoCloseable {
         } catch (_: java.sql.SQLException) {
             val back = runCatching { java.nio.file.Files.move(trashed, path) }.isSuccess
             throw CheckFailed(
-                if (back) "$title blijft staan. Er is te weinig vrije ruimte om bij te houden wat er is opgeruimd."
-                else "$title ligt in de prullenmand, maar de app kan het niet zelf terugzetten. Klik er in de prullenmand met rechts op en kies 'Zet terug'.",
+                if (back) msg("trash.no_register", title)
+                else msg("trash.put_back_yourself", title),
             )
         }
     }
 
     /** Wat de app naar de prullenmand verplaatste, nieuwste eerst. */
     fun removals(): List<Removal> = query("SELECT * FROM removal ORDER BY id DESC") {
-        Removal(it.getLong("id"), it.getString("title"), it.getString("path"), it.getString("trashed"), it.getLong("bytes"), it.getLong("at"))
+        Removal(it.getLong("id"), MessageFormat.read(it.getString("title")), it.getString("path"), it.getString("trashed"), it.getLong("bytes"), it.getLong("at"))
     }
 
     fun saveFrozen(app: FrozenApp) =
@@ -190,7 +190,7 @@ class Store(file: Path) : HashCache, AutoCloseable {
         backupPath = row.getString("backup_path"),
         stepsDone = row.getInt("steps"),
         state = TaskState.valueOf(row.getString("state")),
-        message = row.getString("message"),
+        message = row.getString("message").ifEmpty { null }?.let(MessageFormat::read),
         finishedAtMillis = row.getLong("finished").takeUnless { row.wasNull() },
     )
 

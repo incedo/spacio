@@ -6,7 +6,9 @@ import java.nio.file.attribute.UserDefinedFileAttributeView
 import kotlin.io.path.Path
 
 /** Staat een bestand alleen in iCloud, dan zou lezen het eerst downloaden. Op een volle schijf is dat precies wat je niet wilt. */
-class CloudOnlyException(name: String) : java.io.IOException("$name staat alleen in iCloud en niet op deze Mac.")
+class CloudOnlyException(name: String) : java.io.IOException(name), Explained {
+    override val explanation = msg("only_in_cloud", name)
+}
 
 internal object ICloud {
     /**

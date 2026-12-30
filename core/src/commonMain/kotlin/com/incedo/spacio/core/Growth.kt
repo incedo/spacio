@@ -3,9 +3,9 @@ package com.incedo.spacio.core
 import kotlin.math.abs
 
 /** Een soort bestand, zoals de gebruiker die zou noemen. */
-enum class Sort(val label: String) {
-    Video("Video"), Photo("Foto's"), Audio("Audio"), Archive("Archieven en installatiebestanden"), Document("Documenten"),
-    Project("Onderdelen van projecten"), AppData("Gegevens van apps en macOS"), Small("Kleine bestanden"), Other("Overige bestanden");
+enum class Sort(val label: Message) {
+    Video(msg("sort.video")), Photo(msg("sort.photo")), Audio(msg("sort.audio")), Archive(msg("sort.archive")), Document(msg("sort.document")),
+    Project(msg("sort.project")), AppData(msg("sort.app_data")), Small(msg("small_files")), Other(msg("sort.other"));
 
     companion object {
         private val projectFolders = setOf("node_modules", ".git", ".venv", "venv", "build", "target", ".gradle", "Pods", ".next", "dist")

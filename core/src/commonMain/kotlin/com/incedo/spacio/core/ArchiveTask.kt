@@ -1,17 +1,17 @@
 package com.incedo.spacio.core
 
 /** De vijf controles uit het productvoorstel, in vaste volgorde. */
-enum class ArchiveStep(val title: String) {
-    Destination("Bestemming"), Copy("Kopie"), Verify("Verificatie"), Backup("Back-up"), Confirm("Bevestiging")
+enum class ArchiveStep(val title: Message) {
+    Destination(msg("step.destination")), Copy(msg("step.copy")), Verify(msg("step.verify")), Backup(msg("step.backup")), Confirm(msg("step.confirm"))
 }
 
-enum class TaskState(val label: String) {
-    Waiting("Wacht op controle"),
-    Running("Bezig"),
-    WaitingForBackup("Wacht op back-up"),
-    Ready("Klaar voor bevestiging"),
-    Failed("Gestopt"),
-    Done("In de prullenmand"),
+enum class TaskState(val label: Message) {
+    Waiting(msg("task.waiting")),
+    Running(msg("task.running")),
+    WaitingForBackup(msg("task.waiting_for_backup")),
+    Ready(msg("task.ready")),
+    Failed(msg("task.failed")),
+    Done(msg("task.done")),
 }
 
 data class ArchiveTask(
@@ -26,7 +26,7 @@ data class ArchiveTask(
     /** Aantal afgeronde stappen, 0 tot en met 5. */
     val stepsDone: Int = 0,
     val state: TaskState = TaskState.Waiting,
-    val message: String = "",
+    val message: Message? = null,
     val finishedAtMillis: Long? = null,
 ) {
     val name: String get() = source.substringAfterLast('/')

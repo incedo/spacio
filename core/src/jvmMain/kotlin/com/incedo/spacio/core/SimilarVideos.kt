@@ -35,7 +35,7 @@ object SimilarVideos {
         val chosen = files
             .filter { it.name.substringAfterLast('.', "").lowercase() in readable && it.path !in extras }
             .sortedByDescending { it.size }.take(MAX_VIDEOS)
-        val videos = media.read(chosen, "duur", "video's", PARALLEL) { answer.seconds(it)?.toString() }.map { (file, seconds) -> Video(file, seconds.toDouble()) }.sortedBy { it.seconds }
+        val videos = media.read(chosen, "duur", "compare.videos", PARALLEL) { answer.seconds(it)?.toString() }.map { (file, seconds) -> Video(file, seconds.toDouble()) }.sortedBy { it.seconds }
 
         // Beelden lezen kost het meest, dus dat gebeurt alleen bij video's die even lang zijn.
         val candidates = ArrayList<Pair<Video, Video>>()
@@ -43,7 +43,7 @@ object SimilarVideos {
             if (videos[j].seconds - videos[i].seconds > .6) break
             candidates += videos[i] to videos[j]
         }
-        val hashes = media.read(candidates.flatMapTo(LinkedHashSet()) { listOf(it.first.file, it.second.file) }.toList(), "beelden", "video's", PARALLEL) { path ->
+        val hashes = media.read(candidates.flatMapTo(LinkedHashSet()) { listOf(it.first.file, it.second.file) }.toList(), "beelden", "compare.videos", PARALLEL) { path ->
             answer.frames(path)?.joinToString(" ") { it?.toString() ?: EMPTY }
         }.mapValues { (_, text) -> text.split(' ').map { it.toLongOrNull() } }
         ensureActive()

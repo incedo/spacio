@@ -40,18 +40,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.incedo.spacio.app.AppModel
 import com.incedo.spacio.app.Folder
+import com.incedo.spacio.app.formatBytes
+import com.incedo.spacio.app.text
+import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.ArchiveStep
 import com.incedo.spacio.core.ArchiveTask
 import com.incedo.spacio.core.SideBySide
 import com.incedo.spacio.core.SideState
 import com.incedo.spacio.core.TaskState
-import com.incedo.spacio.core.formatBytes
 
 @Composable
 fun ColumnScope.ArchiveScreen(model: AppModel, ui: UiState) {
     val open = model.tasks.filter { it.state != TaskState.Done }
-    Header("Archiveren", "Kopiëren, controleren, back-up nagaan en dan pas opruimen.")
-    Tabs(listOf("1. Kopiëren naar de NAS", "2. Controleren en bevestigen, ${open.size}"), ui.archiveTab) { ui.archiveTab = it }
+    Header(tr("screen.archive"), tr("archiving.subtitle"))
+    Tabs(listOf(tr("archiving.tab_copy"), tr("archiving.tab_confirm", open.size)), ui.archiveTab) { ui.archiveTab = it }
     if (ui.archiveTab == 0) CopyTab(model, ui) else ConfirmTab(model, open)
 }
 
@@ -61,10 +63,10 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
     val files = model.selectedFiles()
     val nas = model.folders[Folder.Nas]
     if (files.isEmpty()) {
-        return Empty("Nog niets gekozen", "In Voorstel staat wat je waarschijnlijk niet mist op je Mac. Zelf kiezen kan in Schijfruimte.") {
+        return Empty(tr("archiving.none"), tr("archiving.none.why")) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrimaryButton("Bekijk het voorstel") { ui.screen = Screen.Proposal }
-                PlainButton("Naar Schijfruimte") { ui.screen = Screen.Space }
+                PrimaryButton(tr("button.view_proposal")) { ui.screen = Screen.Proposal }
+                PlainButton(tr("button.to_space")) { ui.screen = Screen.Space }
             }
         }
     }
@@ -72,7 +74,7 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
     Row(Modifier.fillMaxWidth().background(Palette.panel).padding(horizontal = 24.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(Modifier.weight(1f)) { Strong("Mac"); Small(shortPath(scan.root), maxLines = 1) }
         Box(Modifier.width(150.dp))
-        Column(Modifier.weight(1f)) { Strong("NAS"); Small(if (nas == null) "Nog niet gekozen" else if (!model.comparison.nasChecked) "${shortPath(nas)}, niet bereikbaar bij de scan" else shortPath(nas), maxLines = 1) }
+        Column(Modifier.weight(1f)) { Strong("NAS"); Small(if (nas == null) tr("not_chosen") else if (!model.comparison.nasChecked) tr("archiving.unreachable", shortPath(nas)) else shortPath(nas), maxLines = 1) }
     }
     HorizontalDivider(color = Palette.line)
     LazyColumn(Modifier.weight(1f)) {
@@ -87,7 +89,7 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
                 }
                 Column(Modifier.width(150.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Strong(row.state.sign, color = color, size = 20)
-                    Small(row.state.label, color = color)
+                    Small(text(row.state.label), color = color)
                 }
                 Cell(row.nas?.name, row.nas?.let { "${shortPath(it.parent)}, ${formatBytes(it.size)}" }, Modifier.weight(1f))
             }
@@ -95,11 +97,11 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
         }
     }
     val copy = rows.count { it.state == SideState.OnlyMac || it.state == SideState.Different }
-    val text = "${filesText(files.size)}, waarvan $copy nog te kopiëren. De Mac-bestanden blijven staan tot je ze één voor één bevestigt." +
-        if (rows.any { it.state == SideState.Different }) " Bij andere inhoud krijgt de kopie een eigen naam. Er wordt niets overschreven." else ""
-    Footer(if (nas == null) "Kies eerst een map op je NAS." else text) {
-        if (nas == null) PlainButton("Koppel je NAS") { ui.screen = Screen.Proposal }
-        PrimaryButton(if (copy > 0) "Kopieer naar NAS" else "Controleer kopieën", enabled = nas != null && !model.isBusy) {
+    val about = tr("archiving.footer", filesText(files.size), copy) +
+        if (rows.any { it.state == SideState.Different }) " " + tr("archiving.different") else ""
+    Footer(if (nas == null) tr("archiving.choose_nas") else about) {
+        if (nas == null) PlainButton(tr("button.connect_nas")) { ui.screen = Screen.Proposal }
+        PrimaryButton(if (copy > 0) tr("button.copy_to_nas") else tr("button.verify_copies"), enabled = nas != null && !model.isBusy) {
             model.prepareArchive(files.map { it.path })
             ui.archiveTab = 1
         }
@@ -108,7 +110,7 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
 
 @Composable
 private fun Cell(name: String?, info: String?, modifier: Modifier) = Column(modifier) {
-    if (name == null) Text("Ontbreekt", color = Palette.muted) else {
+    if (name == null) Text(tr("verification.missing"), color = Palette.muted) else {
         Strong(name, maxLines = 1)
         Small(info.orEmpty(), maxLines = 1)
     }
@@ -116,7 +118,7 @@ private fun Cell(name: String?, info: String?, modifier: Modifier) = Column(modi
 
 @Composable
 private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
-    if (open.isEmpty()) return Empty("Geen open taken", "Bestanden die je naar de NAS kopieert, komen hier om te controleren en te bevestigen.")
+    if (open.isEmpty()) return Empty(tr("archiving.no_tasks"), tr("archiving.no_tasks.why"))
     var chosen by remember { mutableStateOf<Long?>(null) }
     val task = open.find { it.id == chosen } ?: open.firstOrNull { it.state == TaskState.Ready } ?: open.first()
     Row(Modifier.weight(1f)) {
@@ -131,19 +133,19 @@ private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
                         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                             repeat(5) { i -> Box(Modifier.weight(1f).height(5.dp).background(stepColor(item, i), RoundedCornerShape(3.dp))) }
                         }
-                        Small(item.state.label, color = if (item.state == TaskState.Failed) Palette.red else Palette.muted)
+                        Small(text(item.state.label), color = if (item.state == TaskState.Failed) Palette.red else Palette.muted)
                     }
                 }
             }
-            Box(Modifier.padding(16.dp)) { PlainButton("Controleer alles opnieuw", enabled = !model.isBusy) { model.recheckArchive() } }
+            Box(Modifier.padding(16.dp)) { PlainButton(tr("button.recheck"), enabled = !model.isBusy) { model.recheckArchive() } }
         }
         VerticalDivider(color = Palette.line)
         // Het vinkje hoort bij precies deze taak en deze toestand. Verandert er iets, dan is opnieuw akkoord nodig.
         var agreed by remember(task.id, task.state, task.hash) { mutableStateOf(false) }
         Column(Modifier.weight(1f).fillMaxHeight()) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Column { Strong(task.name, size = 20); Text("${formatBytes(task.size)}, ${task.state.label.lowercase()}", color = Palette.muted) }
-                if (task.message.isNotEmpty()) Panel(color = if (task.state == TaskState.Failed) Palette.redSoft else Palette.panel) { Text(task.message) }
+                Column { Strong(task.name, size = 20); Text("${formatBytes(task.size)} · ${text(task.state.label)}", color = Palette.muted) }
+                task.message?.let { Panel(color = if (task.state == TaskState.Failed) Palette.redSoft else Palette.panel) { Text(text(it)) } }
                 Column(Modifier.border(1.dp, Palette.line, RoundedCornerShape(10.dp))) {
                     ArchiveStep.entries.forEachIndexed { i, step ->
                         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -151,27 +153,27 @@ private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
                             Box(Modifier.size(28.dp).background(stepColor(task, i), CircleShape), contentAlignment = Alignment.Center) {
                                 Text(if (done) "✓" else "${i + 1}", color = if (done || stepColor(task, i) == Palette.red) Palette.surface else Palette.text, textAlign = TextAlign.Center)
                             }
-                            Column(Modifier.weight(1f)) { Strong(step.title); Small(explain(step)) }
-                            Small(if (done) "In orde" else if (i == task.stepsDone) task.state.label else "Nog niet")
+                            Column(Modifier.weight(1f)) { Strong(text(step.title)); Small(explain(step)) }
+                            Small(if (done) tr("step.ok") else if (i == task.stepsDone) text(task.state.label) else tr("step.not_yet"))
                         }
                         if (i < 4) HorizontalDivider(color = Palette.track)
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    PathBox("Gaat naar de prullenmand", task.source, Modifier.weight(1f))
-                    PathBox("Blijft op de NAS", task.nasPath ?: "Nog geen kopie", Modifier.weight(1f))
-                    PathBox("Tweede kopie", task.backupPath ?: "Nog niet gevonden", Modifier.weight(1f))
+                    PathBox(tr("archiving.goes_to_trash"), task.source, Modifier.weight(1f))
+                    PathBox(tr("archiving.stays_on_nas"), task.nasPath ?: tr("archiving.no_copy"), Modifier.weight(1f))
+                    PathBox(tr("archiving.second_copy"), task.backupPath ?: tr("archiving.not_found"), Modifier.weight(1f))
                 }
                 if (task.state == TaskState.Ready) {
                     Row(Modifier.toggleable(agreed, role = Role.Checkbox) { agreed = it }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Checkbox(agreed, null)
-                        Text("Ik heb dit bestand onderweg niet nodig")
+                        Text(tr("archiving.agree"))
                     }
                 }
             }
-            Footer("Vlak voor het verplaatsen worden alle kopieën nog eens vergeleken.") {
-                PlainButton("Haal uit de lijst", enabled = !model.isBusy) { model.removeTask(task) }
-                PrimaryButton("Verplaats naar prullenmand", enabled = agreed && task.state == TaskState.Ready && !model.isBusy) { model.confirmArchive(task) }
+            Footer(tr("archiving.compared_again")) {
+                PlainButton(tr("button.remove_task"), enabled = !model.isBusy) { model.removeTask(task) }
+                PrimaryButton(tr("button.move_to_trash"), enabled = agreed && task.state == TaskState.Ready && !model.isBusy) { model.confirmArchive(task) }
             }
         }
     }
@@ -186,11 +188,11 @@ private fun stepColor(task: ArchiveTask, index: Int): Color = when {
 }
 
 private fun explain(step: ArchiveStep) = when (step) {
-    ArchiveStep.Destination -> "De NAS is bereikbaar en er is genoeg plek."
-    ArchiveStep.Copy -> "Er staat een volledige kopie op de NAS."
-    ArchiveStep.Verify -> "De inhoud van de kopie is exact gelijk."
-    ArchiveStep.Backup -> "Er is een tweede kopie op een andere opslag."
-    ArchiveStep.Confirm -> "Jij geeft akkoord voor dit bestand."
+    ArchiveStep.Destination -> tr("step.destination.why")
+    ArchiveStep.Copy -> tr("step.copy.why")
+    ArchiveStep.Verify -> tr("step.verify.why")
+    ArchiveStep.Backup -> tr("step.backup.why")
+    ArchiveStep.Confirm -> tr("step.confirm.why")
 }
 
 @Composable

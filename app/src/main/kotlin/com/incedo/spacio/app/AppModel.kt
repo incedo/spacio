@@ -21,8 +21,8 @@ import com.incedo.spacio.core.Comparer
 import com.incedo.spacio.core.Comparison
 import com.incedo.spacio.core.DiskSpace
 import com.incedo.spacio.core.DuplicateGroup
+import com.incedo.spacio.core.Explained
 import com.incedo.spacio.core.FactSheet
-import com.incedo.spacio.core.FileChangedException
 import com.incedo.spacio.core.FileEntry
 import com.incedo.spacio.core.Fingerprint
 import com.incedo.spacio.core.Freezer
@@ -34,6 +34,7 @@ import com.incedo.spacio.core.InstalledApp
 import com.incedo.spacio.core.LastScan
 import com.incedo.spacio.core.LastUse
 import com.incedo.spacio.core.MacSpace
+import com.incedo.spacio.core.Message
 import com.incedo.spacio.core.NasProposal
 import com.incedo.spacio.core.NasShare
 import com.incedo.spacio.core.NasShares
@@ -41,7 +42,6 @@ import com.incedo.spacio.core.NoAnswerException
 import com.incedo.spacio.core.OllamaModel
 import com.incedo.spacio.core.Places
 import com.incedo.spacio.core.Protection
-import com.incedo.spacio.core.SyncFolders
 import com.incedo.spacio.core.Removal
 import com.incedo.spacio.core.Rules
 import com.incedo.spacio.core.Safety
@@ -50,10 +50,13 @@ import com.incedo.spacio.core.ScanResult
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Sizes
 import com.incedo.spacio.core.Store
+import com.incedo.spacio.core.SyncFolders
 import com.incedo.spacio.core.TaskState
 import com.incedo.spacio.core.TimeLimit
 import com.incedo.spacio.core.isWithin
+import com.incedo.spacio.core.joined
 import com.incedo.spacio.core.keepFor
+import com.incedo.spacio.core.msg
 import com.incedo.spacio.core.sizes
 import java.nio.file.Files
 import java.nio.file.Path
@@ -75,8 +78,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-enum class Folder(val setting: String, val label: String) {
-    Mac("folder.mac", "Mac-map"), Nas("folder.nas", "NAS-map"), Backup("folder.backup", "Back-upmap")
+enum class Folder(val setting: String, val label: Message, val choose: Message) {
+    Mac("folder.mac", msg("folder_name.mac"), msg("folder_name.choose.mac")), Nas("folder.nas", msg("folder_name.nas"), msg("folder_name.choose.nas")), Backup("folder.backup", msg("folder_name.backup"), msg("folder_name.choose.backup"))
 }
 
 /** Alles wat een scherm nodig heeft, zonder iets over de vormgeving te weten. */
@@ -86,7 +89,7 @@ class AppModel(
     private val archiver: Archiver = Archiver(store),
     private val scanner: Scanner = Scanner(),
     private val cleaner: Cleaner = Cleaner(store),
-    private val findModel: suspend () -> AdviceModel? = { OllamaModel.find() },
+    private val findModel: suspend () -> AdviceModel? = { OllamaModel.find(Language.texts.locale.getDisplayLanguage(java.util.Locale.ENGLISH)) },
     private val now: () -> Long = System::currentTimeMillis,
     /** Zolang de gebruiker geen andere map kiest, kijkt de app in de thuismap. */
     homeFolder: String? = null,
@@ -96,7 +99,7 @@ class AppModel(
     val nasLink: NasModel = NasModel(store, home),
     private val lastScan: LastScan? = null,
     private val appFinder: AppFinder = AppFinder(Path(home)),
-    private val freezer: Freezer = Freezer(store, archiver, Path(home)),
+    private val freezer: Freezer = Freezer(store, archiver, Path(home), text = ::text),
     private val diskSpace: (String) -> DiskSpace = MacSpace::of,
 ) {
     var folders by mutableStateOf(Folder.entries.associateWith { store.setting(it.setting) ?: homeFolder.takeIf { _ -> it == Folder.Mac } })
@@ -127,9 +130,9 @@ class AppModel(
     /** Verschil in vrije schijfruimte met de vorige meting. Null zolang er pas één meting is. */
     var freedSinceLastScan by mutableStateOf<Long?>(null)
         private set
-    var progress by mutableStateOf<String?>(null)
+    var progress by mutableStateOf<Message?>(null)
         private set
-    var message by mutableStateOf<String?>(null)
+    var message by mutableStateOf<Message?>(null)
         private set
     var advice by mutableStateOf<Advice?>(null)
         private set
@@ -199,7 +202,7 @@ class AppModel(
         private set
     var isCountingApps by mutableStateOf(false)
         private set
-    var countingApps by mutableStateOf<String?>(null)
+    var countingApps by mutableStateOf<Message?>(null)
         private set
     private var counting: Job? = null
 
@@ -215,17 +218,17 @@ class AppModel(
      * Verplaatst apps naar de prullenmand, elk met zijn cache als [withCache] dat zegt en met zijn gegevens als hij in [withData] staat.
      * Eén mislukking houdt de rest niet tegen.
      */
-    fun deleteApps(chosen: List<InstalledApp>, withCache: Boolean, withData: Set<String>) = work("Naar de prullenmand") {
+    fun deleteApps(chosen: List<InstalledApp>, withCache: Boolean, withData: Set<String>) = work(msg("to_trash_label")) {
         val done = ArrayList<InstalledApp>()
         val problems = each(chosen) { app ->
-            report("${app.name} naar de prullenmand")
+            report(msg("to_trash", app.name))
             freezer.delete(app, withCache, app.path in withData, rules)
             done += app
             // Meteen uit de lijst. De nieuwe telling komt er op de achtergrond achteraan.
             apps = apps?.let { result -> result.copy(apps = result.apps.filter { it.path != app.path }) }
         }
-        val names = if (done.size == 1) "${done[0].name} ligt" else "${done.size} apps liggen"
-        message = listOfNotNull("$names in de prullenmand. De ruimte komt vrij als je die leegt.".takeIf { done.isNotEmpty() }, problems.ifEmpty { null }).joinToString(" ")
+        val landed = if (done.isEmpty()) null else if (done.size == 1) msg("task.in_trash_one", done[0].name) else msg("task.in_trash_many", done.size)
+        message = joined(listOfNotNull(landed, problems))
         countApps()
     }
 
@@ -233,43 +236,43 @@ class AppModel(
     val deletedApps: List<List<Removal>> by derivedStateOf {
         val parked = frozen.filter { it.state == FrozenState.Removed }.mapTo(HashSet()) { it.parts[0].path }
         removals.filter { it.path.endsWith(".app") && it.path !in parked }.map { app ->
-            listOf(app) + removals.filter { it.atMillis == app.atMillis && it.title.startsWith(app.title + ": ") }.sortedBy { it.id }
+            listOf(app) + removals.filter { it.atMillis == app.atMillis && it.title.plainText.orEmpty().startsWith("${app.title.plainText}: ") }.sortedBy { it.id }
         }
     }
 
-    fun undeleteApp(removed: List<Removal>) = work("${removed[0].title} terugzetten") {
+    fun undeleteApp(removed: List<Removal>) = work(msg("task.put_back", removed[0].title)) {
         freezer.undelete(removed)
-        message = "${removed[0].title} staat weer op zijn plek."
+        message = msg("task.back_in_place", removed[0].title)
         countApps()
     }
 
     /** Maakt een pakket op de NAS. De app en zijn gegevens blijven staan. */
-    fun freeze(app: InstalledApp) = work("${app.name} parkeren") {
+    fun freeze(app: InstalledApp) = work(msg("task.park", app.name)) {
         val made = freezer.freeze(app, freezePlaces(), ::report)
         frozen = freezer.all()
-        message = if (made.backupFolder == null) "${app.name} staat als gecontroleerd pakket op je NAS. Hij staat ook nog op je Mac." else "${app.name} staat als gecontroleerd pakket op je NAS, met een tweede kopie. Je kunt hem nu van je Mac halen."
+        message = if (made.backupFolder == null) msg("task.parked", app.name) else msg("task.parked_twice", app.name)
     }
 
-    fun addFrozenBackup(app: FrozenApp) = work("Tweede kopie van ${app.name} maken") {
+    fun addFrozenBackup(app: FrozenApp) = work(msg("task.second_copy", app.name)) {
         freezer.addBackup(app, freezePlaces(), ::report)
         frozen = freezer.all()
     }
 
     /** Pas na toestemming: haalt de app en zijn gegevens van de Mac, naar de prullenmand. */
-    fun removeFrozen(app: FrozenApp) = work("${app.name} van je Mac halen") {
+    fun removeFrozen(app: FrozenApp) = work(msg("task.take_off", app.name)) {
         try {
             freezer.remove(app, freezePlaces(), rules, ::report)
-            message = "${app.name} is geparkeerd. De app en zijn gegevens liggen in de prullenmand, de ruimte komt vrij als je die leegt."
+            message = msg("task.taken_off", app.name)
         } finally {
             frozen = freezer.all()
         }
         countApps()
     }
 
-    fun restoreFrozen(app: FrozenApp) = work("${app.name} terugzetten") {
+    fun restoreFrozen(app: FrozenApp) = work(msg("task.put_back", app.name)) {
         freezer.restore(app, ::report)
         frozen = freezer.all()
-        message = "${app.name} staat weer op zijn plek, met zijn gegevens. Het pakket blijft op je NAS."
+        message = msg("task.unparked", app.name)
         countApps()
     }
 
@@ -474,6 +477,9 @@ class AppModel(
     val isBusy: Boolean get() = progress != null
     val rules: Rules get() = Rules(pins, filter, now())
 
+    /** Null volgt de taal van de Mac. */
+    fun changeLanguage(language: String?) = Language.choose(store, language)
+
     fun chooseFolder(folder: Folder, path: String) {
         if (isBusy) return
         if (folder != Folder.Mac) NasShares.syncProblem(Path(path), home)?.let { message = it; return }
@@ -499,7 +505,7 @@ class AppModel(
                 chooseFolder(Folder.Nas, folder)
                 nasLink.refresh(folder)
             } catch (failure: CheckFailed) {
-                message = failure.message
+                message = failure.explanation
             }
         }
     }
@@ -565,15 +571,15 @@ class AppModel(
         return scan?.counted.orEmpty().filter { it.path in wanted && current.selectionBlocker(it) == null }.mapTo(HashSet()) { it.path }
     }
 
-    fun startScan() = work("Scannen") {
-        val root = folders[Folder.Mac] ?: throw CheckFailed("Kies eerst een Mac-map.")
-        if (!withContext(Dispatchers.IO) { Files.isDirectory(Path(root)) }) throw CheckFailed("De Mac-map is niet bereikbaar.")
-        val result = scanner.scan(Path(root)) { count -> report("$count bestanden gelezen") }
+    fun startScan() = work(msg("scan.progress")) {
+        val root = folders[Folder.Mac] ?: throw CheckFailed(msg("scan.need_mac"))
+        if (!withContext(Dispatchers.IO) { Files.isDirectory(Path(root)) }) throw CheckFailed(msg("scan.mac_unreachable"))
+        val result = scanner.scan(Path(root)) { count -> report(msg("scan.files_read", count)) }
         // De kaart is er al terwijl de NAS gelezen en alles vergeleken wordt.
         showNew(root, result)
         val nasResult = folders[Folder.Nas]?.let { scanNas(it) }
         show(result, comparer(store).compare(result, nasResult, rules, onExact = { exact -> withContext(scope.coroutineContext.minusKey(Job)) { show(result, exact) } }, onProgress = ::report))
-        if (nasResult == null && folders[Folder.Nas] != null) message = "Je NAS was niet bereikbaar en is niet vergeleken. De rest is klaar."
+        if (nasResult == null && folders[Folder.Nas] != null) message = msg("scan.nas_unreachable")
     }
 
     /** Een NAS die niet antwoordt, mag de scan van de Mac niet ophouden. */
@@ -582,7 +588,7 @@ class AppModel(
         return try {
             TimeLimit.run(folder, 30_000, { count.get() }) {
                 if (!Files.isDirectory(Path(folder))) null
-                else kotlinx.coroutines.runBlocking { scanner.scan(Path(folder)) { files -> count.set(files.toLong()); report("NAS: $files bestanden gelezen") } }
+                else kotlinx.coroutines.runBlocking { scanner.scan(Path(folder)) { files -> count.set(files.toLong()); report(msg("scan.nas_files_read", files)) } }
             }
         } catch (_: NoAnswerException) {
             null
@@ -607,7 +613,7 @@ class AppModel(
         compare()
     }
 
-    fun findCleanup() = work("Zoeken wat weg kan") {
+    fun findCleanup() = work(msg("clean.searching")) {
         searching = emptyList()
         val result = try {
             cleaner.find(onFound = { item -> scope.launch { searching = searching?.plus(item) } }) { report(it) }
@@ -619,7 +625,7 @@ class AppModel(
         // De kaart hoort er meteen bij. Vergelijken duurt langer en begint pas als de gebruiker dat wil.
         val root = folders[Folder.Mac]
         if (scan == null && root != null && withContext(Dispatchers.IO) { Files.isDirectory(Path(root)) }) {
-            showNew(root, scanner.scan(Path(root)) { count -> report("Kaart maken: $count bestanden gelezen") })
+            showNew(root, scanner.scan(Path(root)) { count -> report(msg("scan.map_files_read", count)) })
         }
     }
 
@@ -631,27 +637,27 @@ class AppModel(
     fun chosenCleanup(): List<CleanItem> = cleanup?.items.orEmpty().filter { it.id in cleanupChoice }
 
     /** Verplaatst precies de getoonde [items] naar de prullenmand. Eén mislukking houdt de rest niet tegen. */
-    fun trashCleanup(chosen: List<CleanItem>) = work("Naar de prullenmand") {
+    fun trashCleanup(chosen: List<CleanItem>) = work(msg("to_trash_label")) {
         // Ook als het lijstje net op de achtergrond is ververst, gaat het om wat de gebruiker zag.
         val shown = cleanup?.items.orEmpty().toSet()
         val items = if (cleanupIsOld || chosen.any { it !in shown }) stillTrue(chosen) else chosen
         // Eerst wat in een project zit en dan het project zelf. Terugzetten gaat andersom.
         val problems = each(items.sortedByDescending { it.path.length }) { item ->
-            report("${item.title} naar de prullenmand")
+            report(msg("to_trash", item.title))
             cleaner.trash(item, pins)
             cleanup = cleanup?.let { result -> result.copy(items = result.items - item) }
             cleanupChoice = cleanupChoice - item.id
         }
         val changed = chosen.size - items.size
         message = listOfNotNull(
-            problems.ifEmpty { null },
-            "${if (changed == 1) "1 onderdeel is" else "$changed onderdelen zijn"} veranderd sinds de vorige keer en blijven staan. Bekijk die eerst opnieuw.".takeIf { changed > 0 },
-        ).joinToString(" ").ifEmpty { null }
+            problems,
+            msg("clean.changed_items", changed).takeIf { changed > 0 },
+        ).let(::joined)
     }
 
     /** Kijkt een lijstje van een vorige keer eerst na. Alleen wat nog precies zo beoordeeld wordt, mag weg. */
     private suspend fun stillTrue(chosen: List<CleanItem>): List<CleanItem> {
-        report("Nakijken of alles nog klopt")
+        report(msg("clean.rechecking"))
         val fresh = cleaner.find()
         val byId = fresh.items.associateBy { it.id }
         val easyNow = fresh.easy.mapTo(HashSet()) { it.id }
@@ -662,8 +668,8 @@ class AppModel(
     }
 
     /** Eén mislukking houdt de rest niet tegen. Geeft terug wat er niet lukte, en waarom. */
-    private suspend fun <T> each(items: List<T>, action: suspend (T) -> Unit): String {
-        val problems = ArrayList<String>()
+    private suspend fun <T> each(items: List<T>, action: suspend (T) -> Unit): Message? {
+        val problems = ArrayList<Message>()
         for (item in items) {
             // Alleen tussen twee onderdelen stoppen, zodat er nooit iets half gebeurt.
             currentCoroutineContext().ensureActive()
@@ -672,17 +678,17 @@ class AppModel(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (problem: Exception) {
-                problems += if (problem is CheckFailed || problem is FileChangedException) problem.message.orEmpty() else "Een onderdeel lukte niet: ${problem.message ?: problem::class.simpleName}."
+                problems += if (problem is Explained) problem.explanation else msg("task.one_failed", problem.message ?: problem::class.simpleName.orEmpty())
             }
         }
-        return problems.take(4).joinToString(" ") + if (problems.size > 4) " En nog ${problems.size - 4} andere." else ""
+        return joined(problems.take(4) + listOfNotNull(msg("task.more_problems", problems.size - 4).takeIf { problems.size > 4 }))
     }
 
-    fun undoCleanup(items: List<Removal>) = work("Terugzetten") {
+    fun undoCleanup(items: List<Removal>) = work(msg("undo.progress")) {
         val problems = each(items.sortedBy { it.path.length }) { cleaner.undo(it) }
         take(cleaner.find { report(it) })
         readRemovals()
-        message = problems.ifEmpty { "Teruggezet op de oude plek." }
+        message = problems ?: msg("undo.done")
     }
 
     fun cancel() {
@@ -708,11 +714,11 @@ class AppModel(
         val allowed = selectable(paths)
         val chosen = scan?.files.orEmpty().filter { it.path in allowed }
         if (chosen.isEmpty()) return
-        work("Archiveren voorbereiden") {
+        work(msg("button.prepare_archive")) {
             withContext(Dispatchers.IO) {
                 for (file in chosen) {
                     val current = Fingerprint.of(Path(file.path))
-                    if (current == null || !current.matches(file)) throw CheckFailed("${file.name} is gewijzigd sinds de scan.")
+                    if (current == null || !current.matches(file)) throw CheckFailed(msg("changed_since_scan", file.name))
                     store.addTask(file.path, current)
                 }
             }
@@ -722,10 +728,10 @@ class AppModel(
     }
 
     /** Controleert alle open taken opnieuw, bijvoorbeeld nadat de back-up gedraaid heeft. */
-    fun recheckArchive() = work("Opnieuw controleren") { runQueue() }
+    fun recheckArchive() = work(msg("task.recheck")) { runQueue() }
 
     /** De laatste stap, na toestemming van de gebruiker voor precies deze taak. */
-    fun confirmArchive(task: ArchiveTask) = work("Laatste controle van ${task.name}") {
+    fun confirmArchive(task: ArchiveTask) = work(msg("task.last_check", task.name)) {
         val result = archiver.confirm(task, places(), rules)
         tasks = store.tasks()
         if (result.state == TaskState.Done) forget(task.source) else message = result.message
@@ -737,58 +743,58 @@ class AppModel(
         tasks = store.tasks()
     }
 
-    fun restore(task: ArchiveTask, folder: Path) = work("${task.name} terughalen") {
+    fun restore(task: ArchiveTask, folder: Path) = work(msg("task.bring_back", task.name)) {
         val target = archiver.restore(task, folder)
-        message = "Teruggehaald en gecontroleerd: $target"
+        message = msg("task.brought_back", target.toString())
     }
 
     /** Verplaatst na toestemming de getoonde [extras] naar de prullenmand. Elk paar wordt eerst opnieuw vergeleken. */
-    fun trashDuplicates(extras: List<Pair<FileEntry, FileEntry>>) = work("Kopieën opnieuw vergelijken") {
+    fun trashDuplicates(extras: List<Pair<FileEntry, FileEntry>>) = work(msg("task.compare_copies")) {
         val problems = each(extras) { (extra, keep) ->
-            report("${extra.name} opnieuw vergelijken")
+            report(msg("task.compare_again", extra.name))
             archiver.trashDuplicate(extra, keep, rules)
             forget(extra.path)
         }
-        message = problems.ifEmpty { "Klaar. De gekozen kopieën liggen in de prullenmand. Je kunt ze nog terugzetten." }
+        message = problems ?: msg("task.duplicates_done")
     }
 
     /** Verplaatst één van twee gelijkende foto's of video's, op verzoek van de gebruiker. */
-    fun trashFile(file: FileEntry) = work("${file.name} naar de prullenmand") {
+    fun trashFile(file: FileEntry) = work(msg("to_trash", file.name)) {
         // Het getoonde paar kan van een vorige keer zijn. Verdween de andere intussen, dan is dit misschien de laatste.
         val others = comparison.similar.mapNotNull { pair -> if (pair.first.path == file.path) pair.second else pair.first.takeIf { pair.second.path == file.path } }
-        if (others.isNotEmpty() && !withContext(Dispatchers.IO) { others.any { Files.exists(Path(it.path)) } }) throw CheckFailed("${file.name} blijft staan, want de andere versie is er niet meer.")
+        if (others.isNotEmpty() && !withContext(Dispatchers.IO) { others.any { Files.exists(Path(it.path)) } }) throw CheckFailed(msg("task.other_gone", file.name))
         cleaner.trashFile(file, rules)
         forget(file.path)
         readRemovals()
     }
 
     /** Laat de getoonde [extras] hun inhoud delen met het exemplaar ernaast. Alle bestanden blijven op hun plek. */
-    fun shareDuplicates(extras: List<Pair<FileEntry, FileEntry>>) = work("Ruimte delen") {
+    fun shareDuplicates(extras: List<Pair<FileEntry, FileEntry>>) = work(msg("task.sharing")) {
         val problems = each(extras) { (extra, keep) ->
-            report("${extra.name} controleren en delen")
+            report(msg("task.share_one", extra.name))
             archiver.shareDuplicate(extra, keep, rules)
             comparison = comparison.copy(duplicates = comparison.duplicates.map { if (extra in it.files) it.copy(ownBytes = it.ownBytes + (extra.path to 0L)) else it })
         }
-        message = problems.ifEmpty { "Klaar. Alle bestanden staan nog op hun plek en delen nu hun ruimte. De oude exemplaren liggen in de prullenmand." }
+        message = problems ?: msg("task.shared")
     }
 
     /** Vraagt advies aan het lokale model als dat er is, en anders aan de vaste regels. */
-    fun askAdvice(question: String) = work("Feiten verzamelen") {
-        val current = scan ?: throw CheckFailed("Scan eerst een map.")
-        val sheet = Advisor.collectFacts(current, comparison, rules, question, newCode = {
+    fun askAdvice(question: String) = work(msg("advice.collecting")) {
+        val current = scan ?: throw CheckFailed(msg("advice.scan_first"))
+        val sheet = Advisor.collectFacts(current, comparison, rules, Advisor.askedKind(question, Language.texts::words), newCode = {
             "bestand-" + java.util.HexFormat.of().withUpperCase().formatHex(kotlin.random.Random.nextBytes(3))
         })
         factSheet = sheet
-        val fallback = Advisor.validate("vaste regels", Advisor.byRules(question, sheet.facts), sheet.facts)
+        val fallback = Advisor.validate(msg("advice.source.rules"), Advisor.byRules(question, sheet.facts), sheet.facts)
         val model = if (useAi) findModel() else null
         advice = if (model == null) fallback else {
-            report("Wacht op ${model.label}")
+            report(msg("advice.waiting", model.label))
             try {
                 Advisor.validate(model.label, model.advise(question, sheet.facts), sheet.facts)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                message = "Het lokale model gaf geen bruikbaar antwoord. Dit advies komt uit de vaste regels."
+                message = msg("advice.unusable")
                 fallback
             }
         }
@@ -797,13 +803,13 @@ class AppModel(
     private suspend fun runQueue() {
         tasks = store.tasks()
         for (task in tasks.filter { it.state != TaskState.Done }) {
-            report("${task.name} controleren")
+            report(msg("task.check", task.name))
             val result = archiver.prepare(task, places(), comparison.nasCopies[task.source]) { update -> scope.launch { show(update) } }
             // Is de NAS weg, dan heeft de rest proberen geen zin. Die taken blijven klaarstaan.
             val nas = folders[Folder.Nas]
             if (result.state == TaskState.Failed && nas != null && !answers(nas)) {
                 tasks = store.tasks()
-                throw CheckFailed("De verbinding met je NAS is weg. Alle originelen staan nog op je Mac. Verbind opnieuw en kies Controleer alles opnieuw.")
+                throw CheckFailed(msg("task.nas_lost"))
             }
         }
         tasks = store.tasks()
@@ -820,7 +826,7 @@ class AppModel(
     }
 
     private fun places() = Places(
-        mac = Path(folders[Folder.Mac] ?: throw CheckFailed("Kies eerst een Mac-map.")),
+        mac = Path(folders[Folder.Mac] ?: throw CheckFailed(msg("scan.need_mac"))),
         nas = folders[Folder.Nas]?.let(::Path),
         backup = folders[Folder.Backup]?.let(::Path),
     )
@@ -872,12 +878,12 @@ class AppModel(
         freedSinceLastScan = null
     }
 
-    private fun report(text: String) {
+    private fun report(text: Message) {
         scope.launch { if (progress != null) progress = text }
     }
 
     /** Eén taak tegelijk, zodat een scan nooit door een verplaatsing heen loopt. */
-    private fun work(title: String, block: suspend () -> Unit) {
+    private fun work(title: Message, block: suspend () -> Unit) {
         if (isBusy) return
         progress = title
         message = null
@@ -889,12 +895,12 @@ class AppModel(
                 interrupted?.let { withTimeoutOrNull(3_000) { it.join() } }
                 block()
             } catch (cancelled: CancellationException) {
-                message = "Gestopt. Wat al in de prullenmand ligt, kun je terugzetten. De rest staat nog op zijn plek."
+                message = msg("task.stopped")
                 throw cancelled
             } catch (failure: CheckFailed) {
-                message = failure.message
+                message = failure.explanation
             } catch (failure: Exception) {
-                message = "Dat lukte niet: ${failure.message ?: failure::class.simpleName}"
+                message = msg("task.failed_with", failure.message ?: failure::class.simpleName.orEmpty())
             } finally {
                 tasks = store.tasks()
                 withContext(NonCancellable) { readRemovals() }

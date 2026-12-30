@@ -44,7 +44,7 @@ class RulesTest {
         val extra = file("/m/Downloads/a.mov")
         val old = file("/m/Exports/oud.mov", size = 2 * GB)
         val scan = scan(keep, extra, old, file("/m/Projecten/film/b.txt", size = 5))
-        val comparison = Comparison(duplicates = listOf(DuplicateGroup("h", listOf(keep, extra), keep, "")))
+        val comparison = Comparison(duplicates = listOf(DuplicateGroup("h", listOf(keep, extra), keep, plain(""))))
         val groups = rules().classify(scan, comparison)
         assertEquals(Group.Duplicate, groups[extra.path])
         assertEquals(Group.Nas, groups[old.path])
@@ -67,7 +67,7 @@ class RulesTest {
         assertEquals(listOf("Films", "Foto.photoslibrary"), tree.children.map { it.name })
         assertEquals(listOf(a, b), tree.children[0].selectableFiles().sortedBy { it.path })
         assertFalse(tree.children[1].selectable)
-        assertEquals("${Protection.ManagedLibrary.label}.", tree.children[1].lockedReason)
+        assertEquals(msg("sentence", Protection.ManagedLibrary.label), tree.children[1].lockedReason)
         assertEquals(listOf("b.mov"), tree.find("/m/Films/reis")!!.children.map { it.name })
         fun visible(filter: ViewFilter) = FileTree.build(scan, comparison, rules(), filter).selectableFiles().map { it.name }
         assertEquals(listOf("a.mov"), visible(ViewFilter(nas = NasStatus.Copy)))
@@ -121,21 +121,21 @@ class RulesTest {
     fun modelZietGeenNamenEnKanRegelsNietOmzeilen() {
         val scan = scan(file("/m/geheim.mov"), file("/m/nieuw.mov", ageDays = 1))
         var n = 0
-        val sheet = Advisor.collectFacts(scan, Comparison(nasChecked = true), rules(), "video's", { "c${n++}" })
+        val sheet = Advisor.collectFacts(scan, Comparison(nasChecked = true), rules(), FileKind.Video, { "c${n++}" })
         assertFalse(sheet.facts.toString().contains("geheim"))
         val old = sheet.facts.single { it.eligible }.code
         val new = sheet.facts.single { !it.eligible }.code
         val answer = ModelAnswer(
-            "",
+            plain(""),
             listOf(
-                Suggestion("onbekend", Proposal.Keep, "", false),
-                Suggestion(new, Proposal.CopyFirst, "", false),
-                Suggestion(old, Proposal.ArchiveNow, "", false),
-                Suggestion(old, Proposal.CopyFirst, "", false),
+                Suggestion("onbekend", Proposal.Keep, plain(""), false),
+                Suggestion(new, Proposal.CopyFirst, plain(""), false),
+                Suggestion(old, Proposal.ArchiveNow, plain(""), false),
+                Suggestion(old, Proposal.CopyFirst, plain(""), false),
             ),
         )
-        val advice = Advisor.validate("test", answer, sheet.facts)
-        assertEquals(listOf(Suggestion(old, Proposal.CopyFirst, "", false)), advice.suggestions)
+        val advice = Advisor.validate(plain("test"), answer, sheet.facts)
+        assertEquals(listOf(Suggestion(old, Proposal.CopyFirst, plain(""), false)), advice.suggestions)
         assertEquals(3, advice.rejected)
         assertNull(sheet.pathOf("onbekend"))
     }
@@ -144,15 +144,17 @@ class RulesTest {
     fun vraagWordtGelezen() {
         val question = "Ik wil 30 GB vrijmaken. Welke video’s kunnen naar de NAS?"
         assertEquals(30 * GB, Advisor.askedBytes(question))
-        assertEquals(FileKind.Video, Advisor.askedKind(question))
+        assertEquals(FileKind.Video, Advisor.askedKind(question, Translations.of("nl")::words))
         assertNull(Advisor.askedBytes("Wat kan weg?"))
     }
 
     @Test
     fun grootteInGewoneTaal() {
+        fun formatBytes(bytes: Long) = Translations.of("nl").bytes(bytes)
         assertEquals("512 bytes", formatBytes(512))
         assertEquals("1,5 GB", formatBytes(1_500_000_000))
         assertEquals("60 GB", formatBytes(60 * GB))
         assertEquals("1 MB", formatBytes(999_990))
+        assertEquals("1.5 GB", Translations.of("en").bytes(1_500_000_000))
     }
 }

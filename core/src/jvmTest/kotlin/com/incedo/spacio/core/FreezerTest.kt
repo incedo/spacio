@@ -91,7 +91,7 @@ class FreezerTest {
         assertNull(freezer.limits(found).park)
         val frozen = freezer.freeze(found, places)
         assertTrue(app.exists() && data.exists(), "Parkeren haalt nog niets weg")
-        assertEquals(listOf(frozen.key), nas.resolve(Freezer.FOLDER).toFile().list()!!.filterNot { it.startsWith("._") })
+        assertEquals(listOf(frozen.key), Freezer.shelf(nas).toFile().list()!!.filterNot { it.startsWith("._") })
         assertTrue(Path.of(frozen.backupFolder!!).startsWith(backup) && frozen.signed)
         assertEquals(listOf("Cache"), frozen.parts.flatMap { it.skipped })
         assertEquals(frozen, freezer.all().single())
@@ -163,7 +163,7 @@ class FreezerTest {
         freezer().delete(found, withCache = true, withData = false, rules)
         assertTrue(!app.exists() && !home.resolve("Library/Caches/nl.proef.app").exists())
         assertTrue(data.resolve("Projecten/werk één.txt").exists() && home.resolve("Library/Preferences/nl.proef.app.plist").exists())
-        assertEquals(setOf("Proefapp", "Proefapp: nl.proef.app"), store.removals().map { it.title }.toSet())
+        assertEquals(setOf("Proefapp", "Proefapp: nl.proef.app"), store.removals().map { it.title.nl }.toSet())
 
         // Een nieuwe versie op dezelfde plek wordt niet overschreven.
         app.createDirectories()
@@ -280,7 +280,7 @@ class FreezerTest {
         val locked = data.resolve("Projecten/dicht").also { it.writeText("geheim") }
         Files.setPosixFilePermissions(locked, emptySet())
         assertFailsWith<CheckFailed> { freezer().freeze(found, places) }
-        assertEquals(emptyList(), nas.resolve(Freezer.FOLDER).toFile().list()!!.filterNot { it.startsWith("._") })
+        assertEquals(emptyList(), Freezer.shelf(nas).toFile().list()!!.filterNot { it.startsWith("._") })
         assertTrue(freezer().all().isEmpty())
         Unit
     }

@@ -2,9 +2,9 @@ package com.incedo.spacio.app
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -15,7 +15,6 @@ import androidx.compose.ui.window.Tray
 import androidx.compose.ui.window.rememberTrayState
 import com.incedo.spacio.core.DiskSpace
 import com.incedo.spacio.core.SpaceWatch
-import com.incedo.spacio.core.formatBytes
 
 /** Een schijfje dat zich vult naarmate de schijf voller is. Bij weinig ruimte staat er een uitroepteken in. */
 private class DiskPainter(private val space: DiskSpace) : Painter() {
@@ -40,13 +39,13 @@ fun ApplicationScope.MenuBar(space: DiskSpace, onOpen: () -> Unit) {
     val watch = remember { SpaceWatch() }
     androidx.compose.runtime.LaunchedEffect(space) {
         if (space.total > 0 && watch.shouldWarn(space)) {
-            state.sendNotification(Notification("Je schijf raakt vol", "Er is nog ${formatBytes(space.free)} vrij. Open ${AppInfo.name} om te zien wat weg kan.", Notification.Type.Warning))
+            state.sendNotification(Notification(tr("menu.full"), tr("menu.full.why", Size(space.free), AppInfo.name), Notification.Type.Warning))
         }
     }
-    Tray(remember(space) { DiskPainter(space) }, state, "${formatBytes(space.free)} vrij", onAction = onOpen) {
-        Item("${formatBytes(space.free)} vrij van ${formatBytes(space.total)}", enabled = false) {}
+    Tray(remember(space) { DiskPainter(space) }, state, tr("space.free", Size(space.free)), onAction = onOpen) {
+        Item(tr("menu.free_of", Size(space.free), Size(space.total)), enabled = false) {}
         Separator()
-        Item("Open ${AppInfo.name}", onClick = onOpen)
-        Item("Stop ${AppInfo.name}", onClick = ::exitApplication)
+        Item(tr("menu.open", AppInfo.name), onClick = onOpen)
+        Item(tr("menu.quit", AppInfo.name), onClick = ::exitApplication)
     }
 }

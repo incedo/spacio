@@ -1,6 +1,6 @@
 package com.incedo.spacio.core
 
-enum class NasStatus(val label: String) { Copy("Ook op NAS"), NoCopy("Niet op NAS"), Unknown("NAS niet gecontroleerd") }
+enum class NasStatus(val label: Message) { Copy(msg("nas.copy")), NoCopy(msg("nas.no_copy")), Unknown(msg("nas.unknown")) }
 
 fun Comparison.nasStatus(file: FileEntry): NasStatus = when {
     file.path in nasCopies -> NasStatus.Copy
@@ -19,13 +19,14 @@ data class ViewFilter(val query: String = "", val minBytes: Long = 0, val minAge
 class Node internal constructor(
     val path: String,
     val file: FileEntry?,
-    val lockedReason: String?,
+    val lockedReason: Message?,
     children: List<Node>,
     /** Gevuld als dit de kleine bestanden van een map samen zijn. */
     private val small: SmallFiles? = null,
 ) {
     val name: String get() = path.substringAfterLast('/')
     val isFolder: Boolean get() = file == null && small == null
+    val isSmallFiles: Boolean get() = small != null
     val children: List<Node> = children.sortedWith(compareByDescending<Node> { it.bytes }.thenBy { it.name })
     val bytes: Long = file?.allocated ?: small?.bytes ?: children.sumOf { it.bytes }
     val fileCount: Int = if (file != null) 1 else small?.count ?: children.sumOf { it.fileCount }
@@ -69,7 +70,8 @@ class Node internal constructor(
 }
 
 object FileTree {
-    const val SMALL_FILES = "Kleine bestanden"
+    /** Het laatste deel van het pad van zo'n groep. Het scherm toont er een vertaalde naam voor. */
+    const val SMALL_FILES = "*"
 
     private class Folder(val path: String) {
         val folders = ArrayList<Folder>()
@@ -104,7 +106,7 @@ object FileTree {
     private fun node(folder: Folder, rules: Rules): Node {
         val children = folder.folders.map { node(it, rules) } +
             folder.files.map { Node(it.path, it, rules.selectionBlocker(it), emptyList()) } +
-            listOfNotNull(folder.small?.let { Node(folder.path + "/" + SMALL_FILES, null, "Te klein om los te tonen.", emptyList(), it) })
+            listOfNotNull(folder.small?.let { Node(folder.path + "/" + SMALL_FILES, null, msg("small_files.locked"), emptyList(), it) })
         val reasons = children.mapTo(HashSet()) { it.lockedReason }
         return Node(folder.path, null, reasons.singleOrNull(), children)
     }

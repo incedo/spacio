@@ -76,7 +76,7 @@ class NasTest {
         folders.file(folders.mac, "Movies/map/b.mov", "zelfde")
         val files = scan().files
         val keep = files.single { it.path == a.toString() }
-        assertEquals(listOf(keep), propose(Comparison(duplicates = listOf(DuplicateGroup("h", files, keep, "")))).items.map { it.file })
+        assertEquals(listOf(keep), propose(Comparison(duplicates = listOf(DuplicateGroup("h", files, keep, plain(""))))).items.map { it.file })
     }
 
     @Test
@@ -86,7 +86,7 @@ class NasTest {
             folders.file(folders.backup, "film.mov", "film")
             val archiver = Archiver(folders.store, folders.trash, storageOf = storage, home = home)
             val task = runBlocking { archiver.prepare(folders.task(source), folders.places) }
-            assertEquals(TaskState.Ready, task.state, task.message)
+            assertEquals(TaskState.Ready, task.state, task.message.nl)
             // Pas na het klaarzetten gekoppeld: dan mag het origineel alsnog niet weg.
             pair("$home/data", "$home/Movies", "/data")
             runBlocking { archiver.confirm(task, folders.places, rules) }.also { assertTrue(source.exists()) }
@@ -137,7 +137,7 @@ class NasTest {
         val archiver = Archiver(folders.store, folders.trash, storageOf = { if (block && it.startsWith(folders.nas)) stuck.await(); storage(it) }, patienceMillis = 300)
         val task = runBlocking { withTimeout(10_000) { archiver.prepare(folders.task(source), folders.places) } }
         assertEquals(TaskState.Failed, task.state)
-        assertTrue("geen antwoord" in task.message)
+        assertTrue("geen antwoord" in task.message.nl)
         // Komt de NAS later terug, dan mag het opgegeven werk niets meer vastleggen.
         stuck.countDown()
         Thread.sleep(500)

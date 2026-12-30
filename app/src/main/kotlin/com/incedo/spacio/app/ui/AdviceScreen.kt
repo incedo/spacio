@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -31,20 +31,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.incedo.spacio.app.AppModel
 import com.incedo.spacio.app.FileActions
+import com.incedo.spacio.app.formatBytes
+import com.incedo.spacio.app.text
+import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.Proposal
 import com.incedo.spacio.core.Verification
-import com.incedo.spacio.core.formatBytes
 
-private const val EXAMPLE = "Ik wil 30 GB vrijmaken. Welke video’s kunnen naar de NAS?"
+private val example get() = tr("advice.example")
 
 @Composable
 fun ColumnScope.AdviceScreen(model: AppModel, ui: UiState, actions: FileActions) {
     var asked by remember { mutableStateOf<String?>(null) }
     var modelView by remember { mutableStateOf(false) }
     var ignored by remember(model.factSheet) { mutableStateOf<Set<String>>(emptySet()) }
-    Header("Vraag de AI om advies", "De app verzamelt de feiten, de AI rangschikt en legt uit.") {
-        PlainButton("Lokaal model", on = model.useAi) { model.changeUseAi(true) }
-        PlainButton("Geen AI", on = !model.useAi) { model.changeUseAi(false) }
+    Header(tr("advice.title"), tr("advice.subtitle")) {
+        PlainButton(tr("advice.local"), on = model.useAi) { model.changeUseAi(true) }
+        PlainButton(tr("settings.no_ai"), on = !model.useAi) { model.changeUseAi(false) }
     }
     if (model.scan == null) return NeedsScan(model, ui)
 
@@ -62,9 +64,9 @@ fun ColumnScope.AdviceScreen(model: AppModel, ui: UiState, actions: FileActions)
         val advice = model.advice
         val sheet = model.factSheet
         if (advice == null || sheet == null) {
-            Text("Stel een vraag over je bestanden, bijvoorbeeld:", color = Palette.muted)
-            LinkText(EXAMPLE) { ask(EXAMPLE) }
-            LinkText("Welke installatiebestanden kunnen weg van mijn Mac?") { ask("Welke installatiebestanden kunnen weg van mijn Mac?") }
+            Text(tr("advice.ask"), color = Palette.muted)
+            LinkText(example) { ask(example) }
+            LinkText(tr("advice.example_installers")) { ask(tr("advice.example_installers")) }
             return@Column
         }
         val facts = sheet.facts.associateBy { it.code }
@@ -73,51 +75,51 @@ fun ColumnScope.AdviceScreen(model: AppModel, ui: UiState, actions: FileActions)
         fun bytes(proposal: Proposal) = formatBytes(current.filter { it.proposal == proposal }.sumOf { facts.getValue(it.code).bytes })
 
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Strong(advice.summary, Modifier.widthIn(max = 760.dp), size = 20)
-            Small("Bron: ${advice.source}. De app controleert elk voorstel aan de vaste regels." + if (advice.rejected > 0) " ${advice.rejected} voorstellen voldeden daar niet aan en zijn weggelaten." else "")
+            Strong(text(advice.summary), Modifier.widthIn(max = 760.dp), size = 20)
+            Small(tr("advice.source", advice.source) + if (advice.rejected > 0) " " + tr("advice.rejected", advice.rejected) else "")
         }
         Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Card(bytes(Proposal.ArchiveNow), "Staat al op de NAS", "De inhoud is identiek. Na de back-upcontrole kan de lokale kopie weg.", Palette.green, Modifier.weight(1f)) {
-                PrimaryButton("Archiveren voorbereiden", paths(Proposal.ArchiveNow).isNotEmpty()) { toArchive(model, ui, paths(Proposal.ArchiveNow)) }
+            Card(bytes(Proposal.ArchiveNow), tr("advice.on_nas"), tr("advice.on_nas.why"), Palette.green, Modifier.weight(1f)) {
+                PrimaryButton(tr("button.prepare_archive"), paths(Proposal.ArchiveNow).isNotEmpty()) { toArchive(model, ui, paths(Proposal.ArchiveNow)) }
             }
-            Card(bytes(Proposal.CopyFirst), "Eerst kopiëren", "Hiervan is nog geen kopie op de NAS bevestigd.", Palette.orange, Modifier.weight(1f)) {
-                PlainButton("Kopiëren voorbereiden", paths(Proposal.CopyFirst).isNotEmpty()) { toArchive(model, ui, paths(Proposal.CopyFirst)) }
+            Card(bytes(Proposal.CopyFirst), tr("advice.copy_first_title"), tr("advice.copy_first.why"), Palette.orange, Modifier.weight(1f)) {
+                PlainButton(tr("button.prepare_copy"), paths(Proposal.CopyFirst).isNotEmpty()) { toArchive(model, ui, paths(Proposal.CopyFirst)) }
             }
-            Card(bytes(Proposal.Keep), "Blijft op de Mac", "Vastgezet, in gebruik of buiten het startfilter.", Palette.blue, Modifier.weight(1f)) {}
+            Card(bytes(Proposal.Keep), tr("advice.stays"), tr("advice.stays.why"), Palette.blue, Modifier.weight(1f)) {}
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Strong("Gebruikte gegevens", Modifier.weight(1f), size = 16)
-            PlainButton(if (modelView) "Toon echte namen" else "Toon wat het model ziet") { modelView = !modelView }
+            Strong(tr("advice.facts"), Modifier.weight(1f), size = 16)
+            PlainButton(if (modelView) tr("advice.show_names") else tr("advice.show_model")) { modelView = !modelView }
         }
         Column(Modifier.border(1.dp, Palette.line, RoundedCornerShape(10.dp))) {
-            TableHead("Bestand" to 3f, "Type" to 1f, "Grootte" to 1f, "Ongewijzigd" to 1.2f, "Project" to 1.2f, "Kopie op NAS" to 1.4f, "" to 2.4f)
+            TableHead(tr("column.file") to 3f, tr("column.type") to 1f, tr("column.size") to 1f, tr("column.unchanged") to 1.2f, tr("column.project") to 1.2f, tr("column.nas_copy") to 1.4f, "" to 2.4f)
             for (fact in sheet.facts) {
                 val path = sheet.pathOf(fact.code) ?: continue
                 val suggestion = advice.suggestions.find { it.code == fact.code }
                 Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(3f)) {
                         Strong(if (modelView) fact.code else path.substringAfterLast('/'), maxLines = 1)
-                        if (fact.code in ignored) Small("Genegeerd") else suggestion?.let { Small(it.reason + if (it.uncertain) " Onzeker." else "") }
+                        if (fact.code in ignored) Small(tr("advice.ignored")) else suggestion?.let { Small(text(it.reason) + if (it.uncertain) " " + tr("advice.uncertain") else "") }
                     }
-                    Text(fact.kind.label, Modifier.weight(1f))
+                    Text(text(fact.kind.label), Modifier.weight(1f))
                     Text(formatBytes(fact.bytes), Modifier.weight(1f))
                     Text(daysText(fact.ageDays), Modifier.weight(1.2f))
-                    Text(fact.project, Modifier.weight(1.2f))
-                    Strong(fact.nasCopy.label, Modifier.weight(1.4f), color = if (fact.nasCopy == Verification.Identical) Palette.green else Palette.orange)
+                    Text(text(fact.project.label), Modifier.weight(1.2f))
+                    Strong(text(fact.nasCopy.label), Modifier.weight(1.4f), color = if (fact.nasCopy == Verification.Identical) Palette.green else Palette.orange)
                     Row(Modifier.weight(2.4f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        LinkText(if (fact.code in ignored) "Zet terug" else "Negeer") { ignored = if (fact.code in ignored) ignored - fact.code else ignored + fact.code }
-                        LinkText(if (path in model.pins) "Maak los" else "Zet vast") { model.setPinned(path, path !in model.pins) }
+                        LinkText(if (fact.code in ignored) tr("button.put_back") else tr("button.ignore")) { ignored = if (fact.code in ignored) ignored - fact.code else ignored + fact.code }
+                        LinkText(if (path in model.pins) tr("button.unpin") else tr("button.pin")) { model.setPinned(path, path !in model.pins) }
                         LinkText("Finder") { actions.reveal(path) }
                     }
                 }
                 HorizontalDivider(color = Palette.track)
             }
         }
-        Small(if (modelView) "Het model krijgt alleen een tijdelijke code. Het kan geen bestanden wijzigen." else "De app vult de echte namen zelf in. Het model krijgt die niet te zien.")
+        Small(if (modelView) tr("advice.model_sees") else tr("advice.app_fills"))
     }
     Footer2 {
-        Input(ui.question, "Stel een vraag over je bestanden", Modifier.weight(1f), onSubmit = { ask(ui.question) }) { ui.question = it }
-        PrimaryButton("Vraag", enabled = ui.question.isNotBlank() && !model.isBusy) { ask(ui.question) }
+        Input(ui.question, tr("advice.placeholder"), Modifier.weight(1f), onSubmit = { ask(ui.question) }) { ui.question = it }
+        PrimaryButton(tr("button.ask"), enabled = ui.question.isNotBlank() && !model.isBusy) { ask(ui.question) }
     }
 }
 

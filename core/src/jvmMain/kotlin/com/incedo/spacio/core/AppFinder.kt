@@ -88,18 +88,18 @@ class AppFinder(
         var complete = true
     }
 
-    suspend fun find(onProgress: (String) -> Unit = {}): AppsResult = withContext(dispatcher) {
+    suspend fun find(onProgress: (Message) -> Unit = {}): AppsResult = withContext(dispatcher) {
         val unreadable = ConcurrentLinkedQueue<String>()
         coroutineScope {
             val registered = async { facts.registeredIds() }
-            onProgress("Je apps zoeken")
+            onProgress(msg("apps.searching"))
             val found = appFolders.flatMap { appsIn(it, 2) }.distinctBy { it }.map { async { describe(it) } }.awaitAll().filterNotNull()
             val teams = found.map { async { it.path to facts.team(it.path) } }.awaitAll().toMap()
             val names = AppNames(found.map { AppNames.Known(it.path, it.id, it.names, teams[it.path]) })
             val opened = facts.lastOpened(found.map { it.path })
             val open = facts.openPrograms()
 
-            onProgress("Bibliotheek doorlopen")
+            onProgress(msg("apps.library"))
             val roots = roots(unreadable)
             val sizes = ConcurrentHashMap<String, Tally>()
             for (path in found.map { it.path } + roots.map { it.path } + found.flatMap(::extras)) sizes[path] = Tally()

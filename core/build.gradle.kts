@@ -14,6 +14,9 @@ kotlin {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
         }
+        jvmTest.dependencies {
+            implementation(libs.icu4j)
+        }
         jvmMain.dependencies {
             implementation(libs.jna)
             implementation(libs.sqlite.jdbc)
@@ -22,4 +25,8 @@ kotlin {
     }
 }
 
-tasks.withType<Test>().configureEach { maxHeapSize = "4g" }
+tasks.withType<Test>().configureEach {
+    maxHeapSize = "4g"
+    // Elke testklasse heeft eigen tijdelijke mappen, dus ze kunnen naast elkaar.
+    maxParallelForks = 3
+}

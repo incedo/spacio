@@ -1,14 +1,14 @@
 package com.incedo.spacio.core
 
-enum class PartKind(val label: String, val explanation: String) {
-    App("De app zelf", "Opnieuw te installeren."),
-    Data("Gegevens", "Eerst kijken. Hier kunnen instellingen, projecten of berichten in zitten."),
-    Cache("Cache", "Kan meestal weg, want de app maakt het opnieuw."),
+enum class PartKind(val label: Message, val explanation: Message) {
+    App(msg("part.app"), msg("part.app.why")),
+    Data(msg("part.data"), msg("part.data.why")),
+    Cache(msg("part.cache"), msg("part.cache.why")),
 }
 
 data class AppPart(val path: String, val kind: PartKind, val bytes: Long)
 
-enum class AppUse(val label: String) { Rare("Weinig gebruikt"), Unknown("Onbekend wanneer"), Regular("Pas nog gebruikt") }
+enum class AppUse(val label: Message) { Rare(msg("use.rare")), Unknown(msg("use.unknown")), Regular(msg("use.regular")) }
 
 /** Een app met alles wat er zeker bij hoort. */
 data class InstalledApp(
@@ -41,11 +41,11 @@ data class InstalledApp(
     }
 }
 
-enum class LibraryKind(val label: String, val explanation: String) {
-    Leftover("Waarschijnlijk restanten", "Lijken van apps die niet meer op je Mac staan, en zijn al minstens 180 dagen niet veranderd. Kijk er nog even in voordat je iets weghaalt."),
-    Shared("Gedeeld door apps", "Meerdere apps gebruiken deze map. Hij telt daarom bij geen van die apps mee."),
-    Unknown("Onbekend", "Spacio weet niet zeker van welk programma dit is. Het kan bij een plug-in, achtergrondprogramma of opdracht in Terminal horen."),
-    System("macOS en hulpmiddelen", "Laat dit staan. Wat hiervan toch weg kan, zie je bij Opruimen."),
+enum class LibraryKind(val label: Message, val explanation: Message) {
+    Leftover(msg("library.leftover"), msg("library.leftover.why")),
+    Shared(msg("library.shared"), msg("library.shared.why")),
+    Unknown(msg("library.unknown"), msg("library.unknown.why")),
+    System(msg("library.system"), msg("library.system.why")),
 }
 
 /** Een map in Bibliotheek die niet bij precies één app hoort. */

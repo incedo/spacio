@@ -12,7 +12,9 @@ import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.ensureActive
 
 /** Het bestand veranderde terwijl het gelezen werd, dus de uitkomst zegt niets. */
-class FileChangedException(path: Path) : Exception("${path.fileName} wijzigde tijdens de controle.")
+class FileChangedException(path: Path) : Exception("$path"), Explained {
+    override val explanation = msg("changed_during_check", path.fileName)
+}
 
 object Content {
     private const val CHUNK = 1 shl 20

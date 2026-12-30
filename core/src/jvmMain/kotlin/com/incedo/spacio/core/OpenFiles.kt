@@ -39,7 +39,7 @@ object OpenFiles {
             limit.cancel(false)
         }
         // Een half antwoord zou ten onrechte zeggen dat niets in gebruik is.
-        if (tooLate || found.isEmpty()) throw CheckFailed("macOS kon niet zeggen welke bestanden in gebruik zijn. Probeer het zo nog eens.")
+        if (tooLate || found.isEmpty()) throw CheckFailed(msg("open_files.unknown"))
         return found
     }
 

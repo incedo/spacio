@@ -1,22 +1,22 @@
 package com.incedo.spacio.core
 
-enum class Safety(val label: String) {
-    Safe("Veilig weg"),
-    Check("Eerst kijken"),
-    Tool("Via het programma zelf"),
+enum class Safety(val label: Message) {
+    Safe(msg("safety.safe")),
+    Check(msg("safety.check")),
+    Tool(msg("safety.tool")),
 }
 
-enum class CleanGroup(val label: String, val explanation: String) {
-    Projects("Pakketten en bouwresultaten", "Code van anderen en tussenresultaten die bij het bouwen ontstaan. Jouw eigen code zit hier niet in."),
-    Worktrees("Extra werkkopieën van git", "Kopieën van een project waarin een AI-assistent of jij aan een aparte taak werkte."),
-    QuietProjects("Stille projecten", "Projecten waar je al maanden niets in deed. De app kijkt of je werk ook online staat, bijvoorbeeld op GitHub."),
-    AiModels("AI-modellen", "Modellen die lokaal draaien, vaak meerdere gigabytes per stuk. Je kunt ze later opnieuw downloaden."),
-    Packages("Downloads van npm, pip en andere", "Pakketten die al eens zijn opgehaald. Ze maken een volgende installatie sneller en meer niet."),
-    AppBuilding("Apps bouwen", "Bestanden van Xcode en Android Studio, zoals bouwresultaten en nagebootste telefoons."),
-    Containers("Docker en virtuele machines", "Eén groot bestand waarin Docker alles bewaart: images, containers en databases."),
-    Editors("Editors en AI-assistenten", "Tijdelijke bestanden van programma's waarin je code schrijft."),
-    Installers("Installatiebestanden", "Schijfkopieën en installers in Downloads. Na het installeren zijn ze meestal niet meer nodig."),
-    Caches("Tijdelijke bestanden van apps", "Ook wel caches. Een app maakt ze zelf opnieuw."),
+enum class CleanGroup(val label: Message, val explanation: Message) {
+    Projects(msg("group.projects"), msg("group.projects.why")),
+    Worktrees(msg("group.worktrees"), msg("group.worktrees.why")),
+    QuietProjects(msg("group.quiet"), msg("group.quiet.why")),
+    AiModels(msg("group.ai_models"), msg("group.ai_models.why")),
+    Packages(msg("group.packages"), msg("group.packages.why")),
+    AppBuilding(msg("group.app_building"), msg("group.app_building.why")),
+    Containers(msg("group.containers"), msg("group.containers.why")),
+    Editors(msg("group.editors"), msg("group.editors.why")),
+    Installers(msg("group.installers"), msg("group.installers.why")),
+    Caches(msg("group.caches"), msg("group.caches.why")),
 }
 
 /**
@@ -27,9 +27,9 @@ enum class CleanGroup(val label: String, val explanation: String) {
 data class CleanItem(
     val path: String,
     val group: CleanGroup,
-    val title: String,
-    val what: String,
-    val effect: String,
+    val title: Message,
+    val what: Message,
+    val effect: Message,
     val safety: Safety,
     val bytes: Long,
     val fileCount: Int,
@@ -40,29 +40,21 @@ data class CleanItem(
     /** Naam van de app die hiervoor gesloten moet zijn. */
     val app: String? = null,
     /** Waarom iets dat meestal veilig is hier toch extra aandacht vraagt. */
-    val caution: String? = null,
+    val caution: Message? = null,
 ) {
     val id: String get() = path
     fun usedRecently(nowMillis: Long): Boolean = group == CleanGroup.Projects && lastUsedMillis != null && nowMillis - lastUsedMillis < 14 * DAY_MILLIS
 }
 
 /** Een vraag die je aan een AI-assistent kunt geven als je het niet vertrouwt. De thuismap wordt ~, zodat je naam er niet in staat. */
-fun CleanItem.question(home: String): String = buildString {
-    fun short(text: String) = text.replace(home, "~")
-    appendLine("Ik wil ruimte vrijmaken op mijn Mac en weet niet zeker of dit weg kan:")
-    appendLine()
-    appendLine("- Wat: $title (${formatBytes(bytes)})")
-    appendLine("- Waar: ${short(path)}")
-    appendLine("- Uitleg van mijn opruim-app: $what $effect")
-    caution?.let { appendLine("- Let op: $it") }
-    toolCommand?.let { appendLine("- Voorgestelde opdracht: ${short(it)}") }
-    comeBack?.let { appendLine("- Terughalen: $it") }
-    appendLine()
-    append("Kijk eerst alleen en verwijder niets. Leg in gewone taal uit wat dit is, of ik het nog gebruik, wat er misgaat als het weg is en of je het zou opruimen.")
-}
+fun CleanItem.question(home: String, text: (Message) -> String): String = listOfNotNull(
+    msg("question.intro"), plain(""), msg("question.what", title, Size(bytes)), msg("question.where", path), msg("question.explanation", what, effect),
+    caution?.let { msg("question.caution", it) }, toolCommand?.let { msg("question.command", it) }, comeBack?.let { msg("question.come_back", it) },
+    plain(""), msg("question.ask"),
+).joinToString("\n") { text(it) }.replace(home, "~")
 
 /** Iets wat de app naar de prullenmand verplaatste en waarvan bekend is hoe het terug kan. */
-data class Removal(val id: Long, val title: String, val path: String, val trashedPath: String, val bytes: Long, val atMillis: Long)
+data class Removal(val id: Long, val title: Message, val path: String, val trashedPath: String, val bytes: Long, val atMillis: Long)
 
 data class CleanupResult(val items: List<CleanItem>, val diskBytes: Long, val freeBytes: Long, val atMillis: Long,
     /** Mappen die macOS niet liet lezen. Daar kan dus meer staan dan de app laat zien. */

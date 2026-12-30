@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.incedo.spacio.app.AccessModel
 import com.incedo.spacio.app.AppInfo
 import com.incedo.spacio.app.FileActions
+import com.incedo.spacio.app.tr
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
 import java.awt.datatransfer.UnsupportedFlavorException
@@ -41,29 +42,29 @@ import java.io.File
 fun ColumnScope.AccessScreen(access: AccessModel, actions: FileActions) {
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 40.dp, vertical = 36.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Strong(if (access.wasLost) "Geef ${AppInfo.name} opnieuw toegang" else "Eén keer toegang geven, daarna geen vragen meer", size = 32)
+            Strong(if (access.wasLost) tr("access.again", AppInfo.name) else tr("access.once"), size = 32)
             Text(
-                if (access.wasLost) "Door een nieuwe versie is de toegang tot je schijf vervallen. Je regelt het zo weer."
-                else "Anders vraagt macOS per map of ${AppInfo.name} erin mag kijken. Alleen jij kunt dit aanzetten, geen enkele app kan dat zelf.",
+                if (access.wasLost) tr("access.lost")
+                else tr("access.why", AppInfo.name),
                 Modifier.widthIn(max = 700.dp), color = Palette.muted, fontSize = 16.sp, lineHeight = 23.sp,
             )
         }
         Panel {
-            if (access.wasLost) Step(1, "Klik in de lijst op de oude ${AppInfo.name} en haal hem weg met het minteken.")
+            if (access.wasLost) Step(1, tr("access.remove_old", AppInfo.name))
             val first = if (access.wasLost) 2 else 1
-            Step(first, "Sleep het icoon uit het kleine venster naar de lijst." + if (access.wasLost) "" else " Staat ${AppInfo.name} er al, sla dit dan over.")
-            Step(first + 1, "Zet de schakelaar achter ${AppInfo.name} aan. macOS vraagt om je wachtwoord of vingerafdruk.")
-            Step(first + 2, "Klaar. ${AppInfo.name} merkt het zelf en opent zo nodig opnieuw.")
+            Step(first, tr("access.drag") + if (access.wasLost) "" else " " + tr("access.already", AppInfo.name))
+            Step(first + 1, tr("access.switch", AppInfo.name))
+            Step(first + 2, tr("access.done", AppInfo.name))
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            PrimaryButton("Open de juiste pagina") { access.startHelping(); actions.openDiskAccess() }
-            LinkText("Nu niet") { access.skip() }
+            PrimaryButton(tr("button.open_page")) { access.startHelping(); actions.openDiskAccess() }
+            LinkText(tr("button.not_now")) { access.skip() }
         }
         if (access.isHelping) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Staat de schakelaar aan en gebeurt er niets?", color = Palette.muted)
-            LinkText("Open ${AppInfo.name} opnieuw") { actions.restart() }
+            Text(tr("access.stuck"), color = Palette.muted)
+            LinkText(tr("button.reopen", AppInfo.name)) { actions.restart() }
         }
-        Text("Ook met toegang ruimt ${AppInfo.name} niets op zonder jouw akkoord en gaat er niets naar internet. Sla je dit over, dan werkt alles nog, maar vraagt macOS het per map. Je kunt het later regelen in Instellingen.", Modifier.widthIn(max = 700.dp), color = Palette.muted)
+        Text(tr("access.promise", AppInfo.name), Modifier.widthIn(max = 700.dp), color = Palette.muted)
     }
 }
 
@@ -79,9 +80,9 @@ fun AccessHelper(app: File?, isDark: Boolean, onShowInFinder: () -> Unit) = Spac
     Row(Modifier.fillMaxSize().background(Palette.surface).padding(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         if (app != null) AppIcon(app)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Strong(if (app != null) "Sleep dit icoon in de lijst" else "Zet ${AppInfo.name} aan in de lijst", size = 16)
-            Text("Zet daarna de schakelaar achter ${AppInfo.name} aan.", color = Palette.muted)
-            if (app != null) LinkText("Lukt slepen niet? Toon in Finder", onClick = onShowInFinder)
+            Strong(if (app != null) tr("access.drag_this") else tr("access.turn_on", AppInfo.name), size = 16)
+            Text(tr("access.then_switch", AppInfo.name), color = Palette.muted)
+            if (app != null) LinkText(tr("access.no_drag"), onClick = onShowInFinder)
         }
     }
 }
@@ -91,7 +92,7 @@ fun AccessHelper(app: File?, isDark: Boolean, onShowInFinder: () -> Unit) = Spac
 private fun AppIcon(app: File) {
     val icon = remember { AppInfo.icon.toComposeImageBitmap() }
     Image(
-        icon, "${AppInfo.name}, sleep dit in de lijst",
+        icon, tr("access.icon", AppInfo.name),
         Modifier.size(84.dp).dragAndDropSource(drawDragDecoration = { drawImage(icon, dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.toInt(), size.height.toInt())) }) { start: Offset ->
             DragAndDropTransferData(DragAndDropTransferable(FileTransfer(app)), listOf(DragAndDropTransferAction.Copy, DragAndDropTransferAction.Link), dragDecorationOffset = start)
         },

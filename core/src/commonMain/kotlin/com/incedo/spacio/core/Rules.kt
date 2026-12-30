@@ -5,7 +5,7 @@ const val DAY_MILLIS: Long = 24L * 60 * 60 * 1000
 /** Het instelbare startfilter uit het productvoorstel: minimaal 1 GB en 180 dagen ongewijzigd. */
 data class ArchiveFilter(val minBytes: Long = 1_000_000_000, val minAgeDays: Int = 180)
 
-enum class Group(val label: String) { Keep("Op de Mac houden"), Nas("Naar de NAS?"), Duplicate("Dubbel") }
+enum class Group(val label: Message) { Keep(msg("keep.mac")), Nas(msg("keep.nas")), Duplicate(msg("keep.duplicate")) }
 
 class Rules(val pins: Set<String>, val filter: ArchiveFilter, val nowMillis: Long) {
     fun isPinned(path: String): Boolean = pins.any { isWithin(path, it) }
@@ -13,25 +13,25 @@ class Rules(val pins: Set<String>, val filter: ArchiveFilter, val nowMillis: Lon
     fun ageDays(file: FileEntry): Long = (nowMillis - file.modifiedMillis).coerceAtLeast(0) / DAY_MILLIS
 
     /** Null als de gebruiker dit bestand zelf mag kiezen om te archiveren. Het startfilter telt hier niet. */
-    fun selectionBlocker(file: FileEntry): String? = when {
-        isPinned(file.path) -> "Vastgezet voor offline gebruik."
-        file.protection != null -> "${file.protection.label}."
-        file.inActiveProject -> "Hoort bij een project waar je recent aan werkte."
-        !file.primaryLink -> "Harde koppeling naar een ander bestand."
+    fun selectionBlocker(file: FileEntry): Message? = when {
+        isPinned(file.path) -> msg("rule.pinned")
+        file.protection != null -> msg("sentence", file.protection.label)
+        file.inActiveProject -> msg("rule.active_project")
+        !file.primaryLink -> msg("rule.hard_link")
         else -> null
     }
 
     /** Null als de app dit bestand zelf mag voorstellen voor archiveren, anders de reden om het over te slaan. */
-    fun archiveBlocker(file: FileEntry): String? = selectionBlocker(file) ?: when {
-        file.size < filter.minBytes -> "Kleiner dan het startfilter van ${formatBytes(filter.minBytes)}."
-        ageDays(file) < filter.minAgeDays -> "Korter dan ${filter.minAgeDays} dagen ongewijzigd."
+    fun archiveBlocker(file: FileEntry): Message? = selectionBlocker(file) ?: when {
+        file.size < filter.minBytes -> msg("rule.too_small", Size(filter.minBytes))
+        ageDays(file) < filter.minAgeDays -> msg("rule.too_recent", filter.minAgeDays)
         else -> null
     }
 
     /** Null als deze extra kopie opgeruimd mag worden, anders de reden waarom niet. */
-    fun cleanupBlocker(file: FileEntry): String? = when {
-        isPinned(file.path) -> "Vastgezet voor offline gebruik."
-        file.protection != null -> "${file.protection.label}."
+    fun cleanupBlocker(file: FileEntry): Message? = when {
+        isPinned(file.path) -> msg("rule.pinned")
+        file.protection != null -> msg("sentence", file.protection.label)
         else -> null
     }
 
@@ -49,7 +49,7 @@ class Rules(val pins: Set<String>, val filter: ArchiveFilter, val nowMillis: Lon
     }
 
     /** Kiest een voorstel voor de te bewaren kopie. Dit is alleen advies; de gebruiker beslist. */
-    fun suggestKeep(files: List<FileEntry>): Pair<FileEntry, String> {
+    fun suggestKeep(files: List<FileEntry>): Pair<FileEntry, Message> {
         val ranked = files.sortedWith(
             compareByDescending<FileEntry> { isPinned(it.path) }
                 .thenByDescending { it.protection != null }
@@ -60,11 +60,11 @@ class Rules(val pins: Set<String>, val filter: ArchiveFilter, val nowMillis: Lon
         )
         val keep = ranked.first()
         val reason = when {
-            isPinned(keep.path) -> "Deze map is vastgezet. Een verwijzing vanuit een project kan anders breken."
-            keep.protection != null -> "${keep.protection.label}."
-            keep.inActiveProject -> "Dit exemplaar hoort bij een actief project. Een verwijzing kan anders breken."
-            files.any { isDownload(it.path) } && !isDownload(keep.path) -> "Het andere exemplaar staat in Downloads."
-            else -> "Dit exemplaar heeft het kortste pad. Er is geen ander verschil gevonden."
+            isPinned(keep.path) -> msg("suggest.pinned")
+            keep.protection != null -> msg("sentence", keep.protection.label)
+            keep.inActiveProject -> msg("suggest.active_project")
+            files.any { isDownload(it.path) } && !isDownload(keep.path) -> msg("suggest.download")
+            else -> msg("suggest.shortest")
         }
         return keep to reason
     }

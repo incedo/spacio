@@ -36,9 +36,9 @@ class RealVolumesTest {
         val first = source("eerste.mov", 3_000_000)
         Files.copy(first, places.backup!!.resolve("eerste.mov"))
         val ready = archiver.prepare(task(first), places)
-        assertEquals(TaskState.Ready, ready.state, ready.message)
+        assertEquals(TaskState.Ready, ready.state, ready.message.nl)
         val done = archiver.confirm(ready, places, rules)
-        assertEquals(TaskState.Done, done.state, done.message)
+        assertEquals(TaskState.Done, done.state, done.message.nl)
         assertTrue(!first.exists())
         val uid = Files.getAttribute(places.mac, "unix:uid")
         val trashed = places.mac.resolve(".Trashes/$uid/eerste.mov").exists()
@@ -77,7 +77,7 @@ class RealVolumesTest {
             cleaner.undo(cleaner.removals().single())
             assertTrue(home.resolve("app/node_modules/a.js").exists())
         } else {
-            assertTrue(problem is CheckFailed && kept && "schijf is zo vol" in problem.message!!, problem.toString())
+            assertTrue(problem is CheckFailed && kept && "schijf is zo vol" in problem.explanation.nl, problem.toString())
         }
         store.close()
     }

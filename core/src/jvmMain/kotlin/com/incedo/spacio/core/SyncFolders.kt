@@ -9,16 +9,16 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 /** Programma's die een map gelijk houden met een andere plek. */
-enum class SyncService(val title: String, val otherSide: String) {
-    Qsync("Qsync", "je NAS"),
-    ICloud("iCloud", "je andere apparaten"),
-    Dropbox("Dropbox", "je andere apparaten"),
-    Nextcloud("Nextcloud", "je server"),
-    Syncthing("Syncthing", "je andere apparaten"),
-    Other("Een ander programma", "een andere plek"),
+enum class SyncService(val title: String?, private val key: String) {
+    Qsync("Qsync", "sync.nas"),
+    ICloud("iCloud", "sync.devices"),
+    Dropbox("Dropbox", "sync.devices"),
+    Nextcloud("Nextcloud", "sync.server"),
+    Syncthing("Syncthing", "sync.devices"),
+    Other(null, "sync.other"),
     ;
 
-    val caution: String get() = "$title houdt deze map gelijk met $otherSide. Weggooien op je Mac kan het ook daar weggooien."
+    val caution: Message get() = if (title == null) msg(key) else msg(key, title)
 }
 
 data class SyncFolder(val path: String, val service: SyncService)

@@ -57,7 +57,7 @@ class Cleaner(
 
     private class Found(val path: String, val rule: ProjectRule, val siblings: Set<String>, val project: Project)
 
-    private class Walk(val onProgress: (String) -> Unit) {
+    private class Walk(val onProgress: (Message) -> Unit) {
         val found = ConcurrentLinkedQueue<Found>()
         val worktrees = ConcurrentLinkedQueue<Project>()
         val repositories = ConcurrentLinkedQueue<Project>()
@@ -69,7 +69,7 @@ class Cleaner(
 
     private val unreadable: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
-    suspend fun find(minimumBytes: Long = 5_000_000, onFound: (CleanItem) -> Unit = {}, onProgress: (String) -> Unit = {}): CleanupResult = withContext(dispatcher) {
+    suspend fun find(minimumBytes: Long = 5_000_000, onFound: (CleanItem) -> Unit = {}, onProgress: (Message) -> Unit = {}): CleanupResult = withContext(dispatcher) {
         unreadable.clear()
         val synced = SyncFolders.read(home)
         // Alleen om tijdens het zoeken al iets te laten zien. De uitkomst komt aan het eind in één keer.
@@ -96,19 +96,19 @@ class Cleaner(
      * kan er iets anders op die plek staan.
      */
     suspend fun trash(item: CleanItem, pins: Set<String> = emptySet()): Unit = withContext(dispatcher) {
-        if (item.safety == Safety.Tool) throw CheckFailed("${item.title} ruim je op met het programma zelf.")
+        if (item.safety == Safety.Tool) throw CheckFailed(msg("clean.use_tool", item.title))
         val path = Path(item.path)
-        if (!isWithin(item.path, home) || item.path == home) throw CheckFailed("${item.title} staat buiten je thuismap.")
-        if (pins.any { isWithin(it, item.path) || isWithin(item.path, it) }) throw CheckFailed("${item.title} is vastgezet.")
-        if (!Files.exists(path, LinkOption.NOFOLLOW_LINKS)) throw CheckFailed("${item.title} staat er niet meer.")
+        if (!isWithin(item.path, home) || item.path == home) throw CheckFailed(msg("clean.outside_home", item.title))
+        if (pins.any { isWithin(it, item.path) || isWithin(item.path, it) }) throw CheckFailed(msg("clean.pinned", item.title))
+        if (!Files.exists(path, LinkOption.NOFOLLOW_LINKS)) throw CheckFailed(msg("gone", item.title))
         // Een koppeling onderweg kan naar iets anders wijzen dan wat er is beoordeeld.
-        if (path.toRealPath() != path) throw CheckFailed("${item.title} is een koppeling naar een andere plek.")
+        if (path.toRealPath() != path) throw CheckFailed(msg("is_link", item.title))
         val synced = SyncFolders.read(home)
-        val again = recognize(item, synced) ?: throw CheckFailed("${item.title} is veranderd sinds het zoeken. Zoek opnieuw.")
-        if (item.safety == Safety.Safe && again.safety != Safety.Safe) throw CheckFailed("${item.title} is niet meer zeker veilig. Zoek opnieuw.")
-        if (markSynced(item, synced) != item) throw CheckFailed("${item.title} staat in een map die sinds het zoeken gelijkloopt met een andere plek. Zoek opnieuw.")
+        val again = recognize(item, synced) ?: throw CheckFailed(msg("clean.changed", item.title))
+        if (item.safety == Safety.Safe && again.safety != Safety.Safe) throw CheckFailed(msg("clean.no_longer_safe", item.title))
+        if (markSynced(item, synced) != item) throw CheckFailed(msg("clean.now_synced", item.title))
         requireUnused(item)
-        item.app?.let { app -> if (runningApps().any { it.startsWith(app) || (app == "JetBrains" && it in jetBrainsApps) }) throw CheckFailed("Sluit eerst $app. Daarna kan ${item.title} weg.") }
+        item.app?.let { app -> if (runningApps().any { it.startsWith(app) || (app == "JetBrains" && it in jetBrainsApps) }) throw CheckFailed(msg("clean.quit_first", app, item.title)) }
         store.moveToTrash(trash, item.title, path, item.bytes, now())
     }
 
@@ -129,18 +129,18 @@ class Cleaner(
         val user = open().find { file ->
             isWithin(file.path, item.path) || project != null && file.folder && isWithin(file.path, project) && runtimes.any { file.program.startsWith(it, ignoreCase = true) }
         } ?: return
-        throw CheckFailed("${item.title} is nu in gebruik door ${user.program}. Stop dat eerst.")
+        throw CheckFailed(msg("in_use_now", item.title, user.program))
     }
 
     /** Verplaatst één bestand dat de gebruiker zelf aanwees, mits het sinds de scan niet is veranderd. */
     suspend fun trashFile(file: FileEntry, rules: Rules): Unit = withContext(dispatcher) {
-        rules.cleanupBlocker(file)?.let { throw CheckFailed("${file.name} blijft staan. $it") }
-        SyncFolders.read(home).serviceOf(file.path)?.let { throw CheckFailed("${file.name} blijft staan. ${it.caution} Haal het zelf weg als je zeker bent.") }
+        rules.cleanupBlocker(file)?.let { throw CheckFailed(msg("stays", file.name, it)) }
+        SyncFolders.read(home).serviceOf(file.path)?.let { throw CheckFailed(msg("stays.sure", file.name, it.caution)) }
         val path = Path(file.path)
-        if (Fingerprint.of(path)?.matches(file) != true) throw CheckFailed("${file.name} is veranderd sinds de scan. Scan opnieuw.")
-        if (path.toRealPath() != path) throw CheckFailed("${file.name} is een koppeling naar een andere plek.")
-        OpenFiles.writer(file.path, openFiles())?.let { throw CheckFailed("${file.name} is in gebruik door $it. Sluit dat eerst.") }
-        store.moveToTrash(trash, file.name, path, file.allocated, now())
+        if (Fingerprint.of(path)?.matches(file) != true) throw CheckFailed(msg("changed_since_scan_rescan", file.name))
+        if (path.toRealPath() != path) throw CheckFailed(msg("is_link", file.name))
+        OpenFiles.writer(file.path, openFiles())?.let { throw CheckFailed(msg("in_use_by", file.name, it)) }
+        store.moveToTrash(trash, plain(file.name), path, file.allocated, now())
     }
 
     /**
@@ -151,7 +151,7 @@ class Cleaner(
         val source = Path(removal.trashedPath)
         val target = Path(removal.path)
         val inTheWay = Files.exists(target, LinkOption.NOFOLLOW_LINKS)
-        if (inTheWay && !sameFile(source, target)) throw CheckFailed("Op de oude plek staat alweer iets. ${removal.title} blijft in de prullenmand.")
+        if (inTheWay && !sameFile(source, target)) throw CheckFailed(msg("undo.occupied", removal.title))
         try {
             Files.createDirectories(target.parent)
             val aside = if (inTheWay) trash.move(target) ?: throw IOException("De prullenmand weigerde $target") else null
@@ -162,9 +162,9 @@ class Cleaner(
                 throw failure
             }
         } catch (_: java.nio.file.NoSuchFileException) {
-            throw CheckFailed("${removal.title} ligt niet meer in de prullenmand.")
+            throw CheckFailed(msg("undo.gone", removal.title))
         } catch (_: IOException) {
-            throw CheckFailed("macOS liet het terugzetten niet toe. Open de prullenmand, klik met rechts op ${source.fileName} en kies 'Zet terug'.")
+            throw CheckFailed(msg("undo.refused", source.fileName))
         }
         store.deleteRemoval(removal.id)
     }
@@ -213,8 +213,8 @@ class Cleaner(
      */
     private fun markSynced(item: CleanItem, synced: SyncFolders): CleanItem {
         val warning = synced.touching(item.path)?.caution ?: return item
-        if (item.safety == Safety.Safe || item.caution.orEmpty().startsWith(warning)) return item
-        return item.copy(caution = listOfNotNull(warning, item.caution).joinToString(" "))
+        if (item.safety == Safety.Safe || item.caution.let { it == warning || it?.key == Message.JOINED && warning in it.args }) return item
+        return item.copy(caution = joined(listOfNotNull(warning, item.caution)))
     }
 
     private fun depthBelow(folder: String, path: String): Int = when {
@@ -258,8 +258,8 @@ class Cleaner(
                 Json.parseToJsonElement(Files.readString(file)).jsonObject.getValue("layers").jsonArray.sumOf { it.jsonObject.getValue("size").jsonPrimitive.long }
             }.getOrNull() ?: return@mapNotNull null
             CleanItem(
-                path = file.toString(), group = CleanGroup.AiModels, title = name, what = "Een AI-model dat je met Ollama hebt gedownload.",
-                effect = "Je haalt het later terug met 'ollama pull $name'.", safety = Safety.Tool, bytes = bytes, fileCount = 1,
+                path = file.toString(), group = CleanGroup.AiModels, title = plain(name), what = msg("ollama.what"),
+                effect = msg("ollama.effect", name), safety = Safety.Tool, bytes = bytes, fileCount = 1,
                 lastUsedMillis = Files.getLastModifiedTime(file).toMillis(), toolCommand = "ollama rm $name", comeBack = "ollama pull $name",
             )
         }
@@ -277,9 +277,9 @@ class Cleaner(
             async {
                 val size = measure("$cacheFolder/${item.name}")
                 CleanItem(
-                    path = "$cacheFolder/${item.name}", group = CleanGroup.Caches, title = "Cache van ${readableName(item.name)}",
-                    what = "Tijdelijke bestanden van deze app, zoals beelden en pagina's die al eens geladen zijn.",
-                    effect = "De app haalt alles opnieuw op. Sluit de app voordat je dit opruimt.",
+                    path = "$cacheFolder/${item.name}", group = CleanGroup.Caches, title = msg("cache.title", readableName(item.name)),
+                    what = msg("cache.what"),
+                    effect = msg("cache.effect"),
                     safety = Safety.Check, bytes = size.bytes, fileCount = size.files, lastUsedMillis = size.newestMillis.takeIf { it > 0 },
                 )
             }
@@ -298,8 +298,8 @@ class Cleaner(
 
     private fun installers(): List<CleanItem> = list("$home/Downloads").filter { it.type == Item.Type.File && isInstaller(it.name) && !it.cloudOnly }.map {
         CleanItem(
-            path = "$home/Downloads/${it.name}", group = CleanGroup.Installers, title = it.name,
-            what = "Een bestand om een app of systeem mee te installeren.", effect = "Een app die al geïnstalleerd is, blijft gewoon werken.",
+            path = "$home/Downloads/${it.name}", group = CleanGroup.Installers, title = plain(it.name),
+            what = msg("installer.what"), effect = msg("installer.effect"),
             // Een schijfkopie kan ook eigen gegevens bevatten, dus hier beslist de gebruiker altijd zelf.
             safety = Safety.Check, bytes = it.allocated, fileCount = 1, lastUsedMillis = it.modifiedMillis,
         )
@@ -311,7 +311,7 @@ class Cleaner(
             scope.ensureActive()
             val items = list(folder)
             val names = items.mapTo(HashSet()) { it.name }
-            walk.count.incrementAndGet().let { if (it % 500 == 0) walk.onProgress("$it mappen bekeken") }
+            walk.count.incrementAndGet().let { if (it % 500 == 0) walk.onProgress(msg("clean.folders_seen", it)) }
             // Een los pakket in een grotere map hoort bij het project eromheen, tenzij het een eigen .git heeft.
             val current = if (folder != home && (project == null || ".git" in names) && names.any(::isProjectFile)) Project(folder) else project
             if (current?.path == folder && items.any { it.name == ".git" && it.type == Item.Type.File }) {
@@ -368,11 +368,10 @@ class Cleaner(
         fun quote(path: String) = "'" + path.replace("'", "'\\''") + "'"
         val main = project.worktreeOf!!
         return CleanItem(
-            path = project.path, group = CleanGroup.Worktrees, title = project.path.substringAfterLast('/'),
-            what = "Een extra werkkopie van ${main.substringAfterLast('/')}. AI-assistenten maken er vaak een per taak.",
-            effect = "Git haalt de map meteen weg, zonder prullenmand. Staat er nog werk open dat niet is vastgelegd, dan weigert git.",
-            caution = "Bestanden die git negeert, zoals .env, verdwijnen zonder waarschuwing." +
-                if (hasBranch(project.path)) "" else " Deze werkkopie hoort niet bij een branch. Commits die alleen hier staan, raak je kwijt.",
+            path = project.path, group = CleanGroup.Worktrees, title = plain(project.path.substringAfterLast('/')),
+            what = msg("worktree.what", main.substringAfterLast('/')),
+            effect = msg("worktree.effect"),
+            caution = joined(listOfNotNull(msg("worktree.ignored"), msg("worktree.no_branch").takeIf { !hasBranch(project.path) })),
             safety = Safety.Tool, bytes = project.ownBytes.get(), fileCount = 0, lastUsedMillis = project.newest.get().takeIf { it > 0 },
             toolCommand = "git -C ${quote(main)} worktree remove ${quote(project.path)}",
         )
@@ -400,34 +399,33 @@ class Cleaner(
         if (days < QUIET_DAYS || !Path(path, ".git").isPlainDirectory()) return null
         // Git zou de inhoud van bestanden in iCloud eerst downloaden.
         val state = if (inCloud) null else GitCheck.of(Path(path))
-        fun count(number: Int, one: String, more: String) = if (number == 0) null else if (number == 1) "1 $one" else "$number $more"
         val onlyHere = state?.let {
             listOfNotNull(
-                count(it.openFiles, "nieuw of gewijzigd bestand", "nieuwe of gewijzigde bestanden"),
-                count(it.unpushed, "vastgelegde wijziging", "vastgelegde wijzigingen"),
-                count(it.stashes, "apart gezette wijziging", "apart gezette wijzigingen"),
+                msg("quiet.files", it.openFiles).takeIf { _ -> it.openFiles > 0 },
+                msg("quiet.commits", it.unpushed).takeIf { _ -> it.unpushed > 0 },
+                msg("quiet.stashes", it.stashes).takeIf { _ -> it.stashes > 0 },
             )
         }.orEmpty()
         val forgotten = state?.ignored.orEmpty()
-        val names = forgotten.take(3).joinToString(", ") + if (forgotten.size > 3) " en nog ${forgotten.size - 3}" else ""
+        val names = forgotten.take(3).joinToString(", ").let { if (forgotten.size > 3) msg("and_more", it, forgotten.size - 3) else plain(it) }
         return CleanItem(
-            path = path, group = CleanGroup.QuietProjects, title = path.substringAfterLast('/'),
+            path = path, group = CleanGroup.QuietProjects, title = plain(path.substringAfterLast('/')),
             what = when {
-                state == null -> "Git kon niet nagaan of je werk ook online staat."
-                state.online == null -> "Dit project staat alleen op deze Mac."
-                state.complete -> "Je vastgelegde werk staat ook op ${state.online}."
-                else -> "Er zit werk in dat nog niet op ${state.online} staat."
+                state == null -> msg("quiet.unknown")
+                state.online == null -> msg("quiet.only_here")
+                state.complete -> msg("quiet.online", state.online)
+                else -> msg("quiet.not_all_online", state.online)
             },
-            effect = if (state?.complete == true) "Je kunt het project later opnieuw ophalen. Dit klopt volgens het laatste contact van git met internet, dus kijk zelf of het daar nog staat."
-            else "Gooi dit niet weg zonder kopie. Je AI-assistent kan je helpen om het eerst online te zetten.",
+            effect = if (state?.complete == true) msg("quiet.effect.online")
+            else msg("quiet.effect.only_here"),
             safety = Safety.Check, bytes = bytes, fileCount = files, lastUsedMillis = last,
             comeBack = state?.takeIf { it.complete }?.cloneUrl?.let { "git clone $it" },
             caution = listOfNotNull(
-                "Een deel staat alleen in iCloud. Weggooien kan eerst een download starten.".takeIf { inCloud },
-                "Dit project bevat andere projecten (submodules). Kijk zelf of die ook online staan.".takeIf { Files.exists(Path(path, ".gitmodules")) },
-                onlyHere.takeIf { it.isNotEmpty() }?.joinToString(", ", "Alleen op deze Mac: ", "."),
-                names.takeIf { it.isNotEmpty() }?.let { "Git slaat deze bestanden niet op, bewaar ze zelf: $it." },
-            ).joinToString(" ").ifEmpty { null },
+                msg("partly_in_cloud").takeIf { inCloud },
+                msg("quiet.submodules").takeIf { Files.exists(Path(path, ".gitmodules")) },
+                joined(onlyHere, ", ")?.let { msg("quiet.here", it) },
+                msg("quiet.ignored", names).takeIf { forgotten.isNotEmpty() },
+            ).let(::joined),
         )
     }
 
@@ -444,23 +442,23 @@ class Cleaner(
         val comeBack = rule.comeBack(found.siblings)
         val folder = Path(found.path).parent
         val caution = when {
-            size.inCloud -> "Een deel staat alleen in iCloud. Weggooien kan eerst een download starten."
-            !size.complete -> "Een deel mocht de app niet lezen, dus niet alles is gecontroleerd."
-            isPython && comeBack == null -> "Er is geen lijst met pakketten gevonden, dus je weet later misschien niet meer wat erin zat."
-            linkedBy != null -> "Het project $linkedBy gebruikt deze map ook, via een koppeling."
-            !versionsKnown(rule.folder, folder, found) -> "Nergens staat precies welke versies erin zitten. Later krijg je misschien nieuwere, en daar kan een oud project op vastlopen."
-            rule.folder == "build" && releases.any { Files.exists(Path(found.path, it)) } -> "Hier staat een versie van je app die klaar is om uit te brengen. Bewaar die als je hem nog nodig hebt."
-            size.bytes > 0 && trackedByGit(found.path) -> "Deze map is opgeslagen in git. Dan is hij misschien niet alleen bouwresultaat."
+            size.inCloud -> msg("partly_in_cloud")
+            !size.complete -> msg("clean.partly_unreadable")
+            isPython && comeBack == null -> msg("clean.no_package_list")
+            linkedBy != null -> msg("clean.linked", linkedBy)
+            !versionsKnown(rule.folder, folder, found) -> msg("clean.no_versions")
+            rule.folder == "build" && releases.any { Files.exists(Path(found.path, it)) } -> msg("clean.release")
+            size.bytes > 0 && trackedByGit(found.path) -> msg("clean.tracked")
             else -> null
         }
         val projectName = found.project.path.substringAfterLast('/')
         val inside = Path(found.path).parent.toString().removePrefix(found.project.path).trim('/')
         return CleanItem(
-            path = found.path, group = CleanGroup.Projects, title = projectName + (if (inside.isEmpty()) "" else "/$inside") + ": " + rule.title,
+            path = found.path, group = CleanGroup.Projects, title = joined(listOf(plain(projectName + if (inside.isEmpty()) "" else "/$inside"), rule.title), ": ")!!,
             what = rule.what, effect = when {
-                comeBack == null && rule.folder != "DerivedData" -> "Je moet dit zelf opnieuw opbouwen."
-                rule.folder in setOf("node_modules", ".venv", "venv", "Pods") -> "Het project start pas weer als je de pakketten opnieuw hebt opgehaald."
-                else -> "Dit ontstaat vanzelf opnieuw als je het project weer start of bouwt. Dat duurt één keer langer."
+                comeBack == null && rule.folder != "DerivedData" -> msg("clean.effect.rebuild")
+                rule.folder in setOf("node_modules", ".venv", "venv", "Pods") -> msg("clean.effect.packages")
+                else -> msg("clean.effect.automatic")
             },
             safety = if (caution == null) Safety.Safe else Safety.Check, bytes = size.bytes, fileCount = size.files,
             lastUsedMillis = found.project.newest.get().takeIf { it > 0 }, comeBack = comeBack, caution = caution,

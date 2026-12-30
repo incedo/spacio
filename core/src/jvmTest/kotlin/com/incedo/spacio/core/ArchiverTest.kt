@@ -44,14 +44,14 @@ class ArchiverTest {
     fun heleRouteEnTerughalenNaarLegeMap() {
         backUp()
         val ready = prepare()
-        assertEquals(TaskState.Ready, ready.state, ready.message)
+        assertEquals(TaskState.Ready, ready.state, ready.message.nl)
         assertSourceUntouched()
         val copy = folders.nas.resolve("Exports/film.mov")
         assertEquals("de film", copy.readText())
         assertEquals(Files.getLastModifiedTime(source).toMillis(), Files.getLastModifiedTime(copy).toMillis())
 
         val done = confirm(ready)
-        assertEquals(TaskState.Done, done.state, done.message)
+        assertEquals(TaskState.Done, done.state, done.message.nl)
         assertTrue(!source.exists() && folders.trashFolder.resolve("film.mov").exists())
         assertEquals(done, folders.store.tasks().single())
 
@@ -193,7 +193,7 @@ class ArchiverTest {
         fun view(path: Path) = Files.getFileAttributeView(path, UserDefinedFileAttributeView::class.java)
         view(source).write(name, ByteBuffer.wrap("Rood".toByteArray()))
         val ready = prepare()
-        assertEquals(TaskState.Ready, ready.state, ready.message)
+        assertEquals(TaskState.Ready, ready.state, ready.message.nl)
         assertTrue(name in view(Path(ready.nasPath!!)).list())
     }
 

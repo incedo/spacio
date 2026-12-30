@@ -5,12 +5,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.incedo.spacio.core.CheckFailed
 import com.incedo.spacio.core.DiskSpace
+import com.incedo.spacio.core.Message
 import com.incedo.spacio.core.NasShare
 import com.incedo.spacio.core.NasShares
 import com.incedo.spacio.core.NoAnswerException
 import com.incedo.spacio.core.Store
 import com.incedo.spacio.core.TimeLimit
 import com.incedo.spacio.core.isWithin
+import com.incedo.spacio.core.msg
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption
@@ -51,19 +53,19 @@ class NasModel(
     }
 
     /** Waarom deze gedeelde map niet kan, bijvoorbeeld omdat Qsync hem gelijk houdt met deze Mac. */
-    fun problem(share: NasShare): String? = NasShares.syncProblem(Path(share.path), home, shares)
+    fun problem(share: NasShare): Message? = NasShares.syncProblem(Path(share.path), home, shares)
 
     /** Maakt op verzoek van de gebruiker een eigen map op de gedeelde map en geeft het pad terug. */
     suspend fun prepareFolder(share: NasShare): String {
         withContext(Dispatchers.IO) { problem(share) }?.let { throw CheckFailed(it) }
-        val folder = "${share.path}/${NasShares.FOLDER}"
+        val folder = ask(share.path) { NasShares.archiveFolder(Path(share.path)).toString() } ?: throw CheckFailed(msg("link.no_folder", share.share))
         val made = ask(folder) {
             val path = Path(folder)
             // Is de verbinding net weg, dan mag er geen lege map op de Mac zelf ontstaan.
             if (connected().none { it.path == share.path }) false
             else runCatching { if (!Files.isDirectory(path, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(path) }.isSuccess
         }
-        if (made != true) throw CheckFailed("Op ${share.share} kan geen map gemaakt worden. Controleer of je daar mag schrijven.")
+        if (made != true) throw CheckFailed(msg("link.no_folder", share.share))
         remember(share.address)
         return folder
     }

@@ -41,9 +41,10 @@ fun main() {
     val store = try {
         Store(data.resolve("index.sqlite"))
     } catch (failure: Exception) {
-        javax.swing.JOptionPane.showMessageDialog(null, "${AppInfo.name} kan zijn gegevens niet bewaren. Meestal is de schijf dan helemaal vol.\nLeeg de prullenmand of verwijder een groot bestand, en probeer het opnieuw.", AppInfo.name, javax.swing.JOptionPane.WARNING_MESSAGE)
+        javax.swing.JOptionPane.showMessageDialog(null, tr("store.failed", AppInfo.name), AppInfo.name, javax.swing.JOptionPane.WARNING_MESSAGE)
         return
     }
+    Language.load(store)
     application {
         val model = remember {
             AppModel(
@@ -82,7 +83,7 @@ fun main() {
         // Vlak onder de knop, want op een groot scherm valt een venster in de hoek niet op.
         val helperPosition = mainWindow.position.takeIf { it.isSpecified }?.let { WindowPosition(it.x + 264.dp, it.y + 400.dp) } ?: WindowPosition(Alignment.Center)
         if (model.access.isHelping) Window(
-            onCloseRequest = model.access::stopHelping, title = "${AppInfo.name} toegang geven", alwaysOnTop = true, resizable = false,
+            onCloseRequest = model.access::stopHelping, title = tr("access.window", AppInfo.name), alwaysOnTop = true, resizable = false,
             state = rememberWindowState(size = DpSize(420.dp, 170.dp), position = helperPosition),
         ) {
             AccessHelper(AppInfo.bundle, isSystemInDarkTheme()) { AppInfo.bundle?.let { MacFileActions { null }.reveal(it.path) } }

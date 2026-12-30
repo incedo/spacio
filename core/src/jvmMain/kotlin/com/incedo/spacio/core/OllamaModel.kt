@@ -21,8 +21,8 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 
 /** Een model dat via Ollama op deze Mac draait. Er gaat niets naar buiten. */
-class OllamaModel private constructor(private val model: String) : AdviceModel {
-    override val label: String = "lokaal model $model"
+class OllamaModel private constructor(private val model: String, private val language: String) : AdviceModel {
+    override val label = msg("advice.source.model", model)
 
     override suspend fun advise(question: String, facts: List<Fact>): ModelAnswer {
         val body = buildJsonObject {
@@ -32,18 +32,18 @@ class OllamaModel private constructor(private val model: String) : AdviceModel {
             putJsonArray("messages") {
                 addJsonObject {
                     put("role", "system")
-                    put("content", INSTRUCTION)
+                    put("content", instruction(language))
                 }
                 addJsonObject {
                     put("role", "user")
-                    put("content", "Vraag: $question\nFeiten: ${describe(facts)}")
+                    put("content", "Question: $question\nFacts: ${describe(facts)}")
                 }
             }
         }
         val request = HttpRequest.newBuilder(BASE.resolve("/api/chat")).timeout(Duration.ofMinutes(3))
             .POST(HttpRequest.BodyPublishers.ofString(body.toString())).build()
         val response = runInterruptible(Dispatchers.IO) { client.send(request, HttpResponse.BodyHandlers.ofString()) }
-        check(response.statusCode() == 200) { "Het lokale model gaf een fout (${response.statusCode()})." }
+        if (response.statusCode() != 200) throw CheckFailed(msg("advice.model_failed", response.statusCode().toString()))
         val content = Json.parseToJsonElement(response.body()).jsonObject["message"]!!.jsonObject["content"]!!.jsonPrimitive.content
         return parse(content)
     }
@@ -51,31 +51,31 @@ class OllamaModel private constructor(private val model: String) : AdviceModel {
     companion object {
         private val BASE = URI("http://127.0.0.1:11434")
         private val client: HttpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(1)).build()
-        private const val INSTRUCTION =
-            "Je adviseert in het Nederlands welke bestanden naar een NAS kunnen. Je kent alleen de feiten en de codes. " +
-                "Antwoord met JSON: {\"samenvatting\": tekst, \"adviezen\": [{\"code\": code, \"voorstel\": \"archiveren\" of \"eerst kopieren\" of \"bewaren\", " +
-                "\"reden\": korte zin, \"onzeker\": true of false}]}. Kies archiveren alleen als komtInAanmerking waar is en nasKopie Identiek is. " +
-                "Zet het belangrijkste advies eerst en verzin geen codes of getallen."
+        private fun instruction(language: String) =
+            "You advise which files can move to a NAS. You only know the facts and the codes. Write every text in $language. " +
+                "Answer with JSON: {\"summary\": text, \"suggestions\": [{\"code\": code, \"proposal\": \"archive\" or \"copy first\" or \"keep\", " +
+                "\"reason\": short sentence, \"uncertain\": true or false}]}. Only choose archive when eligible is true and nasCopy is Identical. " +
+                "Put the most important suggestion first and do not make up codes or numbers."
 
-        /** Het eerste geïnstalleerde model, of null als Ollama niet draait of geen model heeft. */
-        suspend fun find(): OllamaModel? = runCatching {
+        /** Het eerste geïnstalleerde model, of null als Ollama niet draait of geen model heeft. Het antwoordt in [language], de Engelse naam van een taal. */
+        suspend fun find(language: String): OllamaModel? = runCatching {
             val request = HttpRequest.newBuilder(BASE.resolve("/api/tags")).timeout(Duration.ofSeconds(2)).build()
             val response = runInterruptible(Dispatchers.IO) { client.send(request, HttpResponse.BodyHandlers.ofString()) }
             Json.parseToJsonElement(response.body()).jsonObject["models"]!!.jsonArray
-                .firstNotNullOfOrNull { it.jsonObject["name"]?.jsonPrimitive?.contentOrNull }?.let(::OllamaModel)
+                .firstNotNullOfOrNull { it.jsonObject["name"]?.jsonPrimitive?.contentOrNull }?.let { OllamaModel(it, language) }
         }.getOrNull()
 
         internal fun describe(facts: List<Fact>): String = buildJsonObject {
-            putJsonArray("bestanden") {
+            putJsonArray("files") {
                 facts.forEach {
                     addJsonObject {
                         put("code", it.code)
-                        put("type", it.kind.label)
-                        put("grootte", formatBytes(it.bytes))
-                        put("dagenOngewijzigd", it.ageDays)
-                        put("project", it.project)
-                        put("nasKopie", it.nasCopy.label)
-                        put("komtInAanmerking", it.eligible)
+                        put("type", it.kind.name)
+                        put("size", Translations.of(Translations.FALLBACK).bytes(it.bytes))
+                        put("daysUnchanged", it.ageDays)
+                        put("project", it.project.name)
+                        put("nasCopy", it.nasCopy.name)
+                        put("eligible", it.eligible)
                     }
                 }
             }
@@ -83,17 +83,17 @@ class OllamaModel private constructor(private val model: String) : AdviceModel {
 
         internal fun parse(content: String): ModelAnswer {
             val answer = Json.parseToJsonElement(content).jsonObject
-            val suggestions = answer["adviezen"]?.jsonArray.orEmpty().mapNotNull { it as? JsonObject }.mapNotNull { item ->
+            val suggestions = answer["suggestions"]?.jsonArray.orEmpty().mapNotNull { it as? JsonObject }.mapNotNull { item ->
                 fun text(name: String) = (item[name] as? JsonPrimitive)?.contentOrNull
-                val proposal = when (text("voorstel")?.lowercase()) {
-                    "archiveren" -> Proposal.ArchiveNow
-                    "eerst kopieren", "eerst kopiëren" -> Proposal.CopyFirst
-                    "bewaren" -> Proposal.Keep
+                val proposal = when (text("proposal")?.lowercase()) {
+                    "archive" -> Proposal.ArchiveNow
+                    "copy first" -> Proposal.CopyFirst
+                    "keep" -> Proposal.Keep
                     else -> return@mapNotNull null
                 }
-                Suggestion(text("code") ?: return@mapNotNull null, proposal, text("reden").orEmpty(), (item["onzeker"] as? JsonPrimitive)?.booleanOrNull ?: true)
+                Suggestion(text("code") ?: return@mapNotNull null, proposal, plain(text("reason").orEmpty()), (item["uncertain"] as? JsonPrimitive)?.booleanOrNull ?: true)
             }
-            return ModelAnswer((answer["samenvatting"] as? JsonPrimitive)?.contentOrNull.orEmpty(), suggestions)
+            return ModelAnswer(plain((answer["summary"] as? JsonPrimitive)?.contentOrNull.orEmpty()), suggestions)
         }
     }
 }

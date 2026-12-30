@@ -12,18 +12,18 @@ import kotlinx.coroutines.sync.withPermit
 internal class Media(
     private val cache: HashCache,
     private val patienceMillis: Long,
-    private val uncertain: MutableMap<String, String>,
-    private val onProgress: (done: Int, total: Int, what: String, path: String) -> Unit = { _, _, _, _ -> },
+    private val uncertain: MutableMap<String, Message>,
+    private val onProgress: (done: Int, total: Int, progressKey: String, path: String) -> Unit = { _, _, _, _ -> },
 ) {
     /** Geeft per bestand het antwoord van [read], of null als het bestand niet te lezen is. */
-    suspend fun read(files: List<FileEntry>, kind: String, what: String, parallel: Int, read: (String) -> String?): Map<FileEntry, String> = coroutineScope {
+    suspend fun read(files: List<FileEntry>, kind: String, progressKey: String, parallel: Int, read: (String) -> String?): Map<FileEntry, String> = coroutineScope {
         val limit = Semaphore(parallel)
         val done = AtomicInteger()
         val stuck = AtomicInteger()
         files.map { file ->
             async {
                 limit.withPermit {
-                    onProgress(done.get(), files.size, what, file.path)
+                    onProgress(done.get(), files.size, progressKey, file.path)
                     file to one(file, kind, stuck, read).also { done.incrementAndGet() }
                 }
             }

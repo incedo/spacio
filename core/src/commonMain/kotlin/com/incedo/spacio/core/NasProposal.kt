@@ -1,22 +1,22 @@
 package com.incedo.spacio.core
 
 /** Soorten bestanden die zonder veel last op een NAS kunnen staan. [sure] is false als alleen de gebruiker dat kan beoordelen. */
-enum class MoveKind(val label: String, val why: String, val sure: Boolean = true) {
-    Videos("Oude video’s en opnames", "Je kijkt ze ook gewoon vanaf de NAS. Gebruik je er nog een in een montage, laat die dan staan."),
-    Exports("Exports", "Dit is een eindresultaat. Je hebt het pas weer nodig als je het nog eens wilt bekijken of delen."),
-    Installers("Installatiebestanden", "Apps die al geïnstalleerd zijn, blijven werken. Vaak kun je ze ook opnieuw downloaden, dan is opruimen genoeg."),
-    Archives("Zip-bestanden", "Een ingepakt bestand gebruik je pas weer als je het uitpakt."),
-    Media("Grote foto’s en geluid", "Losse bestanden buiten je bibliotheken van Foto’s en Muziek."),
-    Documents("Grote documenten", "Je opent ze ook rechtstreeks vanaf de NAS."),
-    Other("Kijk hier zelf even naar", "De app herkent dit soort bestand niet. Verplaats het alleen als je weet dat geen programma het nodig heeft.", sure = false),
+enum class MoveKind(val label: Message, val why: Message, val sure: Boolean = true) {
+    Videos(msg("move.videos"), msg("move.videos.why")),
+    Exports(msg("move.exports"), msg("move.exports.why")),
+    Installers(msg("group.installers"), msg("move.installers.why")),
+    Archives(msg("move.archives"), msg("move.archives.why")),
+    Media(msg("move.media"), msg("move.media.why")),
+    Documents(msg("move.documents"), msg("move.documents.why")),
+    Other(msg("move.other"), msg("move.other.why"), sure = false),
 }
 
 /** Wat bewust op de Mac blijft. */
-enum class StayReason(val label: String, val why: String) {
-    Synced("Mappen die gelijklopen met je NAS of de cloud", "Wat je hier weghaalt, kan ook aan de andere kant verdwijnen. Ruimte maken doe je in die app zelf, zoals Qsync of iCloud."),
-    Libraries("Apps en hun bibliotheken, zoals Foto’s en Muziek", "Deze werken niet goed meer als er bestanden uit verdwijnen."),
-    Projects("Bestanden in projecten", "Een project gaat stuk als er één bestand uit verdwijnt. Pakketten zoals node_modules en caches maak je beter opnieuw aan."),
-    Databases("Databases, virtuele machines en AI-modellen", "Programma’s verwachten die op een vaste, snelle plek."),
+enum class StayReason(val label: Message, val why: Message) {
+    Synced(msg("stay.synced"), msg("stay.synced.why")),
+    Libraries(msg("stay.libraries"), msg("stay.libraries.why")),
+    Projects(msg("stay.projects"), msg("stay.projects.why")),
+    Databases(msg("stay.databases"), msg("stay.databases.why")),
 }
 
 data class MoveItem(val file: FileEntry, val kind: MoveKind, val lastUsedMillis: Long, val onNas: Boolean)

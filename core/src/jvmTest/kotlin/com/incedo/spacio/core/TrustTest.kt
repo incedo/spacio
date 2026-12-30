@@ -27,7 +27,7 @@ class TrustTest {
     private fun file(path: String, content: String = "inhoud van $path"): Path = folders.file(home, path, content, 100)
     private fun find() = runBlocking { cleaner.find(minimumBytes = 1) }
     private fun CleanupResult.at(path: String) = items.find { it.path == "$home/$path" }
-    private fun failure(block: suspend () -> Unit) = assertFailsWith<CheckFailed> { runBlocking { block() } }.message!!
+    private fun failure(block: suspend () -> Unit) = assertFailsWith<CheckFailed> { runBlocking { block() } }.explanation.nl
     private fun entry(path: Path) = runBlocking { Scanner(home = home.toString()).scan(home) }.files.single { it.path == path.toString() }
     private fun app() {
         file("app/package.json"); file("app/package-lock.json"); file("app/node_modules/a.js")
@@ -52,7 +52,7 @@ class TrustTest {
         assertEquals(Safety.Check, result.at("los/node_modules")!!.safety)
         assertEquals(Safety.Safe, result.at("groot/packages/a/node_modules")!!.safety)
         assertEquals(Safety.Check, result.at("bot/.venv")!!.safety)
-        assertTrue("uit te brengen" in result.at("telefoon/build")!!.caution!!)
+        assertTrue("uit te brengen" in result.at("telefoon/build")!!.caution.nl)
     }
 
     @Test
@@ -61,7 +61,7 @@ class TrustTest {
         file("app-kopie/package.json")
         Files.createSymbolicLink(home.resolve("app-kopie/node_modules"), home.resolve("app/node_modules"))
         val result = find()
-        assertTrue("app-kopie" in result.items.single().caution!!)
+        assertTrue("app-kopie" in result.items.single().caution.nl)
         assertEquals(Safety.Check, result.items.single().safety)
     }
 
@@ -135,7 +135,7 @@ class TrustTest {
         }
         val result = runBlocking { cleaner.find(minimumBytes = 0) }
         assertEquals(Safety.Check, result.at("app/node_modules")!!.safety)
-        assertTrue("iCloud" in result.at("app/node_modules")!!.caution!!)
+        assertTrue("iCloud" in result.at("app/node_modules")!!.caution.nl)
     }
 
     @Test
@@ -201,11 +201,11 @@ class TrustTest {
 
     @Test
     fun afgebrokenKopieStaatNaEenHerstartWeerInDeWachtrij() {
-        val task = folders.task(file("film.mov")).copy(state = TaskState.Running, stepsDone = 1, message = "Kopiëren naar NAS")
+        val task = folders.task(file("film.mov")).copy(state = TaskState.Running, stepsDone = 1, message = msg("archive.copying"))
         folders.store.saveTask(task)
         Store(folders.base.resolve("db/index.sqlite")).use { again ->
             assertEquals(TaskState.Waiting, again.tasks().single().state)
-            assertTrue("Onderbroken" in again.tasks().single().message)
+            assertTrue("Onderbroken" in again.tasks().single().message.nl)
         }
     }
 }

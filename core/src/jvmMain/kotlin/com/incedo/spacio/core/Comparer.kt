@@ -47,7 +47,7 @@ class Comparer(
         findSimilar: Boolean = true,
         /** Krijgt de exacte kopieën, terwijl het zoeken naar gelijkende foto's en video's nog loopt. */
         onExact: suspend (Comparison) -> Unit = {},
-        onProgress: (text: String) -> Unit = {},
+        onProgress: (Message) -> Unit = {},
     ): Comparison = withContext(dispatcher) {
         try {
             Run(rules, onProgress).compare(scan, nas, findSimilar, onExact)
@@ -56,8 +56,8 @@ class Comparer(
         }
     }
 
-    private inner class Run(val rules: Rules, val onProgress: (String) -> Unit) {
-        val uncertain: MutableMap<String, String> = ConcurrentHashMap()
+    private inner class Run(val rules: Rules, val onProgress: (Message) -> Unit) {
+        val uncertain: MutableMap<String, Message> = ConcurrentHashMap()
         val samples: MutableMap<String, String> = ConcurrentHashMap()
         val hashes: MutableMap<String, String> = ConcurrentHashMap()
         val local = Semaphore(Scanner.PARALLEL)
@@ -75,7 +75,7 @@ class Comparer(
             cache.flush()
             onExact(exact)
             if (!findSimilar) return exact
-            val media = Media(cache, patienceMillis, uncertain) { done, total, what, path -> report { "Gelijkende $what zoeken: $done van $total, bij ${path.substringAfterLast('/')}" } }
+            val media = Media(cache, patienceMillis, uncertain) { done, total, key, path -> report { msg(key, done, total, path.substringAfterLast('/')) } }
             val similar = SimilarVideos.find(files, duplicates, media, videos) + SimilarImages.find(files, duplicates, media)
             return exact.copy(similar = similar, uncertain = uncertainFiles(), similarDone = true)
         }
@@ -85,7 +85,7 @@ class Comparer(
         private suspend fun duplicates(files: List<FileEntry>): List<DuplicateGroup> {
             val sameSize = files.groupBy { it.size }.values.filter { it.size > 1 }
             val sampled = sameSize.flatten().filter { it.size > SAMPLE_FROM }
-            each(sampled, local, { "Vluchtig vergelijken" }) { sample(it) }
+            each(sampled, local, { msg("compare.quick") }) { sample(it) }
             val equalSamples = sameSize.flatMap { group ->
                 if (group[0].size <= SAMPLE_FROM) listOf(group)
                 else group.filter { it.path in samples }.groupBy { samples[it.path] }.values.filter { it.size > 1 }
@@ -105,8 +105,8 @@ class Comparer(
             val nasBySize = nas.counted.groupBy { it.size }
             val candidates = files.filter { it.size in nasBySize }
             val options = candidates.mapTo(HashSet()) { it.size }.flatMap { nasBySize.getValue(it) }
-            each(candidates, local, { "Vluchtig vergelijken" }) { sample(it) }
-            each(options, remote, { "NAS vluchtig vergelijken" }) { sample(it) }
+            each(candidates, local, { msg("compare.quick") }) { sample(it) }
+            each(options, remote, { msg("compare.quick_nas") }) { sample(it) }
             val here = candidates.mapNotNullTo(HashSet()) { samples[it.path] }
             val there = options.filter { samples[it.path] in here }.groupBy { samples.getValue(it.path) }
             val likely = candidates.filter { samples[it.path] in there }
@@ -136,7 +136,7 @@ class Comparer(
             val total = todo.sumOf { it.size }
             val read = AtomicLong()
             // Grote bestanden eerst, zodat er aan het eind niet één grote overblijft.
-            each(todo.sortedByDescending { it.size }, limit, { "${formatBytes(read.get().coerceAtMost(total))} van ${formatBytes(total)} vergeleken" }) { file ->
+            each(todo.sortedByDescending { it.size }, limit, { msg("compare.read", Size(read.get().coerceAtMost(total)), Size(total)) }) { file ->
                 val own = AtomicLong()
                 guarded(file.path) {
                     hashes[file.path] = TimeLimit.run(file.path, patienceMillis, own::get) {
@@ -149,12 +149,12 @@ class Comparer(
             }
         }
 
-        private suspend fun each(files: List<FileEntry>, limit: Semaphore, text: () -> String, action: suspend (FileEntry) -> Unit) = coroutineScope {
+        private suspend fun each(files: List<FileEntry>, limit: Semaphore, text: () -> Message, action: suspend (FileEntry) -> Unit) = coroutineScope {
             val done = AtomicInteger()
             files.map { file ->
                 async {
                     limit.withPermit {
-                        report { "${text()}, ${done.get()} van ${files.size} bestanden, bij ${file.name}" }
+                        report { msg("compare.progress", text(), done.get(), files.size, file.name) }
                         action(file)
                         done.incrementAndGet()
                     }
@@ -162,7 +162,7 @@ class Comparer(
             }.awaitAll()
         }
 
-        private inline fun report(text: () -> String) {
+        private inline fun report(text: () -> Message) {
             val now = System.nanoTime()
             val before = lastReport.get()
             if (now - before > 100_000_000 && lastReport.compareAndSet(before, now)) onProgress(text())
@@ -172,11 +172,11 @@ class Comparer(
             try {
                 block()
             } catch (_: FileChangedException) {
-                uncertain[path] = "Gewijzigd tijdens scan"
+                uncertain[path] = msg("uncertain.changed")
             } catch (_: NoAnswerException) {
                 uncertain[path] = NO_ANSWER
             } catch (_: IOException) {
-                uncertain[path] = "Niet leesbaar tijdens scan"
+                uncertain[path] = msg("uncertain.unreadable")
             }
         }
     }
@@ -184,6 +184,6 @@ class Comparer(
     internal companion object {
         /** Kleinere bestanden zijn in één keer helemaal gelezen. */
         const val SAMPLE_FROM = 64 * 1024L
-        const val NO_ANSWER = "Overgeslagen, want het bestand gaf te lang geen antwoord"
+        val NO_ANSWER = msg("uncertain.no_answer")
     }
 }

@@ -1,7 +1,5 @@
 package com.incedo.spacio.app.ui
 
-import com.incedo.spacio.core.Scanner
-import com.incedo.spacio.core.formatBytes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -12,13 +10,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Switch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,72 +29,82 @@ import com.incedo.spacio.app.AppInfo
 import com.incedo.spacio.app.AppModel
 import com.incedo.spacio.app.FileActions
 import com.incedo.spacio.app.Folder
+import com.incedo.spacio.app.Language
+import com.incedo.spacio.app.text
+import com.incedo.spacio.app.tr
+import com.incedo.spacio.core.Scanner
+import com.incedo.spacio.core.Size
+import com.incedo.spacio.core.Translations
 
 @Composable
 fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAccess: () -> Unit) {
-    Header("Instellingen", "${AppInfo.name} ${AppInfo.version}. Alles blijft op deze Mac.")
+    Header(tr("screen.settings"), tr("settings.subtitle", AppInfo.name, AppInfo.version))
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(24.dp).widthIn(max = 820.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Strong("Locaties", size = 18)
+        Strong(tr("settings.language"), size = 18)
+        Choice(listOf<Pair<String?, String>>(null to tr("settings.language.system", Language.nameOf(Language.ofMac))) + Translations.languages.map { it to Language.nameOf(it) }.sortedBy { it.second }, Language.chosen) { model.changeLanguage(it) }
+        Small(tr("settings.language.why"))
+
+        Strong(tr("settings.locations"), Modifier.padding(top = 12.dp), size = 18)
         for ((folder, note) in listOf(
-            Folder.Mac to "De map die de app scant, bijvoorbeeld je thuismap.",
-            Folder.Nas to "Een gedeelde map op de NAS. Hier komen de kopieën. Een map van Qsync of een andere sync-app kan niet.",
-            Folder.Backup to "Een tweede kopie van de NAS op andere opslag. Zonder deze map wordt niets opgeruimd na archiveren.",
+            Folder.Mac to tr("settings.mac.why"),
+            Folder.Nas to tr("settings.nas.why"),
+            Folder.Backup to tr("settings.backup.why"),
         )) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Column(Modifier.weight(1f)) {
-                    Strong(folder.label)
-                    Text(model.folders[folder]?.let(::shortPath) ?: "Nog niet gekozen")
+                    Strong(text(folder.label))
+                    Text(model.folders[folder]?.let(::shortPath) ?: tr("not_chosen"))
                     Small(note)
                 }
-                PlainButton(if (model.folders[folder] == null) "Kies map" else "Wijzig", enabled = !model.isBusy) {
-                    actions.chooseFolder("Kies de ${folder.label}")?.let { model.chooseFolder(folder, it) }
+                PlainButton(if (model.folders[folder] == null) tr("button.choose_folder") else tr("button.change"), enabled = !model.isBusy) {
+                    actions.chooseFolder(text(folder.choose))?.let { model.chooseFolder(folder, it) }
                 }
             }
             if (folder == Folder.Nas) NasLink(model, actions)
             HorizontalDivider(color = Palette.line)
         }
 
-        Strong("Volle schijf", Modifier.padding(top = 12.dp), size = 18)
+        Strong(tr("settings.full_disk"), Modifier.padding(top = 12.dp), size = 18)
         Row(
             Modifier.fillMaxWidth().toggleable(model.watchSpace, role = Role.Switch) { model.changeWatchSpace(it) },
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Column(Modifier.weight(1f)) {
-                Text("Houd mijn vrije ruimte in de gaten")
-                Small("${AppInfo.name} blijft in de menubalk staan en waarschuwt als er minder dan 10% vrij is, ook als het venster dicht is.")
+                Text(tr("settings.watch"))
+                Small(tr("settings.watch.why", AppInfo.name))
             }
             Switch(model.watchSpace, null)
         }
-        Strong("Startfilter voor archiveren", Modifier.padding(top = 12.dp), size = 18)
-        Text("Bestanden die minstens zo groot en zo oud zijn, stelt de app voor in Bewaarkeuze. Het NAS-voorstel gebruikt dezelfde ouderdom, maar kijkt al vanaf 100 MB.", color = Palette.muted)
+        Strong(tr("settings.filter"), Modifier.padding(top = 12.dp), size = 18)
+        Text(tr("settings.filter.why"), color = Palette.muted)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            NumberField(model.filter.minBytes / 1e9, "Minimale grootte in GB") { model.changeFilter(model.filter.copy(minBytes = (it * 1e9).toLong())) }
-            Text("GB en")
-            NumberField(model.filter.minAgeDays.toDouble(), "Minimaal aantal dagen ongewijzigd") { model.changeFilter(model.filter.copy(minAgeDays = it.toInt())) }
-            Text("dagen niet gewijzigd")
+            NumberField(model.filter.minBytes / 1e9, tr("settings.min_size")) { model.changeFilter(model.filter.copy(minBytes = (it * 1e9).toLong())) }
+            Text(tr("settings.gb_and"))
+            NumberField(model.filter.minAgeDays.toDouble(), tr("settings.min_days")) { model.changeFilter(model.filter.copy(minAgeDays = it.toInt())) }
+            Text(tr("settings.days"))
         }
 
-        Strong("AI-advies", Modifier.padding(top = 12.dp), size = 18)
-        Option("Lokaal model via Ollama", "Bestandsnamen en inhoud gaan nooit naar het model. Is er geen model, dan gelden de vaste regels.", model.useAi) { model.changeUseAi(true) }
-        Option("Geen AI", "Alleen de vaste regels van de app.", !model.useAi) { model.changeUseAi(false) }
+        Strong(tr("screen.advice"), Modifier.padding(top = 12.dp), size = 18)
+        Option(tr("settings.local_model"), tr("settings.local_model.why"), model.useAi) { model.changeUseAi(true) }
+        Option(tr("settings.no_ai"), tr("settings.no_ai.why"), !model.useAi) { model.changeUseAi(false) }
 
-        Strong("Vastgezet", Modifier.padding(top = 12.dp), size = 18)
-        if (model.pins.isEmpty()) Text("Niets vastgezet. In Schijfruimte kun je bestanden en mappen vastzetten.", color = Palette.muted)
+        Strong(tr("project.pinned"), Modifier.padding(top = 12.dp), size = 18)
+        if (model.pins.isEmpty()) Text(tr("settings.no_pins"), color = Palette.muted)
         for (path in model.pins.sorted()) Row(verticalAlignment = Alignment.CenterVertically) {
             Text(shortPath(path), Modifier.weight(1f), maxLines = 1)
-            LinkText("Maak los") { model.setPinned(path, false) }
+            LinkText(tr("button.unpin")) { model.setPinned(path, false) }
         }
 
-        Strong("Toegang tot je schijf", Modifier.padding(top = 12.dp), size = 18)
+        Strong(tr("settings.access"), Modifier.padding(top = 12.dp), size = 18)
         if (model.access.granted == false) {
-            Text("Nu vraagt macOS per map of ${AppInfo.name} erin mag kijken. Zonder toegang telt een map niet mee.")
-            PlainButton("Regel het in één keer") { model.access.ask(); onAskAccess() }
-        } else Text("${AppInfo.name} mag overal kijken. Je zet dat uit in Systeeminstellingen, bij Privacy en beveiliging en dan Volledige schijftoegang.")
-        Strong("Kleine bestanden", Modifier.padding(top = 12.dp), size = 18)
-        Text("Bestanden kleiner dan ${formatBytes(Scanner.SMALL_FILE_BYTES)} tellen mee in de grootte van hun map, maar worden niet los getoond of vergeleken. Voor foto's ligt die grens lager.")
-        Strong("Altijd overslaan", Modifier.padding(top = 12.dp), size = 18)
-        Text("Bij archiveren en dubbele bestanden blijven systeembestanden, apps, app-gegevens, fotobibliotheken en verborgen mappen altijd staan. Dat kun je niet uitzetten. Opruimen kijkt alleen op plekken waarvan bekend is wat er staat.")
-        Panel { Text("De app verplaatst alleen naar de prullenmand en leegt die nooit. De ruimte komt pas vrij als jij de prullenmand leegt.") }
+            Text(tr("settings.access.per_folder", AppInfo.name))
+            PlainButton(tr("button.arrange_access")) { model.access.ask(); onAskAccess() }
+        } else Text(tr("settings.access.full", AppInfo.name))
+        Strong(tr("small_files"), Modifier.padding(top = 12.dp), size = 18)
+        Text(tr("settings.small_files.why", Size(Scanner.SMALL_FILE_BYTES)))
+        Strong(tr("settings.always_skip"), Modifier.padding(top = 12.dp), size = 18)
+        Text(tr("settings.always_skip.why"))
+        Panel { Text(tr("settings.trash_only")) }
     }
 }
 
