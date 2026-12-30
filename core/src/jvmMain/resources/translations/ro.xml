@@ -1,0 +1,1443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Acordați din nou acces pentru %1$s</string>
+    <string name="access.already">Dacă %1$s este deja în listă, săriți peste acest pas.</string>
+    <string name="access.done">Gata. %1$s observă singură și se redeschide dacă este nevoie.</string>
+    <string name="access.drag">Trageți pictograma din fereastra mică în listă.</string>
+    <string name="access.drag_this">Trageți această pictogramă în listă</string>
+    <string name="access.icon">%1$s, trageți asta în listă</string>
+    <string name="access.lost">Din cauza versiunii noi, accesul la disc a expirat. Îl reactivați într-o clipă.</string>
+    <string name="access.no_drag">Tragerea nu merge? Afișați în Finder</string>
+    <string name="access.once">Acordați accesul o singură dată și nu mai primiți întrebări</string>
+    <string name="access.promise">Chiar și cu acces, %1$s nu curăță nimic fără acordul dvs. și nimic nu ajunge pe internet. Dacă săriți peste acest pas, totul funcționează, dar macOS vă întreabă la fiecare dosar. Puteți face asta și mai târziu, din Configurări.</string>
+    <string name="access.remove_old">Faceți clic pe elementul vechi %1$s din listă și eliminați-l cu butonul minus.</string>
+    <string name="access.stuck">Comutatorul este activat, dar nu se întâmplă nimic?</string>
+    <string name="access.switch">Activați comutatorul de lângă %1$s. macOS vă cere parola sau amprenta.</string>
+    <string name="access.then_switch">Apoi activați comutatorul de lângă %1$s.</string>
+    <string name="access.turn_on">Activați %1$s în listă</string>
+    <string name="access.usage">%1$s verifică aici cât spațiu ocupă fișierele dvs. Nimic nu se schimbă fără acordul dvs.</string>
+    <string name="access.why">Altfel, macOS întreabă pentru fiecare dosar dacă %1$s poate privi în el. Doar dvs. puteți activa asta, nicio aplicație nu o poate face singură.</string>
+    <string name="access.window">Acordați acces pentru %1$s</string>
+
+    <string name="advice.app_fills">Aplicația completează singură numele reale. Modelul nu le vede.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Deja identic pe NAS și nemodificat de %1$s zi.</item>
+        <item quantity="few">Deja identic pe NAS și nemodificat de %1$s zile.</item>
+        <item quantity="other">Deja identic pe NAS și nemodificat de %1$s de zile.</item>
+    </plurals>
+    <string name="advice.ask">Puneți o întrebare despre fișierele dvs., de exemplu:</string>
+    <string name="advice.collecting">Se adună datele</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Nemodificat de %1$s zi, dar copia de pe NAS nu este confirmată.</item>
+        <item quantity="few">Nemodificat de %1$s zile, dar copia de pe NAS nu este confirmată.</item>
+        <item quantity="other">Nemodificat de %1$s de zile, dar copia de pe NAS nu este confirmată.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Copia de pe NAS nu este încă confirmată.</string>
+    <string name="advice.copy_first_title">Trebuie copiat mai întâi</string>
+    <string name="advice.example">Vreau să eliberez 30 GB. Ce videoclipuri pot merge pe NAS?</string>
+    <string name="advice.example_installers">Ce fișiere de instalare pot fi eliminate de pe Mac?</string>
+    <string name="advice.facts">Date folosite</string>
+    <string name="advice.ignored">Ignorat</string>
+    <string name="advice.keep">Nu îndeplinește regulile de arhivare.</string>
+    <string name="advice.local">Modelul local</string>
+    <string name="advice.model_failed">Modelul local a dat o eroare (%1$s).</string>
+    <string name="advice.model_sees">Modelul primește doar un cod temporar. Nu poate modifica fișiere.</string>
+    <string name="advice.on_nas">Deja pe NAS</string>
+    <string name="advice.on_nas.why">Conținutul este identic. După verificarea copiei de rezervă, copia locală poate fi eliminată.</string>
+    <string name="advice.placeholder">Puneți o întrebare despre fișierele dvs.</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s propunere nu le-a respectat și a fost lăsată deoparte.</item>
+        <item quantity="few">%1$s propuneri nu le-au respectat și au fost lăsate deoparte.</item>
+        <item quantity="other">%1$s de propuneri nu le-au respectat și au fost lăsate deoparte.</item>
+    </plurals>
+    <string name="advice.scan_first">Scanați mai întâi un dosar.</string>
+    <string name="advice.show_model">Afișează ce vede modelul</string>
+    <string name="advice.show_names">Afișează numele reale</string>
+    <string name="advice.source">Sursă: %1$s. Aplicația verifică fiecare propunere după reguli fixe.</string>
+    <string name="advice.source.model">modelul local %1$s</string>
+    <string name="advice.source.rules">reguli fixe</string>
+    <string name="advice.stays">Rămâne pe Mac</string>
+    <string name="advice.stays.why">Fixat, în uz sau în afara filtrului inițial.</string>
+    <string name="advice.subtitle">Aplicația adună datele, IA sortează și explică.</string>
+    <string name="advice.summary.none">Niciunul dintre aceste fișiere nu este potrivit acum pentru NAS.</string>
+    <string name="advice.summary.not_on_nas">Sunt potriviți %1$s. Copia de pe NAS nu este încă confirmată.</string>
+    <string name="advice.summary.on_nas">Din %1$s potriviți, %2$s se află și pe NAS.</string>
+    <string name="advice.summary.short">Ați cerut %1$s. Sunt potriviți %2$s, deci nu este suficient.</string>
+    <string name="advice.title">Cere sfatul IA</string>
+    <string name="advice.uncertain">Nesigur.</string>
+    <string name="advice.unusable">Modelul local nu a dat un răspuns utilizabil. Acest sfat vine din regulile fixe.</string>
+    <string name="advice.waiting">Se așteaptă %1$s</string>
+    <string name="advice.words.archive">instalare, program de instalare, zip, dmg</string>
+    <string name="advice.words.audio">sunet, muzică, audio</string>
+    <string name="advice.words.document">document</string>
+    <string name="advice.words.photo">fotografie, poză, imagine</string>
+    <string name="advice.words.video">video, film, export</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">acum %1$s zi</item>
+        <item quantity="few">acum %1$s zile</item>
+        <item quantity="other">acum %1$s de zile</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">acum %1$s lună</item>
+        <item quantity="few">acum %1$s luni</item>
+        <item quantity="other">acum %1$s de luni</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">acum %1$s an</item>
+        <item quantity="few">acum %1$s ani</item>
+        <item quantity="other">acum %1$s de ani</item>
+    </plurals>
+
+    <string name="already_there">Există deja un fișier în %1$s.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s și încă %2$s</item>
+        <item quantity="few">%1$s și încă %2$s</item>
+        <item quantity="other">%1$s și încă %2$s</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio reface indexul.</string>
+    <string name="android_studio.what">Indexul Android Studio.</string>
+
+    <string name="apps.cache_of">Cache-ul aplicațiilor dvs.</string>
+    <string name="apps.can_take_off">Acum puteți elimina aplicația și datele ei de pe Mac.</string>
+    <string name="apps.cannot_park">Nu se poate parca: %1$s</string>
+    <string name="apps.changes_nothing">Asta nu modifică nimic.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">%1$s aplicație selectată, %2$s în total.</item>
+        <item quantity="few">%1$s aplicații selectate, %2$s în total.</item>
+        <item quantity="other">%1$s de aplicații selectate, %2$s în total.</item>
+    </plurals>
+    <string name="apps.counting">Se calculează aplicațiile dvs.</string>
+    <string name="apps.counting_button">Se calculează…</string>
+    <string name="apps.data_of">Datele aplicațiilor</string>
+    <string name="apps.data_of_yours">Datele aplicațiilor dvs.</string>
+    <string name="apps.delete.again">Se poate instala din nou.</string>
+    <string name="apps.delete.data">Date și configurări</string>
+    <string name="apps.delete.data.why">Aici pot fi proiecte, mesaje sau licențe. Dacă nu bifați asta, o instalare nouă regăsește totul.</string>
+    <string name="apps.delete.footer">%1$s în total. Spațiul se eliberează când goliți coșul.</string>
+    <string name="apps.delete.open">Închideți mai întâi aplicația, altfel rămâne pe loc.</string>
+    <string name="apps.delete.why">Tot ce este bifat merge în coș. Cât timp nu îl goliți, puteți pune totul înapoi de aici, cu un clic. Dosarele pe care o aplicație le folosește în comun cu altele rămân.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Eliminați %1$s aplicație?</item>
+        <item quantity="few">Eliminați %1$s aplicații?</item>
+        <item quantity="other">Eliminați %1$s de aplicații?</item>
+    </plurals>
+    <string name="apps.delete_one">Eliminați %1$s?</string>
+    <string name="apps.failed">Calculul nu a reușit</string>
+    <string name="apps.failed.why">Nimic nu a fost modificat. Încercați din nou.</string>
+    <string name="apps.in_trash">În coș, %1$s</string>
+    <string name="apps.in_trash.why">Spațiul se eliberează când goliți coșul. Până atunci, totul poate fi pus înapoi.</string>
+    <string name="apps.largest">Cele mai mari</string>
+    <string name="apps.last_changed">Ultima modificare: %1$s</string>
+    <string name="apps.least_used">Cele mai puțin folosite</string>
+    <string name="apps.library">Se parcurge dosarul dvs. Bibliotecă</string>
+    <string name="apps.library_folder">Dosarul dvs. Bibliotecă</string>
+    <string name="apps.name_open">%1$s, deschisă acum</string>
+    <string name="apps.no_date">macOS nu a păstrat o dată pentru acestea. Asta nu înseamnă că nu le folosiți niciodată.</string>
+    <string name="apps.no_delete">Nu se poate elimina aici</string>
+    <string name="apps.no_park">Această aplicație nu poate fi parcată</string>
+    <string name="apps.open_now">Deschisă acum</string>
+    <string name="apps.package_checked">Pachet verificat pe NAS-ul dvs.</string>
+    <string name="apps.package_checked_twice">Pachet verificat pe NAS-ul dvs., cu o a doua copie</string>
+    <string name="apps.package_on_nas">Pachet pe NAS-ul dvs.</string>
+    <string name="apps.park.goes">Pleacă împreună cu ea: aplicația, datele și configurările ei</string>
+    <string name="apps.park.not">Nu pleacă împreună cu ea: cache-ul, parolele din portchei și dosarele folosite în comun cu alte aplicații. După ce o puneți înapoi, s-ar putea să trebuiască să vă autentificați din nou sau să introduceți o licență. Deocamdată nimic nu este eliminat de pe Mac.</string>
+    <string name="apps.park.offer">Nu aveți nevoie de ea o vreme? Parcați-o pe NAS</string>
+    <string name="apps.park.offer.why">Aplicația și datele ei merg împreună într-un singur pachet. Mai târziu puneți totul înapoi cu un clic.</string>
+    <string name="apps.park_needs_nas">Puteți parca aplicații imediat ce alegeți un dosar NAS. Eliminarea funcționează deja.</string>
+    <string name="apps.parked">Parcate pe NAS-ul dvs., %1$s</string>
+    <string name="apps.parked_at">%1$s, în %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">în %1$s aplicație pe care o folosiți rar</item>
+        <item quantity="few">în %1$s aplicații pe care le folosiți rar</item>
+        <item quantity="other">în %1$s de aplicații pe care le folosiți rar</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Niciun semn de utilizare de cel puțin %1$s zi.</item>
+        <item quantity="few">Niciun semn de utilizare de cel puțin %1$s zile.</item>
+        <item quantity="other">Niciun semn de utilizare de cel puțin %1$s de zile.</item>
+    </plurals>
+    <string name="apps.removed">Eliminat: %1$s</string>
+    <string name="apps.searching">Se caută aplicațiile dvs.</string>
+    <string name="apps.second_copy_first">Dacă există date pe care nu vă permiteți să le pierdeți, faceți mai întâi o a doua copie pe alt suport.</string>
+    <string name="apps.subtitle">Cât ocupă aplicațiile dvs., cu tot ce păstrează în fundal.</string>
+    <string name="apps.tab">Aplicații, %1$s</string>
+    <string name="apps.tab_library">Bibliotecă</string>
+    <string name="apps.take_off">Eliminați %1$s de pe Mac?</string>
+    <string name="apps.take_off.only_nas">Dacă îl goliți, NAS-ul este singurul loc în care acestea mai există.</string>
+    <string name="apps.take_off.second">Există și o a doua copie pe discul dvs. de rezervă.</string>
+    <string name="apps.take_off.why">Spacio recitește mai întâi pachetul. Apoi aplicația, datele și cache-ul ei merg în coș.</string>
+    <string name="apps.title">Aplicații și Bibliotecă</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">macOS nu a permis ca Spacio să privească în %1$s dosar. Conținutul lui nu este inclus.</item>
+        <item quantity="few">macOS nu a permis ca Spacio să privească în %1$s dosare. Conținutul lor nu este inclus.</item>
+        <item quantity="other">macOS nu a permis ca Spacio să privească în %1$s de dosare. Conținutul lor nu este inclus.</item>
+    </plurals>
+    <string name="apps.users">Din %1$s</string>
+
+    <string name="archive.attribute_missing">Copiei de pe NAS îi lipsește un atribut Finder (%1$s).</string>
+    <string name="archive.checking_backup">Se verifică copia de rezervă</string>
+    <string name="archive.checking_copy">Se verifică copia de pe NAS</string>
+    <string name="archive.checking_destination">Se verifică destinația</string>
+    <string name="archive.choose_nas">Alegeți mai întâi un dosar NAS.</string>
+    <string name="archive.connection_lost">Conexiunea sau citirea s-a întrerupt. Originalul este tot pe Mac.</string>
+    <string name="archive.copy_changed">Copia de pe NAS s-a schimbat.</string>
+    <string name="archive.copy_unreachable">Copia de pe NAS nu este accesibilă acum.</string>
+    <string name="archive.copying">Se copiază pe NAS</string>
+    <string name="archive.date_differs">Data modificării copiei de pe NAS diferă de cea a originalului.</string>
+    <string name="archive.hash_mismatch">Copia de pe NAS nu corespunde cu amprenta păstrată a conținutului.</string>
+    <string name="archive.interrupted">Întrerupt. Originalul este tot pe Mac.</string>
+    <string name="archive.nas_full">Nu este destul spațiu liber pe NAS.</string>
+    <string name="archive.nas_unreachable">Dosarul NAS nu este accesibil.</string>
+    <string name="archive.no_copy">Pentru acest fișier nu se cunoaște nicio copie pe NAS.</string>
+    <string name="archive.not_checked">Verificările nu s-au încheiat încă.</string>
+    <string name="archive.other_file">Pe NAS există deja alt fișier la această cale. Aplicația nu îl suprascrie.</string>
+    <string name="archive.other_nas">Acesta nu este dosarul NAS conectat anterior.</string>
+    <string name="archive.overlap">Dosarul NAS și dosarul de pe Mac se suprapun.</string>
+    <string name="archive.pinned">Acest dosar a fost fixat între timp.</string>
+    <string name="archive.read_back_differs">Copia recitită diferă de original.</string>
+    <string name="archive.same_disk">Dosarul NAS este pe același disc ca dosarul de pe Mac.</string>
+    <string name="archive.source_changed">Originalul s-a schimbat.</string>
+    <string name="archive.source_changed_rescan">Originalul s-a schimbat. Scanați din nou.</string>
+    <string name="archive.source_gone">Originalul nu mai există la această cale.</string>
+    <string name="archive.trash_failed">macOS nu a putut muta fișierul în coș.</string>
+
+    <string name="archiving.agree">Nu am nevoie de acest fișier pe drum</string>
+    <string name="archiving.choose_nas">Alegeți mai întâi un dosar de pe NAS-ul dvs.</string>
+    <string name="archiving.compared_again">Chiar înainte de mutare, toate copiile se compară încă o dată.</string>
+    <string name="archiving.different">Dacă conținutul diferă, copia primește un nume propriu. Nimic nu se suprascrie.</string>
+    <string name="archiving.footer">Selectat %1$s, încă de copiat %2$s. Fișierele de pe Mac rămân până le confirmați unul câte unul.</string>
+    <string name="archiving.goes_to_trash">Merge în coș</string>
+    <string name="archiving.no_copy">Încă nicio copie</string>
+    <string name="archiving.no_tasks">Nicio sarcină deschisă</string>
+    <string name="archiving.no_tasks.why">Fișierele pe care le copiați pe NAS ajung aici pentru verificare și confirmare.</string>
+    <string name="archiving.none">Nimic selectat încă</string>
+    <string name="archiving.none.why">Propunerea arată ce probabil nu vă va lipsi de pe Mac. Puteți alege și singur, în Spațiu pe disc.</string>
+    <string name="archiving.not_found">Negăsit încă</string>
+    <string name="archiving.second_copy">A doua copie</string>
+    <string name="archiving.stays_on_nas">Rămâne pe NAS</string>
+    <string name="archiving.subtitle">Copiați, verificați, controlați copia de rezervă și abia apoi curățați.</string>
+    <string name="archiving.tab_confirm">2. Verificare și confirmare, %1$s</string>
+    <string name="archiving.tab_copy">1. Copiere pe NAS</string>
+    <string name="archiving.unreachable">%1$s, inaccesibil în timpul scanării</string>
+
+    <string name="backup.choose">Alegeți un dosar de rezervă pentru a putea confirma această versiune.</string>
+    <string name="backup.none_yet">Nu s-a găsit încă o copie de rezervă cu exact această versiune.</string>
+    <string name="backup.overlap">Dosarul de rezervă se suprapune cu dosarul de pe Mac sau de pe NAS și nu contează ca rezervă.</string>
+    <string name="backup.same_storage">Copia de rezervă este pe același suport ca dosarul NAS și deci nu este independentă.</string>
+    <string name="backup.unreachable">Dosarul de rezervă nu este accesibil.</string>
+
+    <string name="build_result">Rezultat de compilare: %1$s</string>
+    <string name="build_result.what">Tot ce a compilat %1$s.</string>
+
+    <string name="built.title">rezultat de compilare (%1$s)</string>
+    <string name="built.what">Rezultate intermediare care apar singure la pornire sau la compilare.</string>
+
+    <string name="busy">Ocupat</string>
+
+    <string name="button.arrange_access">Rezolvă totul dintr-o dată</string>
+    <string name="button.ask">Întreabă</string>
+    <string name="button.back">Înapoi</string>
+    <string name="button.bring_back">Readu pe Mac</string>
+    <string name="button.cancel">Anulează</string>
+    <string name="button.change">Schimbă</string>
+    <string name="button.check_proposal">Verifică această propunere</string>
+    <string name="button.choose_all">Selectează tot, %1$s</string>
+    <string name="button.choose_backup">Alege dosarul de rezervă</string>
+    <string name="button.choose_duplicates">Alege dintre duplicate</string>
+    <string name="button.choose_folder">Alege dosarul</string>
+    <string name="button.choose_suggested">Alege peste tot recomandarea</string>
+    <string name="button.clear_choice">Șterge selecția</string>
+    <string name="button.clear_choices">Șterge alegerile</string>
+    <string name="button.clear_filters">Șterge filtrele</string>
+    <string name="button.clear_selection">Debifează tot</string>
+    <string name="button.close">Închide</string>
+    <string name="button.connect">Conectează</string>
+    <string name="button.connect_nas">Conectați NAS-ul dvs.</string>
+    <string name="button.continue">Continuă</string>
+    <string name="button.continue_with">Continuă cu %1$s</string>
+    <string name="button.copy">Copiază</string>
+    <string name="button.copy_to_nas">Copiază pe NAS</string>
+    <string name="button.count_apps">Calculează aplicațiile</string>
+    <string name="button.count_files">Calculează fișierele</string>
+    <string name="button.delete">Elimină</string>
+    <string name="button.delete_dots">Elimină…</string>
+    <string name="button.find">Vezi ce se poate elimina</string>
+    <string name="button.find_duplicates">Caută duplicate</string>
+    <string name="button.find_first">Vezi mai întâi ce se poate elimina</string>
+    <string name="button.give_access">Acordă acces</string>
+    <string name="button.ignore">Ignoră</string>
+    <string name="button.in_finder">În Finder</string>
+    <string name="button.make_package">Creează pachetul</string>
+    <string name="button.move_to_trash">Mută în coș</string>
+    <string name="button.never">Nu curăța niciodată</string>
+    <string name="button.not_now">Nu acum</string>
+    <string name="button.open_in_space">Deschide în Spațiu pe disc</string>
+    <string name="button.open_page">Deschide pagina potrivită</string>
+    <string name="button.open_terminal">Deschide Terminal</string>
+    <string name="button.open_trash">Deschide coșul</string>
+    <string name="button.park">Parchează pe NAS</string>
+    <string name="button.pin">Fixează</string>
+    <string name="button.prepare_archive">Pregătește arhivarea</string>
+    <string name="button.prepare_clean">Pregătește curățarea</string>
+    <string name="button.prepare_copy">Pregătește copierea</string>
+    <string name="button.preview">Previzualizare</string>
+    <string name="button.put_all_back">Pune totul înapoi</string>
+    <string name="button.put_back">Pune înapoi</string>
+    <string name="button.recheck">Verifică totul din nou</string>
+    <string name="button.reconnect">Reconectează</string>
+    <string name="button.recount">Calculează din nou</string>
+    <string name="button.remove_task">Elimină din listă</string>
+    <string name="button.reopen">Redeschide %1$s</string>
+    <string name="button.rescan">Scanează din nou</string>
+    <string name="button.review_clean">Verifică și curăță</string>
+    <string name="button.scan">Scanează</string>
+    <string name="button.scan_files">Scanează fișierele</string>
+    <string name="button.search_again">Caută din nou</string>
+    <string name="button.second_copy">Fă o a doua copie</string>
+    <string name="button.share">Distribuie acest rezultat</string>
+    <string name="button.share_space">Păstrează tot, spațiu comun</string>
+    <string name="button.show">Afișează</string>
+    <string name="button.show_in_finder">Afișați în Finder</string>
+    <string name="button.show_on_map">Afișează pe hartă</string>
+    <string name="button.stays_on_mac">Rămâne pe Mac</string>
+    <string name="button.stop">Oprește</string>
+    <string name="button.take_off">Elimină de pe Mac</string>
+    <string name="button.to_overview">Înapoi la prezentare</string>
+    <string name="button.to_settings">La Configurări</string>
+    <string name="button.to_space">La Spațiu pe disc</string>
+    <string name="button.trash_this">Mută asta în coș</string>
+    <string name="button.unpin">Anulează fixarea</string>
+    <string name="button.use_this">Folosește asta</string>
+    <string name="button.verify_copies">Verifică copiile</string>
+    <string name="button.view">Vezi</string>
+    <string name="button.view_app">Vezi aplicația</string>
+    <string name="button.view_in_cleanup">Vezi în Curățare</string>
+    <string name="button.view_per_app">Vezi pe aplicații</string>
+    <string name="button.view_proposal">Vezi propunerea</string>
+    <string name="button.view_selection">Vezi selecția</string>
+
+    <string name="cache.effect">Aplicația descarcă totul din nou. Închideți-o înainte de a curăța asta.</string>
+    <string name="cache.title">Cache-ul pentru %1$s</string>
+    <string name="cache.what">Fișiere temporare ale acestei aplicații, cum ar fi imagini și pagini deja încărcate.</string>
+
+    <string name="changed_during_check">%1$s s-a schimbat în timpul verificării.</string>
+
+    <string name="changed_since_scan">%1$s s-a schimbat de la scanare.</string>
+
+    <string name="changed_since_scan_rescan">%1$s s-a schimbat de la scanare. Scanați din nou.</string>
+
+    <string name="checking">Se verifică…</string>
+
+    <string name="choose_item">Selectează %1$s</string>
+
+    <string name="clean.changed">%1$s s-a schimbat de la căutare. Căutați din nou.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s element s-a schimbat de ultima dată și rămâne. Priviți-l mai întâi din nou.</item>
+        <item quantity="few">%1$s elemente s-au schimbat de ultima dată și rămân. Priviți-le mai întâi din nou.</item>
+        <item quantity="other">%1$s de elemente s-au schimbat de ultima dată și rămân. Priviți-le mai întâi din nou.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Revine singur când porniți sau compilați din nou proiectul. Durează mai mult o singură dată.</string>
+    <string name="clean.effect.packages">Proiectul pornește abia după ce descărcați din nou pachetele.</string>
+    <string name="clean.effect.rebuild">Trebuie să compilați asta din nou singur.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">%1$s dosar verificat</item>
+        <item quantity="few">%1$s dosare verificate</item>
+        <item quantity="other">%1$s de dosare verificate</item>
+    </plurals>
+    <string name="clean.linked">Proiectul %1$s folosește și el acest dosar, printr-o legătură.</string>
+    <string name="clean.no_longer_safe">Nu mai este sigur că %1$s se poate elimina fără risc. Căutați din nou.</string>
+    <string name="clean.no_package_list">Nu s-a găsit o listă de pachete, așa că mai târziu s-ar putea să nu știți ce era aici.</string>
+    <string name="clean.no_versions">Nu scrie nicăieri ce versiuni exacte sunt aici. Mai târziu ați putea primi unele mai noi, din cauza cărora un proiect vechi nu mai funcționează.</string>
+    <string name="clean.now_synced">%1$s este într-un dosar care, de la căutare, se sincronizează cu alt loc. Căutați din nou.</string>
+    <string name="clean.outside_home">%1$s este în afara dosarului dvs. personal.</string>
+    <string name="clean.partly_unreadable">Aplicația nu a avut voie să citească o parte, deci nu totul a fost verificat.</string>
+    <string name="clean.pinned">%1$s este fixat.</string>
+    <string name="clean.quit_first">Închideți mai întâi %1$s. După aceea se poate elimina %2$s.</string>
+    <string name="clean.rechecking">Se verifică dacă totul este încă valabil</string>
+    <string name="clean.release">Aici este o versiune a aplicației dvs. gata de publicat. Păstrați-o dacă mai aveți nevoie de ea.</string>
+    <string name="clean.searching">Se caută ce se poate elimina</string>
+    <string name="clean.tracked">Acest dosar este păstrat în git, deci poate fi mai mult decât un rezultat de compilare.</string>
+    <string name="clean.use_tool">Curățați %1$s chiar cu programul.</string>
+
+    <string name="cleanup.choose_safe">Selectează tot ce este sigur</string>
+    <string name="cleanup.choose_safe_in">Selectează tot ce este sigur în %1$s</string>
+    <string name="cleanup.confirm">Totul merge în coș. Dacă vă răzgândiți, îl puneți înapoi cu un clic.</string>
+    <string name="cleanup.denied">Nu totul a fost verificat</string>
+    <string name="cleanup.denied.one">macOS nu a permis aplicației să privească peste tot, de exemplu în %1$s. Acolo poate fi mai mult.</string>
+    <string name="cleanup.goes">Asta merge în coș</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s element, aproximativ %2$s în total. Debifați-l pentru a-l păstra.</item>
+        <item quantity="few">%1$s elemente, aproximativ %2$s în total. Debifați ce doriți să păstrați.</item>
+        <item quantity="other">%1$s de elemente, aproximativ %2$s în total. Debifați ce doriți să păstrați.</item>
+    </plurals>
+    <string name="cleanup.move">Mută %1$s în coș</string>
+    <string name="cleanup.not_yet">Nu s-a căutat încă</string>
+    <string name="cleanup.not_yet.why">Aplicația caută în locuri cunoscute și în proiectele dvs. Căutarea nu modifică nimic.</string>
+    <string name="cleanup.nothing.why">Nu este nimic mare în locurile cunoscute. Aici Mac-ul dvs. este deja curat.</string>
+    <string name="cleanup.subtitle">Ce au păstrat programele și proiecte la care nu mai lucrați.</string>
+
+    <string name="column.file">Fișier</string>
+    <string name="column.freed">Se eliberează</string>
+    <string name="column.name">Nume</string>
+    <string name="column.nas_copy">Copie NAS</string>
+    <string name="column.project">Proiect</string>
+    <string name="column.share">Pondere</string>
+    <string name="column.size">Dimensiune</string>
+    <string name="column.type">Tip</string>
+    <string name="column.unchanged">Nemodificat</string>
+    <string name="column.which_stays">Ce copie rămâne?</string>
+
+    <string name="compare.photos">Se caută fotografii asemănătoare: %1$s din %2$s, la %3$s</string>
+    <string name="compare.progress">%1$s, %2$s din %3$s fișiere, la %4$s</string>
+    <string name="compare.quick">Comparare rapidă</string>
+    <string name="compare.quick_nas">Comparare rapidă cu NAS-ul</string>
+    <string name="compare.read">%1$s din %2$s comparate</string>
+    <string name="compare.videos">Se caută videoclipuri asemănătoare: %1$s din %2$s, la %3$s</string>
+
+    <string name="connection_lost">Conexiunea sau citirea s-a întrerupt. Încercați din nou.</string>
+
+    <string name="copied">Copiat</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s zi</item>
+        <item quantity="few">%1$s zile</item>
+        <item quantity="other">%1$s de zile</item>
+    </plurals>
+
+    <string name="derived_data.what">Rezultate intermediare din Xcode.</string>
+
+    <string name="device_support.effect">Xcode descarcă asta din nou când conectați un dispozitiv cu această versiune.</string>
+    <string name="device_support.title">Suport pentru %1$s</string>
+    <string name="device_support.version">Suport pentru %1$s %2$s</string>
+    <string name="device_support.what">Fișiere ajutătoare pentru depanarea unui dispozitiv conectat, pentru fiecare versiune de sistem.</string>
+
+    <string name="disk.free">Liber</string>
+    <string name="disk.label">Disc: %1$s</string>
+    <string name="disk.other">Altele ocupate</string>
+    <string name="disk.safe">Se poate elimina</string>
+    <string name="disk.used">Ocupat</string>
+
+    <string name="docker.effect">Nu aruncați singur acest fișier, altfel pierdeți și bazele de date. Comanda elimină containerele oprite și imaginile nefolosite și vă întreabă mai întâi.</string>
+    <string name="docker.what">Tot ce păstrează Docker: imagini, containere și date precum bazele de date.</string>
+
+    <string name="duplicate.not_equal">Fișierele nu mai sunt identice.</string>
+    <string name="duplicate.one_gone">Unul dintre cele două fișiere nu mai există.</string>
+    <string name="duplicate.only_apfs">Spațiul comun funcționează doar pe același disc al Mac-ului (APFS).</string>
+    <string name="duplicate.same_file">Ambele căi duc la același fișier.</string>
+
+    <string name="duplicates.all_stay">Toate fișierele rămân</string>
+    <string name="duplicates.always_stays">Rămâne mereu: %1$s</string>
+    <string name="duplicates.busy.why">Sus vedeți unde a ajuns aplicația. Harta din Spațiu pe disc este gata.</string>
+    <string name="duplicates.can_free">Se pot elibera aproximativ %1$s dacă păstrați câte o copie din fiecare grup.</string>
+    <string name="duplicates.choose">Alegeți pentru fiecare grup ce copie rămâne.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">%1$s fișier selectat pentru curățare, %2$s în total.</item>
+        <item quantity="few">%1$s fișiere selectate pentru curățare, %2$s în total.</item>
+        <item quantity="other">%1$s de fișiere selectate pentru curățare, %2$s în total.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Fiecare pereche se compară mai întâi încă o dată. Copia veche merge în coș.</string>
+    <string name="duplicates.confirm_trash">Fiecare pereche se compară din nou chiar înainte de mutare. Aplicația nu golește coșul.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s copie de %2$s</item>
+        <item quantity="few">%1$s copii de %2$s</item>
+        <item quantity="other">%1$s de copii de %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Este corect?</string>
+    <string name="duplicates.none">Niciun fișier duplicat</string>
+    <string name="duplicates.none.why">Nu s-au găsit fișiere cu exact același conținut.</string>
+    <string name="duplicates.none_cost">Nu există duplicate care ocupă spațiu.</string>
+    <string name="duplicates.not_all">Nu s-a comparat încă totul</string>
+    <string name="duplicates.not_all.why">Aplicația caută copii cu exact același conținut. Ce s-a comparat deja rămâne păstrat.</string>
+    <string name="duplicates.review">Judecați singur, %1$s</string>
+    <string name="duplicates.share.why">macOS poate păstra o singură dată conținutul fișierelor identice. Nu veți observa nimic: dacă mai târziu modificați unul, celălalt nu se schimbă.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Pune %1$s fișier în spațiu comun</item>
+        <item quantity="few">Pune %1$s fișiere în spațiu comun</item>
+        <item quantity="other">Pune %1$s de fișiere în spațiu comun</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">Există %1$s grup cu același conținut, dar care folosește deja un spațiu comun pe disc. Curățarea nu aduce nimic.</item>
+        <item quantity="few">Există %1$s grupuri cu același conținut, dar care folosesc deja un spațiu comun pe disc. Curățarea nu aduce nimic.</item>
+        <item quantity="other">Există %1$s de grupuri cu același conținut, dar care folosesc deja un spațiu comun pe disc. Curățarea nu aduce nimic.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Încă %1$s grup folosește deja un spațiu comun și nu apare aici.</item>
+        <item quantity="few">Încă %1$s grupuri folosesc deja un spațiu comun și nu apar aici.</item>
+        <item quantity="other">Încă %1$s de grupuri folosesc deja un spațiu comun și nu apar aici.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Spațiu comun cu</string>
+    <string name="duplicates.similar_stopped">Acestea sunt toate copiile exacte. Căutarea fotografiilor și videoclipurilor asemănătoare a fost oprită.</string>
+    <string name="duplicates.still_similar">Acestea sunt toate copiile exacte. Aplicația mai caută fotografii și videoclipuri asemănătoare. Nu este nevoie? Faceți clic sus pe Oprește și puteți continua aici imediat.</string>
+    <string name="duplicates.subtitle">Găsiți copii cu exact același conținut.</string>
+    <string name="duplicates.suggestion">Recomandare: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Exact la fel, %1$s grup</item>
+        <item quantity="few">Exact la fel, %1$s grupuri</item>
+        <item quantity="other">Exact la fel, %1$s de grupuri</item>
+    </plurals>
+    <string name="duplicates.title">Fișiere duplicate</string>
+    <string name="duplicates.trash.why">În stânga este ce merge în coș, în dreapta ce rămâne.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Mută %1$s fișier în coș</item>
+        <item quantity="few">Mută %1$s fișiere în coș</item>
+        <item quantity="other">Mută %1$s de fișiere în coș</item>
+    </plurals>
+    <string name="duplicates.unfinished">Aplicația încă mai compară sau s-a oprit.</string>
+    <string name="duplicates.up_to">până la %1$s</string>
+
+    <string name="editor.cache">%1$s, cache</string>
+    <string name="editor.code">%1$s, cod păstrat</string>
+    <string name="editor.code_cache">%1$s, cache de cod</string>
+    <string name="editor.effect">%1$s reface asta și pornește mai încet o singură dată.</string>
+    <string name="editor.extensions">%1$s, extensii</string>
+    <string name="editor.what">Fișiere temporare pentru %1$s. Configurările și conversațiile dvs. sunt în altă parte.</string>
+
+    <string name="emulator.effect">Telefonul și tot ce este pe el dispar. Puteți crea unul nou în Android Studio.</string>
+    <string name="emulator.name">Telefon Android %1$s</string>
+    <string name="emulator.title">Emulator Android</string>
+    <string name="emulator.what">Un telefon Android simulat, cu aplicațiile și datele pe care le-ați pus pe el.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s fișier</item>
+        <item quantity="few">%1$s fișiere</item>
+        <item quantity="other">%1$s de fișiere</item>
+    </plurals>
+
+    <string name="filter.any_age">Orice vechime</string>
+    <string name="filter.any_nas">Orice stare NAS</string>
+    <string name="filter.any_size">Orice dimensiune</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">De la %1$s zi</item>
+        <item quantity="few">De la %1$s zile</item>
+        <item quantity="other">De la %1$s de zile</item>
+    </plurals>
+    <string name="filter.from_size">De la %1$s</string>
+    <string name="filter.name">Caută după nume</string>
+    <string name="filter.one_year">De la 1 an</string>
+    <string name="filter.sort">Tip: %1$s</string>
+
+    <string name="folder.build">Adesea rezultatul compilării unei aplicații.</string>
+    <string name="folder.cache">Fișiere temporare ale programelor din Terminal, cum ar fi modele IA de la Hugging Face.</string>
+    <string name="folder.cargo">Pachete și instrumente pentru Rust.</string>
+    <string name="folder.claude">Conversații și configurări pentru Claude Code.</string>
+    <string name="folder.codex">Conversații și configurări pentru Codex.</string>
+    <string name="folder.cursor">Extensii și configurări pentru Cursor.</string>
+    <string name="folder.deriveddata">Rezultate intermediare din Xcode. Xcode le reface.</string>
+    <string name="folder.dist">Adesea versiunea compilată a unei aplicații sau a unui site.</string>
+    <string name="folder.docker">Configurările Docker. Imaginile sunt în altă parte.</string>
+    <string name="folder.downloads">Tot ce ați descărcat vreodată. Aici sunt adesea multe lucruri de care ați avut nevoie o singură dată.</string>
+    <string name="folder.ds_store">Finder folosește asta ca să țină minte cum arată un dosar.</string>
+    <string name="folder.git">Istoricul unui proiect. Dacă eliminați acest dosar, pierdeți toate versiunile vechi.</string>
+    <string name="folder.gradle">Descărcări și rezultate intermediare ale lui Gradle, care compilează aplicații Android și Kotlin.</string>
+    <string name="folder.library">Aici își păstrează aplicațiile datele, configurările și cache-urile. Este mai bine să alegeți în Curățare decât să umblați singur în acest dosar.</string>
+    <string name="folder.library_android">Android SDK, necesar pentru a compila aplicații Android.</string>
+    <string name="folder.library_application_support">Date ale aplicațiilor dvs., cum ar fi baze de date, conversații și proiecte. Nu umblați aici.</string>
+    <string name="folder.library_caches">Fișiere temporare ale aplicațiilor. Ecranul Curățare arată ce se poate elimina.</string>
+    <string name="folder.library_cloudstorage">Fișierele dvs. din Google Drive, Dropbox sau OneDrive, de exemplu.</string>
+    <string name="folder.library_containers">Date protejate ale unor aplicații. Nu umblați aici.</string>
+    <string name="folder.library_developer">Totul din Xcode: simulatoare, rezultate de compilare și fișiere ajutătoare.</string>
+    <string name="folder.library_group_containers">Date pe care aplicațiile aceluiași producător le folosesc în comun. Nu umblați aici.</string>
+    <string name="folder.library_mail">E-mailurile dvs., cu toate fișierele atașate.</string>
+    <string name="folder.library_messages">Mesajele dvs., cu toate fotografiile și videoclipurile primite.</string>
+    <string name="folder.library_mobile_documents">Fișierele dvs. din iCloud Drive. Ce aruncați aici dispare și de pe celelalte dispozitive ale dvs.</string>
+    <string name="folder.library_photos">Fișiere ajutătoare ale aplicației Poze.</string>
+    <string name="folder.lmstudio">Modele IA și conversații din LM Studio.</string>
+    <string name="folder.m2">Biblioteci pentru proiecte Java și Kotlin.</string>
+    <string name="folder.next">Rezultate intermediare ale unui site Next.js.</string>
+    <string name="folder.node_modules">Pachete ale altora pe care se bazează un proiect JavaScript. Le puteți descărca din nou cu npm install.</string>
+    <string name="folder.npm">Descărcări păstrate de npm.</string>
+    <string name="folder.nvm">Versiuni instalate de Node.js.</string>
+    <string name="folder.ollama">Modele IA descărcate cu Ollama.</string>
+    <string name="folder.pods">Pachete ale altora pentru o aplicație iPhone.</string>
+    <string name="folder.rustup">Versiuni instalate de Rust.</string>
+    <string name="folder.ssh">Cheile dvs. pentru autentificarea pe servere și GitHub. Nu umblați niciodată aici.</string>
+    <string name="folder.target">Adesea rezultatul compilării unui proiect Rust sau Java.</string>
+    <string name="folder.trash">Coșul. Spațiul se eliberează când îl goliți.</string>
+    <string name="folder.venv">Un Python separat, cu pachetele pentru un singur proiect.</string>
+    <string name="folder.vscode">Extensii pentru Visual Studio Code.</string>
+
+    <string name="folder_name.backup">Dosar de rezervă</string>
+    <string name="folder_name.choose.backup">Alegeți dosarul de rezervă</string>
+    <string name="folder_name.choose.mac">Alegeți dosarul de pe Mac</string>
+    <string name="folder_name.choose.nas">Alegeți dosarul NAS</string>
+    <string name="folder_name.mac">Dosar de pe Mac</string>
+    <string name="folder_name.nas">Dosar NAS</string>
+
+    <string name="goal.clean">Curăță ce se poate elimina în siguranță</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Curățați, apoi %1$s fișier, %2$s în total</item>
+        <item quantity="few">Curățați, apoi %1$s fișiere, %2$s în total</item>
+        <item quantity="other">Curățați, apoi %1$s de fișiere, %2$s în total</item>
+    </plurals>
+    <string name="goal.easy">Reușiți fără să vă atingeți de fișierele proprii</string>
+    <plurals name="goal.enough">
+        <item quantity="one">Este suficient %1$s fișier, %2$s în total</item>
+        <item quantity="few">Sunt suficiente %1$s fișiere, %2$s în total</item>
+        <item quantity="other">Sunt suficiente %1$s de fișiere, %2$s în total</item>
+    </plurals>
+    <string name="goal.footer">Aceasta este o propunere. Nimic nu a fost bifat sau mutat. Câștigul real poate fi mai mic.</string>
+    <string name="goal.label">Obiectiv</string>
+    <string name="goal.max">%1$s este maximul pentru această scanare</string>
+    <string name="goal.maybe">Poate nu este nevoie să vă atingeți de fișierele proprii.</string>
+    <string name="goal.none">Nicio propunere</string>
+    <string name="goal.none.why">Nu există duplicate și nici fișiere care se potrivesc cu filtrul inițial. Puteți lărgi filtrul în Configurări.</string>
+    <string name="goal.not_needed">nu este nevoie</string>
+    <string name="goal.order">Ordinea: mai întâi ce refac programele singure, apoi ce este deja pe NAS, apoi ce mai trebuie copiat și la urmă duplicatele.</string>
+    <string name="goal.subtitle">Aplicația sortează fișierele. Dvs. decideți.</string>
+    <string name="goal.title">Cât spațiu doriți să eliberați?</string>
+
+    <string name="gone">%1$s nu mai există.</string>
+
+    <string name="group.ai_models">Modele IA</string>
+    <string name="group.ai_models.why">Modele care rulează local, adesea de câțiva gigabyți fiecare. Le puteți descărca din nou mai târziu.</string>
+    <string name="group.app_building">Crearea de aplicații</string>
+    <string name="group.app_building.why">Fișiere din Xcode și Android Studio, cum ar fi rezultate de compilare și telefoane simulate.</string>
+    <string name="group.caches">Fișiere temporare ale aplicațiilor</string>
+    <string name="group.caches.why">Numite și cache-uri. Aplicația le reface singură.</string>
+    <string name="group.containers">Docker și mașini virtuale</string>
+    <string name="group.containers.why">Un singur fișier mare în care Docker păstrează totul: imagini, containere și baze de date.</string>
+    <string name="group.editors">Editoare și asistenți IA</string>
+    <string name="group.editors.why">Fișiere temporare ale programelor în care scrieți cod.</string>
+    <string name="group.installers">Fișiere de instalare</string>
+    <string name="group.installers.why">Imagini de disc și programe de instalare din Descărcări. De obicei nu mai sunt necesare după ce aplicația este instalată.</string>
+    <string name="group.packages">Descărcări pentru npm, pip și altele</string>
+    <string name="group.packages.why">Pachete descărcate anterior. Accelerează următoarea instalare și nu fac altceva.</string>
+    <string name="group.projects">Pachete și rezultate de compilare</string>
+    <string name="group.projects.why">Cod al altora și rezultate intermediare care apar la compilare. Codul dvs. nu este aici.</string>
+    <string name="group.quiet">Proiecte inactive</string>
+    <string name="group.quiet.why">Proiecte de care nu v-ați atins de luni de zile. Aplicația verifică dacă munca dvs. este și online, de exemplu pe GitHub.</string>
+    <string name="group.worktrees">Worktree-uri git suplimentare</string>
+    <string name="group.worktrees.why">Copii ale unui proiect în care dvs. sau un asistent IA ați lucrat la o sarcină separată.</string>
+
+    <string name="history.app_all">Aplicație cu date și cache</string>
+    <string name="history.app_gone">Nu mai este pe Mac</string>
+    <string name="history.app_new">Nou pe Mac</string>
+    <string name="history.comparing">Se compară măsurătorile</string>
+    <string name="history.elsewhere">În altă parte din %1$s</string>
+    <string name="history.first">Aceasta este prima măsurătoare</string>
+    <string name="history.first.why">De acum, Spacio ține minte în fiecare zi cât de mare este fiecare lucru. După următoarea scanare vedeți aici ce s-a adăugat sau ce a dispărut.</string>
+    <string name="history.folders">Dosare</string>
+    <string name="history.from_to">De la %1$s la %2$s.</string>
+    <string name="history.gone">Nu mai există.</string>
+    <string name="history.in_folder">în %1$s</string>
+    <string name="history.in_home">în dosarul dvs. personal</string>
+    <string name="history.larger">A crescut</string>
+    <string name="history.loose">Fișiere separate și dosare mici</string>
+    <plurals name="history.more">
+        <item quantity="one">Și %1$s mai mic, %2$s în total.</item>
+        <item quantity="few">Și %1$s mai mici, %2$s în total.</item>
+        <item quantity="other">Și %1$s mai mici, %2$s în total.</item>
+    </plurals>
+    <string name="history.new">Nou</string>
+    <string name="history.no_app">Nicio aplicație nu a crescut sau scăzut vizibil.</string>
+    <string name="history.no_apps_then">Aplicațiile dvs. nu au fost calculate atunci. Vor apărea aici la o comparație ulterioară.</string>
+    <string name="history.no_folder">Niciun dosar nu a crescut sau scăzut vizibil.</string>
+    <string name="history.no_sort">Niciun tip nu a crescut sau scăzut vizibil.</string>
+    <string name="history.no_sorts_then">Pentru această scanare nu s-a păstrat o împărțire pe tipuri.</string>
+    <string name="history.only_top">Pentru această scanare s-a păstrat doar dimensiunea dosarelor principale. De acum, Spacio ține minte și ce este în ele.</string>
+    <string name="history.outside">în afara dosarului scanat</string>
+    <string name="history.outside.unknown">La măsurătoarea anterioară nu s-a păstrat spațiul liber.</string>
+    <string name="history.outside.why">Spacio nu poate detalia mai mult. Poate fi vorba de macOS, actualizări, copii Time Machine și alți utilizatori.</string>
+    <string name="history.same">la fel</string>
+    <string name="history.since">De la %1$s</string>
+    <string name="history.smaller">A scăzut</string>
+    <string name="history.sorts">Tipuri</string>
+    <string name="history.subtitle">Vedeți ce dosare, aplicații și fișiere au crescut sau au scăzut.</string>
+    <string name="history.title">De unde vine creșterea?</string>
+    <string name="history.was">Era %1$s</string>
+
+    <string name="home_folder">Dosar personal</string>
+
+    <string name="huggingface.what">Un model sau un set de date descărcat de un program Python.</string>
+
+    <string name="in_use_by">%1$s este folosit de %2$s. Închideți mai întâi acel program.</string>
+
+    <string name="in_use_now">%1$s este folosit chiar acum de %2$s. Opriți-l mai întâi.</string>
+
+    <string name="installer.effect">O aplicație deja instalată funcționează normal în continuare.</string>
+    <string name="installer.what">Un fișier pentru instalarea unei aplicații sau a unui sistem.</string>
+
+    <string name="is_link">%1$s este o legătură către alt loc.</string>
+
+    <string name="item.ask">Copiază întrebarea pentru asistentul IA</string>
+    <string name="item.caution">Atenție</string>
+    <string name="item.changed">Ultima modificare</string>
+    <string name="item.come_back">Așa o recuperați mai târziu:</string>
+    <string name="item.come_back_project">Așa o recuperați, în dosarul proiectului:</string>
+    <string name="item.comeback_short">Recuperare: %1$s</string>
+    <string name="item.command">Lipiți această comandă în aplicația Terminal și apăsați Return:</string>
+    <string name="item.copied">Copiat, lipiți asta de exemplu în Claude Code</string>
+    <string name="item.effect">Ce veți observa?</string>
+    <string name="item.project_changed">Proiectul s-a schimbat</string>
+    <string name="item.recent">Sigur, dar folosit recent</string>
+    <string name="item.what">Ce este asta?</string>
+    <string name="item.where">Unde se află?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s element</item>
+        <item quantity="few">%1$s elemente</item>
+        <item quantity="other">%1$s de elemente</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">%1$s element selectat, aproximativ %2$s în total.</item>
+        <item quantity="few">%1$s elemente selectate, aproximativ %2$s în total.</item>
+        <item quantity="other">%1$s de elemente selectate, aproximativ %2$s în total.</item>
+    </plurals>
+    <string name="items.safe">%1$s, din care %2$s se pot elimina în siguranță</string>
+
+    <string name="jetbrains.effect">Programul reface indexul, ceea ce durează câteva minute. Dispare și istoricul local al fișierelor dvs.</string>
+    <string name="jetbrains.name">Indexul %1$s</string>
+    <string name="jetbrains.what">Indexul cu care programul JetBrains caută rapid în codul dvs.</string>
+
+    <string name="keep.duplicate">Duplicat</string>
+    <string name="keep.mac">Păstrează pe Mac</string>
+    <string name="keep.nas">Pe NAS?</string>
+
+    <string name="keep_item">Păstrează %1$s</string>
+
+    <string name="kind.archive">Arhivă</string>
+    <string name="kind.document">Document</string>
+    <string name="kind.other">Altele</string>
+    <string name="kind.photo">Fotografie</string>
+
+    <string name="konan.effect">Se descarcă din nou la următoarea compilare.</string>
+    <string name="konan.what">Compilatoare și biblioteci pentru aplicații Kotlin pe iPhone și Mac.</string>
+
+    <string name="library.leftover">Probabil resturi</string>
+    <string name="library.leftover.why">Par să aparțină unor aplicații care nu mai sunt pe Mac și nu s-au schimbat de cel puțin 180 de zile. Priviți în ele înainte de a elimina ceva.</string>
+    <string name="library.shared">Comune mai multor aplicații</string>
+    <string name="library.shared.why">Mai multe aplicații folosesc acest dosar. De aceea nu se adaugă la niciuna dintre ele.</string>
+    <string name="library.system">macOS și instrumente</string>
+    <string name="library.system.why">Nu umblați aici. Ce se poate elimina totuși se află în Curățare.</string>
+    <string name="library.unknown">Necunoscut</string>
+    <string name="library.unknown.why">Spacio nu știe sigur cărui program îi aparține. Poate fi parte dintr-un plug-in, un program din fundal sau o comandă Terminal.</string>
+
+    <string name="limit.app_store">prin App Store</string>
+    <string name="limit.app_store.why">Această aplicație a fost instalată de App Store sau de un administrator. Spacio nu are voie să o mute.</string>
+    <string name="limit.apple">de la Apple</string>
+    <string name="limit.apple.why">Această aplicație este de la Apple și este legată de macOS. Este mai bine să o descărcați din nou mai târziu din App Store.</string>
+    <string name="limit.finder">prin Finder</string>
+    <string name="limit.finder.why">Această aplicație a fost instalată de App Store sau de un administrator. Eliminați-o în Finder, pentru că macOS vă cere parola.</string>
+    <string name="limit.finder_apple.why">Această aplicație este de la Apple. Eliminați-o în Finder dacă nu aveți cu adevărat nevoie de ea.</string>
+    <string name="limit.maker">prin producător</string>
+    <string name="limit.maker.why">Această aplicație are componente în afara ei, ca un VPN sau un antivirus. Folosiți programul de dezinstalare al producătorului, altfel ceva continuă să ruleze.</string>
+    <string name="limit.place">alt loc</string>
+    <string name="limit.place.why">Această aplicație nu este în locul obișnuit.</string>
+    <string name="limit.self">aceasta este Spacio</string>
+    <string name="limit.self.why">Spacio nu se poate elimina pe sine.</string>
+    <string name="limit.service">serviciu în fundal</string>
+    <string name="limit.service.why">Producătorul acestei aplicații a instalat un serviciu în fundal în afara aplicației. Acesta nu intră în pachet.</string>
+    <string name="limit.shielded">protejată</string>
+    <string name="limit.shielded.why">Datele acestei aplicații sunt protejate de macOS. Atunci punerea înapoi nu este sigură, așa că Spacio nu o oferă.</string>
+    <string name="limit.sync_app">sincronizează dosare</string>
+    <string name="limit.sync_app.why">Această aplicație sincronizează dosare cu alt loc. Opriți mai întâi asta chiar în aplicație, apoi eliminați-o în Finder.</string>
+    <string name="limit.synced">se sincronizează</string>
+    <string name="limit.synced.why">O parte din această aplicație este într-un dosar care se sincronizează cu alt loc.</string>
+    <string name="limit.system">adânc în macOS</string>
+    <string name="limit.system.why">Această aplicație are o componentă adânc în macOS, ca un VPN, un antivirus sau o conexiune de disc. Acea componentă nu pleacă împreună cu ea și nu poate fi pusă înapoi pur și simplu.</string>
+    <string name="limit.unknown">nu s-a putut verifica</string>
+    <string name="limit.unknown.why">Spacio nu a putut verifica această aplicație, așa că nu se atinge de ea.</string>
+
+    <string name="link.address">Numele sau adresa IP a NAS-ului dvs.</string>
+    <string name="link.connected">Conectat. Aplicația creează acolo un dosar %1$s.</string>
+    <string name="link.example">de exemplu 192.168.1.20</string>
+    <string name="link.lost">NAS-ul dvs. nu este conectat</string>
+    <string name="link.lost.why">%1$s nu poate fi găsit acum. NAS-ul este pornit și sunteți în aceeași rețea?</string>
+    <string name="link.no_folder">Pe %1$s nu se poate crea un dosar. Verificați dacă aveți voie să scrieți acolo.</string>
+    <string name="link.other">Alt dosar</string>
+    <string name="link.password">macOS vă cere numele și parola și le poate păstra în portchei. %1$s nu le vede. Un dosar din Qsync nu este potrivit, pentru că rămâne și pe Mac.</string>
+    <string name="link.share">%1$s pe %2$s</string>
+    <string name="link.why">Funcționează printr-un dosar partajat. După aceea, fișierul este doar pe NAS, deci Mac-ul recuperează cu adevărat spațiu.</string>
+
+    <string name="lmstudio.what">Un model IA descărcat în LM Studio.</string>
+
+    <string name="maven.effect">Se descarcă din nou. Bibliotecile pe care le-ați creat singur cu „mvn install” trebuie compilate din nou.</string>
+    <string name="maven.what">Biblioteci pentru proiecte Java și Kotlin.</string>
+
+    <string name="menu.free_of">%1$s liberi din %2$s</string>
+    <string name="menu.full">Discul dvs. se umple</string>
+    <string name="menu.full.why">Au rămas liberi %1$s. Deschideți %2$s ca să vedeți ce se poate elimina.</string>
+    <string name="menu.open">Deschide %1$s</string>
+    <string name="menu.quit">Închide %1$s</string>
+
+    <string name="model.effect">Dacă doriți să îl folosiți din nou, îl descărcați iar. Un model antrenat de dvs. nu revine.</string>
+
+    <string name="moment.date">%1$s la %2$s</string>
+    <string name="moment.today">azi la %1$s</string>
+    <string name="moment.yesterday">ieri la %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s lună</item>
+        <item quantity="few">%1$s luni</item>
+        <item quantity="other">%1$s de luni</item>
+    </plurals>
+
+    <string name="move.archives">Fișiere zip</string>
+    <string name="move.archives.why">De un fișier comprimat aveți nevoie abia când îl dezarhivați.</string>
+    <string name="move.documents">Documente mari</string>
+    <string name="move.documents.why">Le puteți deschide și direct de pe NAS.</string>
+    <string name="move.exports">Exporturi</string>
+    <string name="move.exports.why">Acesta este un rezultat final. Aveți nevoie de el doar când doriți să îl revedeți sau să îl distribuiți din nou.</string>
+    <string name="move.installers.why">Aplicațiile deja instalate funcționează în continuare. Adesea le puteți și descărca din nou, iar atunci curățarea este suficientă.</string>
+    <string name="move.media">Fotografii și fișiere audio mari</string>
+    <string name="move.media.why">Fișiere separate, în afara bibliotecilor dvs. Poze și Muzică.</string>
+    <string name="move.other">Pe acestea priviți-le dvs.</string>
+    <string name="move.other.why">Aplicația nu recunoaște acest tip de fișier. Mutați-l doar dacă știți că niciun program nu are nevoie de el.</string>
+    <string name="move.videos">Videoclipuri și înregistrări vechi</string>
+    <string name="move.videos.why">Le puteți viziona direct de pe NAS. Dacă mai folosiți vreunul într-un montaj, lăsați-l aici.</string>
+
+    <string name="nas.checking">NAS: se verifică…</string>
+    <string name="nas.copy">Și pe NAS</string>
+    <string name="nas.free">NAS: %1$s liberi</string>
+    <string name="nas.no_copy">Nu este pe NAS</string>
+    <string name="nas.not_connected">NAS: neconectat acum</string>
+    <string name="nas.unknown">NAS neverificat</string>
+
+    <string name="nas_no_answer">NAS-ul sau discul de rezervă nu mai răspunde. Originalul este tot pe Mac. Verificați conexiunea și încercați din nou.</string>
+
+    <string name="never_clean">%1$s este în lista Nu curăța niciodată.</string>
+
+    <string name="no_access">Fără acces: %1$s.</string>
+
+    <string name="no_answer">%1$s nu a răspuns.</string>
+
+    <string name="node.effect">Proiectele care folosesc această versiune pornesc abia după o nouă instalare.</string>
+    <string name="node.what">O versiune de Node.js instalată cu nvm, cu instrumentele ei.</string>
+
+    <string name="node_modules.what">Toate pachetele altora pe care se bazează acest proiect.</string>
+
+    <string name="not_chosen">Neales încă</string>
+
+    <string name="nothing_chosen">Nimic selectat încă.</string>
+
+    <string name="nothing_found">Nu s-a găsit nimic</string>
+
+    <string name="ollama.effect">Mai târziu îl recuperați cu „ollama pull %1$s”.</string>
+    <string name="ollama.what">Un model IA descărcat cu Ollama.</string>
+
+    <string name="only_in_cloud">%1$s este doar în iCloud, nu pe acest Mac.</string>
+
+    <string name="only_in_cloud_download">%1$s este doar în iCloud. Descărcați mai întâi din Finder.</string>
+
+    <string name="open_files.unknown">macOS nu a putut spune ce fișiere sunt în uz. Încercați din nou peste o clipă.</string>
+
+    <string name="opening.title">Se deschide ultimul rezultat</string>
+
+    <string name="overview.can_remake">Toate acestea pot fi refăcute sau descărcate din nou.</string>
+    <string name="overview.cleaned">Foarte bine, %1$s curățați</string>
+    <string name="overview.cleaned.why">Tot ce se putea elimina în siguranță a dispărut. Mai jos este ce mai puteți verifica singur.</string>
+    <string name="overview.disk_after">Discul dvs. trece astfel de la %1$s % la %2$s % ocupat.</string>
+    <string name="overview.found_so_far">găsiți până acum</string>
+    <string name="overview.full">Discul dvs. este plin %1$s %. Cu ce?</string>
+    <string name="overview.intro">%1$s află ce este pe Mac-ul dvs., spune pe înțeles ce este și curăță ce se poate elimina în siguranță. Adesea nu sunt fișierele dvs., ci resturi de la programe, proiecte și modele IA.</string>
+    <string name="overview.just_found">Tocmai găsit: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Privitul nu modifică nimic.</string>
+    <string name="overview.nothing">Nu s-a găsit nimic de curățat. Alegeți Hartă, Inele sau Listă ca să vedeți unde se duce spațiul dvs.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">Este spațiu pentru aproximativ %1$s fotografie de telefon.</item>
+        <item quantity="few">Este spațiu pentru aproximativ %1$s fotografii de telefon.</item>
+        <item quantity="other">Este spațiu pentru aproximativ %1$s de fotografii de telefon.</item>
+    </plurals>
+    <string name="overview.places">Aici caută aplicația</string>
+    <string name="overview.review_first">Vedeți mai întâi exact ce se elimină.</string>
+    <string name="overview.safe">se pot elimina în siguranță</string>
+    <string name="overview.searching">Aplicația parcurge locurile de mai jos.</string>
+    <string name="overview.soon">În curând vedeți pentru fiecare element ce este și dacă se poate elimina în siguranță. Încă nu s-a modificat nimic.</string>
+    <string name="overview.tidy">Aici Mac-ul dvs. este deja în ordine</string>
+    <string name="overview.tidy.why">Nu este nimic care să se poată elimina fără să vă gândiți. Mai jos este ce puteți verifica singur.</string>
+    <string name="overview.what">Ce ocupă acel spațiu?</string>
+    <string name="overview.where">Unde s-a dus spațiul de pe disc?</string>
+
+    <string name="own_files.duplicates">în fișiere duplicate</string>
+    <string name="own_files.duplicates.why">Fișiere cu exact același conținut.</string>
+    <string name="own_files.grown">în plus în %1$s</string>
+    <string name="own_files.grown.why">Cel mai mult a crescut de la %1$s.</string>
+    <string name="own_files.map">pe hartă</string>
+    <string name="own_files.map.why">Parcurgeți dosarele dvs. și vedeți ce este mare.</string>
+    <string name="own_files.nas">pot merge pe NAS-ul dvs.</string>
+    <string name="own_files.nas.why">Nefolosite de mult și probabil nu vă vor lipsi.</string>
+    <string name="own_files.search">Caută acum</string>
+    <string name="own_files.title">Dar fișierele dvs.?</string>
+    <string name="own_files.why">Găsiți duplicatele și fișierele mari pe care nu le-ați modificat de mult. Durează mai mult, adesea câteva minute.</string>
+
+    <string name="packages.built">%1$s, rezultate de compilare</string>
+    <string name="packages.dart">Dart și Flutter</string>
+    <string name="packages.effect">Următoarea instalare descarcă asta din nou, deci durează puțin mai mult.</string>
+    <string name="packages.modules">Module pentru %1$s</string>
+    <string name="packages.shared">Proiectele folosesc fișiere în comun cu acest depozit, așa că adesea se eliberează mai puțin spațiu decât scrie aici.</string>
+    <string name="packages.unpacked">%1$s, dezarhivat</string>
+    <string name="packages.versions">Versiuni pentru %1$s</string>
+    <string name="packages.what">Copii ale pachetelor pe care %1$s le-a descărcat cândva.</string>
+
+    <string name="park.already_gone">%1$s nu mai este pe Mac.</string>
+    <string name="park.backup_full">Discul de rezervă nu are destul spațiu liber pentru a doua copie.</string>
+    <string name="park.backup_same_name">Pe discul de rezervă există deja un pachet cu acest nume.</string>
+    <string name="park.changed">%1$s s-a schimbat de când a fost parcat. Parcați-l din nou.</string>
+    <string name="park.changed_while_packing">%1$s s-a schimbat în timpul împachetării. Închideți aplicația și încercați din nou.</string>
+    <string name="park.checking">Se verifică %1$s, partea %2$s din %3$s</string>
+    <string name="park.checking_package">Se verifică pachetul pentru %1$s</string>
+    <string name="park.differs">Pachetul diferă de original. Pe Mac nu s-a modificat nimic.</string>
+    <string name="park.failed">Împachetarea nu a reușit. Poate că Spacio nu are voie să citească totul din această aplicație.</string>
+    <string name="park.incomplete">Nu totul din această aplicație este în pachet. Pe Mac nu s-a modificat nimic.</string>
+    <string name="park.looking">Se verifică %1$s</string>
+    <string name="park.odd_name">Un dosar din %1$s are un nume pe care Spacio nu îl poate împacheta în siguranță.</string>
+    <string name="park.other_nas">Pachetul pentru %1$s nu este în dosarul NAS actual. Alegeți din nou acel dosar sau parcați din nou aplicația.</string>
+    <string name="park.package_changed">Pachetul s-a schimbat. %1$s rămâne pe Mac.</string>
+    <string name="park.packing">Se împachetează %1$s, partea %2$s din %3$s</string>
+    <string name="park.same_name">Există deja un pachet cu acest nume. Încercați din nou peste un minut.</string>
+    <string name="park.second_copy">Se face a doua copie</string>
+    <string name="park.second_copy_of">Se face a doua copie: %1$s</string>
+    <string name="park.second_copy_wrong">A doua copie nu este corectă.</string>
+    <string name="park.unreadable">Pachetul nu poate fi recitit corect.</string>
+
+    <string name="part.app">Aplicația în sine</string>
+    <string name="part.app.why">Se poate instala din nou.</string>
+    <string name="part.cache">Cache</string>
+    <string name="part.cache.why">De obicei se poate elimina, pentru că aplicația îl reface.</string>
+    <string name="part.data">Date</string>
+    <string name="part.data.why">Verificați mai întâi. Aici pot fi configurări, proiecte sau mesaje.</string>
+
+    <string name="partly_in_cloud">O parte este doar în iCloud. Eliminarea poate porni mai întâi o descărcare.</string>
+
+    <string name="place.can_go">se poate elimina</string>
+    <string name="place.chosen">selectat</string>
+    <string name="place.mac">Mac-ul dvs.</string>
+    <string name="place.mac.free">%1$s liberi, în curând %2$s</string>
+    <string name="place.nas">NAS-ul dvs.</string>
+    <string name="place.nas.fits">%1$s liberi, deci încape</string>
+    <string name="place.nas.none">Încă neconectat</string>
+    <string name="place.nas.offline">Neconectat acum</string>
+    <string name="place.nas.too_small">%1$s liberi, nu încape dintr-o dată</string>
+
+    <string name="plan.copy_first">Copiere și verificare mai întâi</string>
+    <string name="plan.duplicate">Duplicat, alegeți dvs. care rămâne</string>
+    <string name="plan.on_nas">Deja pe NAS</string>
+
+    <string name="pods.what">Pachete ale altora pentru o aplicație iPhone.</string>
+
+    <string name="project.active">Activ</string>
+    <string name="project.inactive">Inactiv</string>
+    <string name="project.pinned">Fixat</string>
+
+    <string name="project_cache">Cache-ul %1$s al unui proiect</string>
+    <string name="project_cache.what">Fișiere temporare pentru %1$s.</string>
+
+    <string name="promise.local">Totul rămâne pe Mac-ul dvs.</string>
+    <string name="promise.local.why">Aplicația citește dosare și nu trimite nimic pe internet.</string>
+    <string name="promise.plain">Explicat pe înțeles</string>
+    <string name="promise.plain.why">Pentru fiecare element puteți citi ce este și ce observați când nu mai există.</string>
+    <string name="promise.undo">Puteți oricând să puneți înapoi</string>
+    <string name="promise.undo.why">Totul merge în coș. Dacă vă răzgândiți, îl puneți înapoi cu un clic.</string>
+
+    <string name="proposal.backup">Mai trebuie un singur lucru: o a doua copie</string>
+    <string name="proposal.backup.why">Copierea pe NAS funcționează deja. Originalul se poate elimina abia când există o copie și pe alt suport, cum ar fi un disc extern. Astfel nu pierdeți nimic dacă NAS-ul se defectează.</string>
+    <string name="proposal.can_go">Acestea pot pleca</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">%1$s fișier selectat, %2$s. Originalul se elimină abia după ce copia a fost verificată și ați aprobat fiecare fișier.</item>
+        <item quantity="few">%1$s fișiere selectate, %2$s. Originalul se elimină abia după ce copia a fost verificată și ați aprobat fiecare fișier.</item>
+        <item quantity="other">%1$s de fișiere selectate, %2$s. Originalul se elimină abia după ce copia a fost verificată și ați aprobat fiecare fișier.</item>
+    </plurals>
+    <string name="proposal.none">Nimic de propus acum</string>
+    <string name="proposal.none.why">Totul a fost folosit recent, este prea mic ca să merite sau stă mai bine pe Mac.</string>
+    <string name="proposal.nothing_chosen">Nimic selectat încă. Nimic nu se mută fără acordul dvs.</string>
+    <string name="proposal.on_nas">Deja pe NAS-ul dvs.</string>
+    <string name="proposal.quiet">Proiecte inactive, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s proiect de care nu v-ați atins de luni de zile. Aplicația nu poate muta încă un proiect întreg. Curățare arată pentru fiecare proiect dacă munca dvs. este și online.</item>
+        <item quantity="few">%1$s proiecte de care nu v-ați atins de luni de zile. Aplicația nu poate muta încă un proiect întreg. Curățare arată pentru fiecare proiect dacă munca dvs. este și online.</item>
+        <item quantity="other">%1$s de proiecte de care nu v-ați atins de luni de zile. Aplicația nu poate muta încă un proiect întreg. Curățare arată pentru fiecare proiect dacă munca dvs. este și online.</item>
+    </plurals>
+    <string name="proposal.searching">Aplicația află ce nu ați mai deschis de mult.</string>
+    <string name="proposal.stays">Asta lăsăm pe Mac</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Mari, nefolosite de cel puțin %1$s zi și probabil nu vă vor lipsi.</item>
+        <item quantity="few">Mari, nefolosite de cel puțin %1$s zile și probabil nu vă vor lipsi.</item>
+        <item quantity="other">Mari, nefolosite de cel puțin %1$s de zile și probabil nu vă vor lipsi.</item>
+    </plurals>
+    <string name="proposal.title">Ce poate merge pe NAS-ul dvs.?</string>
+
+    <string name="protection.cloud">Este doar în cloud</string>
+    <string name="protection.hidden">Fișier sau dosar invizibil al unui program</string>
+    <string name="protection.library">Aparține unei aplicații sau unei biblioteci gestionate</string>
+    <string name="protection.project">Aparține fișierelor interne ale unui proiect</string>
+    <string name="protection.synced">Este într-un dosar sincronizat</string>
+    <string name="protection.system">Aparține de macOS sau de datele aplicațiilor dvs.</string>
+
+    <string name="python.title">Pachete Python</string>
+    <string name="python.what">Un Python separat, cu toate pachetele pentru acest proiect.</string>
+
+    <string name="question.ask">Deocamdată doar privește și nu elimina nimic. Explică pe înțeles ce este asta, dacă o mai folosesc, ce nu mai funcționează după ce dispare și dacă tu ai curăța-o.</string>
+    <string name="question.caution">- Atenție: %1$s</string>
+    <string name="question.come_back">- Recuperare: %1$s</string>
+    <string name="question.command">- Comandă propusă: %1$s</string>
+    <string name="question.explanation">- Explicația aplicației mele de curățare: %1$s %2$s</string>
+    <string name="question.intro">Vreau să eliberez spațiu pe Mac și nu sunt sigur că asta se poate elimina:</string>
+    <string name="question.what">- Ce: %1$s (%2$s)</string>
+    <string name="question.where">- Unde: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="few">%1$s commituri</item>
+        <item quantity="other">%1$s de commituri</item>
+    </plurals>
+    <string name="quiet.effect.online">Puteți descărca din nou proiectul mai târziu. Informația se bazează pe ultimul contact al git cu internetul, așa că verificați singur dacă mai este acolo.</string>
+    <string name="quiet.effect.only_here">Nu aruncați asta fără o copie. Asistentul IA vă poate ajuta să o puneți mai întâi online.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s fișier nou sau modificat</item>
+        <item quantity="few">%1$s fișiere noi sau modificate</item>
+        <item quantity="other">%1$s de fișiere noi sau modificate</item>
+    </plurals>
+    <string name="quiet.here">Doar pe acest Mac: %1$s.</string>
+    <string name="quiet.ignored">Git nu păstrează aceste fișiere, așa că salvați-le singur: %1$s.</string>
+    <string name="quiet.not_all_online">Aici există muncă ce nu este încă pe %1$s.</string>
+    <string name="quiet.online">Commiturile dvs. sunt și pe %1$s.</string>
+    <string name="quiet.only_here">Acest proiect este doar pe acest Mac.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s modificare pusă deoparte (stash)</item>
+        <item quantity="few">%1$s modificări puse deoparte (stash)</item>
+        <item quantity="other">%1$s de modificări puse deoparte (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Acest proiect conține alte proiecte (submodule). Verificați singur dacă și ele sunt online.</string>
+    <string name="quiet.unknown">Git nu a putut spune dacă munca dvs. este și online.</string>
+
+    <string name="quit_first">Închideți mai întâi %1$s.</string>
+
+    <string name="readme.name">Citește-mă</string>
+    <string name="readme.part">%1$s\n  locul: %2$s\n  dezarhivare: aa extract -i "%1$s" -d "un dosar gol"</string>
+    <string name="readme.text">%1$s, parcat cu Spacio.\nPuneți înapoi acest pachet în Spacio, la Aplicații. Fără Spacio, puteți folosi Terminal:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Se actualizează…</string>
+    <string name="refresh.last">Ultima actualizare</string>
+    <string name="refresh.now">Actualizează acum</string>
+
+    <string name="restore.no_space">Nu este destul spațiu liber pentru a readuce %1$s. Eliberați mai întâi %2$s.</string>
+
+    <string name="restoring.archived_on">Arhivat: %1$s</string>
+    <string name="restoring.choose">Alegeți un fișier din stânga.</string>
+    <string name="restoring.choose_folder">Alegeți singur un dosar</string>
+    <string name="restoring.choose_target">Alegeți dosarul în care să fie readus</string>
+    <string name="restoring.nas_copy">Copie pe NAS</string>
+    <string name="restoring.none">Nimic arhivat încă</string>
+    <string name="restoring.none.why">Aici puteți readuce fișiere pe care le-ați curățat prin Arhivă.</string>
+    <string name="restoring.not_found">Nu s-a găsit nimic.</string>
+    <string name="restoring.original">Dosarul inițial</string>
+    <string name="restoring.other">Alt dosar</string>
+    <string name="restoring.search">Caută în arhivă</string>
+    <string name="restoring.steps">1. Aplicația găsește copia pe NAS.\n2. Copia primește un nume temporar pe Mac și este verificată.\n3. Abia apoi fișierul își primește propriul nume. Un fișier existent nu se suprascrie.</string>
+    <string name="restoring.subtitle">Readuceți un fișier arhivat pe Mac. Copia de pe NAS rămâne.</string>
+    <string name="restoring.was_in">Era în %1$s</string>
+    <string name="restoring.where">Unde să ajungă?</string>
+
+    <string name="review.no_picture">Nicio imagine disponibilă</string>
+    <string name="review.no_suggestion">Aplicația nu propune nimic până când un fișier nu este comparat complet.</string>
+    <string name="review.none">Nimic de evaluat</string>
+    <string name="review.none.why">Nu s-au găsit fotografii sau videoclipuri asemănătoare și toate fișierele au putut fi comparate.</string>
+    <string name="review.none_yet">Nu s-a găsit nimic până acum.</string>
+    <string name="review.not_comparable">Nu se poate compara</string>
+    <string name="review.photos">Aceste fotografii seamănă între ele</string>
+    <string name="review.photos.why">Conținutul nu este exact același. Priviți-le singur înainte de a alege.</string>
+    <string name="review.resembles">Seamănă cu %1$s</string>
+    <string name="review.videos">Aceste videoclipuri seamănă între ele</string>
+    <string name="review.videos.why">Au aceeași durată și arată aceeași imagine în cinci momente. Sunetul nu a fost comparat. Priviți-le singur înainte de a alege.</string>
+    <string name="review.why">De ce este nesigur?</string>
+
+    <string name="rule.active_project">Aparține unui proiect la care ați lucrat recent.</string>
+    <string name="rule.hard_link">Legătură hard către alt fișier.</string>
+    <string name="rule.pinned">Fixat pentru utilizare offline.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Nemodificat de mai puțin de %1$s zi.</item>
+        <item quantity="few">Nemodificat de mai puțin de %1$s zile.</item>
+        <item quantity="other">Nemodificat de mai puțin de %1$s de zile.</item>
+    </plurals>
+    <string name="rule.too_small">Mai mic decât filtrul inițial de %1$s.</string>
+
+    <string name="rust.title">Rezultat de compilare Rust</string>
+    <string name="rust.what">Tot ce a compilat Rust, inclusiv versiunile vechi.</string>
+
+    <string name="safety.check">Verificați mai întâi</string>
+    <string name="safety.safe">Se poate elimina</string>
+    <string name="safety.tool">Cu programul însuși</string>
+
+    <string name="scan.busy">Un moment</string>
+    <string name="scan.busy.why">Sus vedeți unde a ajuns aplicația. Între timp puteți privi alte ecrane.</string>
+    <string name="scan.choose_folder">Alegeți mai întâi un dosar</string>
+    <string name="scan.choose_folder.why">Aplicația citește apoi ce fișiere ocupă spațiu acolo. O scanare nu modifică nimic.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">%1$s fișier citit</item>
+        <item quantity="few">%1$s fișiere citite</item>
+        <item quantity="other">%1$s de fișiere citite</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Dosarul de pe Mac nu este accesibil.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Se creează harta: %1$s fișier citit</item>
+        <item quantity="few">Se creează harta: %1$s fișiere citite</item>
+        <item quantity="other">Se creează harta: %1$s de fișiere citite</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: %1$s fișier citit</item>
+        <item quantity="few">NAS: %1$s fișiere citite</item>
+        <item quantity="other">NAS: %1$s de fișiere citite</item>
+    </plurals>
+    <string name="scan.nas_unreachable">NAS-ul dvs. nu era accesibil și nu a fost comparat. Restul este gata.</string>
+    <string name="scan.need_mac">Alegeți mai întâi un dosar de pe Mac.</string>
+    <string name="scan.none">Nescanat încă</string>
+    <string name="scan.none.why">O scanare doar citește și nu modifică nimic în fișierele dvs.</string>
+    <string name="scan.progress">Se scanează</string>
+
+    <string name="screen.advice">Sfat IA</string>
+    <string name="screen.apps">Aplicații</string>
+    <string name="screen.archive">Arhivă</string>
+    <string name="screen.cleanup">Curățare</string>
+    <string name="screen.duplicates">Duplicate</string>
+    <string name="screen.goal">Ce rămâne</string>
+    <string name="screen.history">Istoric</string>
+    <string name="screen.overview">Prezentare</string>
+    <string name="screen.proposal">Propunere</string>
+    <string name="screen.restore">Readucere</string>
+    <string name="screen.settings">Configurări</string>
+    <string name="screen.space">Spațiu pe disc</string>
+
+    <string name="section.free">Eliberați spațiu</string>
+    <string name="section.look">Explorați</string>
+    <string name="section.nas">Pe NAS-ul dvs.</string>
+
+    <string name="select_item">Bifează %1$s</string>
+
+    <string name="selection.check">Verificați selecția</string>
+    <string name="selection.check.why">Debifați un fișier pentru a-l lăsa în afara selecției. Nimic nu a fost mutat încă.</string>
+    <string name="selection.copy_found">Copie găsită</string>
+    <string name="selection.from">De pe Mac</string>
+    <string name="selection.keep">Păstrează %1$s în selecție</string>
+    <string name="selection.no_nas">Alegeți mai întâi un dosar NAS</string>
+    <string name="selection.to">Pe NAS</string>
+    <string name="selection.to_copy">Încă de copiat</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Acces la disc</string>
+    <string name="settings.access.full">%1$s poate privi peste tot. Dezactivați asta în Configurări sistem, la Intimitate și securitate, apoi Acces complet la disc.</string>
+    <string name="settings.access.per_folder">Acum macOS întreabă pentru fiecare dosar dacă %1$s poate privi în el. Fără acces, un dosar nu este inclus.</string>
+    <string name="settings.always_skip">Omise mereu</string>
+    <string name="settings.always_skip.why">La arhivare și duplicate, fișierele de sistem, aplicațiile, datele aplicațiilor, bibliotecile foto și dosarele invizibile rămân mereu. Nu puteți dezactiva asta. Curățare privește doar în locuri despre care se știe ce conțin.</string>
+    <string name="settings.backup.why">O a doua copie a NAS-ului pe alt suport. Fără acest dosar, nimic nu se curăță după arhivare.</string>
+    <string name="settings.days">zile nemodificat</string>
+    <string name="settings.filter">Filtrul inițial pentru arhivare</string>
+    <string name="settings.filter.why">La Ce rămâne, aplicația propune fișiere cel puțin atât de mari și atât de vechi. Propunerea pentru NAS folosește aceeași vechime, dar începe de la 100 MB.</string>
+    <string name="settings.full_disk">Disc plin</string>
+    <string name="settings.gb_and">GB și</string>
+    <string name="settings.language">Limbă</string>
+    <string name="settings.language.system">Limba acestui Mac (%1$s)</string>
+    <string name="settings.language.why">Nu toate traducerile au fost citite deja de un vorbitor nativ. Dacă lipsește un text, vedeți versiunea în engleză.</string>
+    <string name="settings.local_model">Model local prin Ollama</string>
+    <string name="settings.local_model.why">Numele fișierelor și conținutul nu ajung niciodată la model. Fără model, se aplică regulile fixe.</string>
+    <string name="settings.locations">Locuri</string>
+    <string name="settings.mac.why">Dosarul scanat de aplicație, de exemplu dosarul dvs. personal.</string>
+    <string name="settings.min_days">Numărul minim de zile nemodificat</string>
+    <string name="settings.min_size">Dimensiunea minimă în GB</string>
+    <string name="settings.nas.why">Un dosar partajat de pe NAS. Aici ajung copiile. Nu se poate folosi un dosar din Qsync sau din altă aplicație de sincronizare.</string>
+    <string name="settings.no_ai">Fără IA</string>
+    <string name="settings.no_ai.why">Doar regulile fixe ale aplicației.</string>
+    <string name="settings.no_pins">Nimic nu este fixat. În Spațiu pe disc puteți fixa fișiere și dosare.</string>
+    <string name="settings.small_files.why">Fișierele mai mici de %1$s se includ în dimensiunea dosarului lor, dar nu se afișează și nu se compară separat. Pentru fotografii, limita este mai mică.</string>
+    <string name="settings.subtitle">%1$s %2$s. Totul rămâne pe acest Mac.</string>
+    <string name="settings.trash_only">Aplicația doar mută lucruri în coș și nu îl golește niciodată. Spațiul se eliberează abia când goliți dvs. coșul.</string>
+    <string name="settings.watch">Urmărește spațiul liber</string>
+    <string name="settings.watch.why">%1$s rămâne în bara de meniu și vă avertizează când mai este liber sub 10 %, chiar și cu fereastra închisă.</string>
+
+    <string name="share.cleaned">Am curățat %1$s de pe Mac cu %2$s.</string>
+    <string name="share.copied">Copiat, lipiți asta într-un mesaj</string>
+    <string name="share.found">De pe Mac-ul meu se pot elimina în siguranță %1$s, spune %2$s.</string>
+    <string name="share.largest">Locurile cele mai mari: %1$s.</string>
+
+    <string name="side.different">Conținut diferit</string>
+    <string name="side.only_mac">Doar pe Mac</string>
+    <string name="side.only_nas">Doar pe NAS</string>
+
+    <string name="simulator_cache.effect">Simulatorul pornește mai încet prima dată.</string>
+    <string name="simulator_cache.title">Cache-ul simulatorului</string>
+    <string name="simulator_cache.what">Fișiere temporare ale iPhone-urilor și iPad-urilor simulate.</string>
+
+    <string name="simulators.effect">Comanda elimină doar simulatoarele a căror versiune iOS nu mai este pe Mac.</string>
+    <string name="simulators.title">Simulatoare iPhone</string>
+    <string name="simulators.what">iPhone-uri și iPad-uri simulate, cu aplicațiile și datele pe care le-ați pus pe ele.</string>
+
+    <string name="small_files">Fișiere mici</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s fișier prea mic pentru a fi afișat separat</item>
+        <item quantity="few">%1$s fișiere, fiecare prea mic pentru a fi afișat separat</item>
+        <item quantity="other">%1$s de fișiere, fiecare prea mic pentru a fi afișat separat</item>
+    </plurals>
+    <string name="small_files.locked">Prea mic pentru a fi afișat separat.</string>
+
+    <string name="sort.app_data">Datele aplicațiilor și macOS</string>
+    <string name="sort.archive">Arhive și fișiere de instalare</string>
+    <string name="sort.audio">Audio</string>
+    <string name="sort.by_name">După nume</string>
+    <string name="sort.by_size">După dimensiune</string>
+    <string name="sort.document">Documente</string>
+    <string name="sort.other">Alte fișiere</string>
+    <string name="sort.photo">Fotografii</string>
+    <string name="sort.project">Componente de proiect</string>
+    <string name="sort.video">Video</string>
+
+    <string name="space.click">Faceți clic pe un dosar ca să priviți în el sau pe un fișier ca să îl selectați.</string>
+    <string name="space.drawing">Se desenează harta dvs.</string>
+    <string name="space.free">%1$s liberi</string>
+    <string name="space.in_trash">%1$s în coș</string>
+    <string name="space.of">din %1$s</string>
+    <string name="space.purgeable">Din spațiul liber, macOS folosește acum %1$s. La nevoie se eliberează singur.</string>
+    <plurals name="space.selected">
+        <item quantity="one">%1$s fișier bifat, %2$s. Este o estimare.</item>
+        <item quantity="few">%1$s fișiere bifate, %2$s. Este o estimare.</item>
+        <item quantity="other">%1$s de fișiere bifate, %2$s. Este o estimare.</item>
+    </plurals>
+    <string name="space.stays">Rămâne</string>
+    <string name="space.stays_mixed">Rămâne, din motive diferite</string>
+    <string name="space.subtitle">Vedeți ce ocupă cel mai mult spațiu.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s fișier. Liberi pe acest disc: %3$s.</item>
+        <item quantity="few">%1$s, %2$s fișiere. Liberi pe acest disc: %3$s.</item>
+        <item quantity="other">%1$s, %2$s de fișiere. Liberi pe acest disc: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Liberi pe acest disc: %1$s, cu %2$s mai puțin decât la măsurătoarea anterioară.</string>
+    <string name="space.subtitle.more">Liberi pe acest disc: %1$s, cu %2$s mai mult decât la măsurătoarea anterioară.</string>
+    <string name="space.trash_not_free">%1$s din coș nu s-au eliberat încă.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">%1$s dosar sau fișier nu a putut fi citit și nu este inclus.</item>
+        <item quantity="few">%1$s dosare sau fișiere nu au putut fi citite și nu sunt incluse.</item>
+        <item quantity="other">%1$s de dosare sau fișiere nu au putut fi citite și nu sunt incluse.</item>
+    </plurals>
+    <string name="space.visible">%1$s vizibili</string>
+
+    <string name="stay.databases">Baze de date, mașini virtuale și modele IA</string>
+    <string name="stay.databases.why">Programele se așteaptă să le găsească într-un loc fix și rapid.</string>
+    <string name="stay.libraries">Aplicații și bibliotecile lor, precum Poze și Muzică</string>
+    <string name="stay.libraries.why">Nu mai funcționează bine când dispar fișiere din ele.</string>
+    <string name="stay.projects">Fișiere din proiecte</string>
+    <string name="stay.projects.why">Un proiect se strică dacă dispare un singur fișier din el. Pachetele precum node_modules și cache-urile este mai bine să le refaceți.</string>
+    <string name="stay.synced">Dosare care se sincronizează cu NAS-ul sau cu cloudul dvs.</string>
+    <string name="stay.synced.why">Ce eliminați aici poate dispărea și din cealaltă parte. Eliberați spațiu chiar în aplicație, precum Qsync sau iCloud.</string>
+
+    <string name="stays">%1$s rămâne pe loc. %2$s</string>
+    <string name="stays.sure">%1$s rămâne pe loc. %2$s Eliminați singur, dacă sunteți sigur.</string>
+
+    <string name="step.backup">Copie de rezervă</string>
+    <string name="step.backup.why">Există o a doua copie pe alt suport.</string>
+    <string name="step.confirm">Confirmare</string>
+    <string name="step.confirm.why">Aprobați acest fișier.</string>
+    <string name="step.copy">Copie</string>
+    <string name="step.copy.why">O copie completă este pe NAS.</string>
+    <string name="step.destination">Destinație</string>
+    <string name="step.destination.why">NAS-ul este accesibil și are destul loc.</string>
+    <string name="step.not_yet">Încă nu</string>
+    <string name="step.ok">În ordine</string>
+    <string name="step.verify">Verificare</string>
+    <string name="step.verify.why">Conținutul copiei este exact același.</string>
+
+    <string name="still_in_use">%1$s este încă folosit de %2$s. Închideți mai întâi acel program.</string>
+
+    <string name="store.failed">%1$s nu își poate salva datele. De obicei, discul este atunci complet plin.\nGoliți coșul sau ștergeți un fișier mare și încercați din nou.</string>
+
+    <string name="suggest.active_project">Această copie aparține unui proiect activ. Altfel, o referință ar putea să nu mai funcționeze.</string>
+    <string name="suggest.download">Cealaltă copie este în Descărcări.</string>
+    <string name="suggest.pinned">Acest dosar este fixat. Altfel, referința dintr-un proiect ar putea să nu mai funcționeze.</string>
+    <string name="suggest.shortest">Această copie are calea cea mai scurtă. Nu s-a găsit altă diferență.</string>
+
+    <string name="sync.devices">%1$s sincronizează acest dosar cu celelalte dispozitive ale dvs. Dacă îl eliminați de pe Mac, poate dispărea și de acolo.</string>
+    <string name="sync.nas">%1$s sincronizează acest dosar cu NAS-ul dvs. Dacă îl eliminați de pe Mac, poate dispărea și de acolo.</string>
+    <string name="sync.not_a_copy">Acest dosar se sincronizează cu NAS-ul sau cu cloudul dvs. Un astfel de dosar nu contează drept copie sigură, pentru că ce eliminați dintr-o parte poate dispărea și din cealaltă.</string>
+    <string name="sync.other">Alt program sincronizează acest dosar cu alt loc. Dacă îl eliminați de pe Mac, poate dispărea și de acolo.</string>
+    <string name="sync.qsync_target">Qsync sincronizează acest dosar de pe NAS cu Mac-ul, deci fișierele s-ar întoarce pe Mac. Alegeți alt dosar partajat.</string>
+    <string name="sync.server">%1$s sincronizează acest dosar cu serverul dvs. Dacă îl eliminați de pe Mac, poate dispărea și de acolo.</string>
+
+    <string name="system_images.effect">Telefoanele simulate pornesc abia după ce descărcați din nou versiunea.</string>
+    <string name="system_images.title">Imagini de sistem Android</string>
+    <string name="system_images.what">Versiunile Android pe care rulează telefoanele simulate.</string>
+
+    <string name="task.back_in_place">%1$s este din nou la locul lui.</string>
+    <string name="task.bring_back">Se readuce %1$s</string>
+    <string name="task.brought_back">Readus și verificat: %1$s</string>
+    <string name="task.check">Se verifică %1$s</string>
+    <string name="task.compare_again">Se compară din nou: %1$s</string>
+    <string name="task.compare_copies">Se compară din nou copiile</string>
+    <string name="task.done">În coș</string>
+    <string name="task.duplicates_done">Gata. Copiile alese sunt în coș. Încă le puteți pune înapoi.</string>
+    <string name="task.failed">Oprit</string>
+    <string name="task.failed_with">Nereușit: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s aplicație este în coș. Spațiul se eliberează când îl goliți.</item>
+        <item quantity="few">%1$s aplicații sunt în coș. Spațiul se eliberează când îl goliți.</item>
+        <item quantity="other">%1$s de aplicații sunt în coș. Spațiul se eliberează când îl goliți.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s este în coș. Spațiul se eliberează când îl goliți.</string>
+    <string name="task.last_check">Ultima verificare: %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">Și încă %1$s.</item>
+        <item quantity="few">Și încă %1$s.</item>
+        <item quantity="other">Și încă %1$s.</item>
+    </plurals>
+    <string name="task.nas_lost">Conexiunea cu NAS-ul dvs. s-a pierdut. Toate originalele sunt tot pe Mac. Reconectați-vă și alegeți Verifică totul din nou.</string>
+    <string name="task.one_failed">Un element nu a reușit: %1$s.</string>
+    <string name="task.other_gone">%1$s rămâne, pentru că cealaltă versiune nu mai există.</string>
+    <string name="task.park">Se parchează %1$s</string>
+    <string name="task.parked">%1$s este pe NAS-ul dvs., ca pachet verificat. Este încă și pe Mac.</string>
+    <string name="task.parked_twice">%1$s este pe NAS-ul dvs., ca pachet verificat, cu o a doua copie. Acum puteți elimina aplicația de pe Mac.</string>
+    <string name="task.put_back">Se pune înapoi %1$s</string>
+    <string name="task.ready">Gata de confirmat</string>
+    <string name="task.recheck">Se verifică din nou</string>
+    <string name="task.running">În curs</string>
+    <string name="task.second_copy">Se face a doua copie: %1$s</string>
+    <string name="task.share_one">Se verifică și se pune în spațiu comun: %1$s</string>
+    <string name="task.shared">Gata. Toate fișierele sunt tot la locul lor și folosesc acum un spațiu comun. Copiile vechi sunt în coș.</string>
+    <string name="task.sharing">Se pune în spațiu comun</string>
+    <string name="task.stopped">Oprit. Ce este deja în coș poate fi pus înapoi. Restul este tot la locul lui.</string>
+    <string name="task.take_off">Se elimină de pe Mac: %1$s</string>
+    <string name="task.taken_off">%1$s: parcat. Aplicația și datele ei sunt în coș, iar spațiul se eliberează când îl goliți.</string>
+    <string name="task.unparked">%1$s este din nou la locul lui, cu datele sale. Pachetul rămâne pe NAS-ul dvs.</string>
+    <string name="task.waiting">Așteaptă verificarea</string>
+    <string name="task.waiting_for_backup">Așteaptă copia de rezervă</string>
+
+    <string name="to_trash">%1$s în coș</string>
+
+    <string name="to_trash_label">În coș</string>
+
+    <string name="today">Azi</string>
+
+    <string name="together">%1$s în total</string>
+
+    <string name="torch.effect">Un program care le folosește le descarcă din nou. Modelele dvs. proprii nu revin.</string>
+    <string name="torch.what">Modele descărcate de PyTorch.</string>
+
+    <string name="trash.disk_full">%1$s rămâne pe loc. Discul este atât de plin, încât macOS nu poate muta nimic în coș. Goliți mai întâi coșul în Finder.</string>
+    <string name="trash.no_register">%1$s rămâne pe loc. Nu este destul spațiu liber pentru a nota ce s-a curățat.</string>
+    <string name="trash.put_back_yourself">%1$s este în coș, dar aplicația nu poate pune înapoi singură. Faceți clic dreapta în coș și alegeți „Puneți înapoi”.</string>
+    <string name="trash.refused">macOS nu a putut muta %1$s în coș. Poate că aplicația nu are acces la acest dosar sau elementul este blocat.</string>
+    <string name="trash.waiting">%1$s așteaptă în coș</string>
+    <string name="trash.waiting.why">Spațiul se eliberează abia când goliți coșul. Până atunci puteți pune totul înapoi.</string>
+
+    <string name="uncertain.changed">Modificat în timpul scanării</string>
+    <string name="uncertain.no_answer">Omis, pentru că fișierul nu a răspuns prea mult timp</string>
+    <string name="uncertain.unreadable">Nu a putut fi citit în timpul scanării</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Nemodificat de %1$s zi</item>
+        <item quantity="few">Nemodificat de %1$s zile</item>
+        <item quantity="other">Nemodificat de %1$s de zile</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Nemodificat de %1$s lună</item>
+        <item quantity="few">Nemodificat de %1$s luni</item>
+        <item quantity="other">Nemodificat de %1$s de luni</item>
+    </plurals>
+    <string name="unchanged.today">Modificat azi</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Nemodificat de %1$s an</item>
+        <item quantity="few">Nemodificat de %1$s ani</item>
+        <item quantity="other">Nemodificat de %1$s de ani</item>
+    </plurals>
+
+    <string name="undelete.incomplete">O parte din %1$s nu mai este în coș. Puneți înapoi restul din Finder.</string>
+    <string name="undelete.occupied">Există din nou ceva în %1$s. %2$s rămâne în coș.</string>
+    <string name="undelete.refused">macOS nu a permis să se pună înapoi %1$s. Deschideți coșul și alegeți acolo „Puneți înapoi”.</string>
+
+    <string name="undo.done">Pus înapoi la vechiul loc.</string>
+    <string name="undo.gone">%1$s nu mai este în coș.</string>
+    <string name="undo.occupied">La vechiul loc există din nou ceva. %1$s rămâne în coș.</string>
+    <string name="undo.progress">Se pune înapoi</string>
+    <string name="undo.refused">macOS nu a permis punerea înapoi. Deschideți coșul, faceți clic dreapta pe %1$s și alegeți „Puneți înapoi”.</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s byte</item>
+        <item quantity="few">%1$s byți</item>
+        <item quantity="other">%1$s de byți</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Necunoscut</string>
+
+    <string name="unpark.damaged">Pachetul pentru %1$s este deteriorat. Nimic nu a fost pus înapoi.</string>
+    <string name="unpark.mismatch">Fișierele puse înapoi nu corespund cu pachetul. Nimic nu a fost pus înapoi.</string>
+    <string name="unpark.no_space">Nu este destul spațiu liber pentru a pune înapoi %1$s. Eliberați mai întâi %2$s.</string>
+    <string name="unpark.occupied">Există deja ceva în %1$s. Spacio nu suprascrie. Mutați mai întâi singur și încercați din nou.</string>
+    <string name="unpark.occupied_now">Acum există ceva în %1$s. Nimic nu a fost pus înapoi.</string>
+    <string name="unpark.progress">Se pune înapoi %1$s, partea %2$s din %3$s</string>
+    <string name="unpark.signature">Semnătura pentru %1$s nu mai este valabilă. Nimic nu a fost pus înapoi.</string>
+    <string name="unpark.unreachable">NAS-ul dvs. nu este accesibil acum. Conectați-l și încercați din nou.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Nefolosit de %1$s zi</item>
+        <item quantity="few">Nefolosit de %1$s zile</item>
+        <item quantity="other">Nefolosit de %1$s de zile</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Nefolosit de %1$s lună</item>
+        <item quantity="few">Nefolosit de %1$s luni</item>
+        <item quantity="other">Nefolosit de %1$s de luni</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Nefolosit de %1$s an</item>
+        <item quantity="few">Nefolosit de %1$s ani</item>
+        <item quantity="other">Nefolosit de %1$s de ani</item>
+    </plurals>
+
+    <string name="use.rare">Folosite rar</string>
+    <string name="use.regular">Folosite recent</string>
+    <string name="use.unknown">Ultima utilizare necunoscută</string>
+
+    <string name="verification.identical">Identic</string>
+    <string name="verification.missing">Lipsește</string>
+    <string name="verification.unknown">Neverificat</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">%1$s fișier selectat, vedeți în Spațiu pe disc</item>
+        <item quantity="few">%1$s fișiere selectate, vedeți în Spațiu pe disc</item>
+        <item quantity="other">%1$s de fișiere selectate, vedeți în Spațiu pe disc</item>
+    </plurals>
+    <string name="view.count_first">Pentru asta, aplicația trebuie mai întâi să vă calculeze fișierele. Asta nu modifică nimic.</string>
+    <string name="view.folder">Dosar %1$s, %2$s</string>
+    <string name="view.items">Elemente</string>
+    <string name="view.list">Listă</string>
+    <string name="view.map">Hartă</string>
+    <string name="view.map.hint">Cu cât suprafața este mai mare, cu atât ocupă mai mult spațiu. Faceți clic ca să priviți în ea.</string>
+    <string name="view.map.label">Harta discului dvs.</string>
+    <string name="view.no_match">Nimic nu se potrivește cu aceste filtre.</string>
+    <string name="view.other">Rest</string>
+    <string name="view.other_folders">Alte dosare, %1$s</string>
+    <string name="view.own_folders">%1$s în dosarele dvs. și în cele ale aplicațiilor dvs.</string>
+    <string name="view.rings">Inele</string>
+    <string name="view.rings.hint">Din interior spre exterior, fiecare inel este cu un dosar mai adânc. Faceți clic ca să priviți în el.</string>
+    <string name="view.rings.label">Inele: %1$s, %2$s</string>
+    <string name="view.up">↑ un dosar mai sus</string>
+    <string name="view.wait">Apare aici imediat ce fișierele dvs. sunt calculate.</string>
+
+    <string name="waiting.why">Puteți continua să faceți clic.</string>
+
+    <string name="whisper.effect">Whisper descarcă din nou modelul imediat ce îl folosiți.</string>
+    <string name="whisper.what">Modele care transformă vorbirea în text.</string>
+
+    <string name="worktree.effect">Git elimină dosarul imediat, fără a trece prin coș. Dacă mai conține muncă fără commit, git refuză.</string>
+    <string name="worktree.ignored">Fișierele ignorate de git, precum .env, dispar fără avertisment.</string>
+    <string name="worktree.no_branch">Acest worktree nu aparține unei ramuri. Pierdeți commiturile care există doar aici.</string>
+    <string name="worktree.what">Un worktree suplimentar pentru %1$s. Asistenții IA creează adesea câte unul pentru fiecare sarcină.</string>
+
+    <string name="xcode.effect">Următoarea compilare durează mai mult.</string>
+    <string name="xcode.title">Fișiere de compilare Xcode</string>
+    <string name="xcode.what">Rezultate intermediare create de Xcode la compilarea unei aplicații.</string>
+
+    <string name="xcode_archives.effect">Nu mai puteți citi rapoartele de eroare ale acestor versiuni. Asta nu se poate reface.</string>
+    <string name="xcode_archives.title">Arhive Xcode</string>
+    <string name="xcode_archives.what">Versiuni ale aplicațiilor dvs. pe care le-ați publicat sau pregătit pentru publicare.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s an</item>
+        <item quantity="few">%1$s ani</item>
+        <item quantity="other">%1$s de ani</item>
+    </plurals>
+</resources>

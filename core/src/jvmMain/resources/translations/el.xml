@@ -1,0 +1,1386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Δώστε ξανά πρόσβαση στο %1$s</string>
+    <string name="access.already">Αν το %1$s υπάρχει ήδη στη λίστα, παραλείψτε αυτό το βήμα.</string>
+    <string name="access.done">Έτοιμο. Το %1$s το καταλαβαίνει μόνο του και ανοίγει ξανά αν χρειάζεται.</string>
+    <string name="access.drag">Σύρετε το εικονίδιο από το μικρό παράθυρο στη λίστα.</string>
+    <string name="access.drag_this">Σύρετε αυτό το εικονίδιο στη λίστα</string>
+    <string name="access.icon">%1$s, σύρετε αυτό στη λίστα</string>
+    <string name="access.lost">Λόγω της νέας έκδοσης, η πρόσβαση στον δίσκο έληξε. Την επαναφέρετε σε μια στιγμή.</string>
+    <string name="access.no_drag">Δεν λειτουργεί το σύρσιμο; Εμφάνιση στο Finder</string>
+    <string name="access.once">Δώστε πρόσβαση μία φορά και τέλος οι ερωτήσεις</string>
+    <string name="access.promise">Ακόμη και με πρόσβαση, το %1$s δεν καθαρίζει τίποτα χωρίς την έγκρισή σας και τίποτα δεν πηγαίνει στο διαδίκτυο. Αν το παραλείψετε, όλα λειτουργούν, αλλά το macOS ρωτά για κάθε φάκελο. Μπορείτε να το κάνετε και αργότερα στις Ρυθμίσεις.</string>
+    <string name="access.remove_old">Κάντε κλικ στο παλιό στοιχείο %1$s στη λίστα και αφαιρέστε το με το κουμπί μείον.</string>
+    <string name="access.stuck">Ο διακόπτης είναι ενεργός, αλλά δεν συμβαίνει τίποτα;</string>
+    <string name="access.switch">Ενεργοποιήστε τον διακόπτη δίπλα στο %1$s. Το macOS ζητά το συνθηματικό ή το δακτυλικό σας αποτύπωμα.</string>
+    <string name="access.then_switch">Μετά ενεργοποιήστε τον διακόπτη δίπλα στο %1$s.</string>
+    <string name="access.turn_on">Ενεργοποιήστε το %1$s στη λίστα</string>
+    <string name="access.usage">Το %1$s εξετάζει εδώ πόσο χώρο καταλαμβάνουν τα αρχεία σας. Τίποτα δεν αλλάζει χωρίς την έγκρισή σας.</string>
+    <string name="access.why">Διαφορετικά, το macOS ρωτά για κάθε φάκελο αν το %1$s μπορεί να κοιτάξει μέσα. Μόνο εσείς μπορείτε να το ενεργοποιήσετε, καμία εφαρμογή δεν μπορεί να το κάνει μόνη της.</string>
+    <string name="access.window">Δώστε πρόσβαση στο %1$s</string>
+
+    <string name="advice.app_fills">Η εφαρμογή συμπληρώνει μόνη της τα πραγματικά ονόματα. Το μοντέλο δεν τα βλέπει.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Ήδη πανομοιότυπο στο NAS και αμετάβλητο εδώ και %1$s ημέρα.</item>
+        <item quantity="other">Ήδη πανομοιότυπο στο NAS και αμετάβλητο εδώ και %1$s ημέρες.</item>
+    </plurals>
+    <string name="advice.ask">Κάντε μια ερώτηση για τα αρχεία σας, για παράδειγμα:</string>
+    <string name="advice.collecting">Συλλογή δεδομένων</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Αμετάβλητο εδώ και %1$s ημέρα, αλλά το αντίγραφο στο NAS δεν έχει επιβεβαιωθεί.</item>
+        <item quantity="other">Αμετάβλητο εδώ και %1$s ημέρες, αλλά το αντίγραφο στο NAS δεν έχει επιβεβαιωθεί.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Το αντίγραφο στο NAS δεν έχει επιβεβαιωθεί ακόμη.</string>
+    <string name="advice.copy_first_title">Χρειάζεται πρώτα αντιγραφή</string>
+    <string name="advice.example">Θέλω να ελευθερώσω 30 GB. Ποια βίντεο μπορούν να πάνε στο NAS;</string>
+    <string name="advice.example_installers">Ποια αρχεία εγκατάστασης μπορούν να φύγουν από το Mac μου;</string>
+    <string name="advice.facts">Δεδομένα που χρησιμοποιήθηκαν</string>
+    <string name="advice.ignored">Αγνοήθηκε</string>
+    <string name="advice.keep">Δεν πληροί τους κανόνες αρχειοθέτησης.</string>
+    <string name="advice.local">Τοπικό μοντέλο</string>
+    <string name="advice.model_failed">Το τοπικό μοντέλο έδωσε σφάλμα (%1$s).</string>
+    <string name="advice.model_sees">Το μοντέλο λαμβάνει μόνο έναν προσωρινό κωδικό. Δεν μπορεί να αλλάξει αρχεία.</string>
+    <string name="advice.on_nas">Ήδη στο NAS</string>
+    <string name="advice.on_nas.why">Το περιεχόμενο είναι πανομοιότυπο. Μετά τον έλεγχο του εφεδρικού αντιγράφου, το τοπικό αντίγραφο μπορεί να φύγει.</string>
+    <string name="advice.placeholder">Κάντε μια ερώτηση για τα αρχεία σας</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s πρόταση δεν τους πληρούσε και παραλείφθηκε.</item>
+        <item quantity="other">%1$s προτάσεις δεν τους πληρούσαν και παραλείφθηκαν.</item>
+    </plurals>
+    <string name="advice.scan_first">Σαρώστε πρώτα έναν φάκελο.</string>
+    <string name="advice.show_model">Εμφάνιση όσων βλέπει το μοντέλο</string>
+    <string name="advice.show_names">Εμφάνιση πραγματικών ονομάτων</string>
+    <string name="advice.source">Πηγή: %1$s. Η εφαρμογή ελέγχει κάθε πρόταση με σταθερούς κανόνες.</string>
+    <string name="advice.source.model">τοπικό μοντέλο %1$s</string>
+    <string name="advice.source.rules">σταθεροί κανόνες</string>
+    <string name="advice.stays">Μένει στο Mac</string>
+    <string name="advice.stays.why">Καρφιτσωμένο, σε χρήση ή εκτός του αρχικού φίλτρου.</string>
+    <string name="advice.subtitle">Η εφαρμογή συλλέγει τα δεδομένα, η ΤΝ ταξινομεί και εξηγεί.</string>
+    <string name="advice.summary.none">Κανένα από αυτά τα αρχεία δεν είναι κατάλληλο για το NAS αυτή τη στιγμή.</string>
+    <string name="advice.summary.not_on_nas">Κατάλληλα είναι %1$s. Το αντίγραφο στο NAS δεν έχει επιβεβαιωθεί ακόμη.</string>
+    <string name="advice.summary.on_nas">Από τα %1$s που είναι κατάλληλα, %2$s βρίσκονται και στο NAS.</string>
+    <string name="advice.summary.short">Ζητήσατε %1$s. Κατάλληλα είναι %2$s, άρα δεν αρκούν.</string>
+    <string name="advice.title">Ζητήστε συμβουλή από την ΤΝ</string>
+    <string name="advice.uncertain">Αβέβαιο.</string>
+    <string name="advice.unusable">Το τοπικό μοντέλο δεν έδωσε χρήσιμη απάντηση. Αυτή η συμβουλή προέρχεται από τους σταθερούς κανόνες.</string>
+    <string name="advice.waiting">Αναμονή για: %1$s</string>
+    <string name="advice.words.archive">εγκατάσταση, πρόγραμμα εγκατάστασης, zip, dmg</string>
+    <string name="advice.words.audio">ήχος, μουσική</string>
+    <string name="advice.words.document">έγγραφο</string>
+    <string name="advice.words.photo">φωτογραφία, εικόνα</string>
+    <string name="advice.words.video">βίντεο, ταινία, εξαγωγή</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">πριν από %1$s ημέρα</item>
+        <item quantity="other">πριν από %1$s ημέρες</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">πριν από %1$s μήνα</item>
+        <item quantity="other">πριν από %1$s μήνες</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">πριν από %1$s έτος</item>
+        <item quantity="other">πριν από %1$s έτη</item>
+    </plurals>
+
+    <string name="already_there">Υπάρχει ήδη αρχείο στη θέση %1$s.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s και άλλο %2$s</item>
+        <item quantity="other">%1$s και άλλα %2$s</item>
+    </plurals>
+
+    <string name="android_studio.effect">Το Android Studio δημιουργεί ξανά το ευρετήριο.</string>
+    <string name="android_studio.what">Το ευρετήριο του Android Studio.</string>
+
+    <string name="apps.cache_of">Κρυφή μνήμη των εφαρμογών σας</string>
+    <string name="apps.can_take_off">Μπορείτε τώρα να αφαιρέσετε την εφαρμογή και τα δεδομένα της από το Mac.</string>
+    <string name="apps.cannot_park">Δεν μπορεί να φυλαχτεί: %1$s</string>
+    <string name="apps.changes_nothing">Αυτό δεν αλλάζει τίποτα.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">Επιλέχθηκε %1$s εφαρμογή, %2$s συνολικά.</item>
+        <item quantity="other">Επιλέχθηκαν %1$s εφαρμογές, %2$s συνολικά.</item>
+    </plurals>
+    <string name="apps.counting">Υπολογισμός των εφαρμογών σας</string>
+    <string name="apps.counting_button">Υπολογισμός…</string>
+    <string name="apps.data_of">Δεδομένα εφαρμογών</string>
+    <string name="apps.data_of_yours">Δεδομένα των εφαρμογών σας</string>
+    <string name="apps.delete.again">Μπορεί να εγκατασταθεί ξανά.</string>
+    <string name="apps.delete.data">Δεδομένα και ρυθμίσεις</string>
+    <string name="apps.delete.data.why">Εδώ μπορεί να υπάρχουν έργα, μηνύματα ή άδειες χρήσης. Αν δεν το επιλέξετε, μια νέα εγκατάσταση τα βρίσκει όλα ξανά.</string>
+    <string name="apps.delete.footer">%1$s συνολικά. Ο χώρος ελευθερώνεται όταν αδειάσετε τον κάδο.</string>
+    <string name="apps.delete.open">Κλείστε πρώτα την εφαρμογή, αλλιώς θα μείνει στη θέση της.</string>
+    <string name="apps.delete.why">Ό,τι είναι επιλεγμένο πηγαίνει στον κάδο. Όσο δεν τον αδειάζετε, μπορείτε να το επαναφέρετε από εδώ με ένα κλικ. Οι φάκελοι που μοιράζεται μια εφαρμογή με άλλες εφαρμογές μένουν.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Αφαίρεση %1$s εφαρμογής;</item>
+        <item quantity="other">Αφαίρεση %1$s εφαρμογών;</item>
+    </plurals>
+    <string name="apps.delete_one">Αφαίρεση: %1$s;</string>
+    <string name="apps.failed">Ο υπολογισμός απέτυχε</string>
+    <string name="apps.failed.why">Δεν άλλαξε τίποτα. Δοκιμάστε ξανά.</string>
+    <string name="apps.in_trash">Στον κάδο, %1$s</string>
+    <string name="apps.in_trash.why">Ο χώρος ελευθερώνεται όταν αδειάσετε τον κάδο. Μέχρι τότε μπορούν να επανέλθουν όλα.</string>
+    <string name="apps.largest">Μεγαλύτερες</string>
+    <string name="apps.last_changed">Τελευταία αλλαγή: %1$s</string>
+    <string name="apps.least_used">Λιγότερο χρησιμοποιημένες</string>
+    <string name="apps.library">Εξέταση του φακέλου Βιβλιοθήκη</string>
+    <string name="apps.library_folder">Ο φάκελος Βιβλιοθήκη</string>
+    <string name="apps.name_open">%1$s, ανοιχτή τώρα</string>
+    <string name="apps.no_date">Το macOS δεν έχει καταγράψει ημερομηνία για αυτές. Αυτό δεν σημαίνει ότι δεν τις χρησιμοποιείτε ποτέ.</string>
+    <string name="apps.no_delete">Δεν μπορούν να αφαιρεθούν από εδώ</string>
+    <string name="apps.no_park">Αυτή η εφαρμογή δεν μπορεί να φυλαχτεί</string>
+    <string name="apps.open_now">Ανοιχτή τώρα</string>
+    <string name="apps.package_checked">Ελεγμένο πακέτο στο NAS σας</string>
+    <string name="apps.package_checked_twice">Ελεγμένο πακέτο στο NAS σας, με δεύτερο αντίγραφο</string>
+    <string name="apps.package_on_nas">Πακέτο στο NAS σας</string>
+    <string name="apps.park.goes">Αυτά πηγαίνουν μαζί: η εφαρμογή, τα δεδομένα και οι ρυθμίσεις της</string>
+    <string name="apps.park.not">Αυτά δεν πηγαίνουν μαζί: η κρυφή μνήμη, τα συνθηματικά στην κλειδοθήκη και οι φάκελοι που μοιράζεται με άλλες εφαρμογές. Μετά την επαναφορά ίσως χρειαστεί να συνδεθείτε ξανά ή να δώσετε άδεια χρήσης. Προς το παρόν δεν φεύγει τίποτα από το Mac.</string>
+    <string name="apps.park.offer">Δεν τη χρειάζεστε για λίγο; Φυλάξτε τη στο NAS</string>
+    <string name="apps.park.offer.why">Η εφαρμογή και τα δεδομένα της μπαίνουν μαζί σε ένα πακέτο. Αργότερα τα επαναφέρετε όλα με ένα κλικ.</string>
+    <string name="apps.park_needs_nas">Μπορείτε να φυλάξετε εφαρμογές μόλις επιλέξετε φάκελο NAS. Η αφαίρεση λειτουργεί ήδη.</string>
+    <string name="apps.parked">Φυλαγμένες στο NAS σας, %1$s</string>
+    <string name="apps.parked_at">%1$s, στο %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">σε %1$s εφαρμογή που χρησιμοποιείτε σπάνια</item>
+        <item quantity="other">σε %1$s εφαρμογές που χρησιμοποιείτε σπάνια</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Κανένα ίχνος χρήσης για τουλάχιστον %1$s ημέρα.</item>
+        <item quantity="other">Κανένα ίχνος χρήσης για τουλάχιστον %1$s ημέρες.</item>
+    </plurals>
+    <string name="apps.removed">Αφαιρέθηκε: %1$s</string>
+    <string name="apps.searching">Αναζήτηση των εφαρμογών σας</string>
+    <string name="apps.second_copy_first">Αν έχει δεδομένα που δεν πρέπει να χάσετε, φτιάξτε πρώτα ένα δεύτερο αντίγραφο σε άλλο μέσο.</string>
+    <string name="apps.subtitle">Τι καταλαμβάνουν οι εφαρμογές σας, μαζί με όλα όσα κρατούν στο παρασκήνιο.</string>
+    <string name="apps.tab">Εφαρμογές, %1$s</string>
+    <string name="apps.tab_library">Βιβλιοθήκη</string>
+    <string name="apps.take_off">Αφαίρεση από το Mac: %1$s;</string>
+    <string name="apps.take_off.only_nas">Αν τον αδειάσετε, το NAS είναι το μόνο μέρος όπου αυτό υπάρχει ακόμη.</string>
+    <string name="apps.take_off.second">Υπάρχει και δεύτερο αντίγραφο στον δίσκο εφεδρικών αντιγράφων.</string>
+    <string name="apps.take_off.why">Το Spacio διαβάζει πρώτα ξανά το πακέτο. Μετά η εφαρμογή, τα δεδομένα και η κρυφή μνήμη της πηγαίνουν στον κάδο.</string>
+    <string name="apps.title">Εφαρμογές και Βιβλιοθήκη</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">Το macOS δεν επέτρεψε στο Spacio να κοιτάξει μέσα σε %1$s φάκελο. Το περιεχόμενό του δεν υπολογίζεται.</item>
+        <item quantity="other">Το macOS δεν επέτρεψε στο Spacio να κοιτάξει μέσα σε %1$s φακέλους. Το περιεχόμενό τους δεν υπολογίζεται.</item>
+    </plurals>
+    <string name="apps.users">Από %1$s</string>
+
+    <string name="archive.attribute_missing">Από το αντίγραφο στο NAS λείπει ένα χαρακτηριστικό του Finder (%1$s).</string>
+    <string name="archive.checking_backup">Έλεγχος εφεδρικού αντιγράφου</string>
+    <string name="archive.checking_copy">Έλεγχος αντιγράφου στο NAS</string>
+    <string name="archive.checking_destination">Έλεγχος προορισμού</string>
+    <string name="archive.choose_nas">Επιλέξτε πρώτα έναν φάκελο NAS.</string>
+    <string name="archive.connection_lost">Η σύνδεση ή η ανάγνωση διακόπηκε. Το πρωτότυπο βρίσκεται ακόμη στο Mac.</string>
+    <string name="archive.copy_changed">Το αντίγραφο στο NAS άλλαξε.</string>
+    <string name="archive.copy_unreachable">Το αντίγραφο στο NAS δεν είναι προσβάσιμο αυτή τη στιγμή.</string>
+    <string name="archive.copying">Αντιγραφή στο NAS</string>
+    <string name="archive.date_differs">Η ημερομηνία αλλαγής του αντιγράφου στο NAS διαφέρει από του πρωτοτύπου.</string>
+    <string name="archive.hash_mismatch">Το αντίγραφο στο NAS δεν ταιριάζει με το αποθηκευμένο αποτύπωμα του περιεχομένου.</string>
+    <string name="archive.interrupted">Διακόπηκε. Το πρωτότυπο βρίσκεται ακόμη στο Mac.</string>
+    <string name="archive.nas_full">Δεν υπάρχει αρκετός ελεύθερος χώρος στο NAS.</string>
+    <string name="archive.nas_unreachable">Ο φάκελος NAS δεν είναι προσβάσιμος.</string>
+    <string name="archive.no_copy">Για αυτό το αρχείο δεν είναι γνωστό κάποιο αντίγραφο στο NAS.</string>
+    <string name="archive.not_checked">Οι έλεγχοι δεν έχουν ολοκληρωθεί ακόμη.</string>
+    <string name="archive.other_file">Υπάρχει ήδη άλλο αρχείο στο NAS σε αυτή τη διαδρομή. Η εφαρμογή δεν το αντικαθιστά.</string>
+    <string name="archive.other_nas">Αυτός δεν είναι ο φάκελος NAS που συνδέσατε νωρίτερα.</string>
+    <string name="archive.overlap">Ο φάκελος NAS και ο φάκελος του Mac επικαλύπτονται.</string>
+    <string name="archive.pinned">Αυτός ο φάκελος έχει στο μεταξύ καρφιτσωθεί.</string>
+    <string name="archive.read_back_differs">Το αντίγραφο που διαβάστηκε ξανά διαφέρει από το πρωτότυπο.</string>
+    <string name="archive.same_disk">Ο φάκελος NAS βρίσκεται στον ίδιο δίσκο με τον φάκελο του Mac.</string>
+    <string name="archive.source_changed">Το πρωτότυπο άλλαξε.</string>
+    <string name="archive.source_changed_rescan">Το πρωτότυπο άλλαξε. Κάντε νέα σάρωση.</string>
+    <string name="archive.source_gone">Το πρωτότυπο δεν υπάρχει πια σε αυτή τη διαδρομή.</string>
+    <string name="archive.trash_failed">Το macOS δεν μπόρεσε να μετακινήσει το αρχείο στον κάδο.</string>
+
+    <string name="archiving.agree">Δεν χρειάζομαι αυτό το αρχείο εκτός σπιτιού</string>
+    <string name="archiving.choose_nas">Επιλέξτε πρώτα έναν φάκελο στο NAS σας.</string>
+    <string name="archiving.compared_again">Ακριβώς πριν από τη μετακίνηση, όλα τα αντίγραφα συγκρίνονται άλλη μία φορά.</string>
+    <string name="archiving.different">Αν το περιεχόμενο διαφέρει, το αντίγραφο παίρνει δικό του όνομα. Τίποτα δεν αντικαθίσταται.</string>
+    <string name="archiving.footer">Επιλεγμένα %1$s, απομένουν για αντιγραφή %2$s. Τα αρχεία του Mac μένουν μέχρι να τα επιβεβαιώσετε ένα ένα.</string>
+    <string name="archiving.goes_to_trash">Πηγαίνει στον κάδο</string>
+    <string name="archiving.no_copy">Δεν υπάρχει ακόμη αντίγραφο</string>
+    <string name="archiving.no_tasks">Δεν υπάρχουν εκκρεμείς εργασίες</string>
+    <string name="archiving.no_tasks.why">Τα αρχεία που αντιγράφετε στο NAS έρχονται εδώ για έλεγχο και επιβεβαίωση.</string>
+    <string name="archiving.none">Δεν έχει επιλεγεί τίποτα ακόμη</string>
+    <string name="archiving.none.why">Η πρόταση δείχνει τι πιθανότατα δεν θα σας λείψει από το Mac. Μπορείτε επίσης να επιλέξετε μόνοι σας στον Χώρο δίσκου.</string>
+    <string name="archiving.not_found">Δεν βρέθηκε ακόμη</string>
+    <string name="archiving.second_copy">Δεύτερο αντίγραφο</string>
+    <string name="archiving.stays_on_nas">Μένει στο NAS</string>
+    <string name="archiving.subtitle">Αντιγράψτε, ελέγξτε, επαληθεύστε το εφεδρικό αντίγραφο και μόνο μετά καθαρίστε.</string>
+    <string name="archiving.tab_confirm">2. Έλεγχος και επιβεβαίωση, %1$s</string>
+    <string name="archiving.tab_copy">1. Αντιγραφή στο NAS</string>
+    <string name="archiving.unreachable">%1$s, μη προσβάσιμο κατά τη σάρωση</string>
+
+    <string name="backup.choose">Επιλέξτε φάκελο εφεδρικών αντιγράφων για να μπορεί να επιβεβαιωθεί αυτή η έκδοση.</string>
+    <string name="backup.none_yet">Δεν έχει βρεθεί ακόμη εφεδρικό αντίγραφο με ακριβώς αυτή την έκδοση.</string>
+    <string name="backup.overlap">Ο φάκελος εφεδρικών αντιγράφων επικαλύπτεται με τον φάκελο του Mac ή του NAS και δεν μετρά ως εφεδρικό αντίγραφο.</string>
+    <string name="backup.same_storage">Το εφεδρικό αντίγραφο βρίσκεται στο ίδιο μέσο με τον φάκελο NAS και άρα δεν είναι ανεξάρτητο.</string>
+    <string name="backup.unreachable">Ο φάκελος εφεδρικών αντιγράφων δεν είναι προσβάσιμος.</string>
+
+    <string name="build_result">Αποτέλεσμα μεταγλώττισης: %1$s</string>
+    <string name="build_result.what">Όλα όσα έχει μεταγλωττίσει το %1$s.</string>
+
+    <string name="built.title">αποτέλεσμα μεταγλώττισης (%1$s)</string>
+    <string name="built.what">Ενδιάμεσα αποτελέσματα που δημιουργούνται μόνα τους κατά την εκκίνηση ή τη μεταγλώττιση.</string>
+
+    <string name="busy">Απασχολημένο</string>
+
+    <string name="button.arrange_access">Τακτοποίηση μια και καλή</string>
+    <string name="button.ask">Ερώτηση</string>
+    <string name="button.back">Πίσω</string>
+    <string name="button.bring_back">Επιστροφή στο Mac</string>
+    <string name="button.cancel">Ακύρωση</string>
+    <string name="button.change">Αλλαγή</string>
+    <string name="button.check_proposal">Έλεγχος αυτής της πρότασης</string>
+    <string name="button.choose_all">Επιλογή όλων, %1$s</string>
+    <string name="button.choose_backup">Επιλογή φακέλου εφεδρικών</string>
+    <string name="button.choose_duplicates">Επιλογή από τα διπλότυπα</string>
+    <string name="button.choose_folder">Επιλογή φακέλου</string>
+    <string name="button.choose_suggested">Παντού η προτεινόμενη</string>
+    <string name="button.clear_choice">Καθαρισμός επιλογής</string>
+    <string name="button.clear_choices">Καθαρισμός επιλογών</string>
+    <string name="button.clear_filters">Καθαρισμός φίλτρων</string>
+    <string name="button.clear_selection">Αποεπιλογή όλων</string>
+    <string name="button.close">Κλείσιμο</string>
+    <string name="button.connect">Σύνδεση</string>
+    <string name="button.connect_nas">Συνδέστε το NAS σας</string>
+    <string name="button.continue">Συνέχεια</string>
+    <string name="button.continue_with">Συνέχεια με %1$s</string>
+    <string name="button.copy">Αντιγραφή</string>
+    <string name="button.copy_to_nas">Αντιγραφή στο NAS</string>
+    <string name="button.count_apps">Υπολογισμός εφαρμογών</string>
+    <string name="button.count_files">Υπολογισμός αρχείων</string>
+    <string name="button.delete">Αφαίρεση</string>
+    <string name="button.delete_dots">Αφαίρεση…</string>
+    <string name="button.find">Δείτε τι μπορεί να φύγει</string>
+    <string name="button.find_duplicates">Εύρεση διπλοτύπων</string>
+    <string name="button.find_first">Δείτε πρώτα τι μπορεί να φύγει</string>
+    <string name="button.give_access">Παροχή πρόσβασης</string>
+    <string name="button.ignore">Παράβλεψη</string>
+    <string name="button.in_finder">Στο Finder</string>
+    <string name="button.make_package">Δημιουργία πακέτου</string>
+    <string name="button.move_to_trash">Μετακίνηση στον κάδο</string>
+    <string name="button.never">Να μην καθαρίζεται ποτέ</string>
+    <string name="button.not_now">Όχι τώρα</string>
+    <string name="button.open_in_space">Άνοιγμα στον Χώρο δίσκου</string>
+    <string name="button.open_page">Άνοιγμα της σωστής σελίδας</string>
+    <string name="button.open_terminal">Άνοιγμα Τερματικού</string>
+    <string name="button.open_trash">Άνοιγμα κάδου</string>
+    <string name="button.park">Φύλαξη στο NAS</string>
+    <string name="button.pin">Καρφίτσωμα</string>
+    <string name="button.prepare_archive">Προετοιμασία αρχειοθέτησης</string>
+    <string name="button.prepare_clean">Προετοιμασία καθαρισμού</string>
+    <string name="button.prepare_copy">Προετοιμασία αντιγραφής</string>
+    <string name="button.preview">Προεπισκόπηση</string>
+    <string name="button.put_all_back">Επαναφορά όλων</string>
+    <string name="button.put_back">Επαναφορά</string>
+    <string name="button.recheck">Έλεγχος όλων ξανά</string>
+    <string name="button.reconnect">Επανασύνδεση</string>
+    <string name="button.recount">Νέος υπολογισμός</string>
+    <string name="button.remove_task">Αφαίρεση από τη λίστα</string>
+    <string name="button.reopen">Άνοιγμα ξανά: %1$s</string>
+    <string name="button.rescan">Νέα σάρωση</string>
+    <string name="button.review_clean">Έλεγχος και καθαρισμός</string>
+    <string name="button.scan">Σάρωση</string>
+    <string name="button.scan_files">Σάρωση των αρχείων μου</string>
+    <string name="button.search_again">Νέα αναζήτηση</string>
+    <string name="button.second_copy">Δημιουργία δεύτερου αντιγράφου</string>
+    <string name="button.share">Κοινοποίηση αποτελέσματος</string>
+    <string name="button.share_space">Διατήρηση όλων, κοινός χώρος</string>
+    <string name="button.show">Εμφάνιση</string>
+    <string name="button.show_in_finder">Εμφάνιση στο Finder</string>
+    <string name="button.show_on_map">Εμφάνιση στον χάρτη</string>
+    <string name="button.stays_on_mac">Μένει στο Mac</string>
+    <string name="button.stop">Διακοπή</string>
+    <string name="button.take_off">Αφαίρεση από το Mac</string>
+    <string name="button.to_overview">Πίσω στην επισκόπηση</string>
+    <string name="button.to_settings">Προς τις Ρυθμίσεις</string>
+    <string name="button.to_space">Προς τον Χώρο δίσκου</string>
+    <string name="button.trash_this">Μετακίνηση στον κάδο</string>
+    <string name="button.unpin">Ξεκαρφίτσωμα</string>
+    <string name="button.use_this">Χρήση αυτού</string>
+    <string name="button.verify_copies">Έλεγχος αντιγράφων</string>
+    <string name="button.view">Προβολή</string>
+    <string name="button.view_app">Προβολή εφαρμογής</string>
+    <string name="button.view_in_cleanup">Προβολή στον Καθαρισμό</string>
+    <string name="button.view_per_app">Προβολή ανά εφαρμογή</string>
+    <string name="button.view_proposal">Προβολή πρότασης</string>
+    <string name="button.view_selection">Προβολή επιλογής</string>
+
+    <string name="cache.effect">Η εφαρμογή κατεβάζει ξανά τα πάντα. Κλείστε την πριν το καθαρίσετε.</string>
+    <string name="cache.title">Κρυφή μνήμη: %1$s</string>
+    <string name="cache.what">Προσωρινά αρχεία αυτής της εφαρμογής, όπως εικόνες και σελίδες που έχουν ήδη φορτωθεί.</string>
+
+    <string name="changed_during_check">Κάτι άλλαξε κατά τον έλεγχο: %1$s.</string>
+
+    <string name="changed_since_scan">Κάτι άλλαξε μετά τη σάρωση: %1$s.</string>
+
+    <string name="changed_since_scan_rescan">Κάτι άλλαξε μετά τη σάρωση: %1$s. Κάντε νέα σάρωση.</string>
+
+    <string name="checking">Έλεγχος…</string>
+
+    <string name="choose_item">Επιλογή: %1$s</string>
+
+    <string name="clean.changed">Κάτι άλλαξε μετά την αναζήτηση: %1$s. Κάντε νέα αναζήτηση.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s στοιχείο άλλαξε από την τελευταία φορά και μένει. Δείτε το πρώτα ξανά.</item>
+        <item quantity="other">%1$s στοιχεία άλλαξαν από την τελευταία φορά και μένουν. Δείτε τα πρώτα ξανά.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Αυτό επιστρέφει μόνο του όταν εκκινήσετε ή μεταγλωττίσετε ξανά το έργο. Εκείνη τη φορά διαρκεί περισσότερο.</string>
+    <string name="clean.effect.packages">Το έργο ξεκινά μόνο αφού κατεβάσετε ξανά τα πακέτα.</string>
+    <string name="clean.effect.rebuild">Αυτό πρέπει να το μεταγλωττίσετε ξανά μόνοι σας.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">Ελέγχθηκε %1$s φάκελος</item>
+        <item quantity="other">Ελέγχθηκαν %1$s φάκελοι</item>
+    </plurals>
+    <string name="clean.linked">Το έργο %1$s χρησιμοποιεί επίσης αυτόν τον φάκελο, μέσω συνδέσμου.</string>
+    <string name="clean.no_longer_safe">Δεν είναι πια βέβαιο ότι αυτό μπορεί να φύγει με ασφάλεια: %1$s. Κάντε νέα αναζήτηση.</string>
+    <string name="clean.no_package_list">Δεν βρέθηκε λίστα πακέτων, οπότε αργότερα ίσως δεν ξέρετε τι υπήρχε εδώ.</string>
+    <string name="clean.no_versions">Δεν αναφέρεται πουθενά ποιες ακριβώς εκδόσεις υπάρχουν εδώ. Αργότερα ίσως λάβετε νεότερες, και ένα παλιό έργο μπορεί να σταματήσει να λειτουργεί.</string>
+    <string name="clean.now_synced">Αυτό βρίσκεται σε φάκελο που από την αναζήτηση και μετά συγχρονίζεται με άλλη θέση: %1$s. Κάντε νέα αναζήτηση.</string>
+    <string name="clean.outside_home">Αυτό βρίσκεται εκτός του φακέλου αφετηρίας σας: %1$s.</string>
+    <string name="clean.partly_unreadable">Η εφαρμογή δεν είχε άδεια να διαβάσει ένα μέρος, οπότε δεν ελέγχθηκαν όλα.</string>
+    <string name="clean.pinned">Είναι καρφιτσωμένο: %1$s.</string>
+    <string name="clean.quit_first">Κλείστε πρώτα το %1$s. Μετά μπορεί να φύγει: %2$s.</string>
+    <string name="clean.rechecking">Έλεγχος ότι όλα ισχύουν ακόμη</string>
+    <string name="clean.release">Εδώ υπάρχει μια έκδοση της εφαρμογής σας έτοιμη για κυκλοφορία. Κρατήστε τη αν τη χρειάζεστε ακόμη.</string>
+    <string name="clean.searching">Αναζήτηση όσων μπορούν να φύγουν</string>
+    <string name="clean.tracked">Αυτός ο φάκελος είναι αποθηκευμένος στο git, οπότε μπορεί να είναι κάτι παραπάνω από αποτέλεσμα μεταγλώττισης.</string>
+    <string name="clean.use_tool">Καθαρίστε το με το ίδιο το πρόγραμμα: %1$s.</string>
+
+    <string name="cleanup.choose_safe">Επιλογή όλων των ασφαλών</string>
+    <string name="cleanup.choose_safe_in">Επιλογή όλων των ασφαλών στο %1$s</string>
+    <string name="cleanup.confirm">Όλα πηγαίνουν στον κάδο. Αν το μετανιώσετε, τα επαναφέρετε με ένα κλικ.</string>
+    <string name="cleanup.denied">Δεν ελέγχθηκαν όλα</string>
+    <string name="cleanup.denied.one">Το macOS δεν επέτρεψε στην εφαρμογή να κοιτάξει παντού, για παράδειγμα στο %1$s. Εκεί μπορεί να υπάρχουν κι άλλα.</string>
+    <string name="cleanup.goes">Αυτά πηγαίνουν στον κάδο</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s στοιχείο, περίπου %2$s συνολικά. Αποεπιλέξτε το για να το κρατήσετε.</item>
+        <item quantity="other">%1$s στοιχεία, περίπου %2$s συνολικά. Αποεπιλέξτε κάτι για να το κρατήσετε.</item>
+    </plurals>
+    <string name="cleanup.move">Μετακίνηση %1$s στον κάδο</string>
+    <string name="cleanup.not_yet">Δεν έγινε ακόμη αναζήτηση</string>
+    <string name="cleanup.not_yet.why">Η εφαρμογή κοιτάζει σε γνωστές θέσεις και στα έργα σας. Η αναζήτηση δεν αλλάζει τίποτα.</string>
+    <string name="cleanup.nothing.why">Δεν υπάρχει τίποτα μεγάλο στις γνωστές θέσεις. Εδώ το Mac σας είναι ήδη καθαρό.</string>
+    <string name="cleanup.subtitle">Όσα έχουν αποθηκεύσει τα προγράμματα και έργα στα οποία δεν δουλεύετε πια.</string>
+
+    <string name="column.file">Αρχείο</string>
+    <string name="column.freed">Ελευθερώνει</string>
+    <string name="column.name">Όνομα</string>
+    <string name="column.nas_copy">Αντίγραφο NAS</string>
+    <string name="column.project">Έργο</string>
+    <string name="column.share">Μερίδιο</string>
+    <string name="column.size">Μέγεθος</string>
+    <string name="column.type">Είδος</string>
+    <string name="column.unchanged">Αμετάβλητο</string>
+    <string name="column.which_stays">Ποιο αντίγραφο μένει;</string>
+
+    <string name="compare.photos">Αναζήτηση παρόμοιων φωτογραφιών: %1$s από %2$s, στο %3$s</string>
+    <string name="compare.progress">%1$s, %2$s από %3$s αρχεία, στο %4$s</string>
+    <string name="compare.quick">Γρήγορη σύγκριση</string>
+    <string name="compare.quick_nas">Γρήγορη σύγκριση με το NAS</string>
+    <string name="compare.read">Συγκρίθηκαν %1$s από %2$s</string>
+    <string name="compare.videos">Αναζήτηση παρόμοιων βίντεο: %1$s από %2$s, στο %3$s</string>
+
+    <string name="connection_lost">Η σύνδεση ή η ανάγνωση διακόπηκε. Δοκιμάστε ξανά.</string>
+
+    <string name="copied">Αντιγράφηκε</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s ημέρα</item>
+        <item quantity="other">%1$s ημέρες</item>
+    </plurals>
+
+    <string name="derived_data.what">Ενδιάμεσα αποτελέσματα του Xcode.</string>
+
+    <string name="device_support.effect">Το Xcode το κατεβάζει ξανά όταν συνδέσετε συσκευή με αυτή την έκδοση.</string>
+    <string name="device_support.title">Υποστήριξη για %1$s</string>
+    <string name="device_support.version">Υποστήριξη για %1$s %2$s</string>
+    <string name="device_support.what">Βοηθητικά αρχεία για αποσφαλμάτωση σε συνδεδεμένη συσκευή, ανά έκδοση συστήματος.</string>
+
+    <string name="disk.free">Ελεύθερα</string>
+    <string name="disk.label">Δίσκος: %1$s</string>
+    <string name="disk.other">Λοιπά σε χρήση</string>
+    <string name="disk.safe">Μπορούν να φύγουν</string>
+    <string name="disk.used">Σε χρήση</string>
+
+    <string name="docker.effect">Μην πετάξετε αυτό το αρχείο μόνοι σας, γιατί θα χάσετε και βάσεις δεδομένων. Η εντολή αφαιρεί σταματημένα κοντέινερ και αχρησιμοποίητες εικόνες και σας ρωτά πρώτα.</string>
+    <string name="docker.what">Όλα όσα κρατά το Docker: εικόνες, κοντέινερ και δεδομένα όπως βάσεις δεδομένων.</string>
+
+    <string name="duplicate.not_equal">Τα αρχεία δεν είναι πια πανομοιότυπα.</string>
+    <string name="duplicate.one_gone">Ένα από τα δύο αρχεία δεν υπάρχει πια.</string>
+    <string name="duplicate.only_apfs">Ο κοινός χώρος λειτουργεί μόνο μέσα στον ίδιο δίσκο του Mac (APFS).</string>
+    <string name="duplicate.same_file">Και οι δύο διαδρομές οδηγούν στο ίδιο αρχείο.</string>
+
+    <string name="duplicates.all_stay">Όλα τα αρχεία μένουν</string>
+    <string name="duplicates.always_stays">Μένει πάντα: %1$s</string>
+    <string name="duplicates.busy.why">Στο πάνω μέρος βλέπετε πού βρίσκεται η εφαρμογή. Ο χάρτης στον Χώρο δίσκου είναι έτοιμος.</string>
+    <string name="duplicates.can_free">Μπορούν να ελευθερωθούν περίπου %1$s αν κρατήσετε ένα αντίγραφο ανά ομάδα.</string>
+    <string name="duplicates.choose">Επιλέξτε για κάθε ομάδα ποιο αντίγραφο μένει.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">Επιλέχθηκε %1$s αρχείο για καθαρισμό, %2$s συνολικά.</item>
+        <item quantity="other">Επιλέχθηκαν %1$s αρχεία για καθαρισμό, %2$s συνολικά.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Κάθε ζεύγος συγκρίνεται πρώτα άλλη μία φορά. Το παλιό αντίγραφο πηγαίνει στον κάδο.</string>
+    <string name="duplicates.confirm_trash">Κάθε ζεύγος συγκρίνεται ξανά ακριβώς πριν από τη μετακίνηση. Η εφαρμογή δεν αδειάζει τον κάδο.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s αντίγραφο των %2$s</item>
+        <item quantity="other">%1$s αντίγραφα των %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Είναι σωστό αυτό;</string>
+    <string name="duplicates.none">Κανένα διπλότυπο αρχείο</string>
+    <string name="duplicates.none.why">Δεν βρέθηκαν αρχεία με ακριβώς το ίδιο περιεχόμενο.</string>
+    <string name="duplicates.none_cost">Δεν υπάρχουν διπλότυπα που καταλαμβάνουν χώρο.</string>
+    <string name="duplicates.not_all">Δεν συγκρίθηκαν ακόμη όλα</string>
+    <string name="duplicates.not_all.why">Η εφαρμογή ψάχνει για αντίγραφα με ακριβώς το ίδιο περιεχόμενο. Όσα έχουν ήδη συγκριθεί μένουν αποθηκευμένα.</string>
+    <string name="duplicates.review">Κρίνετε εσείς, %1$s</string>
+    <string name="duplicates.share.why">Το macOS μπορεί να αποθηκεύσει το περιεχόμενο πανομοιότυπων αρχείων μόνο μία φορά. Δεν θα παρατηρήσετε τίποτα: αν αργότερα αλλάξετε το ένα, το άλλο δεν αλλάζει.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Κοινός χώρος για %1$s αρχείο</item>
+        <item quantity="other">Κοινός χώρος για %1$s αρχεία</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">Υπάρχει %1$s ομάδα με το ίδιο περιεχόμενο, αλλά έχει ήδη κοινό χώρο στον δίσκο. Ο καθαρισμός δεν αποδίδει τίποτα.</item>
+        <item quantity="other">Υπάρχουν %1$s ομάδες με το ίδιο περιεχόμενο, αλλά έχουν ήδη κοινό χώρο στον δίσκο. Ο καθαρισμός δεν αποδίδει τίποτα.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Άλλη %1$s ομάδα έχει ήδη κοινό χώρο και δεν εμφανίζεται εδώ.</item>
+        <item quantity="other">Άλλες %1$s ομάδες έχουν ήδη κοινό χώρο και δεν εμφανίζονται εδώ.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Κοινός χώρος με</string>
+    <string name="duplicates.similar_stopped">Αυτά είναι όλα τα ακριβή αντίγραφα. Η αναζήτηση παρόμοιων φωτογραφιών και βίντεο διακόπηκε.</string>
+    <string name="duplicates.still_similar">Αυτά είναι όλα τα ακριβή αντίγραφα. Η εφαρμογή ψάχνει ακόμη για παρόμοιες φωτογραφίες και βίντεο. Δεν χρειάζεται; Κάντε κλικ πάνω στη Διακοπή και συνεχίστε εδώ αμέσως.</string>
+    <string name="duplicates.subtitle">Βρείτε αντίγραφα με ακριβώς το ίδιο περιεχόμενο.</string>
+    <string name="duplicates.suggestion">Πρόταση: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Ακριβώς ίδια, %1$s ομάδα</item>
+        <item quantity="other">Ακριβώς ίδια, %1$s ομάδες</item>
+    </plurals>
+    <string name="duplicates.title">Διπλότυπα αρχεία</string>
+    <string name="duplicates.trash.why">Αριστερά είναι ό,τι πηγαίνει στον κάδο, δεξιά ό,τι μένει.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Μετακίνηση %1$s αρχείου στον κάδο</item>
+        <item quantity="other">Μετακίνηση %1$s αρχείων στον κάδο</item>
+    </plurals>
+    <string name="duplicates.unfinished">Η εφαρμογή συγκρίνει ακόμη ή έχει σταματήσει.</string>
+    <string name="duplicates.up_to">έως %1$s</string>
+
+    <string name="editor.cache">%1$s, κρυφή μνήμη</string>
+    <string name="editor.code">%1$s, αποθηκευμένος κώδικας</string>
+    <string name="editor.code_cache">%1$s, κρυφή μνήμη κώδικα</string>
+    <string name="editor.effect">Το %1$s το δημιουργεί ξανά και ξεκινά μία φορά πιο αργά.</string>
+    <string name="editor.extensions">%1$s, επεκτάσεις</string>
+    <string name="editor.what">Προσωρινά αρχεία του %1$s. Οι ρυθμίσεις και οι συνομιλίες σας βρίσκονται αλλού.</string>
+
+    <string name="emulator.effect">Το τηλέφωνο και όλα όσα περιέχει χάνονται. Μπορείτε να φτιάξετε νέο στο Android Studio.</string>
+    <string name="emulator.name">Τηλέφωνο Android %1$s</string>
+    <string name="emulator.title">Προσομοιωτής Android</string>
+    <string name="emulator.what">Ένα εικονικό τηλέφωνο Android, με τις εφαρμογές και τα δεδομένα που βάλατε σε αυτό.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s αρχείο</item>
+        <item quantity="other">%1$s αρχεία</item>
+    </plurals>
+
+    <string name="filter.any_age">Κάθε ηλικία</string>
+    <string name="filter.any_nas">Κάθε κατάσταση NAS</string>
+    <string name="filter.any_size">Κάθε μέγεθος</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Από %1$s ημέρα</item>
+        <item quantity="other">Από %1$s ημέρες</item>
+    </plurals>
+    <string name="filter.from_size">Από %1$s</string>
+    <string name="filter.name">Αναζήτηση</string>
+    <string name="filter.one_year">Από 1 έτος</string>
+    <string name="filter.sort">Είδος: %1$s</string>
+
+    <string name="folder.build">Συχνά το αποτέλεσμα μεταγλώττισης μιας εφαρμογής.</string>
+    <string name="folder.cache">Προσωρινά αρχεία προγραμμάτων του Τερματικού, όπως μοντέλα ΤΝ από το Hugging Face.</string>
+    <string name="folder.cargo">Πακέτα και εργαλεία για Rust.</string>
+    <string name="folder.claude">Συνομιλίες και ρυθμίσεις του Claude Code.</string>
+    <string name="folder.codex">Συνομιλίες και ρυθμίσεις του Codex.</string>
+    <string name="folder.cursor">Επεκτάσεις και ρυθμίσεις του Cursor.</string>
+    <string name="folder.deriveddata">Ενδιάμεσα αποτελέσματα του Xcode. Το Xcode τα δημιουργεί ξανά.</string>
+    <string name="folder.dist">Συχνά η μεταγλωττισμένη έκδοση μιας εφαρμογής ή ενός ιστότοπου.</string>
+    <string name="folder.docker">Ρυθμίσεις του Docker. Οι εικόνες βρίσκονται αλλού.</string>
+    <string name="folder.downloads">Όλα όσα έχετε κατεβάσει ποτέ. Εδώ υπάρχουν συχνά πολλά που χρειαστήκατε μόνο μία φορά.</string>
+    <string name="folder.ds_store">Το χρησιμοποιεί το Finder για να θυμάται την εμφάνιση ενός φακέλου.</string>
+    <string name="folder.git">Το ιστορικό ενός έργου. Αν αφαιρέσετε αυτόν τον φάκελο, χάνετε όλες τις παλιές εκδόσεις.</string>
+    <string name="folder.gradle">Λήψεις και ενδιάμεσα αποτελέσματα του Gradle, που μεταγλωττίζει εφαρμογές Android και Kotlin.</string>
+    <string name="folder.library">Εδώ οι εφαρμογές σας κρατούν δεδομένα, ρυθμίσεις και κρυφές μνήμες. Καλύτερα να επιλέξετε στον Καθαρισμό παρά να πειράξετε μόνοι σας αυτόν τον φάκελο.</string>
+    <string name="folder.library_android">Το Android SDK, απαραίτητο για τη μεταγλώττιση εφαρμογών Android.</string>
+    <string name="folder.library_application_support">Δεδομένα των εφαρμογών σας, όπως βάσεις δεδομένων, συνομιλίες και έργα. Μην τα πειράξετε.</string>
+    <string name="folder.library_caches">Προσωρινά αρχεία εφαρμογών. Η οθόνη Καθαρισμός δείχνει τι μπορεί να φύγει.</string>
+    <string name="folder.library_cloudstorage">Τα αρχεία σας στο Google Drive, το Dropbox ή το OneDrive, για παράδειγμα.</string>
+    <string name="folder.library_containers">Προστατευμένα δεδομένα ορισμένων εφαρμογών. Μην τα πειράξετε.</string>
+    <string name="folder.library_developer">Όλα από το Xcode: προσομοιωτές, αποτελέσματα μεταγλώττισης και βοηθητικά αρχεία.</string>
+    <string name="folder.library_group_containers">Δεδομένα που μοιράζονται εφαρμογές του ίδιου κατασκευαστή. Μην τα πειράξετε.</string>
+    <string name="folder.library_mail">Τα email σας, με όλα τα συνημμένα.</string>
+    <string name="folder.library_messages">Τα μηνύματά σας, με όλες τις φωτογραφίες και τα βίντεο που λάβατε.</string>
+    <string name="folder.library_mobile_documents">Τα αρχεία σας στο iCloud Drive. Ό,τι πετάτε εδώ χάνεται και από τις άλλες συσκευές σας.</string>
+    <string name="folder.library_photos">Βοηθητικά αρχεία των Φωτογραφιών.</string>
+    <string name="folder.lmstudio">Μοντέλα ΤΝ και συνομιλίες του LM Studio.</string>
+    <string name="folder.m2">Βιβλιοθήκες για έργα Java και Kotlin.</string>
+    <string name="folder.next">Ενδιάμεσα αποτελέσματα ενός ιστότοπου Next.js.</string>
+    <string name="folder.node_modules">Πακέτα τρίτων στα οποία βασίζεται ένα έργο JavaScript. Μπορείτε να τα κατεβάσετε ξανά με npm install.</string>
+    <string name="folder.npm">Λήψεις που κρατά το npm.</string>
+    <string name="folder.nvm">Εγκατεστημένες εκδόσεις του Node.js.</string>
+    <string name="folder.ollama">Μοντέλα ΤΝ που κατεβάσατε με το Ollama.</string>
+    <string name="folder.pods">Πακέτα τρίτων για μια εφαρμογή iPhone.</string>
+    <string name="folder.rustup">Εγκατεστημένες εκδόσεις της Rust.</string>
+    <string name="folder.ssh">Τα κλειδιά σας για σύνδεση σε διακομιστές και στο GitHub. Μην τα πειράξετε ποτέ.</string>
+    <string name="folder.target">Συχνά το αποτέλεσμα μεταγλώττισης ενός έργου Rust ή Java.</string>
+    <string name="folder.trash">Ο κάδος. Ο χώρος ελευθερώνεται όταν τον αδειάσετε.</string>
+    <string name="folder.venv">Μια ξεχωριστή Python με τα πακέτα για ένα μόνο έργο.</string>
+    <string name="folder.vscode">Επεκτάσεις για το Visual Studio Code.</string>
+
+    <string name="folder_name.backup">Φάκελος εφεδρικών αντιγράφων</string>
+    <string name="folder_name.choose.backup">Επιλέξτε φάκελο εφεδρικών αντιγράφων</string>
+    <string name="folder_name.choose.mac">Επιλέξτε φάκελο του Mac</string>
+    <string name="folder_name.choose.nas">Επιλέξτε φάκελο NAS</string>
+    <string name="folder_name.mac">Φάκελος Mac</string>
+    <string name="folder_name.nas">Φάκελος NAS</string>
+
+    <string name="goal.clean">Καθαρισμός όσων φεύγουν με ασφάλεια</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Καθαρισμός και μετά %1$s αρχείο, %2$s συνολικά</item>
+        <item quantity="other">Καθαρισμός και μετά %1$s αρχεία, %2$s συνολικά</item>
+    </plurals>
+    <string name="goal.easy">Τα καταφέρνετε χωρίς να πειράξετε δικά σας αρχεία</string>
+    <plurals name="goal.enough">
+        <item quantity="one">Αρκεί %1$s αρχείο, %2$s συνολικά</item>
+        <item quantity="other">Αρκούν %1$s αρχεία, %2$s συνολικά</item>
+    </plurals>
+    <string name="goal.footer">Αυτή είναι μια πρόταση. Τίποτα δεν έχει επιλεγεί ή μετακινηθεί. Το πραγματικό κέρδος μπορεί να είναι μικρότερο.</string>
+    <string name="goal.label">Στόχος</string>
+    <string name="goal.max">Το μέγιστο για αυτή τη σάρωση είναι %1$s</string>
+    <string name="goal.maybe">Ίσως δεν χρειαστεί να πειράξετε δικά σας αρχεία.</string>
+    <string name="goal.none">Καμία πρόταση</string>
+    <string name="goal.none.why">Δεν υπάρχουν διπλότυπα ούτε αρχεία που ταιριάζουν στο αρχικό φίλτρο. Μπορείτε να διευρύνετε το φίλτρο στις Ρυθμίσεις.</string>
+    <string name="goal.not_needed">δεν χρειάζεται</string>
+    <string name="goal.order">Σειρά: πρώτα όσα δημιουργούν ξανά μόνα τους τα προγράμματα, μετά όσα υπάρχουν ήδη στο NAS, μετά όσα πρέπει να αντιγραφούν και τέλος τα διπλότυπα.</string>
+    <string name="goal.subtitle">Η εφαρμογή ταξινομεί τα αρχεία. Εσείς αποφασίζετε.</string>
+    <string name="goal.title">Πόσο χώρο θέλετε να ελευθερώσετε;</string>
+
+    <string name="gone">Δεν υπάρχει πια: %1$s.</string>
+
+    <string name="group.ai_models">Μοντέλα ΤΝ</string>
+    <string name="group.ai_models.why">Μοντέλα που εκτελούνται τοπικά, συχνά αρκετά gigabyte το καθένα. Μπορείτε να τα κατεβάσετε ξανά αργότερα.</string>
+    <string name="group.app_building">Δημιουργία εφαρμογών</string>
+    <string name="group.app_building.why">Αρχεία του Xcode και του Android Studio, όπως αποτελέσματα μεταγλώττισης και εικονικά τηλέφωνα.</string>
+    <string name="group.caches">Προσωρινά αρχεία εφαρμογών</string>
+    <string name="group.caches.why">Ονομάζονται και κρυφές μνήμες. Η εφαρμογή τα δημιουργεί ξανά μόνη της.</string>
+    <string name="group.containers">Docker και εικονικές μηχανές</string>
+    <string name="group.containers.why">Ένα μεγάλο αρχείο στο οποίο το Docker κρατά τα πάντα: εικόνες, κοντέινερ και βάσεις δεδομένων.</string>
+    <string name="group.editors">Επεξεργαστές κώδικα και βοηθοί ΤΝ</string>
+    <string name="group.editors.why">Προσωρινά αρχεία των προγραμμάτων στα οποία γράφετε κώδικα.</string>
+    <string name="group.installers">Αρχεία εγκατάστασης</string>
+    <string name="group.installers.why">Εικόνες δίσκων και προγράμματα εγκατάστασης στις Λήψεις. Συνήθως δεν χρειάζονται πια όταν η εφαρμογή έχει εγκατασταθεί.</string>
+    <string name="group.packages">Λήψεις για npm, pip και άλλα</string>
+    <string name="group.packages.why">Πακέτα που έχουν κατέβει παλιότερα. Επιταχύνουν την επόμενη εγκατάσταση και δεν κάνουν τίποτε άλλο.</string>
+    <string name="group.projects">Πακέτα και αποτελέσματα μεταγλώττισης</string>
+    <string name="group.projects.why">Κώδικας τρίτων και ενδιάμεσα αποτελέσματα που δημιουργούνται κατά τη μεταγλώττιση. Ο δικός σας κώδικας δεν βρίσκεται εδώ.</string>
+    <string name="group.quiet">Αδρανή έργα</string>
+    <string name="group.quiet.why">Έργα που δεν έχετε αγγίξει εδώ και μήνες. Η εφαρμογή ελέγχει αν η δουλειά σας υπάρχει και στο διαδίκτυο, για παράδειγμα στο GitHub.</string>
+    <string name="group.worktrees">Επιπλέον git worktree</string>
+    <string name="group.worktrees.why">Αντίγραφα ενός έργου στα οποία εσείς ή ένας βοηθός ΤΝ δουλέψατε σε ξεχωριστή εργασία.</string>
+
+    <string name="history.app_all">Εφαρμογή με δεδομένα και κρυφή μνήμη</string>
+    <string name="history.app_gone">Δεν υπάρχει πια στο Mac</string>
+    <string name="history.app_new">Νέο στο Mac</string>
+    <string name="history.comparing">Σύγκριση μετρήσεων</string>
+    <string name="history.elsewhere">Αλλού στο %1$s</string>
+    <string name="history.first">Αυτή είναι η πρώτη μέτρηση</string>
+    <string name="history.first.why">Από εδώ και πέρα το Spacio θυμάται κάθε μέρα πόσο μεγάλο είναι το καθετί. Μετά την επόμενη σάρωση θα δείτε εδώ τι προστέθηκε ή χάθηκε.</string>
+    <string name="history.folders">Φάκελοι</string>
+    <string name="history.from_to">Από %1$s σε %2$s.</string>
+    <string name="history.gone">Δεν υπάρχει πια.</string>
+    <string name="history.in_folder">στο %1$s</string>
+    <string name="history.in_home">στον φάκελο αφετηρίας σας</string>
+    <string name="history.larger">Μεγάλωσε</string>
+    <string name="history.loose">Μεμονωμένα αρχεία και μικροί φάκελοι</string>
+    <plurals name="history.more">
+        <item quantity="one">Και %1$s μικρότερο, %2$s συνολικά.</item>
+        <item quantity="other">Και %1$s μικρότερα, %2$s συνολικά.</item>
+    </plurals>
+    <string name="history.new">Νέο</string>
+    <string name="history.no_app">Καμία εφαρμογή δεν μεγάλωσε ή μίκρυνε αισθητά.</string>
+    <string name="history.no_apps_then">Οι εφαρμογές σας δεν είχαν υπολογιστεί τότε. Θα εμφανιστούν εδώ σε μια επόμενη σύγκριση.</string>
+    <string name="history.no_folder">Κανένας φάκελος δεν μεγάλωσε ή μίκρυνε αισθητά.</string>
+    <string name="history.no_sort">Κανένα είδος δεν μεγάλωσε ή μίκρυνε αισθητά.</string>
+    <string name="history.no_sorts_then">Για αυτή τη σάρωση δεν έχει αποθηκευτεί ανάλυση ανά είδος.</string>
+    <string name="history.only_top">Για αυτή τη σάρωση έχει αποθηκευτεί μόνο το μέγεθος των κύριων φακέλων. Από εδώ και πέρα το Spacio θυμάται και τι περιέχουν.</string>
+    <string name="history.outside">εκτός του φακέλου που σαρώθηκε</string>
+    <string name="history.outside.unknown">Στην προηγούμενη μέτρηση δεν αποθηκεύτηκε ο ελεύθερος χώρος.</string>
+    <string name="history.outside.why">Το Spacio δεν μπορεί να το αναλύσει περισσότερο. Μπορεί να είναι το ίδιο το macOS, ενημερώσεις, αντίγραφα του Time Machine και άλλοι χρήστες.</string>
+    <string name="history.same">ίδιο</string>
+    <string name="history.since">Από %1$s</string>
+    <string name="history.smaller">Μίκρυνε</string>
+    <string name="history.sorts">Είδη</string>
+    <string name="history.subtitle">Δείτε ποιοι φάκελοι, εφαρμογές και αρχεία μεγάλωσαν ή μίκρυναν.</string>
+    <string name="history.title">Από πού προέρχεται η αύξηση;</string>
+    <string name="history.was">Ήταν %1$s</string>
+
+    <string name="home_folder">Φάκελος αφετηρίας</string>
+
+    <string name="huggingface.what">Ένα μοντέλο ή σύνολο δεδομένων που κατέβασε ένα πρόγραμμα Python.</string>
+
+    <string name="in_use_by">Το στοιχείο %1$s χρησιμοποιείται από το %2$s. Κλείστε πρώτα αυτό το πρόγραμμα.</string>
+
+    <string name="in_use_now">Το στοιχείο %1$s χρησιμοποιείται αυτή τη στιγμή από το %2$s. Σταματήστε το πρώτα.</string>
+
+    <string name="installer.effect">Μια ήδη εγκατεστημένη εφαρμογή συνεχίζει να λειτουργεί κανονικά.</string>
+    <string name="installer.what">Ένα αρχείο για την εγκατάσταση εφαρμογής ή συστήματος.</string>
+
+    <string name="is_link">Το στοιχείο %1$s είναι σύνδεσμος προς άλλη θέση.</string>
+
+    <string name="item.ask">Αντιγραφή ερώτησης για τον βοηθό ΤΝ</string>
+    <string name="item.caution">Προσοχή</string>
+    <string name="item.changed">Τελευταία αλλαγή</string>
+    <string name="item.come_back">Έτσι το παίρνετε πίσω αργότερα:</string>
+    <string name="item.come_back_project">Έτσι το παίρνετε πίσω, στον φάκελο του έργου:</string>
+    <string name="item.comeback_short">Για να το πάρετε πίσω: %1$s</string>
+    <string name="item.command">Επικολλήστε αυτή την εντολή στην εφαρμογή Τερματικό και πατήστε Return:</string>
+    <string name="item.copied">Αντιγράφηκε, επικολλήστε το για παράδειγμα στο Claude Code</string>
+    <string name="item.effect">Τι θα παρατηρήσετε;</string>
+    <string name="item.project_changed">Το έργο άλλαξε</string>
+    <string name="item.recent">Ασφαλές, αλλά χρησιμοποιήθηκε πρόσφατα</string>
+    <string name="item.what">Τι είναι αυτό;</string>
+    <string name="item.where">Πού βρίσκεται;</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s στοιχείο</item>
+        <item quantity="other">%1$s στοιχεία</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">Επιλέχθηκε %1$s στοιχείο, περίπου %2$s συνολικά.</item>
+        <item quantity="other">Επιλέχθηκαν %1$s στοιχεία, περίπου %2$s συνολικά.</item>
+    </plurals>
+    <string name="items.safe">%1$s, από τα οποία %2$s μπορούν να φύγουν με ασφάλεια</string>
+
+    <string name="jetbrains.effect">Το πρόγραμμα δημιουργεί ξανά το ευρετήριο, κάτι που διαρκεί λίγα λεπτά. Χάνεται και το τοπικό ιστορικό των αρχείων σας.</string>
+    <string name="jetbrains.name">Ευρετήριο: %1$s</string>
+    <string name="jetbrains.what">Το ευρετήριο με το οποίο ένα πρόγραμμα της JetBrains αναζητά γρήγορα στον κώδικά σας.</string>
+
+    <string name="keep.duplicate">Διπλότυπο</string>
+    <string name="keep.mac">Διατήρηση στο Mac</string>
+    <string name="keep.nas">Στο NAS;</string>
+
+    <string name="keep_item">Διατήρηση: %1$s</string>
+
+    <string name="kind.archive">Αρχειοθήκη</string>
+    <string name="kind.document">Έγγραφο</string>
+    <string name="kind.other">Άλλο</string>
+    <string name="kind.photo">Φωτογραφία</string>
+
+    <string name="konan.effect">Κατεβαίνει ξανά στην επόμενη μεταγλώττιση.</string>
+    <string name="konan.what">Μεταγλωττιστές και βιβλιοθήκες για εφαρμογές Kotlin σε iPhone και Mac.</string>
+
+    <string name="library.leftover">Πιθανώς υπολείμματα</string>
+    <string name="library.leftover.why">Αυτά φαίνεται να ανήκουν σε εφαρμογές που δεν υπάρχουν πια στο Mac και δεν έχουν αλλάξει για τουλάχιστον 180 ημέρες. Κοιτάξτε μέσα πριν αφαιρέσετε κάτι.</string>
+    <string name="library.shared">Κοινόχρηστα από εφαρμογές</string>
+    <string name="library.shared.why">Πολλές εφαρμογές χρησιμοποιούν αυτόν τον φάκελο. Γι' αυτό δεν προστίθεται σε καμία από αυτές.</string>
+    <string name="library.system">macOS και εργαλεία</string>
+    <string name="library.system.why">Μην τα πειράξετε. Όσα μπορούν ωστόσο να φύγουν βρίσκονται στον Καθαρισμό.</string>
+    <string name="library.unknown">Άγνωστο</string>
+    <string name="library.unknown.why">Το Spacio δεν ξέρει με βεβαιότητα σε ποιο πρόγραμμα ανήκει. Μπορεί να είναι μέρος ενός πρόσθετου, ενός προγράμματος παρασκηνίου ή μιας εντολής του Τερματικού.</string>
+
+    <string name="limit.app_store">μέσω App Store</string>
+    <string name="limit.app_store.why">Αυτή η εφαρμογή εγκαταστάθηκε από το App Store ή από διαχειριστή. Το Spacio δεν έχει άδεια να τη μετακινήσει.</string>
+    <string name="limit.apple">της Apple</string>
+    <string name="limit.apple.why">Αυτή η εφαρμογή είναι της Apple και συνδεδεμένη με το macOS. Καλύτερα να την κατεβάσετε ξανά αργότερα από το App Store.</string>
+    <string name="limit.finder">μέσω Finder</string>
+    <string name="limit.finder.why">Αυτή η εφαρμογή εγκαταστάθηκε από το App Store ή από διαχειριστή. Αφαιρέστε τη στο Finder, γιατί το macOS ζητά το συνθηματικό σας.</string>
+    <string name="limit.finder_apple.why">Αυτή η εφαρμογή είναι της Apple. Αφαιρέστε τη στο Finder αν πραγματικά δεν τη χρειάζεστε.</string>
+    <string name="limit.maker">μέσω κατασκευαστή</string>
+    <string name="limit.maker.why">Αυτή η εφαρμογή έχει μέρη έξω από την ίδια, όπως ένα VPN ή ένα πρόγραμμα προστασίας από ιούς. Χρησιμοποιήστε το πρόγραμμα απεγκατάστασης του κατασκευαστή, αλλιώς κάτι συνεχίζει να εκτελείται.</string>
+    <string name="limit.place">άλλη θέση</string>
+    <string name="limit.place.why">Αυτή η εφαρμογή δεν βρίσκεται στη συνηθισμένη θέση.</string>
+    <string name="limit.self">αυτό είναι το Spacio</string>
+    <string name="limit.self.why">Το Spacio δεν μπορεί να αφαιρέσει τον εαυτό του.</string>
+    <string name="limit.service">υπηρεσία παρασκηνίου</string>
+    <string name="limit.service.why">Ο κατασκευαστής αυτής της εφαρμογής εγκατέστησε μια υπηρεσία παρασκηνίου έξω από την εφαρμογή. Αυτή δεν μπαίνει στο πακέτο.</string>
+    <string name="limit.shielded">προστατευμένη</string>
+    <string name="limit.shielded.why">Τα δεδομένα αυτής της εφαρμογής προστατεύονται από το macOS. Τότε η επαναφορά δεν είναι βέβαιη, γι' αυτό το Spacio δεν την προσφέρει.</string>
+    <string name="limit.sync_app">συγχρονίζει φακέλους</string>
+    <string name="limit.sync_app.why">Αυτή η εφαρμογή συγχρονίζει φακέλους με άλλη θέση. Απενεργοποιήστε το πρώτα στην ίδια την εφαρμογή και μετά αφαιρέστε τη στο Finder.</string>
+    <string name="limit.synced">συγχρονίζεται</string>
+    <string name="limit.synced.why">Ένα μέρος αυτής της εφαρμογής βρίσκεται σε φάκελο που συγχρονίζεται με άλλη θέση.</string>
+    <string name="limit.system">βαθιά στο macOS</string>
+    <string name="limit.system.why">Αυτή η εφαρμογή έχει ένα μέρος βαθιά στο macOS, όπως ένα VPN, ένα πρόγραμμα προστασίας από ιούς ή μια σύνδεση δίσκου. Αυτό το μέρος δεν πηγαίνει μαζί και δεν επαναφέρεται απλά.</string>
+    <string name="limit.unknown">δεν μπόρεσε να ελεγχθεί</string>
+    <string name="limit.unknown.why">Το Spacio δεν μπόρεσε να ελέγξει αυτή την εφαρμογή, οπότε δεν την πειράζει.</string>
+
+    <string name="link.address">Όνομα ή διεύθυνση IP του NAS σας</string>
+    <string name="link.connected">Συνδέθηκε. Η εφαρμογή δημιουργεί εκεί έναν φάκελο %1$s.</string>
+    <string name="link.example">για παράδειγμα 192.168.1.20</string>
+    <string name="link.lost">Το NAS σας δεν είναι συνδεδεμένο</string>
+    <string name="link.lost.why">Δεν είναι δυνατή η εύρεση του %1$s αυτή τη στιγμή. Είναι ανοιχτό το NAS και βρίσκεστε στο ίδιο δίκτυο;</string>
+    <string name="link.no_folder">Δεν είναι δυνατή η δημιουργία φακέλου στο %1$s. Ελέγξτε αν έχετε άδεια εγγραφής εκεί.</string>
+    <string name="link.other">Άλλος φάκελος</string>
+    <string name="link.password">Το macOS ζητά το όνομα και το συνθηματικό σας και μπορεί να τα αποθηκεύσει στην κλειδοθήκη. Το %1$s δεν τα βλέπει. Ένας φάκελος του Qsync δεν είναι κατάλληλος, γιατί μένει και στο Mac.</string>
+    <string name="link.share">%1$s στο %2$s</string>
+    <string name="link.why">Αυτό λειτουργεί μέσω κοινόχρηστου φακέλου. Μετά το αρχείο υπάρχει μόνο στο NAS, οπότε το Mac κερδίζει πραγματικά χώρο.</string>
+
+    <string name="lmstudio.what">Ένα μοντέλο ΤΝ που κατεβάσατε στο LM Studio.</string>
+
+    <string name="maven.effect">Κατεβαίνει ξανά. Τις βιβλιοθήκες που φτιάξατε μόνοι σας με «mvn install» πρέπει να τις μεταγλωττίσετε ξανά.</string>
+    <string name="maven.what">Βιβλιοθήκες για έργα Java και Kotlin.</string>
+
+    <string name="menu.free_of">%1$s ελεύθερα από %2$s</string>
+    <string name="menu.full">Ο δίσκος σας γεμίζει</string>
+    <string name="menu.full.why">Απομένουν %1$s ελεύθερα. Ανοίξτε το %2$s για να δείτε τι μπορεί να φύγει.</string>
+    <string name="menu.open">Άνοιγμα του %1$s</string>
+    <string name="menu.quit">Τερματισμός του %1$s</string>
+
+    <string name="model.effect">Αν θέλετε να το χρησιμοποιήσετε ξανά, το κατεβάζετε πάλι. Ένα μοντέλο που εκπαιδεύσατε μόνοι σας δεν επιστρέφει.</string>
+
+    <string name="moment.date">%1$s στις %2$s</string>
+    <string name="moment.today">σήμερα στις %1$s</string>
+    <string name="moment.yesterday">χθες στις %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s μήνας</item>
+        <item quantity="other">%1$s μήνες</item>
+    </plurals>
+
+    <string name="move.archives">Αρχεία zip</string>
+    <string name="move.archives.why">Ένα συμπιεσμένο αρχείο το χρειάζεστε ξανά μόνο όταν το αποσυμπιέσετε.</string>
+    <string name="move.documents">Μεγάλα έγγραφα</string>
+    <string name="move.documents.why">Μπορείτε να τα ανοίξετε και απευθείας από το NAS.</string>
+    <string name="move.exports">Εξαγωγές</string>
+    <string name="move.exports.why">Αυτό είναι ένα έτοιμο αποτέλεσμα. Το χρειάζεστε μόνο όταν θέλετε να το δείτε ή να το κοινοποιήσετε ξανά.</string>
+    <string name="move.installers.why">Οι ήδη εγκατεστημένες εφαρμογές συνεχίζουν να λειτουργούν. Συχνά μπορείτε και να τα κατεβάσετε ξανά, οπότε αρκεί ο καθαρισμός.</string>
+    <string name="move.media">Μεγάλες φωτογραφίες και ήχος</string>
+    <string name="move.media.why">Μεμονωμένα αρχεία έξω από τις βιβλιοθήκες Φωτογραφίες και Μουσική.</string>
+    <string name="move.other">Αυτά δείτε τα εσείς</string>
+    <string name="move.other.why">Η εφαρμογή δεν αναγνωρίζει αυτό το είδος αρχείου. Μετακινήστε το μόνο αν ξέρετε ότι κανένα πρόγραμμα δεν το χρειάζεται.</string>
+    <string name="move.videos">Παλιά βίντεο και εγγραφές</string>
+    <string name="move.videos.why">Μπορείτε να τα δείτε απευθείας από το NAS. Αν χρησιμοποιείτε ακόμη κάποιο σε μοντάζ, αφήστε το εδώ.</string>
+
+    <string name="nas.checking">NAS: έλεγχος…</string>
+    <string name="nas.copy">Και στο NAS</string>
+    <string name="nas.free">NAS: %1$s ελεύθερα</string>
+    <string name="nas.no_copy">Δεν υπάρχει στο NAS</string>
+    <string name="nas.not_connected">NAS: μη συνδεδεμένο τώρα</string>
+    <string name="nas.unknown">Το NAS δεν ελέγχθηκε</string>
+
+    <string name="nas_no_answer">Το NAS ή ο δίσκος εφεδρικών αντιγράφων δεν αποκρίνεται πια. Το πρωτότυπο βρίσκεται ακόμη στο Mac. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>
+
+    <string name="never_clean">Βρίσκεται στη λίστα «Να μην καθαρίζεται ποτέ»: %1$s.</string>
+
+    <string name="no_access">Χωρίς πρόσβαση: %1$s.</string>
+
+    <string name="no_answer">Δεν υπήρξε απόκριση: %1$s.</string>
+
+    <string name="node.effect">Τα έργα που χρησιμοποιούν αυτή την έκδοση ξεκινούν μόνο μετά από νέα εγκατάσταση.</string>
+    <string name="node.what">Μια έκδοση του Node.js που εγκαταστήσατε με το nvm, με τα εργαλεία της.</string>
+
+    <string name="node_modules.what">Όλα τα πακέτα τρίτων στα οποία βασίζεται αυτό το έργο.</string>
+
+    <string name="not_chosen">Δεν έχει επιλεγεί ακόμη</string>
+
+    <string name="nothing_chosen">Δεν έχει επιλεγεί τίποτα ακόμη.</string>
+
+    <string name="nothing_found">Δεν βρέθηκε τίποτα</string>
+
+    <string name="ollama.effect">Το παίρνετε πίσω αργότερα με «ollama pull %1$s».</string>
+    <string name="ollama.what">Ένα μοντέλο ΤΝ που κατεβάσατε με το Ollama.</string>
+
+    <string name="only_in_cloud">Βρίσκεται μόνο στο iCloud και όχι σε αυτό το Mac: %1$s.</string>
+
+    <string name="only_in_cloud_download">Βρίσκεται μόνο στο iCloud: %1$s. Κατεβάστε το πρώτα στο Finder.</string>
+
+    <string name="open_files.unknown">Το macOS δεν μπόρεσε να πει ποια αρχεία χρησιμοποιούνται. Δοκιμάστε ξανά σε λίγο.</string>
+
+    <string name="opening.title">Άνοιγμα του τελευταίου αποτελέσματος</string>
+
+    <string name="overview.can_remake">Όλα αυτά μπορούν να δημιουργηθούν ή να κατέβουν ξανά.</string>
+    <string name="overview.cleaned">Ωραία, καθαρίστηκαν %1$s</string>
+    <string name="overview.cleaned.why">Όσα μπορούσαν να φύγουν με ασφάλεια έφυγαν. Παρακάτω είναι όσα μπορείτε ακόμη να δείτε μόνοι σας.</string>
+    <string name="overview.disk_after">Έτσι ο δίσκος σας πάει από %1$s% σε %2$s% πληρότητα.</string>
+    <string name="overview.found_so_far">βρέθηκαν μέχρι τώρα</string>
+    <string name="overview.full">Ο δίσκος σας είναι %1$s% γεμάτος. Με τι;</string>
+    <string name="overview.intro">Το %1$s βρίσκει τι υπάρχει στο Mac σας, σας λέει απλά τι είναι και καθαρίζει ό,τι μπορεί να φύγει με ασφάλεια. Συχνά δεν είναι δικά σας αρχεία, αλλά υπολείμματα από προγράμματα, έργα και μοντέλα ΤΝ.</string>
+    <string name="overview.just_found">Μόλις βρέθηκε: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Η αναζήτηση δεν αλλάζει τίποτα.</string>
+    <string name="overview.nothing">Δεν βρέθηκε τίποτα για καθαρισμό. Επιλέξτε Χάρτης, Δακτύλιοι ή Λίστα για να δείτε πού πηγαίνει ο χώρος σας.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">Αυτός είναι χώρος για περίπου %1$s φωτογραφία κινητού.</item>
+        <item quantity="other">Αυτός είναι χώρος για περίπου %1$s φωτογραφίες κινητού.</item>
+    </plurals>
+    <string name="overview.places">Εδώ ψάχνει η εφαρμογή</string>
+    <string name="overview.review_first">Βλέπετε πρώτα ακριβώς τι θα φύγει.</string>
+    <string name="overview.safe">μπορούν να φύγουν με ασφάλεια</string>
+    <string name="overview.searching">Η εφαρμογή ελέγχει τις παρακάτω θέσεις.</string>
+    <string name="overview.soon">Σε λίγο θα δείτε για κάθε στοιχείο τι είναι και αν μπορεί να φύγει με ασφάλεια. Δεν έχει αλλάξει τίποτα ακόμη.</string>
+    <string name="overview.tidy">Εδώ το Mac σας είναι ήδη τακτοποιημένο</string>
+    <string name="overview.tidy.why">Δεν υπάρχει τίποτα που να φεύγει χωρίς σκέψη. Παρακάτω είναι όσα μπορείτε να δείτε μόνοι σας.</string>
+    <string name="overview.what">Τι καταλαμβάνει αυτόν τον χώρο;</string>
+    <string name="overview.where">Πού πήγε ο χώρος του δίσκου;</string>
+
+    <string name="own_files.duplicates">σε διπλότυπα αρχεία</string>
+    <string name="own_files.duplicates.why">Αρχεία με ακριβώς το ίδιο περιεχόμενο.</string>
+    <string name="own_files.grown">επιπλέον σε %1$s</string>
+    <string name="own_files.grown.why">Η μεγαλύτερη αύξηση από %1$s.</string>
+    <string name="own_files.map">στον χάρτη</string>
+    <string name="own_files.map.why">Περιηγηθείτε στους φακέλους σας και δείτε τι είναι μεγάλο.</string>
+    <string name="own_files.nas">μπορούν να πάνε στο NAS σας</string>
+    <string name="own_files.nas.why">Δεν χρησιμοποιήθηκαν για καιρό και πιθανότατα δεν θα σας λείψουν.</string>
+    <string name="own_files.search">Αναζήτηση τώρα</string>
+    <string name="own_files.title">Και τα δικά σας αρχεία;</string>
+    <string name="own_files.why">Βρείτε διπλότυπα και μεγάλα αρχεία που δεν έχετε αλλάξει για καιρό. Διαρκεί περισσότερο, συχνά αρκετά λεπτά.</string>
+
+    <string name="packages.built">%1$s, αποτελέσματα μεταγλώττισης</string>
+    <string name="packages.dart">Dart και Flutter</string>
+    <string name="packages.effect">Η επόμενη εγκατάσταση το κατεβάζει ξανά, οπότε διαρκεί λίγο περισσότερο.</string>
+    <string name="packages.modules">Λειτουργικές μονάδες: %1$s</string>
+    <string name="packages.shared">Τα έργα μοιράζονται αρχεία με αυτή την αποθήκη, οπότε συχνά ελευθερώνεται λιγότερος χώρος από όσο αναφέρεται εδώ.</string>
+    <string name="packages.unpacked">%1$s, αποσυμπιεσμένο</string>
+    <string name="packages.versions">Εκδόσεις: %1$s</string>
+    <string name="packages.what">Αντίγραφα πακέτων που είχε κατεβάσει κάποτε το %1$s.</string>
+
+    <string name="park.already_gone">Δεν υπάρχει πια στο Mac: %1$s.</string>
+    <string name="park.backup_full">Ο δίσκος εφεδρικών αντιγράφων δεν έχει αρκετό ελεύθερο χώρο για το δεύτερο αντίγραφο.</string>
+    <string name="park.backup_same_name">Υπάρχει ήδη πακέτο με αυτό το όνομα στον δίσκο εφεδρικών αντιγράφων.</string>
+    <string name="park.changed">Η εφαρμογή %1$s άλλαξε μετά τη φύλαξη. Φυλάξτε την ξανά.</string>
+    <string name="park.changed_while_packing">Η εφαρμογή %1$s άλλαξε κατά τη δημιουργία του πακέτου. Κλείστε την και δοκιμάστε ξανά.</string>
+    <string name="park.checking">Έλεγχος: %1$s, μέρος %2$s από %3$s</string>
+    <string name="park.checking_package">Έλεγχος πακέτου: %1$s</string>
+    <string name="park.differs">Το πακέτο διαφέρει από το πρωτότυπο. Στο Mac δεν άλλαξε τίποτα.</string>
+    <string name="park.failed">Η δημιουργία του πακέτου απέτυχε. Ίσως το Spacio δεν έχει άδεια να διαβάσει όλα τα στοιχεία αυτής της εφαρμογής.</string>
+    <string name="park.incomplete">Δεν βρίσκονται όλα τα στοιχεία αυτής της εφαρμογής στο πακέτο. Στο Mac δεν άλλαξε τίποτα.</string>
+    <string name="park.looking">Έλεγχος: %1$s</string>
+    <string name="park.odd_name">Ένας φάκελος στο %1$s έχει όνομα που το Spacio δεν μπορεί να βάλει με ασφάλεια σε πακέτο.</string>
+    <string name="park.other_nas">Το πακέτο της εφαρμογής %1$s δεν βρίσκεται στον τρέχοντα φάκελο NAS. Επιλέξτε ξανά εκείνον τον φάκελο ή φυλάξτε ξανά την εφαρμογή.</string>
+    <string name="park.package_changed">Το πακέτο άλλαξε. Η εφαρμογή %1$s μένει στο Mac.</string>
+    <string name="park.packing">Δημιουργία πακέτου: %1$s, μέρος %2$s από %3$s</string>
+    <string name="park.same_name">Υπάρχει ήδη πακέτο με αυτό το όνομα. Δοκιμάστε ξανά σε ένα λεπτό.</string>
+    <string name="park.second_copy">Δημιουργία δεύτερου αντιγράφου</string>
+    <string name="park.second_copy_of">Δημιουργία δεύτερου αντιγράφου: %1$s</string>
+    <string name="park.second_copy_wrong">Το δεύτερο αντίγραφο δεν είναι σωστό.</string>
+    <string name="park.unreadable">Το πακέτο δεν μπορεί να διαβαστεί ξανά σωστά.</string>
+
+    <string name="part.app">Η ίδια η εφαρμογή</string>
+    <string name="part.app.why">Μπορεί να εγκατασταθεί ξανά.</string>
+    <string name="part.cache">Κρυφή μνήμη</string>
+    <string name="part.cache.why">Συνήθως μπορεί να φύγει, γιατί η εφαρμογή τη δημιουργεί ξανά.</string>
+    <string name="part.data">Δεδομένα</string>
+    <string name="part.data.why">Ελέγξτε πρώτα. Εδώ μπορεί να υπάρχουν ρυθμίσεις, έργα ή μηνύματα.</string>
+
+    <string name="partly_in_cloud">Ένα μέρος βρίσκεται μόνο στο iCloud. Η αφαίρεση μπορεί πρώτα να ξεκινήσει λήψη.</string>
+
+    <string name="place.can_go">μπορούν να φύγουν</string>
+    <string name="place.chosen">επιλεγμένα</string>
+    <string name="place.mac">Το Mac σας</string>
+    <string name="place.mac.free">%1$s ελεύθερα, σύντομα %2$s</string>
+    <string name="place.nas">Το NAS σας</string>
+    <string name="place.nas.fits">%1$s ελεύθερα, άρα χωρά</string>
+    <string name="place.nas.none">Μη συνδεδεμένο ακόμη</string>
+    <string name="place.nas.offline">Μη συνδεδεμένο τώρα</string>
+    <string name="place.nas.too_small">%1$s ελεύθερα, δεν χωρά όλο μαζί</string>
+
+    <string name="plan.copy_first">Πρώτα αντιγραφή και έλεγχος</string>
+    <string name="plan.duplicate">Διπλότυπο, επιλέγετε εσείς ποιο μένει</string>
+    <string name="plan.on_nas">Ήδη στο NAS</string>
+
+    <string name="pods.what">Πακέτα τρίτων για μια εφαρμογή iPhone.</string>
+
+    <string name="project.active">Ενεργό</string>
+    <string name="project.inactive">Ανενεργό</string>
+    <string name="project.pinned">Καρφιτσωμένα</string>
+
+    <string name="project_cache">Κρυφή μνήμη %1$s ενός έργου</string>
+    <string name="project_cache.what">Προσωρινά αρχεία: %1$s.</string>
+
+    <string name="promise.local">Όλα μένουν στο Mac σας</string>
+    <string name="promise.local.why">Η εφαρμογή διαβάζει φακέλους και δεν στέλνει τίποτα στο διαδίκτυο.</string>
+    <string name="promise.plain">Εξηγημένα με απλά λόγια</string>
+    <string name="promise.plain.why">Για κάθε στοιχείο μπορείτε να διαβάσετε τι είναι και τι θα παρατηρήσετε όταν φύγει.</string>
+    <string name="promise.undo">Μπορείτε πάντα να το επαναφέρετε</string>
+    <string name="promise.undo.why">Όλα πηγαίνουν στον κάδο. Αν το μετανιώσετε, τα επαναφέρετε με ένα κλικ.</string>
+
+    <string name="proposal.backup">Χρειάζεται ακόμη ένα πράγμα: δεύτερο αντίγραφο</string>
+    <string name="proposal.backup.why">Η αντιγραφή στο NAS λειτουργεί ήδη. Το πρωτότυπο μπορεί να φύγει μόνο όταν υπάρχει αντίγραφο και σε άλλο μέσο, όπως έναν εξωτερικό δίσκο. Έτσι δεν χάνετε τίποτα αν χαλάσει το NAS.</string>
+    <string name="proposal.can_go">Αυτά μπορούν να φύγουν</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">Επιλέχθηκε %1$s αρχείο, %2$s. Το πρωτότυπο φεύγει μόνο αφού ελεγχθεί το αντίγραφο και εγκρίνετε κάθε αρχείο.</item>
+        <item quantity="other">Επιλέχθηκαν %1$s αρχεία, %2$s. Το πρωτότυπο φεύγει μόνο αφού ελεγχθεί το αντίγραφο και εγκρίνετε κάθε αρχείο.</item>
+    </plurals>
+    <string name="proposal.none">Καμία πρόταση αυτή τη στιγμή</string>
+    <string name="proposal.none.why">Όλα χρησιμοποιήθηκαν πρόσφατα, είναι πολύ μικρά για να αξίζει τον κόπο ή είναι καλύτερα στο Mac.</string>
+    <string name="proposal.nothing_chosen">Δεν έχει επιλεγεί τίποτα ακόμη. Τίποτα δεν μετακινείται χωρίς την έγκρισή σας.</string>
+    <string name="proposal.on_nas">Ήδη στο NAS σας</string>
+    <string name="proposal.quiet">Αδρανή έργα, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s έργο που δεν έχετε αγγίξει εδώ και μήνες. Η εφαρμογή δεν μπορεί ακόμη να μετακινήσει ολόκληρο έργο. Ο Καθαρισμός δείχνει για κάθε έργο αν η δουλειά σας υπάρχει και στο διαδίκτυο.</item>
+        <item quantity="other">%1$s έργα που δεν έχετε αγγίξει εδώ και μήνες. Η εφαρμογή δεν μπορεί ακόμη να μετακινήσει ολόκληρο έργο. Ο Καθαρισμός δείχνει για κάθε έργο αν η δουλειά σας υπάρχει και στο διαδίκτυο.</item>
+    </plurals>
+    <string name="proposal.searching">Η εφαρμογή εντοπίζει τι δεν έχετε ανοίξει για καιρό.</string>
+    <string name="proposal.stays">Αυτά τα αφήνουμε στο Mac</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Μεγάλα, αχρησιμοποίητα για τουλάχιστον %1$s ημέρα και πιθανότατα δεν θα σας λείψουν.</item>
+        <item quantity="other">Μεγάλα, αχρησιμοποίητα για τουλάχιστον %1$s ημέρες και πιθανότατα δεν θα σας λείψουν.</item>
+    </plurals>
+    <string name="proposal.title">Τι μπορεί να πάει στο NAS σας;</string>
+
+    <string name="protection.cloud">Βρίσκεται μόνο στο cloud</string>
+    <string name="protection.hidden">Αόρατο αρχείο ή φάκελος ενός προγράμματος</string>
+    <string name="protection.library">Ανήκει σε εφαρμογή ή διαχειριζόμενη βιβλιοθήκη</string>
+    <string name="protection.project">Ανήκει στα εσωτερικά αρχεία ενός έργου</string>
+    <string name="protection.synced">Βρίσκεται σε συγχρονισμένο φάκελο</string>
+    <string name="protection.system">Ανήκει στο macOS ή στα δεδομένα των εφαρμογών σας</string>
+
+    <string name="python.title">Πακέτα Python</string>
+    <string name="python.what">Μια ξεχωριστή Python με όλα τα πακέτα για αυτό το έργο.</string>
+
+    <string name="question.ask">Προς το παρόν μόνο κοίταξε και μην αφαιρέσεις τίποτα. Εξήγησε απλά τι είναι αυτό, αν το χρησιμοποιώ ακόμη, τι θα σταματήσει να λειτουργεί όταν φύγει και αν εσύ θα το καθάριζες.</string>
+    <string name="question.caution">- Προσοχή: %1$s</string>
+    <string name="question.come_back">- Για να το πάρω πίσω: %1$s</string>
+    <string name="question.command">- Προτεινόμενη εντολή: %1$s</string>
+    <string name="question.explanation">- Εξήγηση της εφαρμογής καθαρισμού μου: %1$s %2$s</string>
+    <string name="question.intro">Θέλω να ελευθερώσω χώρο στο Mac μου και δεν είμαι σίγουρος αν αυτό μπορεί να φύγει:</string>
+    <string name="question.what">- Τι: %1$s (%2$s)</string>
+    <string name="question.where">- Πού: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="other">%1$s commit</item>
+    </plurals>
+    <string name="quiet.effect.online">Μπορείτε να κατεβάσετε ξανά το έργο αργότερα. Αυτό βασίζεται στην τελευταία επαφή του git με το διαδίκτυο, οπότε ελέγξτε μόνοι σας αν υπάρχει ακόμη εκεί.</string>
+    <string name="quiet.effect.only_here">Μην το πετάξετε χωρίς αντίγραφο. Ο βοηθός ΤΝ μπορεί να σας βοηθήσει να το ανεβάσετε πρώτα στο διαδίκτυο.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s νέο ή αλλαγμένο αρχείο</item>
+        <item quantity="other">%1$s νέα ή αλλαγμένα αρχεία</item>
+    </plurals>
+    <string name="quiet.here">Μόνο σε αυτό το Mac: %1$s.</string>
+    <string name="quiet.ignored">Το git δεν αποθηκεύει αυτά τα αρχεία, οπότε φυλάξτε τα μόνοι σας: %1$s.</string>
+    <string name="quiet.not_all_online">Εδώ υπάρχει δουλειά που δεν βρίσκεται ακόμη στο %1$s.</string>
+    <string name="quiet.online">Η δουλειά που έχετε κάνει commit βρίσκεται και στο %1$s.</string>
+    <string name="quiet.only_here">Αυτό το έργο υπάρχει μόνο σε αυτό το Mac.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s αλλαγή που έχει μπει στην άκρη (stash)</item>
+        <item quantity="other">%1$s αλλαγές που έχουν μπει στην άκρη (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Αυτό το έργο περιέχει άλλα έργα (submodules). Ελέγξτε μόνοι σας αν υπάρχουν και αυτά στο διαδίκτυο.</string>
+    <string name="quiet.unknown">Το git δεν μπόρεσε να πει αν η δουλειά σας υπάρχει και στο διαδίκτυο.</string>
+
+    <string name="quit_first">Κλείστε πρώτα το %1$s.</string>
+
+    <string name="readme.name">Διαβάστε με</string>
+    <string name="readme.part">%1$s\n  θέση: %2$s\n  αποσυμπίεση: aa extract -i "%1$s" -d "ένας κενός φάκελος"</string>
+    <string name="readme.text">%1$s, φυλαγμένη με το Spacio.\nΕπαναφέρετε αυτό το πακέτο στο Spacio, στις Εφαρμογές. Χωρίς το Spacio γίνεται με το Τερματικό:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Ενημέρωση…</string>
+    <string name="refresh.last">Τελευταία ενημέρωση</string>
+    <string name="refresh.now">Ενημέρωση τώρα</string>
+
+    <string name="restore.no_space">Δεν υπάρχει αρκετός ελεύθερος χώρος για την επιστροφή: %1$s. Ελευθερώστε πρώτα %2$s.</string>
+
+    <string name="restoring.archived_on">Αρχειοθετήθηκε: %1$s</string>
+    <string name="restoring.choose">Επιλέξτε ένα αρχείο στα αριστερά.</string>
+    <string name="restoring.choose_folder">Επιλέξτε φάκελο μόνοι σας</string>
+    <string name="restoring.choose_target">Επιλέξτε τον φάκελο στον οποίο θα επιστρέψει</string>
+    <string name="restoring.nas_copy">Αντίγραφο στο NAS</string>
+    <string name="restoring.none">Δεν έχει αρχειοθετηθεί τίποτα ακόμη</string>
+    <string name="restoring.none.why">Εδώ παίρνετε πίσω αρχεία που καθαρίσατε μέσω του Αρχείου.</string>
+    <string name="restoring.not_found">Δεν βρέθηκε τίποτα.</string>
+    <string name="restoring.original">Αρχικός φάκελος</string>
+    <string name="restoring.other">Άλλος φάκελος</string>
+    <string name="restoring.search">Αναζήτηση στο αρχείο</string>
+    <string name="restoring.steps">1. Η εφαρμογή βρίσκει το αντίγραφο στο NAS.\n2. Το αντίγραφο παίρνει προσωρινό όνομα στο Mac και ελέγχεται.\n3. Μόνο τότε το αρχείο παίρνει το δικό του όνομα. Ένα υπάρχον αρχείο δεν αντικαθίσταται.</string>
+    <string name="restoring.subtitle">Φέρτε πίσω στο Mac ένα αρχειοθετημένο αρχείο. Το αντίγραφο στο NAS μένει.</string>
+    <string name="restoring.was_in">Βρισκόταν στο %1$s</string>
+    <string name="restoring.where">Πού να πάει;</string>
+
+    <string name="review.no_picture">Δεν υπάρχει διαθέσιμη εικόνα</string>
+    <string name="review.no_suggestion">Η εφαρμογή δεν προτείνει τίποτα μέχρι να συγκριθεί πλήρως ένα αρχείο.</string>
+    <string name="review.none">Τίποτα για αξιολόγηση</string>
+    <string name="review.none.why">Δεν βρέθηκαν παρόμοιες φωτογραφίες ή βίντεο και όλα τα αρχεία μπόρεσαν να συγκριθούν.</string>
+    <string name="review.none_yet">Δεν βρέθηκε τίποτα μέχρι τώρα.</string>
+    <string name="review.not_comparable">Δεν είναι δυνατή η σύγκριση</string>
+    <string name="review.photos">Αυτές οι φωτογραφίες μοιάζουν μεταξύ τους</string>
+    <string name="review.photos.why">Το περιεχόμενο δεν είναι ακριβώς το ίδιο. Δείτε τις μόνοι σας πριν επιλέξετε.</string>
+    <string name="review.resembles">Μοιάζει με %1$s</string>
+    <string name="review.videos">Αυτά τα βίντεο μοιάζουν μεταξύ τους</string>
+    <string name="review.videos.why">Έχουν την ίδια διάρκεια και δείχνουν την ίδια εικόνα σε πέντε σημεία. Ο ήχος δεν συγκρίθηκε. Δείτε τα μόνοι σας πριν επιλέξετε.</string>
+    <string name="review.why">Γιατί είναι αβέβαιο;</string>
+
+    <string name="rule.active_project">Ανήκει σε έργο στο οποίο δουλέψατε πρόσφατα.</string>
+    <string name="rule.hard_link">Σκληρός σύνδεσμος (hard link) προς άλλο αρχείο.</string>
+    <string name="rule.pinned">Καρφιτσωμένο για χρήση εκτός σύνδεσης.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Αμετάβλητο για λιγότερο από %1$s ημέρα.</item>
+        <item quantity="other">Αμετάβλητο για λιγότερο από %1$s ημέρες.</item>
+    </plurals>
+    <string name="rule.too_small">Μικρότερο από το αρχικό φίλτρο των %1$s.</string>
+
+    <string name="rust.title">Αποτέλεσμα μεταγλώττισης Rust</string>
+    <string name="rust.what">Όλα όσα μεταγλώττισε η Rust, μαζί με παλιές εκδόσεις.</string>
+
+    <string name="safety.check">Ελέγξτε πρώτα</string>
+    <string name="safety.safe">Μπορεί να φύγει</string>
+    <string name="safety.tool">Μέσω του ίδιου του προγράμματος</string>
+
+    <string name="scan.busy">Μια στιγμή</string>
+    <string name="scan.busy.why">Στο πάνω μέρος βλέπετε πού βρίσκεται η εφαρμογή. Στο μεταξύ μπορείτε να δείτε άλλες οθόνες.</string>
+    <string name="scan.choose_folder">Επιλέξτε πρώτα έναν φάκελο</string>
+    <string name="scan.choose_folder.why">Μετά η εφαρμογή διαβάζει ποια αρχεία καταλαμβάνουν χώρο εκεί. Η σάρωση δεν αλλάζει τίποτα.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">Διαβάστηκε %1$s αρχείο</item>
+        <item quantity="other">Διαβάστηκαν %1$s αρχεία</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Ο φάκελος του Mac δεν είναι προσβάσιμος.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Δημιουργία χάρτη: διαβάστηκε %1$s αρχείο</item>
+        <item quantity="other">Δημιουργία χάρτη: διαβάστηκαν %1$s αρχεία</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: διαβάστηκε %1$s αρχείο</item>
+        <item quantity="other">NAS: διαβάστηκαν %1$s αρχεία</item>
+    </plurals>
+    <string name="scan.nas_unreachable">Το NAS σας δεν ήταν προσβάσιμο και δεν συγκρίθηκε. Τα υπόλοιπα είναι έτοιμα.</string>
+    <string name="scan.need_mac">Επιλέξτε πρώτα έναν φάκελο του Mac.</string>
+    <string name="scan.none">Δεν έγινε ακόμη σάρωση</string>
+    <string name="scan.none.why">Η σάρωση μόνο διαβάζει και δεν αλλάζει τίποτα στα αρχεία σας.</string>
+    <string name="scan.progress">Σάρωση</string>
+
+    <string name="screen.advice">Συμβουλή ΤΝ</string>
+    <string name="screen.apps">Εφαρμογές</string>
+    <string name="screen.archive">Αρχείο</string>
+    <string name="screen.cleanup">Καθαρισμός</string>
+    <string name="screen.duplicates">Διπλότυπα</string>
+    <string name="screen.goal">Τι μένει</string>
+    <string name="screen.history">Ιστορικό</string>
+    <string name="screen.overview">Επισκόπηση</string>
+    <string name="screen.proposal">Πρόταση</string>
+    <string name="screen.restore">Επιστροφή</string>
+    <string name="screen.settings">Ρυθμίσεις</string>
+    <string name="screen.space">Χώρος δίσκου</string>
+
+    <string name="section.free">Ελευθέρωση χώρου</string>
+    <string name="section.look">Εξερεύνηση</string>
+    <string name="section.nas">Στο NAS σας</string>
+
+    <string name="select_item">Επιλογή: %1$s</string>
+
+    <string name="selection.check">Έλεγχος επιλογής</string>
+    <string name="selection.check.why">Αποεπιλέξτε ένα αρχείο για να το εξαιρέσετε. Δεν έχει μετακινηθεί τίποτα ακόμη.</string>
+    <string name="selection.copy_found">Βρέθηκε αντίγραφο</string>
+    <string name="selection.from">Από το Mac</string>
+    <string name="selection.keep">Διατήρηση στην επιλογή: %1$s</string>
+    <string name="selection.no_nas">Επιλέξτε πρώτα έναν φάκελο NAS</string>
+    <string name="selection.to">Στο NAS</string>
+    <string name="selection.to_copy">Απομένουν για αντιγραφή</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Πρόσβαση στον δίσκο σας</string>
+    <string name="settings.access.full">Το %1$s μπορεί να κοιτάξει παντού. Το απενεργοποιείτε στις Ρυθμίσεις συστήματος, στο Απόρρητο και ασφάλεια και μετά στο Πλήρης πρόσβαση στον δίσκο.</string>
+    <string name="settings.access.per_folder">Τώρα το macOS ρωτά για κάθε φάκελο αν το %1$s μπορεί να κοιτάξει μέσα. Χωρίς πρόσβαση, ένας φάκελος δεν υπολογίζεται.</string>
+    <string name="settings.always_skip">Παραλείπονται πάντα</string>
+    <string name="settings.always_skip.why">Στην αρχειοθέτηση και στα διπλότυπα, τα αρχεία συστήματος, οι εφαρμογές, τα δεδομένα εφαρμογών, οι βιβλιοθήκες φωτογραφιών και οι αόρατοι φάκελοι μένουν πάντα. Αυτό δεν απενεργοποιείται. Ο Καθαρισμός κοιτάζει μόνο σε θέσεις των οποίων το περιεχόμενο είναι γνωστό.</string>
+    <string name="settings.backup.why">Ένα δεύτερο αντίγραφο του NAS σε άλλο μέσο. Χωρίς αυτόν τον φάκελο δεν καθαρίζεται τίποτα μετά την αρχειοθέτηση.</string>
+    <string name="settings.days">ημέρες αμετάβλητα</string>
+    <string name="settings.filter">Αρχικό φίλτρο για αρχειοθέτηση</string>
+    <string name="settings.filter.why">Στο «Τι μένει» η εφαρμογή προτείνει αρχεία τουλάχιστον τόσο μεγάλα και τόσο παλιά. Η πρόταση για το NAS χρησιμοποιεί την ίδια ηλικία, αλλά ξεκινά από τα 100 MB.</string>
+    <string name="settings.full_disk">Γεμάτος δίσκος</string>
+    <string name="settings.gb_and">GB και</string>
+    <string name="settings.language">Γλώσσα</string>
+    <string name="settings.language.system">Γλώσσα αυτού του Mac (%1$s)</string>
+    <string name="settings.language.why">Δεν έχουν διαβαστεί ακόμη όλες οι μεταφράσεις από φυσικό ομιλητή. Αν λείπει κάποιο κείμενο, το βλέπετε στα αγγλικά.</string>
+    <string name="settings.local_model">Τοπικό μοντέλο μέσω Ollama</string>
+    <string name="settings.local_model.why">Τα ονόματα και το περιεχόμενο των αρχείων δεν πηγαίνουν ποτέ στο μοντέλο. Χωρίς μοντέλο ισχύουν οι σταθεροί κανόνες.</string>
+    <string name="settings.locations">Τοποθεσίες</string>
+    <string name="settings.mac.why">Ο φάκελος που σαρώνει η εφαρμογή, για παράδειγμα ο φάκελος αφετηρίας σας.</string>
+    <string name="settings.min_days">Ελάχιστος αριθμός ημερών χωρίς αλλαγή</string>
+    <string name="settings.min_size">Ελάχιστο μέγεθος σε GB</string>
+    <string name="settings.nas.why">Ένας κοινόχρηστος φάκελος στο NAS. Τα αντίγραφα πηγαίνουν εδώ. Δεν μπορεί να είναι φάκελος του Qsync ή άλλης εφαρμογής συγχρονισμού.</string>
+    <string name="settings.no_ai">Χωρίς ΤΝ</string>
+    <string name="settings.no_ai.why">Μόνο οι σταθεροί κανόνες της εφαρμογής.</string>
+    <string name="settings.no_pins">Τίποτα καρφιτσωμένο. Στον Χώρο δίσκου μπορείτε να καρφιτσώσετε αρχεία και φακέλους.</string>
+    <string name="settings.small_files.why">Τα αρχεία κάτω από %1$s υπολογίζονται στο μέγεθος του φακέλου τους, αλλά δεν εμφανίζονται ούτε συγκρίνονται χωριστά. Για φωτογραφίες το όριο είναι χαμηλότερο.</string>
+    <string name="settings.subtitle">%1$s %2$s. Όλα μένουν σε αυτό το Mac.</string>
+    <string name="settings.trash_only">Η εφαρμογή μόνο μετακινεί πράγματα στον κάδο και δεν τον αδειάζει ποτέ. Ο χώρος ελευθερώνεται μόνο όταν αδειάσετε εσείς τον κάδο.</string>
+    <string name="settings.watch">Παρακολούθηση ελεύθερου χώρου</string>
+    <string name="settings.watch.why">Το %1$s μένει στη γραμμή μενού και σας ειδοποιεί όταν ο ελεύθερος χώρος πέσει κάτω από 10%, ακόμη και με κλειστό παράθυρο.</string>
+
+    <string name="share.cleaned">Καθάρισα %1$s στο Mac μου με το %2$s.</string>
+    <string name="share.copied">Αντιγράφηκε, επικολλήστε το σε ένα μήνυμα</string>
+    <string name="share.found">Στο Mac μου μπορούν να φύγουν με ασφάλεια %1$s, λέει το %2$s.</string>
+    <string name="share.largest">Μεγαλύτερες θέσεις: %1$s.</string>
+
+    <string name="side.different">Διαφορετικό περιεχόμενο</string>
+    <string name="side.only_mac">Μόνο στο Mac</string>
+    <string name="side.only_nas">Μόνο στο NAS</string>
+
+    <string name="simulator_cache.effect">Ο προσομοιωτής ξεκινά πιο αργά την πρώτη φορά.</string>
+    <string name="simulator_cache.title">Κρυφή μνήμη προσομοιωτή</string>
+    <string name="simulator_cache.what">Προσωρινά αρχεία εικονικών iPhone και iPad.</string>
+
+    <string name="simulators.effect">Η εντολή αφαιρεί μόνο προσομοιωτές των οποίων η έκδοση iOS δεν υπάρχει πια στο Mac.</string>
+    <string name="simulators.title">Προσομοιωτές iPhone</string>
+    <string name="simulators.what">Εικονικά iPhone και iPad, με τις εφαρμογές και τα δεδομένα που βάλατε σε αυτά.</string>
+
+    <string name="small_files">Μικρά αρχεία</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s αρχείο πολύ μικρό για να εμφανιστεί χωριστά</item>
+        <item quantity="other">%1$s αρχεία, το καθένα πολύ μικρό για να εμφανιστεί χωριστά</item>
+    </plurals>
+    <string name="small_files.locked">Πολύ μικρό για να εμφανιστεί χωριστά.</string>
+
+    <string name="sort.app_data">Δεδομένα εφαρμογών και macOS</string>
+    <string name="sort.archive">Αρχειοθήκες και αρχεία εγκατάστασης</string>
+    <string name="sort.audio">Ήχος</string>
+    <string name="sort.by_name">Κατά όνομα</string>
+    <string name="sort.by_size">Κατά μέγεθος</string>
+    <string name="sort.document">Έγγραφα</string>
+    <string name="sort.other">Άλλα αρχεία</string>
+    <string name="sort.photo">Φωτογραφίες</string>
+    <string name="sort.project">Μέρη έργων</string>
+    <string name="sort.video">Βίντεο</string>
+
+    <string name="space.click">Κάντε κλικ σε έναν φάκελο για να δείτε μέσα ή σε ένα αρχείο για να το επιλέξετε.</string>
+    <string name="space.drawing">Σχεδίαση του χάρτη σας</string>
+    <string name="space.free">%1$s ελεύθερα</string>
+    <string name="space.in_trash">%1$s στον κάδο</string>
+    <string name="space.of">/ %1$s</string>
+    <string name="space.purgeable">Από τον ελεύθερο χώρο, το macOS χρησιμοποιεί τώρα %1$s. Ελευθερώνεται μόνος του αν χρειαστεί.</string>
+    <plurals name="space.selected">
+        <item quantity="one">Επιλέχθηκε %1$s αρχείο, %2$s. Αυτή είναι εκτίμηση.</item>
+        <item quantity="other">Επιλέχθηκαν %1$s αρχεία, %2$s. Αυτή είναι εκτίμηση.</item>
+    </plurals>
+    <string name="space.stays">Μένει</string>
+    <string name="space.stays_mixed">Μένει, για διάφορους λόγους</string>
+    <string name="space.subtitle">Δείτε τι καταλαμβάνει τον περισσότερο χώρο.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s αρχείο. Ελεύθερα σε αυτόν τον δίσκο: %3$s.</item>
+        <item quantity="other">%1$s, %2$s αρχεία. Ελεύθερα σε αυτόν τον δίσκο: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Ελεύθερα σε αυτόν τον δίσκο: %1$s, %2$s λιγότερα από την προηγούμενη μέτρηση.</string>
+    <string name="space.subtitle.more">Ελεύθερα σε αυτόν τον δίσκο: %1$s, %2$s περισσότερα από την προηγούμενη μέτρηση.</string>
+    <string name="space.trash_not_free">Τα %1$s στον κάδο δεν έχουν ελευθερωθεί ακόμη.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">%1$s φάκελος ή αρχείο δεν μπόρεσε να διαβαστεί και δεν υπολογίζεται.</item>
+        <item quantity="other">%1$s φάκελοι ή αρχεία δεν μπόρεσαν να διαβαστούν και δεν υπολογίζονται.</item>
+    </plurals>
+    <string name="space.visible">Εμφανίζονται %1$s</string>
+
+    <string name="stay.databases">Βάσεις δεδομένων, εικονικές μηχανές και μοντέλα ΤΝ</string>
+    <string name="stay.databases.why">Τα προγράμματα τα περιμένουν σε σταθερή και γρήγορη θέση.</string>
+    <string name="stay.libraries">Εφαρμογές και οι βιβλιοθήκες τους, όπως Φωτογραφίες και Μουσική</string>
+    <string name="stay.libraries.why">Σταματούν να λειτουργούν σωστά όταν χαθούν αρχεία τους.</string>
+    <string name="stay.projects">Αρχεία μέσα σε έργα</string>
+    <string name="stay.projects.why">Ένα έργο χαλάει αν χαθεί έστω και ένα αρχείο του. Πακέτα όπως το node_modules και οι κρυφές μνήμες είναι καλύτερα να δημιουργούνται ξανά.</string>
+    <string name="stay.synced">Φάκελοι που συγχρονίζονται με το NAS ή το cloud σας</string>
+    <string name="stay.synced.why">Ό,τι αφαιρείτε εδώ μπορεί να χαθεί και από την άλλη πλευρά. Ελευθερώστε χώρο στην ίδια την εφαρμογή, όπως το Qsync ή το iCloud.</string>
+
+    <string name="stays">Μένει στη θέση του: %1$s. %2$s</string>
+    <string name="stays.sure">Μένει στη θέση του: %1$s. %2$s Αφαιρέστε το μόνοι σας αν είστε βέβαιοι.</string>
+
+    <string name="step.backup">Εφεδρικό αντίγραφο</string>
+    <string name="step.backup.why">Υπάρχει δεύτερο αντίγραφο σε άλλο μέσο.</string>
+    <string name="step.confirm">Επιβεβαίωση</string>
+    <string name="step.confirm.why">Εγκρίνετε αυτό το αρχείο.</string>
+    <string name="step.copy">Αντίγραφο</string>
+    <string name="step.copy.why">Υπάρχει πλήρες αντίγραφο στο NAS.</string>
+    <string name="step.destination">Προορισμός</string>
+    <string name="step.destination.why">Το NAS είναι προσβάσιμο και έχει αρκετό χώρο.</string>
+    <string name="step.not_yet">Όχι ακόμη</string>
+    <string name="step.ok">Εντάξει</string>
+    <string name="step.verify">Έλεγχος</string>
+    <string name="step.verify.why">Το περιεχόμενο του αντιγράφου είναι ακριβώς το ίδιο.</string>
+
+    <string name="still_in_use">Το στοιχείο %1$s χρησιμοποιείται ακόμη από το %2$s. Κλείστε πρώτα αυτό το πρόγραμμα.</string>
+
+    <string name="store.failed">Το %1$s δεν μπορεί να αποθηκεύσει τα δεδομένα του. Συνήθως τότε ο δίσκος είναι εντελώς γεμάτος.\nΑδειάστε τον κάδο ή διαγράψτε ένα μεγάλο αρχείο και δοκιμάστε ξανά.</string>
+
+    <string name="suggest.active_project">Αυτό το αντίγραφο ανήκει σε ενεργό έργο. Διαφορετικά μπορεί να χαλούσε μια αναφορά.</string>
+    <string name="suggest.download">Το άλλο αντίγραφο βρίσκεται στις Λήψεις.</string>
+    <string name="suggest.pinned">Αυτός ο φάκελος είναι καρφιτσωμένος. Διαφορετικά μπορεί να χαλούσε μια αναφορά έργου.</string>
+    <string name="suggest.shortest">Αυτό το αντίγραφο έχει τη συντομότερη διαδρομή. Δεν βρέθηκε άλλη διαφορά.</string>
+
+    <string name="sync.devices">Το %1$s συγχρονίζει αυτόν τον φάκελο με τις άλλες συσκευές σας. Αν τον αφαιρέσετε από το Mac, μπορεί να χαθεί και από εκεί.</string>
+    <string name="sync.nas">Το %1$s συγχρονίζει αυτόν τον φάκελο με το NAS σας. Αν τον αφαιρέσετε από το Mac, μπορεί να χαθεί και από εκεί.</string>
+    <string name="sync.not_a_copy">Αυτός ο φάκελος συγχρονίζεται με το NAS ή το cloud σας. Ένας τέτοιος φάκελος δεν μετρά ως ασφαλές αντίγραφο, γιατί ό,τι αφαιρείτε από τη μία πλευρά μπορεί να χαθεί και από την άλλη.</string>
+    <string name="sync.other">Άλλο πρόγραμμα συγχρονίζει αυτόν τον φάκελο με άλλη θέση. Αν τον αφαιρέσετε από το Mac, μπορεί να χαθεί και από εκεί.</string>
+    <string name="sync.qsync_target">Το Qsync συγχρονίζει αυτόν τον φάκελο του NAS με το Mac, οπότε τα αρχεία θα επέστρεφαν στο Mac. Επιλέξτε άλλον κοινόχρηστο φάκελο.</string>
+    <string name="sync.server">Το %1$s συγχρονίζει αυτόν τον φάκελο με τον διακομιστή σας. Αν τον αφαιρέσετε από το Mac, μπορεί να χαθεί και από εκεί.</string>
+
+    <string name="system_images.effect">Τα εικονικά τηλέφωνα ξεκινούν μόνο αφού κατεβάσετε ξανά την έκδοση.</string>
+    <string name="system_images.title">Εικόνες συστήματος Android</string>
+    <string name="system_images.what">Οι εκδόσεις Android στις οποίες εκτελούνται τα εικονικά τηλέφωνα.</string>
+
+    <string name="task.back_in_place">Επέστρεψε στη θέση του: %1$s.</string>
+    <string name="task.bring_back">Επιστροφή στο Mac: %1$s</string>
+    <string name="task.brought_back">Επέστρεψε και ελέγχθηκε: %1$s</string>
+    <string name="task.check">Έλεγχος: %1$s</string>
+    <string name="task.compare_again">Νέα σύγκριση: %1$s</string>
+    <string name="task.compare_copies">Νέα σύγκριση αντιγράφων</string>
+    <string name="task.done">Στον κάδο</string>
+    <string name="task.duplicates_done">Έτοιμο. Τα επιλεγμένα αντίγραφα βρίσκονται στον κάδο. Μπορείτε ακόμη να τα επαναφέρετε.</string>
+    <string name="task.failed">Διακόπηκε</string>
+    <string name="task.failed_with">Απέτυχε: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s εφαρμογή βρίσκεται στον κάδο. Ο χώρος ελευθερώνεται όταν τον αδειάσετε.</item>
+        <item quantity="other">%1$s εφαρμογές βρίσκονται στον κάδο. Ο χώρος ελευθερώνεται όταν τον αδειάσετε.</item>
+    </plurals>
+    <string name="task.in_trash_one">Βρίσκεται στον κάδο: %1$s. Ο χώρος ελευθερώνεται όταν τον αδειάσετε.</string>
+    <string name="task.last_check">Τελευταίος έλεγχος: %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">Και άλλο %1$s.</item>
+        <item quantity="other">Και άλλα %1$s.</item>
+    </plurals>
+    <string name="task.nas_lost">Η σύνδεση με το NAS σας χάθηκε. Όλα τα πρωτότυπα βρίσκονται ακόμη στο Mac. Συνδεθείτε ξανά και επιλέξτε «Έλεγχος όλων ξανά».</string>
+    <string name="task.one_failed">Ένα στοιχείο απέτυχε: %1$s.</string>
+    <string name="task.other_gone">Μένει, γιατί η άλλη έκδοση δεν υπάρχει πια: %1$s.</string>
+    <string name="task.park">Φύλαξη: %1$s</string>
+    <string name="task.parked">Η εφαρμογή %1$s βρίσκεται στο NAS σας ως ελεγμένο πακέτο. Βρίσκεται ακόμη και στο Mac.</string>
+    <string name="task.parked_twice">Η εφαρμογή %1$s βρίσκεται στο NAS σας ως ελεγμένο πακέτο, με δεύτερο αντίγραφο. Μπορείτε τώρα να την αφαιρέσετε από το Mac.</string>
+    <string name="task.put_back">Επαναφορά: %1$s</string>
+    <string name="task.ready">Έτοιμο για επιβεβαίωση</string>
+    <string name="task.recheck">Επανέλεγχος</string>
+    <string name="task.running">Σε εξέλιξη</string>
+    <string name="task.second_copy">Δημιουργία δεύτερου αντιγράφου: %1$s</string>
+    <string name="task.share_one">Έλεγχος και κοινός χώρος: %1$s</string>
+    <string name="task.shared">Έτοιμο. Όλα τα αρχεία βρίσκονται ακόμη στη θέση τους και έχουν τώρα κοινό χώρο. Τα παλιά αντίγραφα βρίσκονται στον κάδο.</string>
+    <string name="task.sharing">Δημιουργία κοινού χώρου</string>
+    <string name="task.stopped">Διακόπηκε. Όσα βρίσκονται ήδη στον κάδο μπορούν να επανέλθουν. Τα υπόλοιπα βρίσκονται ακόμη στη θέση τους.</string>
+    <string name="task.take_off">Αφαίρεση από το Mac: %1$s</string>
+    <string name="task.taken_off">Η εφαρμογή %1$s φυλάχτηκε. Η εφαρμογή και τα δεδομένα της βρίσκονται στον κάδο και ο χώρος ελευθερώνεται όταν τον αδειάσετε.</string>
+    <string name="task.unparked">Η εφαρμογή %1$s επέστρεψε στη θέση της, με τα δεδομένα της. Το πακέτο μένει στο NAS σας.</string>
+    <string name="task.waiting">Αναμονή ελέγχου</string>
+    <string name="task.waiting_for_backup">Αναμονή εφεδρικού αντιγράφου</string>
+
+    <string name="to_trash">%1$s στον κάδο</string>
+
+    <string name="to_trash_label">Στον κάδο</string>
+
+    <string name="today">Σήμερα</string>
+
+    <string name="together">%1$s συνολικά</string>
+
+    <string name="torch.effect">Ένα πρόγραμμα που τα χρειάζεται τα κατεβάζει ξανά. Τα δικά σας μοντέλα δεν επιστρέφουν.</string>
+    <string name="torch.what">Μοντέλα που κατέβασε το PyTorch.</string>
+
+    <string name="trash.disk_full">Μένει στη θέση του: %1$s. Ο δίσκος σας είναι τόσο γεμάτος που το macOS δεν μπορεί να μετακινήσει τίποτα στον κάδο. Αδειάστε πρώτα τον κάδο στο Finder.</string>
+    <string name="trash.no_register">Μένει στη θέση του: %1$s. Δεν υπάρχει αρκετός ελεύθερος χώρος για να καταγραφεί τι καθαρίστηκε.</string>
+    <string name="trash.put_back_yourself">Βρίσκεται στον κάδο: %1$s, αλλά η εφαρμογή δεν μπορεί να το επαναφέρει μόνη της. Κάντε δεξί κλικ πάνω του στον κάδο και επιλέξτε «Επιστροφή σε προηγούμενη θέση».</string>
+    <string name="trash.refused">Το macOS δεν μπόρεσε να μετακινήσει στον κάδο: %1$s. Ίσως η εφαρμογή δεν έχει πρόσβαση σε αυτόν τον φάκελο ή το στοιχείο είναι κλειδωμένο.</string>
+    <string name="trash.waiting">%1$s περιμένουν στον κάδο</string>
+    <string name="trash.waiting.why">Ο χώρος ελευθερώνεται μόνο όταν αδειάσετε τον κάδο. Μέχρι τότε μπορείτε να τα επαναφέρετε όλα.</string>
+
+    <string name="uncertain.changed">Άλλαξε κατά τη σάρωση</string>
+    <string name="uncertain.no_answer">Παραλείφθηκε επειδή το αρχείο δεν αποκρινόταν για πολλή ώρα</string>
+    <string name="uncertain.unreadable">Δεν μπόρεσε να διαβαστεί κατά τη σάρωση</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Αμετάβλητο εδώ και %1$s ημέρα</item>
+        <item quantity="other">Αμετάβλητο εδώ και %1$s ημέρες</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Αμετάβλητο εδώ και %1$s μήνα</item>
+        <item quantity="other">Αμετάβλητο εδώ και %1$s μήνες</item>
+    </plurals>
+    <string name="unchanged.today">Άλλαξε σήμερα</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Αμετάβλητο εδώ και %1$s έτος</item>
+        <item quantity="other">Αμετάβλητο εδώ και %1$s έτη</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Ένα μέρος δεν βρίσκεται πια στον κάδο: %1$s. Επαναφέρετε τα υπόλοιπα από το Finder.</string>
+    <string name="undelete.occupied">Υπάρχει πάλι κάτι στη θέση %1$s. Μένει στον κάδο: %2$s.</string>
+    <string name="undelete.refused">Το macOS δεν επέτρεψε την επαναφορά: %1$s. Ανοίξτε τον κάδο και επιλέξτε εκεί «Επιστροφή σε προηγούμενη θέση».</string>
+
+    <string name="undo.done">Επανήλθε στην παλιά θέση.</string>
+    <string name="undo.gone">Δεν βρίσκεται πια στον κάδο: %1$s.</string>
+    <string name="undo.occupied">Υπάρχει πάλι κάτι στην παλιά θέση. Μένει στον κάδο: %1$s.</string>
+    <string name="undo.progress">Επαναφορά</string>
+    <string name="undo.refused">Το macOS δεν επέτρεψε την επαναφορά. Ανοίξτε τον κάδο, κάντε δεξί κλικ στο %1$s και επιλέξτε «Επιστροφή σε προηγούμενη θέση».</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s byte</item>
+        <item quantity="other">%1$s byte</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Άγνωστο</string>
+
+    <string name="unpark.damaged">Το πακέτο της εφαρμογής %1$s είναι κατεστραμμένο. Δεν επαναφέρθηκε τίποτα.</string>
+    <string name="unpark.mismatch">Τα αρχεία που επαναφέρθηκαν δεν ταιριάζουν με το πακέτο. Δεν επαναφέρθηκε τίποτα.</string>
+    <string name="unpark.no_space">Δεν υπάρχει αρκετός ελεύθερος χώρος για την επαναφορά: %1$s. Ελευθερώστε πρώτα %2$s.</string>
+    <string name="unpark.occupied">Υπάρχει ήδη κάτι στη θέση %1$s. Το Spacio δεν το αντικαθιστά. Μετακινήστε το πρώτα μόνοι σας και δοκιμάστε ξανά.</string>
+    <string name="unpark.occupied_now">Υπάρχει τώρα κάτι στη θέση %1$s. Δεν επαναφέρθηκε τίποτα.</string>
+    <string name="unpark.progress">Επαναφορά: %1$s, μέρος %2$s από %3$s</string>
+    <string name="unpark.signature">Η υπογραφή της εφαρμογής %1$s δεν ισχύει πια. Δεν επαναφέρθηκε τίποτα.</string>
+    <string name="unpark.unreachable">Το NAS σας δεν είναι προσβάσιμο αυτή τη στιγμή. Συνδέστε το και δοκιμάστε ξανά.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Αχρησιμοποίητη εδώ και %1$s ημέρα</item>
+        <item quantity="other">Αχρησιμοποίητη εδώ και %1$s ημέρες</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Αχρησιμοποίητη εδώ και %1$s μήνα</item>
+        <item quantity="other">Αχρησιμοποίητη εδώ και %1$s μήνες</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Αχρησιμοποίητη εδώ και %1$s έτος</item>
+        <item quantity="other">Αχρησιμοποίητη εδώ και %1$s έτη</item>
+    </plurals>
+
+    <string name="use.rare">Σπάνιας χρήσης</string>
+    <string name="use.regular">Πρόσφατης χρήσης</string>
+    <string name="use.unknown">Άγνωστη τελευταία χρήση</string>
+
+    <string name="verification.identical">Πανομοιότυπο</string>
+    <string name="verification.missing">Λείπει</string>
+    <string name="verification.unknown">Δεν ελέγχθηκε</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">Επιλέχθηκε %1$s αρχείο, δείτε στον Χώρο δίσκου</item>
+        <item quantity="other">Επιλέχθηκαν %1$s αρχεία, δείτε στον Χώρο δίσκου</item>
+    </plurals>
+    <string name="view.count_first">Για αυτό η εφαρμογή πρέπει πρώτα να υπολογίσει τα αρχεία σας. Αυτό δεν αλλάζει τίποτα.</string>
+    <string name="view.folder">Φάκελος %1$s, %2$s</string>
+    <string name="view.items">Στοιχεία</string>
+    <string name="view.list">Λίστα</string>
+    <string name="view.map">Χάρτης</string>
+    <string name="view.map.hint">Όσο μεγαλύτερη η επιφάνεια, τόσο περισσότερο χώρο καταλαμβάνει. Κάντε κλικ για να δείτε μέσα.</string>
+    <string name="view.map.label">Ο χάρτης του δίσκου σας</string>
+    <string name="view.no_match">Τίποτα δεν ταιριάζει με αυτά τα φίλτρα.</string>
+    <string name="view.other">Υπόλοιπα</string>
+    <string name="view.other_folders">Άλλοι φάκελοι, %1$s</string>
+    <string name="view.own_folders">%1$s στους δικούς σας φακέλους και στους φακέλους των εφαρμογών σας</string>
+    <string name="view.rings">Δακτύλιοι</string>
+    <string name="view.rings.hint">Από μέσα προς τα έξω, κάθε δακτύλιος είναι έναν φάκελο πιο βαθιά. Κάντε κλικ για να δείτε μέσα.</string>
+    <string name="view.rings.label">Δακτύλιοι: %1$s, %2$s</string>
+    <string name="view.up">↑ έναν φάκελο πάνω</string>
+    <string name="view.wait">Αυτό εμφανίζεται εδώ μόλις υπολογιστούν τα αρχεία σας.</string>
+
+    <string name="waiting.why">Μπορείτε να συνεχίσετε να κάνετε κλικ.</string>
+
+    <string name="whisper.effect">Το Whisper κατεβάζει ξανά το μοντέλο μόλις το χρησιμοποιήσετε.</string>
+    <string name="whisper.what">Μοντέλα που μετατρέπουν την ομιλία σε κείμενο.</string>
+
+    <string name="worktree.effect">Το git αφαιρεί τον φάκελο αμέσως, χωρίς τον κάδο. Αν περιέχει ακόμη δουλειά χωρίς commit, το git αρνείται.</string>
+    <string name="worktree.ignored">Τα αρχεία που αγνοεί το git, όπως το .env, χάνονται χωρίς προειδοποίηση.</string>
+    <string name="worktree.no_branch">Αυτό το worktree δεν ανήκει σε κλάδο. Χάνετε τα commit που υπάρχουν μόνο εδώ.</string>
+    <string name="worktree.what">Ένα επιπλέον worktree για το %1$s. Οι βοηθοί ΤΝ φτιάχνουν συχνά ένα για κάθε εργασία.</string>
+
+    <string name="xcode.effect">Η επόμενη μεταγλώττιση διαρκεί περισσότερο.</string>
+    <string name="xcode.title">Αρχεία μεταγλώττισης του Xcode</string>
+    <string name="xcode.what">Ενδιάμεσα αποτελέσματα που δημιουργεί το Xcode όταν μεταγλωττίζει μια εφαρμογή.</string>
+
+    <string name="xcode_archives.effect">Δεν μπορείτε πια να διαβάσετε αναφορές σφαλμάτων αυτών των εκδόσεων. Αυτό δεν μπορεί να δημιουργηθεί ξανά.</string>
+    <string name="xcode_archives.title">Αρχειοθήκες του Xcode</string>
+    <string name="xcode_archives.what">Εκδόσεις των εφαρμογών σας που κυκλοφορήσατε ή προετοιμάσατε για κυκλοφορία.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s έτος</item>
+        <item quantity="other">%1$s έτη</item>
+    </plurals>
+</resources>

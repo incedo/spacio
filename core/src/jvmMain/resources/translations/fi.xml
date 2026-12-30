@@ -464,7 +464,7 @@
         <item quantity="other">Siirrä %1$s tiedostoa roskakoriin</item>
     </plurals>
     <string name="duplicates.unfinished">Ohjelma vertaa vielä tai on lopettanut sen.</string>
-    <string name="duplicates.up_to">enintään %1$s</string>
+    <string name="duplicates.up_to">maks. %1$s</string>
 
     <string name="editor.cache">%1$s, välimuisti</string>
     <string name="editor.code">%1$s, tallennettu koodi</string>
@@ -1050,7 +1050,7 @@
     <string name="screen.apps">Ohjelmat</string>
     <string name="screen.archive">Arkisto</string>
     <string name="screen.cleanup">Siivous</string>
-    <string name="screen.duplicates">Kaksoiskappaleet</string>
+    <string name="screen.duplicates">Kaksoiskopiot</string>
     <string name="screen.goal">Mikä jää</string>
     <string name="screen.history">Historia</string>
     <string name="screen.overview">Yleiskatsaus</string>
