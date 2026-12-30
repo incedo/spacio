@@ -1,0 +1,125 @@
+package com.incedo.spacio.app
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.application
+import androidx.compose.ui.window.rememberWindowState
+import com.incedo.spacio.app.ui.AccessHelper
+import com.incedo.spacio.app.ui.AppScreen
+import com.incedo.spacio.core.Cleaner
+import com.incedo.spacio.core.DiskAccess
+import com.incedo.spacio.core.LastScan
+import com.incedo.spacio.core.Scanner
+import com.incedo.spacio.core.Store
+import java.awt.FileDialog
+import java.awt.Frame
+import java.io.File
+import kotlin.io.path.Path
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+
+fun main() {
+    // De map heet naar het project en niet naar de app, zodat een andere app-naam geen gegevens kwijtmaakt.
+    val data = System.getenv("SPACIO_DATA_DIR")?.let(::Path)
+        ?: Path(System.getProperty("user.home"), "Library", "Application Support", "com.incedo.spacio")
+    // Met SPACIO_HOME kijkt de app in een nagebootste thuismap, zodat testen eigen bestanden nooit raakt.
+    val home = System.getenv("SPACIO_HOME")?.let(::Path) ?: Path(System.getProperty("user.home"))
+    // De toegang hoort bij de app zelf, dus die controle gaat ook bij testen over de echte thuismap. Er wordt niets gelezen.
+    val userHome = Path(System.getProperty("user.home"))
+    val store = try {
+        Store(data.resolve("index.sqlite"))
+    } catch (failure: Exception) {
+        javax.swing.JOptionPane.showMessageDialog(null, "${AppInfo.name} kan zijn gegevens niet bewaren. Meestal is de schijf dan helemaal vol.\nLeeg de prullenmand of verwijder een groot bestand, en probeer het opnieuw.", AppInfo.name, javax.swing.JOptionPane.WARNING_MESSAGE)
+        return
+    }
+    application {
+        val model = remember {
+            AppModel(
+                store, CoroutineScope(SupervisorJob() + Dispatchers.Main), scanner = Scanner(home.toString(), Scanner.SMALL_FILE_BYTES),
+                cleaner = Cleaner(store, home), homeFolder = home.toString(), lastScan = LastScan(data.resolve("last-scan.bin")),
+                access = AccessModel(store, { DiskAccess.granted(userHome) }, { DiskAccess.grantedAfterRestart(userHome) }),
+            )
+        }
+        var open by remember { mutableStateOf(true) }
+        DisposableEffect(Unit) {
+            // Een klik op het icoon in het Dock opent een gesloten venster weer.
+            val desktop = java.awt.Desktop.getDesktop()
+            val reopen = java.awt.desktop.AppReopenedListener { open = true }
+            desktop.addAppEventListener(reopen)
+            // Stoppen midden in een kopie of verplaatsing wacht tot dat ene onderdeel netjes is afgerond.
+            desktop.setQuitHandler { _, response -> model.stop { response.performQuit() } }
+            onDispose { desktop.removeAppEventListener(reopen) }
+        }
+        LaunchedEffect(Unit) {
+            while (true) {
+                model.refreshSpace()
+                delay(5 * 60_000)
+            }
+        }
+        fun restart() = model.stop {
+            AppInfo.bundle?.let(::openAfterExit)
+            exitApplication()
+        }
+        LaunchedEffect(model.access.isAsking) {
+            while (model.access.isAsking) {
+                if (model.access.refresh()) restart()
+                delay(1_500)
+            }
+        }
+        val mainWindow = rememberWindowState(size = DpSize(1280.dp, 820.dp))
+        // Vlak onder de knop, want op een groot scherm valt een venster in de hoek niet op.
+        val helperPosition = mainWindow.position.takeIf { it.isSpecified }?.let { WindowPosition(it.x + 264.dp, it.y + 400.dp) } ?: WindowPosition(Alignment.Center)
+        if (model.access.isHelping) Window(
+            onCloseRequest = model.access::stopHelping, title = "${AppInfo.name} toegang geven", alwaysOnTop = true, resizable = false,
+            state = rememberWindowState(size = DpSize(420.dp, 170.dp), position = helperPosition),
+        ) {
+            AccessHelper(AppInfo.bundle, isSystemInDarkTheme()) { AppInfo.bundle?.let { MacFileActions { null }.reveal(it.path) } }
+        }
+        // In de menubalk blijft de app ook na het sluiten van het venster draaien.
+        if (model.watchSpace) MenuBar(model.space) { open = true }
+        if (open) Window(
+            onCloseRequest = { if (model.watchSpace) open = false else model.stop(::exitApplication) },
+            title = AppInfo.name,
+            state = mainWindow,
+        ) {
+            LaunchedEffect(Unit) { window.toFront() }
+            // De zijbalk loopt door tot de bovenrand. De knoppen van macOS staan er gewoon overheen.
+            window.rootPane.putClientProperty("apple.awt.fullWindowContent", true)
+            window.rootPane.putClientProperty("apple.awt.transparentTitleBar", true)
+            window.rootPane.putClientProperty("apple.awt.windowTitleVisible", false)
+            window.minimumSize = java.awt.Dimension(1080, 680)
+            AppScreen(model, remember { MacFileActions(::restart) { title -> pickFolder(window, title) } })
+        }
+    }
+    store.close()
+}
+
+/** Opent de app zodra dit proces weg is. Via open, zodat macOS hem als een gewone start ziet. */
+private fun openAfterExit(app: File) {
+    ProcessBuilder("/bin/sh", "-c", "while kill -0 \$1 2>/dev/null; do sleep 0.2; done; exec /usr/bin/open \"\$2\"", "sh", ProcessHandle.current().pid().toString(), app.path)
+        .redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD).start()
+}
+
+/** De gewone macOS-kiezer, ingesteld op mappen. */
+private fun pickFolder(parent: Frame, title: String): String? {
+    System.setProperty("apple.awt.fileDialogForDirectories", "true")
+    try {
+        val dialog = FileDialog(parent, title, FileDialog.LOAD)
+        dialog.isVisible = true
+        return dialog.file?.let { Path(dialog.directory, it).toString() }
+    } finally {
+        System.setProperty("apple.awt.fileDialogForDirectories", "false")
+    }
+}

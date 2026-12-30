@@ -1,0 +1,288 @@
+package com.incedo.spacio.app
+
+import com.incedo.spacio.core.deleteTree
+import com.incedo.spacio.core.AdviceModel
+import com.incedo.spacio.core.ArchiveFilter
+import com.incedo.spacio.core.Archiver
+import com.incedo.spacio.core.Cleaner
+import com.incedo.spacio.core.DAY_MILLIS
+import com.incedo.spacio.core.Fact
+import com.incedo.spacio.core.Group
+import com.incedo.spacio.core.ModelAnswer
+import com.incedo.spacio.core.Proposal
+import com.incedo.spacio.core.LastScan
+import com.incedo.spacio.core.Scanner
+import com.incedo.spacio.core.Store
+import com.incedo.spacio.core.Suggestion
+import com.incedo.spacio.core.TaskState
+import com.incedo.spacio.core.Trash
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.attribute.FileTime
+import java.util.concurrent.Executors
+import kotlin.io.path.createDirectories
+import kotlin.io.path.createDirectory
+import kotlin.io.path.exists
+import kotlin.io.path.name
+import kotlin.io.path.readText
+import kotlin.io.path.writeText
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.cancelAndJoin
+
+/** Test de hele route op zelfgemaakte bestanden, met een nagemaakte prullenmand. */
+class AppModelTest {
+    private val base: Path = Files.createTempDirectory("spacio-app-test").toRealPath()
+    private val mac = base.resolve("mac").createDirectory()
+    private val nas = base.resolve("nas").createDirectory()
+    private val backup = base.resolve("backup").createDirectory()
+    private val trash = base.resolve("trash").createDirectory()
+    private val store = Store(base.resolve("db/index.sqlite"))
+    private val thread = Executors.newSingleThreadExecutor()
+    private val work = SupervisorJob()
+    private val archiver = Archiver(
+        store,
+        Trash { Files.move(it, trash.resolve(it.name)) },
+        storageOf = { base.relativize(it).getName(0).toString() },
+    )
+
+    private fun model(ai: AdviceModel? = null) = AppModel(
+        store, CoroutineScope(work + thread.asCoroutineDispatcher()), archiver, Scanner(home = "/nergens"), findModel = { ai },
+    )
+
+    private fun file(folder: Path, path: String, text: String): Path = folder.resolve(path).also {
+        it.parent.createDirectories()
+        it.writeText(text)
+        Files.setLastModifiedTime(it, FileTime.fromMillis(System.currentTimeMillis() - 400 * DAY_MILLIS))
+    }
+
+    private fun AppModel.await() {
+        val end = System.currentTimeMillis() + 10_000
+        while (isBusy) {
+            check(System.currentTimeMillis() < end) { "Duurt te lang: $progress" }
+            Thread.sleep(5)
+        }
+        thread.submit {}.get()
+    }
+
+    private fun AppModel.setUp() {
+        chooseFolder(Folder.Mac, mac.toString())
+        chooseFolder(Folder.Nas, this@AppModelTest.nas.toString())
+        chooseFolder(Folder.Backup, backup.toString())
+        changeFilter(ArchiveFilter(minBytes = 5, minAgeDays = 180))
+        startScan()
+        await()
+    }
+
+    @AfterTest
+    fun close() {
+        runBlocking { withTimeoutOrNull(5_000) { work.cancelAndJoin() } }
+        thread.shutdown()
+        store.close()
+        base.deleteTree()
+    }
+
+    @Test
+    fun vanScanTotTerughalen() {
+        val old = file(mac, "Exports/oud.mov", "oude export")
+        file(backup, "oud.mov", "oude export")
+        val model = model()
+        model.setUp()
+        assertNull(model.message)
+        assertEquals(Group.Nas, model.groups[old.toString()])
+
+        model.prepareArchive(listOf(old.toString()))
+        model.await()
+        assertEquals(TaskState.Ready, model.tasks.single().state, model.tasks.single().message)
+        assertTrue(old.exists())
+
+        model.confirmArchive(model.tasks.single())
+        model.await()
+        assertTrue(!old.exists() && trash.resolve("oud.mov").exists())
+        assertTrue(model.scan!!.files.isEmpty())
+
+        model.restore(model.tasks.single(), old.parent)
+        model.await()
+        assertEquals("oude export", old.readText())
+        assertEquals(model.folders, model().folders)
+    }
+
+    @Test
+    fun dubbeleKopieOpruimenVolgtDeKeuzeVanDeGebruiker() {
+        val project = file(mac, "Projecten/a.mov", "zelfde")
+        val download = file(mac, "Downloads/a.mov", "zelfde")
+        val model = model()
+        model.setUp()
+        val group = model.comparison.duplicates.single()
+        assertEquals(project.toString(), group.suggestedKeep.path)
+
+        assertTrue(model.chosenExtras().isEmpty())
+        model.chooseDuplicate(group, download.toString())
+        assertEquals(listOf(project.toString()), model.chosenExtras().map { it.first.path })
+        model.trashDuplicates(model.chosenExtras())
+        model.await()
+        assertTrue(download.exists() && !project.exists())
+        assertTrue(model.comparison.duplicates.isEmpty())
+    }
+
+    @Test
+    fun vastzettenHaaltEenVoorstelMeteenWeg() {
+        val old = file(mac, "Exports/oud.mov", "oude export")
+        val model = model()
+        model.setUp()
+        model.setPinned(old.parent.toString(), true)
+        assertEquals(Group.Keep, model.groups[old.toString()])
+        model.prepareArchive(listOf(old.toString()))
+        model.await()
+        assertTrue(model.tasks.isEmpty())
+    }
+
+    @Test
+    fun modelMagAlleenBekendeCodesEnToegestaneVoorstellenDoen() {
+        file(mac, "Exports/oud.mov", "oude export")
+        val model = model(object : AdviceModel {
+            override val label = "testmodel"
+            override suspend fun advise(question: String, facts: List<Fact>) = ModelAnswer(
+                "Antwoord",
+                listOf(Suggestion(facts.single().code, Proposal.ArchiveNow, "", false), Suggestion("verzonnen", Proposal.Keep, "", false)),
+            )
+        })
+        model.setUp()
+        model.askAdvice("Welke video's?")
+        model.await()
+        assertEquals("testmodel", model.advice!!.source)
+        assertEquals(2, model.advice!!.rejected)
+    }
+
+    @Test
+    fun kapotModelValtTerugOpVasteRegels() {
+        file(mac, "Exports/oud.mov", "oude export")
+        val model = model(object : AdviceModel {
+            override val label = "testmodel"
+            override suspend fun advise(question: String, facts: List<Fact>): ModelAnswer = error("stuk")
+        })
+        model.setUp()
+        model.askAdvice("Welke video's?")
+        model.await()
+        assertEquals("vaste regels", model.advice!!.source)
+        assertEquals(Proposal.CopyFirst, model.advice!!.suggestions.single().proposal)
+    }
+
+    @Test
+    fun stoppenHalverwegeLaatDeRestStaanEnMaaktTerugzettenMogelijk() {
+        for (name in listOf("een", "twee", "drie")) for (part in listOf("package.json", "package-lock.json")) file(mac, "$name/$part", "{}")
+        for (name in listOf("een", "twee", "drie")) file(mac, "$name/node_modules/a.js", "x".repeat(6_000_000))
+        lateinit var model: AppModel
+        // Tijdens het eerste onderdeel drukt de gebruiker op Stop.
+        val stopping = Trash { source -> model.cancel(); Files.move(source, trash.resolve(source.parent.name)) }
+        model = AppModel(
+            store, CoroutineScope(work + thread.asCoroutineDispatcher()), archiver, Scanner(home = "/nergens"),
+            cleaner = Cleaner(store, mac, stopping, runningApps = { emptySet() }, openFiles = { emptyList() }), homeFolder = mac.toString(),
+        )
+        model.findCleanup()
+        model.await()
+        assertEquals(3, model.cleanup!!.items.size)
+        // Op de thread van het scherm, net als in de app. Anders kan Stop er al zijn voordat het werk bekend is.
+        thread.submit { model.trashCleanup(model.cleanup!!.items) }.get()
+        model.await()
+        assertEquals(1, model.removals.size)
+        assertEquals(2, listOf("een", "twee", "drie").count { mac.resolve("$it/node_modules/a.js").exists() })
+        assertTrue("terugzetten" in model.message!!)
+        model.undoCleanup(model.removals)
+        model.await()
+        assertEquals(3, listOf("een", "twee", "drie").count { mac.resolve("$it/node_modules/a.js").exists() })
+    }
+
+    private fun until(what: String, done: () -> Boolean) {
+        val end = System.currentTimeMillis() + 10_000
+        while (!thread.submit<Boolean> { done() }.get()) {
+            check(System.currentTimeMillis() < end) { "Duurt te lang: $what" }
+            Thread.sleep(5)
+        }
+    }
+
+    private fun remembering(now: () -> Long = System::currentTimeMillis, bin: Trash = Trash { Files.move(it, trash.resolve("${it.name}-${System.nanoTime()}")) }) = AppModel(
+        store, CoroutineScope(work + thread.asCoroutineDispatcher()), archiver, Scanner(home = "/nergens"),
+        cleaner = Cleaner(store, mac, bin, now = now, runningApps = { emptySet() }, openFiles = { emptyList() }), homeFolder = mac.toString(),
+        lastScan = LastScan(base.resolve("last-scan.bin")), appFinder = com.incedo.spacio.core.AppFinder(mac, listOf(mac.resolve("Applications"))),
+    )
+
+    private fun project(name: String, days: Long = 400) {
+        for (path in listOf("package.json", "package-lock.json", "node_modules/a.js")) {
+            val made = file(mac, "$name/$path", if (path.endsWith(".js")) "x".repeat(6_000_000) else "{}")
+            Files.setLastModifiedTime(made, FileTime.fromMillis(System.currentTimeMillis() - days * DAY_MILLIS))
+        }
+    }
+
+    /** Alles is bij een volgende start meteen terug, en daarna klopt het weer met de schijf. */
+    @Test
+    fun vorigResultaatStaatErMeteenEnWerktZichzelfBij() {
+        project("een")
+        val a = file(mac, "Movies/a.mov", "zelfde inhoud")
+        file(mac, "Movies/b.mov", "zelfde inhoud")
+        val first = remembering()
+        first.findCleanup(); first.await()
+        first.startScan(); first.await()
+        until("bewaren") { base.resolve("last-scan.bin").exists() }
+        assertEquals("rw-------", java.nio.file.attribute.PosixFilePermissions.toString(Files.getPosixFilePermissions(base.resolve("last-scan.bin"))))
+        val done = java.util.concurrent.CountDownLatch(1)
+        thread.submit { first.stop { done.countDown() } }
+        assertTrue(done.await(5, java.util.concurrent.TimeUnit.SECONDS))
+        assertTrue(first.comparison.duplicates.any { group -> group.files.any { it.name == "b.mov" } })
+        val saved = LastScan(base.resolve("last-scan.bin")).load()!!
+        assertEquals(first.scan!!.files, saved.scan.files)
+        assertEquals(first.scan!!.small, saved.scan.small)
+        assertEquals(first.comparison, saved.comparison)
+        assertEquals(first.cleanup, saved.cleanup)
+
+        // Terwijl de app dicht is, verandert er iets.
+        file(mac, "Movies/nieuw.mov", "nieuw")
+        file(mac, "Movies/b.mov", "andere inhoud, dus niet meer dubbel")
+        val second = remembering()
+        until("openen") { second.scan != null && second.cleanup != null }
+        until("bijwerken") { !second.isRefreshing && second.scan!!.files.any { it.name == "nieuw.mov" } }
+        assertTrue(second.comparison.exactDone)
+        assertTrue(second.comparison.duplicates.none { group -> group.files.any { it.name.endsWith(".mov") } }, "b.mov is veranderd en telt niet meer als kopie")
+        assertEquals(1, second.cleanup!!.items.size)
+        assertTrue(a.exists() && !second.isBusy)
+        assertNull(second.message)
+    }
+
+    /** Een project dat intussen weer in gebruik is, verdwijnt niet op grond van een oud lijstje. */
+    @Test
+    fun oudLijstjeWordtEerstNagekeken() {
+        project("oud"); project("weer-bezig")
+        val first = remembering()
+        first.findCleanup(); first.await()
+        until("bewaren") { base.resolve("last-scan.bin").exists() }
+        val list = first.cleanup!!.items
+        assertEquals(2, list.size)
+        file(mac, "weer-bezig/index.js", "nieuw werk").let { Files.setLastModifiedTime(it, FileTime.fromMillis(System.currentTimeMillis())) }
+
+        val second = remembering()
+        // Meteen opruimen, zonder te wachten op het bijwerken.
+        until("openen") { second.cleanup != null }
+        thread.submit { second.trashCleanup(list) }.get()
+        second.await()
+        assertTrue(!mac.resolve("oud/node_modules").exists(), "melding: ${second.message}, bezig ${second.isBusy}")
+        assertTrue(mac.resolve("weer-bezig/node_modules").exists(), "Net gebruikt, dus dit blijft staan")
+    }
+
+    @Test
+    fun beschadigdOfOudBestandTeltNiet() {
+        base.resolve("last-scan.bin").writeText("kapot")
+        val model = remembering()
+        until("openen") { !model.isOpening }
+        assertNull(model.scan)
+        model.startScan(); model.await()
+        assertTrue(model.scan != null)
+    }
+}
