@@ -124,3 +124,8 @@ compose.desktop {
         }
     }
 }
+
+tasks.test {
+    // ArchitectureTest leest ook de broncode van core.
+    inputs.dir(rootProject.layout.projectDirectory.dir("core/src")).withPathSensitivity(PathSensitivity.RELATIVE)
+}

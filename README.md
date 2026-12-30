@@ -1,88 +1,61 @@
 # Spacio
 
-Mac-app die laat zien waar je schijfruimte blijft en helpt opruimen, ook als je weinig van het systeem weet. Bij elk
-onderdeel staat wat het is, of het weg kan en hoe je het terugkrijgt. Gemaakt met Kotlin Multiplatform en Compose.
+A native Mac app that shows where your disk space goes and helps you clean up, even if you know little about how macOS
+works. For every item it explains what it is, whether it can go, and how to get it back. Built with Kotlin Multiplatform
+and Compose. [Nederlandse versie](README.nl.md)
 
-De naam van de app staat op één plek: `app.name` in `gradle.properties`.
+## What it does
 
-## Wat de app doet
+- **Clean up**: packages and build output in projects, AI models, Xcode, Docker, package managers, editors, app caches
+  and old git worktrees. A folder only counts as a project's `node_modules` if there is a `package.json` next to it, and
+  likewise for every other type.
+- **Quiet projects**: git projects nobody touched for three months, with what exists only on this Mac.
+- **Disk space**: a map and a list of all folders, with an explanation for well-known ones.
+- **Apps**: what each app takes up, including its data in Library. Remove an app, or park it as a checked package on a
+  NAS and put it back later.
+- **Duplicates**: identical files, photos and videos that look alike, and sharing space without deleting anything.
+- **History**: which folders grew most since an earlier scan.
+- **Archive**: move files to a NAS, with a check of the copy and of a second copy on another disk.
+- **Low disk space**: optionally stays in the menu bar and warns you when less than 10% is free.
 
-- **Opruimen**: pakketten en bouwresultaten in projecten, AI-modellen, Xcode, Docker, pakketbeheerders, editors,
-  caches van apps en oude git-werkkopieën. Een map telt pas als `node_modules` van een project als er ook een
-  `package.json` naast staat, en zo voor elk type.
-- **Stille projecten**: projecten met git waar al drie maanden niets gebeurde, met wat er alleen op deze Mac staat. De app
-  maakt hiervoor geen verbinding en gaat af op het laatste contact dat git zelf had.
-- **Schijfruimte**: kaart en lijst van alle mappen, met uitleg bij bekende mappen.
-- **Dubbel**: exact gelijke bestanden, foto's en video's die op elkaar lijken, en ruimte delen zonder iets weg te gooien.
-- **Bewaarkeuze**: je noemt hoeveel ruimte je wilt, de app zet op volgorde wat daarvoor weg kan.
-- **Historie**: welke map sinds de vorige scan het meest groeide.
-- **Volle schijf**: als je dat aanzet in Instellingen, blijft de app in de menubalk en waarschuwt hij onder de 10% vrij.
-- **Archiveren en Terughalen**: naar een NAS, met controle van de kopie en van een tweede kopie op een andere schijf.
+## Safety
 
-## Veiligheid
+- Spacio moves your files to the Trash and never empties it. Nothing is selected in advance.
+- Every item is checked again right before it moves. If anything changed, or a program is using it, it stays.
+- "Identical" means every byte was read. Both files are compared again right before one of them goes.
+- Nothing is sent to the internet. Advice comes from fixed rules, or from a local Ollama model if you have one.
 
-- De app verplaatst alleen naar de prullenmand en leegt die nooit. Er staat vooraf niets aangevinkt.
-- Vlak voor het verplaatsen controleert de app elk onderdeel opnieuw.
-- Exact gelijk betekent dat elke byte gelezen is. Vlak voor het opruimen vergelijkt de app beide bestanden nog een keer byte voor byte.
-- Er gaat niets naar internet. Advies komt van een lokaal Ollama-model of van vaste regels.
+`ArchitectureTest` guards the first and last of these rules: it fails when code in a new place starts to move, delete or
+connect. `TrustTest` replays the situations in which Spacio must refuse.
 
-## Bouwen en starten
+## Build and run
 
-Nodig: macOS op Apple Silicon en JDK 21.
+You need a Mac with Apple Silicon and JDK 21.
 
-- `scripts/build-app.sh` bouwt de app en zet hem als `Spacio.app` in `/Applications`.
-- `./gradlew :app:run` start de app zonder te bouwen.
-- `scripts/try.sh` start de gebouwde app met nagemaakte bestanden, los van je eigen bestanden.
+| Command | What it does |
+| --- | --- |
+| `./gradlew :app:run` | Starts the app from source |
+| `scripts/build-app.sh` | Builds the app, signs it and puts it in `/Applications` |
+| `scripts/try.sh` | Starts the built app with made-up files, away from your own |
+| `scripts/check.sh` | Runs every check: style, tests, coverage and a scan for leaked secrets |
 
-## Talen
+Spacio asks for Full Disk Access when it starts. macOS ties that permission to the signature. With an Apple Development
+certificate it survives a rebuild. Without one you have to grant it again after every build.
 
-De app spreekt alle 24 officiële talen van de EU. Hij volgt de taal van macOS en je kunt zelf kiezen in Instellingen.
+`SPACIO_HOME` makes the app use another home folder, and `SPACIO_DATA_DIR` another place for its own data.
 
-- Elke taal is één bestand in `core/src/jvmMain/resources/translations`, bijvoorbeeld `nl.xml`. In de code staan geen teksten.
-- Ontbreekt een tekst in een taal, dan toont de app die in het Engels.
-- Een taal toevoegen: kopieer `en.xml` naar de code van de nieuwe taal, vertaal de teksten en zet de code in
-  `Translations.languages` in `Translation.kt`. Gebruik de meervoudsvormen die de taal nodig heeft.
-- `TranslationTest` controleert of elke taal compleet is. `LanguagesTest` controleert per taal op 24 schermen of de teksten passen.
-- Noem de prullenmand en "Zet terug" zoals de Finder dat in die taal doet. Heeft macOS de taal niet, laat dan "Put Back" staan
-  met de vertaling erachter.
+## Languages
 
-Nog niet nagelezen door iemand met die taal als moedertaal: Bulgaars, Deens, Duits, Engels, Ests, Fins, Frans, Grieks,
-Hongaars, Iers, Italiaans, Kroatisch, Lets, Litouws, Maltees, Pools, Portugees, Roemeens, Sloveens, Slowaaks, Spaans,
-Tsjechisch en Zweeds. Verbeteringen zijn welkom, vooral voor Iers en Maltees.
+Spacio speaks all 24 official languages of the EU. It follows macOS, and you can choose another language in Settings.
+Each language is one file, and a missing text falls back to English. Apart from Dutch, no
+language has been reviewed by a native speaker yet, so corrections are very welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to improve or add a language.
 
-## Testen
+## How the code is organised
 
-- `./gradlew :core:jvmTest :app:test` draait alle tests op tijdelijke bestanden.
-- `scripts/test-volumes.sh` test archiveren en een verbroken verbinding op drie tijdelijke schijfkopieën.
-- `scripts/screens.sh` klikt alle schermen door en zet schermafdrukken in `testbestanden/beelden`.
-- `python3 scripts/speed-files.py <map>` maakt 16 GB aan bestanden voor de snelheidsmeting.
-- `SPACIO_SPEED=<map> ./gradlew :core:jvmTest --tests '*SpeedTest' -i` meet de snelheid op die map, zonder iets te wijzigen.
+| Part | Contents |
+| --- | --- |
+| `core/commonMain` | Rules, explanations and advice. Knows nothing about macOS, files or screens |
+| `core/jvmMain` | Scanning, comparing, cleaning, archiving, the SQLite index and everything that talks to macOS |
+| `app` | One model per part of the app, coordinated by `AppModel`, and one file per screen in `ui` |
 
-De test met video's maakt die met ffmpeg en slaat zichzelf over als dat ontbreekt. De app zelf heeft ffmpeg niet nodig.
-
-`SPACIO_DATA_DIR` wijst een andere plek aan voor de index dan `~/Library/Application Support/com.incedo.spacio`.
-`SPACIO_HOME` laat de app een nagebootste thuismap gebruiken.
-
-## Opbouw
-
-- `core/commonMain`: regels, tegels, uitleg en advies, zonder iets van macOS.
-- `core/jvmMain`: scannen, vergelijken, opruimen, archiveren, de SQLite-index en de koppelingen met macOS en Ollama.
-  Een nieuw soort opruimbare map toevoegen kan in `CleanupCatalog.kt`.
-- `app`: `AppModel` met alle toestand en acties, en één bestand per scherm in `ui`.
-
-## Vertrouwen
-
-De app weigert in deze gevallen, en `TrustTest` bootst ze na:
-
-- Een programma houdt een bestand open of draait in de map van het project.
-- Nergens staat welke versies van pakketten terugkomen. Dan is het nooit "Veilig weg".
-- Een bestand staat alleen in iCloud, of Documenten en Bureaublad lopen gelijk met iCloud.
-- De app kan niet bewaren wat hij opruimde, bijvoorbeeld op een volle schijf. Dan gaat het onderdeel meteen terug.
-- Mappen die macOS niet laat lezen, meldt de app in Opruimen.
-- Een bestand dat 30 seconden geen antwoord geeft, slaat de app over. Het staat dan bij "Zelf beoordelen".
-
-## Toegang tot de schijf
-
-De app vraagt bij de start om Volledige schijftoegang en opent de juiste pagina. Een app kan dat niet zelf aanzetten.
-macOS koppelt de toegang aan de handtekening. `scripts/build-app.sh` ondertekent met het Apple Development-certificaat op deze Mac,
-zodat die bij een nieuwe build blijft staan. Zonder certificaat vervalt de toegang bij elke build.
+Third-party components and their licences are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
