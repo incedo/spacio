@@ -295,6 +295,18 @@ class FreezerTest {
         assertEquals(FrozenState.Stored, freezer().all().single().state)
     }
 
+    /** Weet Spacio niet of een onderdeel bij macOS hoort, dan blijft de app staan. */
+    @Test
+    fun onleesbaarOnderdeelHoudtDeAppOpZijnPlek() = runBlocking {
+        val found = make()
+        val description = app.resolve("Contents/PlugIns/Deel.appex/Contents/Info.plist")
+        description.parent.createDirectories()
+        assertNull(freezer().limits(found).delete)
+        description.writeText("dit is geen instellingenbestand")
+        assertEquals(msg("limit.system"), freezer().limits(found).park?.label)
+        assertEquals(msg("limit.maker"), freezer().limits(found).delete?.label)
+    }
+
     @Test
     fun gestoptVlakVoorHetVerplaatsen() = runBlocking {
         val frozen = freezer().freeze(make(), places)

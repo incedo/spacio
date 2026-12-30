@@ -86,17 +86,18 @@ internal class AppLimiter(
         val points = names(app.resolve("Contents/PlugIns")).filter { it.endsWith(".appex") }.map {
             app.resolve("Contents/PlugIns/$it/Contents/Info.plist")
         }
-        if (points.any { file ->
-                runCatching {
-                    readPlistText(file).decodeToString()
-                }.getOrDefault("").let { "com.apple.fileprovider" in it || "com.apple.networkextension" in it }
-            }
-        ) {
-            return true
-        }
-        val rights = Command.run("/usr/bin/codesign", "-d", "--entitlements", "-", "--xml", app.toString())
-            ?.output?.decodeToString().orEmpty()
+        if (points.any(::isSystemPoint)) return true
+        // Zonder antwoord is niet te zeggen wat de app mag, en dan blijft hij staan.
+        val question = arrayOf("/usr/bin/codesign", "-d", "--entitlements", "-", "--xml", app.toString())
+        val rights = Command.run(*question, seconds = 60)?.output?.decodeToString() ?: return true
         return listOf("networkextension", "endpoint-security", "system-extension", "driverkit").any { it in rights }
+    }
+
+    /** Is de beschrijving er wel maar niet te lezen, dan telt het onderdeel mee. Ten onrechte laten staan kan geen kwaad. */
+    private fun isSystemPoint(description: Path): Boolean {
+        if (Files.notExists(description)) return false
+        val text = runCatching { readPlistText(description).decodeToString() }.getOrNull() ?: return true
+        return "com.apple.fileprovider" in text || "com.apple.networkextension" in text
     }
 
     private fun names(folder: Path): List<String> = runCatching {

@@ -13,9 +13,13 @@ class Store(file: Path) :
     AutoCloseable {
     private val db: Connection
 
+    /** Of dit register bij deze start gemaakt is. Anders heeft iemand de app al eerder gebruikt. */
+    val isNew: Boolean
+
     init {
         Files.createDirectories(file.parent)
         db = DriverManager.getConnection("jdbc:sqlite:$file")
+        isNew = db.metaData.getTables(null, null, "setting", null).use { !it.next() }
         db.createStatement().use {
             it.execute("PRAGMA journal_mode=WAL")
             it.execute("CREATE TABLE IF NOT EXISTS setting (name TEXT PRIMARY KEY, value TEXT NOT NULL)")

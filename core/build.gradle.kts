@@ -28,6 +28,7 @@ kotlin {
 
 tasks.withType<Test>().configureEach {
     maxHeapSize = "4g"
-    // Elke testklasse heeft eigen tijdelijke mappen, dus ze kunnen naast elkaar.
-    maxParallelForks = 3
+    // Elke testklasse heeft eigen tijdelijke mappen, dus ze kunnen naast elkaar. De testschijven zijn wel gedeeld, en één
+    // test koppelt er een los.
+    maxParallelForks = if (System.getenv("SPACIO_TEST_VOLUMES") == null) 3 else 1
 }

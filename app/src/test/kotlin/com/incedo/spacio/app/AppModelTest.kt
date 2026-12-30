@@ -371,6 +371,35 @@ class AppModelTest {
         assertEquals(listOf("Twee"), second.apps.result!!.apps.map { it.name })
     }
 
+    /** Tot en met versie 1.9 was er alleen Nederlands. Een update mag dat niet ineens veranderen. */
+    @Test
+    fun taalBlijftNederlandsNaEenUpdate() {
+        val before = Language.chosen
+        val file = base.resolve("taal/index.sqlite")
+        try {
+            Store(file).use {
+                Language.load(it)
+                assertEquals(null, Language.chosen, "Een nieuwe gebruiker krijgt de taal van de Mac")
+            }
+            Store(file).use {
+                Language.load(it)
+                assertEquals(null, Language.chosen, "En houdt die bij een volgende start")
+            }
+            java.sql.DriverManager.getConnection("jdbc:sqlite:$file").use { db ->
+                db.createStatement().use { it.execute("DELETE FROM setting WHERE name = 'language'") }
+            }
+            Store(file).use {
+                Language.load(it)
+                assertEquals("nl", Language.chosen)
+                Language.choose(it, null)
+                Language.load(it)
+                assertEquals(null, Language.chosen)
+            }
+        } finally {
+            Language.show(before)
+        }
+    }
+
     /** Een project dat intussen weer in gebruik is, verdwijnt niet op grond van een oud lijstje. */
     @Test
     fun oudLijstjeWordtEerstNagekeken() {

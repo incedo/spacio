@@ -115,4 +115,33 @@ class AppsTest {
         file.save(state.copy(apps = null))
         assertEquals(scan, file.load()!!.scan)
     }
+
+    /** Een update mag niet om een hele nieuwe scan vragen, dus het resultaat van versie 1.9 blijft leesbaar. */
+    @Test
+    fun resultaatVanVersie19BlijftLeesbaar() {
+        val path = home.resolve("oud.bin")
+        val scan = ScanResult(home.toString(), emptyList(), emptyMap(), emptyList(), 0, emptyList(), 1, 2)
+        val item = CleanItem(
+            path = "/x/node_modules",
+            group = CleanGroup.Projects,
+            title = plain("x: node_modules"),
+            what = plain("Alle pakketten"),
+            effect = plain("Opnieuw"),
+            safety = Safety.Safe,
+            bytes = 5,
+            fileCount = 1,
+        )
+        val state = SavedState(scan, Comparison(), CleanupResult(listOf(item), 1, 2, 3, emptyList()))
+        LastScan(path).save(state)
+        fun rewrite(change: (String) -> String) {
+            val content = java.util.zip.GZIPInputStream(Files.newInputStream(path)).use { it.readAllBytes() }
+            java.util.zip.GZIPOutputStream(Files.newOutputStream(path)).use {
+                it.write(change(content.toString(Charsets.ISO_8859_1)).toByteArray(Charsets.ISO_8859_1))
+            }
+        }
+        rewrite { it.replace("SP\u0000\u0002", "SP\u0000\u0001") }
+        assertEquals(state, LastScan(path).load())
+        rewrite { it.replace("SP\u0000\u0001", "SP\u0000\u0009") }
+        assertEquals(null, LastScan(path).load())
+    }
 }

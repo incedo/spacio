@@ -194,9 +194,12 @@ class LastScan(private val file: Path) {
 
     private class Reader(private val input: DataInputStream) {
         fun state(): SavedState? {
-            if (input.readInt() != FORMAT) return null
+            val format = input.readInt()
+            // Tot en met versie 1.9 stonden er gewone zinnen in plaats van berichten. Die blijven leesbaar tot de app
+            // het resultaat heeft bijgewerkt, zodat een nieuwe versie niet om een hele scan vraagt.
+            if (format != FORMAT && format != FORMAT_1_9) return null
             val state = SavedState(scan(), comparison(), optional { cleanup() })
-            check(input.readInt() == FORMAT)
+            check(input.readInt() == format)
             return state.copy(apps = runCatching { optional { apps() } }.getOrNull())
         }
 
@@ -308,6 +311,7 @@ class LastScan(private val file: Path) {
     private companion object {
         /** Ophogen als de vorm of de betekenis van de gegevens verandert. Een oud bestand telt dan niet meer. */
         const val FORMAT = 0x53500002
+        const val FORMAT_1_9 = 0x53500001
         const val APPS_FORMAT = 1
         const val BUFFER = 1 shl 16
     }

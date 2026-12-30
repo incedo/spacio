@@ -25,7 +25,12 @@ object Language {
     var chosen: String? by mutableStateOf(null)
         private set
 
-    fun load(store: Store) = show(store.setting(SETTING)?.takeIf { it in Translations.languages })
+    fun load(store: Store) {
+        val saved = store.setting(SETTING)
+            // Tot en met versie 1.9 sprak de app alleen Nederlands. Wie hem toen al had, houdt dat.
+            ?: (if (store.isNew) "" else "nl").also { store.saveSetting(SETTING, it) }
+        show(saved.takeIf { it in Translations.languages })
+    }
 
     fun choose(store: Store, language: String?) {
         store.saveSetting(SETTING, language.orEmpty())
