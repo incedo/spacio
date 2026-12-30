@@ -43,14 +43,10 @@ class Colors(
 private val light = Colors(
     dark = false,
     surface = Color.White, text = Color(0xFF1D1D1F), muted = Color(0xFF5F5F65), line = Color(0xFFDCDCE0),
-    inputLine = Color(
-        0xFFB5B5BC,
-    ),
+    inputLine = Color(0xFFB5B5BC),
     panel = Color(0xFFF5F5F7), sidebar = Color(0xFFF3F3F5), track = Color(0xFFECECEF), blue = Color(0xFF0A63C7), onBlue = Color.White,
     active = Color(0xFFD6E4FA), selected = Color(0xFFE6EEFB), green = Color(0xFF0B6B50), greenSoft = Color(0xFFE3F4EE),
-    orange = Color(
-        0xFF8F4A12,
-    ),
+    orange = Color(0xFF8F4A12),
     red = Color(0xFFA02020), redSoft = Color(0xFFFBEAEA), used = Color(0xFF7FA6DE),
     folders = listOf(
         Color(0xFFD2E1FB) to Color(0xFF3B7DED),
@@ -65,17 +61,11 @@ private val light = Colors(
 private val dark = Colors(
     dark = true,
     surface = Color(0xFF1E1E21), text = Color(0xFFF2F2F4), muted = Color(0xFFA9A9B1), line = Color(0xFF3A3A40),
-    inputLine = Color(
-        0xFF5C5C65,
-    ),
+    inputLine = Color(0xFF5C5C65),
     panel = Color(0xFF28282C), sidebar = Color(0xFF26262A), track = Color(0xFF3A3A40), blue = Color(0xFF6AABFF),
-    onBlue = Color(
-        0xFF07203F,
-    ),
+    onBlue = Color(0xFF07203F),
     active = Color(0xFF2C4467), selected = Color(0xFF26364E), green = Color(0xFF55CFA8), greenSoft = Color(0xFF1D3A32),
-    orange = Color(
-        0xFFF0A868,
-    ),
+    orange = Color(0xFFF0A868),
     red = Color(0xFFFF8F8A), redSoft = Color(0xFF452526), used = Color(0xFF4C6FA3),
     folders = listOf(
         Color(0xFF274069) to Color(0xFF6AA0FA),

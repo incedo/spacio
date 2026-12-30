@@ -6,8 +6,8 @@ import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * De teksten van één taal. Ontbreekt er een, dan komt die uit [fallback]. De bestanden hebben de vorm van Android's strings.xml,
- * zodat gewone vertaalprogramma's ze kunnen lezen. Getallen, komma's en eenheden volgen de taal.
+ * De teksten van één taal. Ontbreekt er een, dan komt die uit [fallback]. De bestanden hebben de vorm van Android's
+ * strings.xml, zodat gewone vertaalprogramma's ze kunnen lezen. Getallen, komma's en eenheden volgen de taal.
  */
 class Translation internal constructor(
     val language: String,
@@ -71,9 +71,7 @@ class Translation internal constructor(
         pattern
     } else {
         place.replace(pattern) { match ->
-            args.getOrNull(
-                match.groupValues[1].toInt() - 1,
-            )?.let(::show) ?: match.value
+            args.getOrNull(match.groupValues[1].toInt() - 1)?.let(::show) ?: match.value
         }
     }
 
@@ -96,7 +94,10 @@ object Translations {
 
     /** De officiële talen van de Europese Unie. */
     val languages =
-        listOf("bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "ga", "hr", "hu", "it", "lt", "lv", "mt", "nl", "pl", "pt", "ro", "sk", "sl", "sv")
+        listOf(
+            "bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "ga", "hr", "hu", "it", "lt", "lv", "mt", "nl",
+            "pl", "pt", "ro", "sk", "sl", "sv",
+        )
 
     private val loaded = ConcurrentHashMap<String, Translation>()
 
@@ -112,10 +113,7 @@ object Translations {
         val file = Translations::class.java.getResourceAsStream("/translations/$language.xml") ?: return emptyMap()
         val root = parseXml(file.use { it.readAllBytes() }).documentElement
         return root.children("string").associate {
-            it.getAttribute("name") to Translation.Entry(
-                unescape(it.textContent),
-                emptyMap(),
-            )
+            it.getAttribute("name") to Translation.Entry(unescape(it.textContent), emptyMap())
         } +
             root.children("plurals").associate { entry ->
                 entry.getAttribute("name") to Translation.Entry(

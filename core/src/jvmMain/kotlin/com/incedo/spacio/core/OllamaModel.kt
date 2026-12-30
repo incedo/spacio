@@ -44,9 +44,7 @@ class OllamaModel private constructor(private val model: String, private val lan
             .POST(HttpRequest.BodyPublishers.ofString(body.toString())).build()
         val response = runInterruptible(Dispatchers.IO) { client.send(request, HttpResponse.BodyHandlers.ofString()) }
         if (response.statusCode() != 200) {
-            throw CheckFailed(
-                msg("advice.model_failed", response.statusCode().toString()),
-            )
+            throw CheckFailed(msg("advice.model_failed", response.statusCode().toString()))
         }
         val content =
             Json.parseToJsonElement(response.body()).jsonObject["message"]!!.jsonObject["content"]!!.jsonPrimitive.content
@@ -57,12 +55,18 @@ class OllamaModel private constructor(private val model: String, private val lan
         private val BASE = URI("http://127.0.0.1:11434")
         private val client: HttpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(1)).build()
         private fun instruction(language: String) =
-            "You advise which files can move to a NAS. You only know the facts and the codes. Write every text in $language. " +
-                "Answer with JSON: {\"summary\": text, \"suggestions\": [{\"code\": code, \"proposal\": \"archive\" or \"copy first\" or \"keep\", " +
-                "\"reason\": short sentence, \"uncertain\": true or false}]}. Only choose archive when eligible is true and nasCopy is Identical. " +
+            "You advise which files can move to a NAS. You only know the facts and the codes. " +
+                "Write every text in $language. " +
+                "Answer with JSON: {\"summary\": text, \"suggestions\": [{\"code\": code, " +
+                "\"proposal\": \"archive\" or \"copy first\" or \"keep\", " +
+                "\"reason\": short sentence, \"uncertain\": true or false}]}. " +
+                "Only choose archive when eligible is true and nasCopy is Identical. " +
                 "Put the most important suggestion first and do not make up codes or numbers."
 
-        /** Het eerste geïnstalleerde model, of null als Ollama niet draait of geen model heeft. Het antwoordt in [language], de Engelse naam van een taal. */
+        /**
+         * Het eerste geïnstalleerde model, of null als Ollama niet draait of geen model heeft. Het antwoordt in
+         * [language], de Engelse naam van een taal.
+         */
         suspend fun find(language: String): OllamaModel? = runCatching {
             val request = HttpRequest.newBuilder(BASE.resolve("/api/tags")).timeout(Duration.ofSeconds(2)).build()
             val response = runInterruptible(Dispatchers.IO) {
@@ -70,10 +74,7 @@ class OllamaModel private constructor(private val model: String, private val lan
             }
             Json.parseToJsonElement(response.body()).jsonObject["models"]!!.jsonArray
                 .firstNotNullOfOrNull { it.jsonObject["name"]?.jsonPrimitive?.contentOrNull }?.let {
-                    OllamaModel(
-                        it,
-                        language,
-                    )
+                    OllamaModel(it, language)
                 }
         }.getOrNull()
 
@@ -97,20 +98,20 @@ class OllamaModel private constructor(private val model: String, private val lan
             val answer = Json.parseToJsonElement(content).jsonObject
             val suggestions =
                 answer["suggestions"]?.jsonArray.orEmpty().mapNotNull { it as? JsonObject }.mapNotNull { item ->
-                fun text(name: String) = (item[name] as? JsonPrimitive)?.contentOrNull
-                val proposal = when (text("proposal")?.lowercase()) {
-                    "archive" -> Proposal.ArchiveNow
-                    "copy first" -> Proposal.CopyFirst
-                    "keep" -> Proposal.Keep
-                    else -> return@mapNotNull null
+                    fun text(name: String) = (item[name] as? JsonPrimitive)?.contentOrNull
+                    val proposal = when (text("proposal")?.lowercase()) {
+                        "archive" -> Proposal.ArchiveNow
+                        "copy first" -> Proposal.CopyFirst
+                        "keep" -> Proposal.Keep
+                        else -> return@mapNotNull null
+                    }
+                    Suggestion(
+                        text("code") ?: return@mapNotNull null,
+                        proposal,
+                        plain(text("reason").orEmpty()),
+                        (item["uncertain"] as? JsonPrimitive)?.booleanOrNull ?: true,
+                    )
                 }
-                Suggestion(
-                    text("code") ?: return@mapNotNull null,
-                    proposal,
-                    plain(text("reason").orEmpty()),
-                    (item["uncertain"] as? JsonPrimitive)?.booleanOrNull ?: true,
-                )
-            }
             return ModelAnswer(plain((answer["summary"] as? JsonPrimitive)?.contentOrNull.orEmpty()), suggestions)
         }
     }

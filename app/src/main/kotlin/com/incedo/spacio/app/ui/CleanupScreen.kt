@@ -91,9 +91,7 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
             if (model.access.granted ==
                 false
             ) {
-                PrimaryButton(
-                    tr("button.give_access"),
-                ) { model.access.ask() }
+                PrimaryButton(tr("button.give_access")) { model.access.ask() }
             }
         }
     }
@@ -134,10 +132,7 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
     Footer(if (chosen.isEmpty()) tr("nothing_chosen") else tr("items.chosen", chosen.size, Size(bytes))) {
         if (chosen.isEmpty()) {
             PlainButton(tr("cleanup.choose_safe"), enabled = found.easy.isNotEmpty()) {
-                model.chooseCleanup(
-                    found.easy.map { it.id },
-                    true,
-                )
+                model.chooseCleanup(found.easy.map { it.id }, true)
             }
         } else {
             PlainButton(tr("button.clear_choice")) { model.chooseCleanup(chosen.map { it.id }, false) }
@@ -257,9 +252,7 @@ private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
                 item.lastUsedMillis?.let {
                     Fact(
                         if (item.group == CleanGroup.Projects || item.group == CleanGroup.QuietProjects) {
-                            tr(
-                                "item.project_changed",
-                            )
+                            tr("item.project_changed")
                         } else {
                             tr("item.changed")
                         },
@@ -271,7 +264,11 @@ private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
                 if (item.toolCommand == null) {
                     item.comeBack?.let {
                         Command(
-                            if (item.group == CleanGroup.Projects) tr("item.come_back_project") else tr("item.come_back"),
+                            if (item.group == CleanGroup.Projects) {
+                                tr("item.come_back_project")
+                            } else {
+                                tr("item.come_back")
+                            },
                             it,
                             actions,
                         )
@@ -395,10 +392,7 @@ private fun Confirm(items: List<CleanItem>, model: AppModel, modifier: Modifier)
                 )
                 Column(Modifier.weight(1f)) {
                     Strong(text(item.title), maxLines = 1)
-                    Small(
-                        shortPath(item.path),
-                        maxLines = 1,
-                    )
+                    Small(shortPath(item.path), maxLines = 1)
                 }
                 Column(Modifier.weight(1.1f)) {
                     Text(

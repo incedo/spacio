@@ -14,7 +14,9 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.io.path.Path
 
-/** Bewaart wat er over een bestand berekend is tussen scans, gekoppeld aan grootte, wijzigingstijd en bestandsnummer. */
+/**
+ * Bewaart wat er over een bestand berekend is tussen scans, gekoppeld aan grootte, wijzigingstijd en bestandsnummer.
+ */
 interface HashCache {
     fun find(path: String, fingerprint: Fingerprint): String?
     fun save(path: String, fingerprint: Fingerprint, hash: String)
@@ -29,8 +31,10 @@ interface HashCache {
 }
 
 /**
- * Zoekt gelijke bestanden: eerst op grootte, dan op een klein stuk van begin, midden en eind, en pas dan op de hele inhoud.
- * Alleen bestanden waarvan elke byte gelezen is, heten gelijk. Vlak voor het opruimen vergelijkt de app ze nog een keer byte voor byte.
+ * Zoekt gelijke bestanden: eerst op grootte, dan op een klein stuk van begin, midden en eind, en pas dan op de hele
+ * inhoud.
+ * Alleen bestanden waarvan elke byte gelezen is, heten gelijk. Vlak voor het opruimen vergelijkt de app ze nog een keer
+ * byte voor byte.
  */
 class Comparer(
     private val cache: HashCache = HashCache.None,
@@ -77,10 +81,7 @@ class Comparer(
             val copies = if (nas == null) {
                 emptyMap()
             } else {
-                nasCopies(
-                    files.filter { rules.selectionBlocker(it) == null },
-                    nas,
-                )
+                nasCopies(files.filter { rules.selectionBlocker(it) == null }, nas)
             }
             val exact = Comparison(
                 duplicates = duplicates,
@@ -201,9 +202,7 @@ class Comparer(
                         cache.find(file.path, fingerprint)
                             ?: Content.digest(path) {
                                 own.addAndGet(it.toLong())
-                                read.addAndGet(
-                                    it.toLong(),
-                                )
+                                read.addAndGet(it.toLong())
                             }.also { cache.save(file.path, fingerprint, it) }
                     }
                 }

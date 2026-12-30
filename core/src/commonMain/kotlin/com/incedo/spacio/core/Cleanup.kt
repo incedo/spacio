@@ -22,7 +22,8 @@ enum class CleanGroup(val label: Message, val explanation: Message) {
 /**
  * Iets wat ruimte inneemt en dat de app herkent.
  *
- * [what] legt in gewone taal uit wat het is, [effect] wat je merkt als het weg is en [comeBack] welke opdracht het terughaalt.
+ * [what] legt in gewone taal uit wat het is, [effect] wat je merkt als het weg is en [comeBack] welke opdracht het
+ * terughaalt.
  */
 data class CleanItem(
     val path: String,
@@ -47,7 +48,10 @@ data class CleanItem(
         group == CleanGroup.Projects && lastUsedMillis != null && nowMillis - lastUsedMillis < 14 * DAY_MILLIS
 }
 
-/** Een vraag die je aan een AI-assistent kunt geven als je het niet vertrouwt. De thuismap wordt ~, zodat je naam er niet in staat. */
+/**
+ * Een vraag die je aan een AI-assistent kunt geven als je het niet vertrouwt. De thuismap wordt ~, zodat je naam er
+ * niet in staat.
+ */
 fun CleanItem.question(home: String, text: (Message) -> String): String = listOfNotNull(
     msg("question.intro"), plain(""), msg("question.what", title, Size(bytes)), msg("question.where", path),
     msg(
@@ -57,10 +61,7 @@ fun CleanItem.question(home: String, text: (Message) -> String): String = listOf
     ),
     caution?.let { msg("question.caution", it) }, toolCommand?.let { msg("question.command", it) },
     comeBack?.let {
-        msg(
-            "question.come_back",
-            it,
-        )
+        msg("question.come_back", it)
     },
     plain(""), msg("question.ask"),
 ).joinToString("\n") { text(it) }.replace(home, "~")

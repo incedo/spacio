@@ -24,7 +24,10 @@ import kotlin.io.path.Path
 import kotlin.math.abs
 
 fun interface Trash {
-    /** Verplaatst een bestand of map naar de prullenmand en geeft de nieuwe plek terug. De app leegt de prullenmand nooit. */
+    /**
+     * Verplaatst een bestand of map naar de prullenmand en geeft de nieuwe plek terug. De app leegt de prullenmand
+     * nooit.
+     */
     fun move(path: Path): Path?
 
     companion object {
@@ -96,9 +99,7 @@ class Archiver(
 
                 val knownCopy = (task.nasPath ?: nasCopy)?.let(::Path)?.takeIf {
                     it.startsWith(nas) &&
-                        Files.isRegularFile(
-                            it,
-                        )
+                        Files.isRegularFile(it)
                 }
                 val target = nas.resolve(places.mac.relativize(source).toString())
                 val existing = knownCopy ?: target.takeIf { Files.exists(it) }
@@ -134,9 +135,7 @@ class Archiver(
         } catch (failure: Exception) {
             if (failure is kotlinx.coroutines.CancellationException) {
                 withContext(NonCancellable) {
-                    save(
-                        current.copy(state = TaskState.Waiting, message = msg("archive.interrupted")),
-                    )
+                    save(current.copy(state = TaskState.Waiting, message = msg("archive.interrupted")))
                 }
                 throw failure
             }
@@ -145,7 +144,9 @@ class Archiver(
         current
     }
 
-    /** Stap 5, pas na toestemming. Leest bron, NAS-kopie en back-up opnieuw voordat er iets naar de prullenmand gaat. */
+    /**
+     * Stap 5, pas na toestemming. Leest bron, NAS-kopie en back-up opnieuw voordat er iets naar de prullenmand gaat.
+     */
     suspend fun confirm(task: ArchiveTask, places: Places, rules: Rules): ArchiveTask = withContext(dispatcher) {
         val result = try {
             watched(dispatcher, patienceMillis) { pulse ->
@@ -210,17 +211,15 @@ class Archiver(
         if (Files.isSameFile(extraPath, keepPath)) throw CheckFailed(msg("duplicate.same_file"))
         if (!Content.sameBytes(extraPath, keepPath)) throw CheckFailed(msg("duplicate.not_equal"))
         if (Fingerprint.of(extraPath) != before || Fingerprint.of(keepPath) != keepBefore) {
-            throw FileChangedException(
-                extraPath,
-            )
+            throw FileChangedException(extraPath)
         }
         requireNoWriter(extraPath)
         store.moveToTrash(trash, plain(extra.name), extraPath, extra.allocated, now())
     }
 
     /**
-     * Vervangt een extra kopie door een APFS-kloon van [keep]. Beide bestanden blijven op hun plek en werken als voorheen,
-     * maar de inhoud staat nog maar één keer op de schijf. Het oude exemplaar gaat naar de prullenmand.
+     * Vervangt een extra kopie door een APFS-kloon van [keep]. Beide bestanden blijven op hun plek en werken als
+     * voorheen, maar de inhoud staat nog maar één keer op de schijf. Het oude exemplaar gaat naar de prullenmand.
      */
     suspend fun shareDuplicate(extra: FileEntry, keep: FileEntry, rules: Rules): Unit = withContext(dispatcher) {
         rules.cleanupBlocker(extra)?.let { throw CheckFailed(it) }
@@ -237,12 +236,14 @@ class Archiver(
         Content.requireLocal(keepPath)
         try {
             if (!MacClone.clone(keepPath, temporary)) throw CheckFailed(msg("duplicate.only_apfs"))
-            // De kloon krijgt de datum, rechten en kenmerken van het bestand dat hij vervangt, niet die van het origineel.
+            // De kloon krijgt de datum, rechten en kenmerken van het bestand dat hij vervangt, niet die van het
+            // origineel.
             attributeView(temporary)?.let { view -> view.list().forEach { name -> runCatching { view.delete(name) } } }
             copyAttributes(extraPath, temporary)
             requireRequiredAttributes(extraPath, temporary)
             Files.setPosixFilePermissions(temporary, Files.getPosixFilePermissions(extraPath))
-            // De kloon wordt vergeleken met het bestand dat hij vervangt, dus dit vangt ook een intussen gewijzigd origineel.
+            // De kloon wordt vergeleken met het bestand dat hij vervangt, dus dit vangt ook een intussen gewijzigd
+            // origineel.
             if (!Content.sameBytes(extraPath, temporary)) throw CheckFailed(msg("duplicate.not_equal"))
             requireNoWriter(extraPath)
             if (Fingerprint.of(extraPath) != before) throw FileChangedException(extraPath)
@@ -270,18 +271,14 @@ class Archiver(
     /** Een map kan na de scan nog aan een andere plek gekoppeld zijn. Dan verdwijnt het bestand daar misschien ook. */
     private fun requireNotSynced(source: Path) {
         SyncFolders.read(home).serviceOf(source.toString())?.let {
-            throw CheckFailed(
-                msg("stays", source.fileName, it.caution),
-            )
+            throw CheckFailed(msg("stays", source.fileName, it.caution))
         }
     }
 
     private fun requireUnchanged(source: Path, task: ArchiveTask) {
         val now = Fingerprint.of(source) ?: throw CheckFailed(msg("archive.source_gone"))
         if (now != Fingerprint(task.size, task.modifiedNanos, task.fileId)) {
-            throw CheckFailed(
-                msg("archive.source_changed_rescan"),
-            )
+            throw CheckFailed(msg("archive.source_changed_rescan"))
         }
     }
 

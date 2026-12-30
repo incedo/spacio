@@ -123,9 +123,7 @@ fun ColumnScope.OverviewScreen(model: AppModel, ui: UiState, actions: FileAction
                     }
                     Small(tr("overview.review_first"))
                     CopyLink(tr("button.share"), tr("share.copied")) {
-                        actions.copy(
-                            shareText(found, tr("share.found", Size(found.easyBytes), AppInfo.name)),
-                        )
+                        actions.copy(shareText(found, tr("share.found", Size(found.easyBytes), AppInfo.name)))
                     }
                 }
             }
@@ -143,9 +141,7 @@ fun ColumnScope.OverviewScreen(model: AppModel, ui: UiState, actions: FileAction
                     PlainButton(tr("button.search_again"), enabled = !model.isBusy) { model.findCleanup() }
                     if (cleaned > 0) {
                         CopyLink(tr("button.share"), tr("share.copied")) {
-                            actions.copy(
-                                shareText(found, tr("share.cleaned", Size(cleaned), AppInfo.name)),
-                            )
+                            actions.copy(shareText(found, tr("share.cleaned", Size(cleaned), AppInfo.name)))
                         }
                     }
                 }
@@ -168,10 +164,7 @@ fun ColumnScope.OverviewScreen(model: AppModel, ui: UiState, actions: FileAction
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 for (row in groups.chunked(2)) {
-                    Row(
-                        Modifier.height(IntrinsicSize.Max),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    ) {
+                    Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         for ((group, items) in row) {
                             GroupCard(
                                 group,
@@ -233,10 +226,7 @@ private fun Places(found: Map<CleanGroup, Long>, live: Boolean) = Column(
     verticalArrangement = Arrangement.spacedBy(10.dp),
 ) {
     for (row in CleanGroup.entries.chunked(5)) {
-        Row(
-            Modifier.height(IntrinsicSize.Max),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
+        Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             for (group in row) {
                 val bytes = found[group]
                 val shown by animateFloatAsState(if (live && bytes == null) .45f else 1f, tween(400))
@@ -271,9 +261,7 @@ private fun shareText(found: CleanupResult, result: String): String {
     val top =
         found.items.groupBy { it.group }.mapValues { (_, items) -> items.sumOf { it.bytes } }.entries.sortedByDescending {
             it.value
-        }.take(
-            3,
-        )
+        }.take(3)
     return if (top.isEmpty()) {
         result
     } else {
@@ -284,7 +272,10 @@ private fun shareText(found: CleanupResult, result: String): String {
     }
 }
 
-/** Telt bij een nieuw getal kort op, zodat opvalt dat er iets gevonden of opgeruimd is. Een getal dat je al zag, staat er meteen. */
+/**
+ * Telt bij een nieuw getal kort op, zodat opvalt dat er iets gevonden of opgeruimd is. Een getal dat je al zag, staat
+ * er meteen.
+ */
 @Composable
 private fun countUp(bytes: Long, ui: UiState): String {
     val from = remember(bytes) { ui.shownBytes }
@@ -313,9 +304,7 @@ private fun More(model: AppModel, ui: UiState) {
             if (model.comparison.exactDone) {
                 formatBytes(model.comparison.duplicates.sumOf { it.extraBytes })
             } else if (model.isBusy) {
-                tr(
-                    "checking",
-                )
+                tr("checking")
             } else {
                 tr("own_files.search")
             },
@@ -386,10 +375,7 @@ private fun GroupCard(group: CleanGroup, bytes: Long, count: Int, safe: Long, mo
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row {
                 Strong(text(group.label) + " ›", Modifier.weight(1f), size = 15)
-                Strong(
-                    formatBytes(bytes),
-                    size = 15,
-                )
+                Strong(formatBytes(bytes), size = 15)
             }
             Text(text(group.explanation), color = Palette.muted)
             Small(
@@ -454,9 +440,7 @@ private fun FreeSpace(model: AppModel, safe: Long, check: Long) {
             )
             Column(Modifier.widthIn(max = 430.dp).padding(bottom = 4.dp), horizontalAlignment = Alignment.End) {
                 for (note in notes) {
-                    Small(
-                        note,
-                    )
+                    Small(note)
                 }
             }
         }
@@ -469,7 +453,8 @@ private fun DiskBar(total: Long, free: Long, safe: Long, check: Long) {
     if (total <= 0) return
     val grow by animateFloatAsState(1f, tween(600))
     val used = (total - free).coerceAtLeast(0)
-    // Ruimte die van meerdere onderdelen samen wordt geteld, mag de balk nooit langer maken dan wat er echt in gebruik is.
+    // Ruimte die van meerdere onderdelen samen wordt geteld, mag de balk nooit langer maken dan wat er echt in gebruik
+    // is.
     val shownSafe = safe.coerceAtMost(used)
     val shownCheck = check.coerceAtMost(used - shownSafe)
     val parts = listOf(
@@ -492,17 +477,12 @@ private fun DiskBar(total: Long, free: Long, safe: Long, check: Long) {
         Row(
             Modifier.fillMaxWidth(grow).height(26.dp).clip(RoundedCornerShape(8.dp)).semantics {
                 contentDescription =
-                    tr(
-                        "disk.label",
-                        parts.joinToString { "${it.first} ${formatBytes(it.second)}" },
-                    )
+                    tr("disk.label", parts.joinToString { "${it.first} ${formatBytes(it.second)}" })
             },
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             for ((_, bytes, color) in parts) {
-                Box(
-                    Modifier.weight((bytes.toFloat() / total).coerceAtLeast(.004f)).fillMaxHeight().background(color),
-                )
+                Box(Modifier.weight((bytes.toFloat() / total).coerceAtLeast(.004f)).fillMaxHeight().background(color))
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {

@@ -8,9 +8,7 @@ enum class Sort(val label: Message) {
     Photo(msg("sort.photo")),
     Audio(msg("sort.audio")),
     Archive(msg("sort.archive")),
-    Document(
-        msg("sort.document"),
-    ),
+    Document(msg("sort.document")),
     Project(msg("sort.project")),
     AppData(msg("sort.app_data")),
     Small(msg("small_files")),
@@ -93,7 +91,7 @@ data class Sizes(
             }
             val kept = totals.filter { (folder, bytes) ->
                 '/' !in folder ||
-                    bytes >= SMALLEST && folder.count { it == '/' } < DEPTH
+                    (bytes >= SMALLEST && folder.count { it == '/' } < DEPTH)
             }
             return Sizes(scan.finishedAtMillis, kept, sorts, apps?.sizes().orEmpty(), scan.freeBytes)
         }
@@ -139,9 +137,7 @@ data class Growth(
                     abs(it.bytes) >=
                         SHOWN
                 }.sortedByDescending {
-                    abs(
-                        it.bytes,
-                    )
+                    abs(it.bytes)
                 }
             return Growth(
                 before,
@@ -165,23 +161,19 @@ data class Growth(
             val old = before[""] ?: 0
             val new = now[""] ?: 0
             return (folders + Change("", old, new, new - old - folders.sumOf { it.bytes }, rest = true)).filter {
-                abs(
-                    it.bytes,
-                ) >= SHOWN
+                abs(it.bytes) >= SHOWN
             }.sortedByDescending { abs(it.bytes) }
         }
 
         /**
-         * Zoekt zo diep mogelijk welke mappen het verschil maken. Zit de groei verspreid over veel kleine plekken in een map,
-         * dan staat die map er zelf. Alles telt precies één keer.
+         * Zoekt zo diep mogelijk welke mappen het verschil maken. Zit de groei verspreid over veel kleine plekken in
+         * een map, dan staat die map er zelf. Alles telt precies één keer.
          */
         fun causes(before: Map<String, Long>, now: Map<String, Long>, smallest: Long = Sizes.SMALLEST): List<Change> {
             val inside = HashMap<String, MutableList<String>>()
             for (folder in before.keys + now.keys) {
                 if (folder.isNotEmpty()) {
-                    inside.getOrPut(
-                        folder.substringBeforeLast('/', ""),
-                    ) { ArrayList() }.add(folder)
+                    inside.getOrPut(folder.substringBeforeLast('/', "")) { ArrayList() }.add(folder)
                 }
             }
             fun find(folder: String): List<Change> {
@@ -196,9 +188,7 @@ data class Growth(
                 }
                 val deeper = inside[folder].orEmpty().flatMap(::find)
                 if (folder.isNotEmpty() && abs(change.bytes) >= smallest && deeper.none {
-                        abs(it.bytes) >= abs(
-                            change.bytes,
-                        ) * .3
+                        abs(it.bytes) >= abs(change.bytes) * .3
                     }
                 ) {
                     return listOf(change)

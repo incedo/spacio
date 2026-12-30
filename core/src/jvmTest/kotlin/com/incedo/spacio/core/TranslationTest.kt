@@ -35,14 +35,12 @@ class TranslationTest {
                 // Een vorm voor precies één of twee mag het aantal in woorden zeggen.
                 val wrong = variants(entry).filterNot {
                     places(it) == expected ||
-                        entry.text == null && places(it) == expected - 1
+                        (entry.text == null && places(it) == expected - 1)
                 }
                 "$language, $key: $wrong".takeIf {
                     wrong.isNotEmpty() ||
                         variants(entry).any {
-                            it.isBlank() || it != it.trim() && !key.startsWith(
-                                "readme",
-                            )
+                            it.isBlank() || (it != it.trim() && !key.startsWith("readme"))
                         }
                 }
             }
@@ -60,7 +58,10 @@ class TranslationTest {
         assertTrue(problems.isEmpty(), problems.joinToString("\n"))
     }
 
-    /** Voor precies een miljoen kennen Spaans, Frans, Italiaans en Portugees nog een aparte vorm. Zulke aantallen toont de app niet. */
+    /**
+     * Voor precies een miljoen kennen Spaans, Frans, Italiaans en Portugees nog een aparte vorm. Zulke aantallen toont
+     * de app niet.
+     */
     @Test
     fun meervoudKloptMetUnicode() {
         for (language in Translations.languages) {
@@ -75,19 +76,18 @@ class TranslationTest {
         }
     }
 
-    /** Een sleutel met een typefout zou de gebruiker te zien krijgen, en een vergeten sleutel laat vertalers voor niets werken. */
+    /**
+     * Een sleutel met een typefout zou de gebruiker te zien krijgen, en een vergeten sleutel laat vertalers voor niets
+     * werken.
+     */
     @Test
     fun codeEnVertaalbestandenGebruikenDezelfdeSleutels() {
         val root = generateSequence(Path.of("").toAbsolutePath()) { it.parent }.first {
-            it.resolve(
-                "settings.gradle.kts",
-            ).toFile().exists()
+            it.resolve("settings.gradle.kts").toFile().exists()
         }
         val code = listOf("core/src", "app/src/main").flatMap { root.resolve(it).walk().toList() }
             .filter { it.extension == "kt" && "Test/" !in it.toString() }.joinToString("\n") { it.readText() } +
-            root.resolve(
-                "app/build.gradle.kts",
-            ).readText()
+            root.resolve("app/build.gradle.kts").readText()
         val used =
             Regex("""\b(?:msg|tr)\(\s*(?:if \([^"]*\) )?"([^"$]+)"""").findAll(code).map { it.groupValues[1] }.toSet()
         assertEquals(emptySet(), used - english.keys, "In de code, maar niet in het vertaalbestand")

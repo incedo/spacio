@@ -5,30 +5,27 @@ enum class FileKind(val label: Message) {
     Photo(msg("kind.photo")),
     Audio(msg("sort.audio")),
     Archive(msg("kind.archive")),
-    Document(
-        msg("kind.document"),
-    ),
+    Document(msg("kind.document")),
     Other(msg("kind.other")),
     ;
 
     companion object {
         private val byExtension = buildMap {
             listOf("mov", "mp4", "m4v", "mkv", "avi", "mxf", "webm", "mpg").forEach { put(it, Video) }
-            listOf("jpg", "jpeg", "png", "heic", "gif", "tif", "tiff", "bmp", "webp", "dng", "cr2", "cr3", "nef", "arw", "psd").forEach {
-                put(
-                    it,
-                    Photo,
-                )
+            listOf(
+                "jpg", "jpeg", "png", "heic", "gif", "tif", "tiff", "bmp", "webp", "dng", "cr2", "cr3", "nef", "arw",
+                "psd",
+            ).forEach {
+                put(it, Photo)
             }
             listOf("wav", "mp3", "aif", "aiff", "m4a", "flac", "aac", "ogg").forEach { put(it, Audio) }
             listOf("zip", "dmg", "pkg", "iso", "tar", "gz", "tgz", "7z", "rar", "xz", "bz2").forEach {
                 put(it, Archive)
             }
-            listOf("pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "md", "pages", "numbers", "key", "csv").forEach {
-                put(
-                    it,
-                    Document,
-                )
+            listOf(
+                "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "md", "pages", "numbers", "key", "csv",
+            ).forEach {
+                put(it, Document)
             }
         }
 
@@ -145,10 +142,7 @@ fun Comparison.keepFor(before: ScanResult, scan: ScanResult, rules: Rules): Comp
         similar = similar.mapNotNull { pair ->
             same(pair.first)?.let { a ->
                 same(pair.second)?.let { b ->
-                    pair.copy(
-                        first = a,
-                        second = b,
-                    )
+                    pair.copy(first = a, second = b)
                 }
             }
         },

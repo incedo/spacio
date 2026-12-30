@@ -105,9 +105,7 @@ class LanguagesTest {
             if (layouts.any {
                     it.multiParagraph.didExceedMaxLines ||
                         it.getLineEnd(it.lineCount - 1) < it.layoutInput.text.length ||
-                        (0 until it.lineCount).any(
-                            it::isLineEllipsized,
-                        )
+                        (0 until it.lineCount).any(it::isLineEllipsized)
                 }
             ) {
                 found += node.config[SemanticsProperties.Text].joinToString("")
@@ -138,10 +136,7 @@ class LanguagesTest {
         runOnIdle {
             model = AppModel(
                 store, CoroutineScope(work + Dispatchers.Main), Archiver(store, Trash { null }),
-                Scanner(
-                    home = home.toString(),
-                    smallFileBytes = 0,
-                ),
+                Scanner(home = home.toString(), smallFileBytes = 0),
                 cleaner = Cleaner(store, home, Trash { null }, runningApps = { emptySet() }), findModel = { null },
                 homeFolder = home.toString(), nasLink = NasModel(store, home.toString()) { emptyList() },
                 appFinder = AppFinder(
@@ -157,10 +152,7 @@ class LanguagesTest {
         setContent {
             if (helping) {
                 Box(Modifier.size(420.dp, 170.dp)) {
-                    AccessHelper(
-                        File("/Applications/Spacio.app"),
-                        false,
-                    ) {}
+                    AccessHelper(File("/Applications/Spacio.app"), false) {}
                 }
             } else {
                 AppScreen(shown, actions, ui, false)
@@ -223,10 +215,7 @@ class LanguagesTest {
             },
             "Opruimen bevestigen" to {
                 ui.screen = Screen.Cleanup
-                model.chooseCleanup(
-                    model.cleanup!!.items.map { it.id },
-                    true,
-                )
+                model.chooseCleanup(model.cleanup!!.items.map { it.id }, true)
                 ui.cleanupConfirm = true
             },
             "Toegang" to { shown = asking },

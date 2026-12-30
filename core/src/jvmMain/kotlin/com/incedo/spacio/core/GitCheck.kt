@@ -28,14 +28,14 @@ internal object GitCheck {
                 waitFor() ==
                     0
             }
-        }.getOrDefault(
-            false,
-        )
+        }.getOrDefault(false)
     }
 
     private val rebuildable = setOf(
-        "node_modules", "dist", "build", "out", "target", "coverage", "bin", "obj", "__pycache__", "venv", ".venv", "Pods", "DerivedData", "tmp", "temp", "logs",
-        ".DS_Store", ".next", ".nuxt", ".turbo", ".svelte-kit", ".parcel-cache", ".angular", ".expo", ".cache", ".gradle", ".kotlin", ".idea", ".vscode",
+        "node_modules", "dist", "build", "out", "target", "coverage", "bin", "obj", "__pycache__", "venv", ".venv",
+        "Pods", "DerivedData", "tmp", "temp", "logs",
+        ".DS_Store", ".next", ".nuxt", ".turbo", ".svelte-kit", ".parcel-cache", ".angular", ".expo", ".cache",
+        ".gradle", ".kotlin", ".idea", ".vscode",
         ".pytest_cache", ".mypy_cache", ".ruff_cache", ".dart_tool", "next-env.d.ts",
     )
     private val rebuildableEndings = listOf(".log", ".pyc", ".tsbuildinfo", ".egg-info", ".iml")
@@ -67,9 +67,7 @@ internal object GitCheck {
         return GitState(
             online = main?.let { place(it.second) },
             cloneUrl = main?.second?.takeIf { url -> "@" !in url || url.startsWith("git@") }?.takeIf {
-                it.matches(
-                    Regex("[A-Za-z0-9][A-Za-z0-9._/:@~+-]*"),
-                )
+                it.matches(Regex("[A-Za-z0-9][A-Za-z0-9._/:@~+-]*"))
             },
             openFiles = status.count { !it.startsWith("!!") },
             stashes = stashes,
@@ -78,9 +76,7 @@ internal object GitCheck {
                 .filter { path ->
                     path.substringAfterLast('/').let { name ->
                         name !in rebuildable &&
-                            rebuildableEndings.none(
-                                name::endsWith,
-                            )
+                            rebuildableEndings.none(name::endsWith)
                     }
                 }
                 .sortedBy { if (it.substringAfterLast('/').startsWith(".env")) 0 else 1 },
@@ -89,7 +85,9 @@ internal object GitCheck {
 
     /** Alleen adressen op een andere computer. Een map op deze Mac is geen tweede kopie. */
     private fun remotes(repository: Path): List<Pair<String, String>> =
-        git(repository, "config", "--local", "--get-regexp", "^remote\\..*\\.url$").orEmpty().lines().mapNotNull { line ->
+        git(repository, "config", "--local", "--get-regexp", "^remote\\..*\\.url$").orEmpty().lines().mapNotNull {
+                line,
+            ->
             val name = line.substringBefore(' ').removePrefix("remote.").removeSuffix(".url")
             val url = line.substringAfter(' ', "").trim()
             if (place(url) == null || !name.matches(Regex("[A-Za-z0-9._-]+"))) null else name to url
@@ -102,10 +100,7 @@ internal object GitCheck {
                 "git://",
             ) -> url.substringAfter("://").let {
                 it.substringBefore('/').substringAfterLast('@') + "/" +
-                    it.substringAfter(
-                        '/',
-                        "",
-                    )
+                    it.substringAfter('/', "")
             }
 
             Regex("^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+:.+").matches(url) -> url.substringAfter('@').replaceFirst(':', '/')
@@ -115,12 +110,10 @@ internal object GitCheck {
         val host = rest.substringBefore('/').substringBefore(':')
         // Zonder punt is het een bijnaam uit de ssh-instellingen, of deze Mac zelf.
         val alias = "://" !in url && host != "localhost"
-        return if ('.' !in host && !alias || host.startsWith("127.")) {
+        return if (('.' !in host && !alias) || host.startsWith("127.")) {
             null
         } else {
-            rest.removeSuffix("/").removeSuffix(
-                ".git",
-            )
+            rest.removeSuffix("/").removeSuffix(".git")
         }
     }
 
@@ -160,8 +153,6 @@ internal object GitCheck {
 
     /** Wanneer hier voor het laatst iets is vastgelegd, opgehaald of gewisseld. */
     fun lastAction(repository: Path): Long = listOf(".git/logs/HEAD", ".git/HEAD").maxOf {
-        runCatching { Files.getLastModifiedTime(repository.resolve(it)).toMillis() }.getOrDefault(
-            0,
-        )
+        runCatching { Files.getLastModifiedTime(repository.resolve(it)).toMillis() }.getOrDefault(0)
     }
 }

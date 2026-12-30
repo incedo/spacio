@@ -47,9 +47,7 @@ fun ColumnScope.GoalScreen(model: AppModel, ui: UiState) {
     val items = remember(scan, model.comparison, model.groups, easy) {
         Plan.candidates(scan, model.comparison, model.groups).filter { item ->
             easy.none {
-                item.file.path.startsWith(
-                    it.path + "/",
-                ) || item.file.path == it.path
+                item.file.path.startsWith(it.path + "/") || item.file.path == it.path
             }
         }
     }
@@ -165,10 +163,7 @@ fun ColumnScope.GoalScreen(model: AppModel, ui: UiState) {
                     }
                     Column(Modifier.weight(1.4f)) {
                         Strong(item.file.name, maxLines = 1)
-                        Small(
-                            shortPath(item.file.parent),
-                            maxLines = 1,
-                        )
+                        Small(shortPath(item.file.parent), maxLines = 1)
                     }
                     Text(text(item.action.label), Modifier.weight(1f))
                     Text(formatBytes(item.file.allocated), Modifier.width(70.dp), textAlign = TextAlign.End)
@@ -176,9 +171,7 @@ fun ColumnScope.GoalScreen(model: AppModel, ui: UiState) {
                         if (needed) {
                             tr("together", Size(easyBytes + items.take(i + 1).sumOf { it.file.allocated }))
                         } else {
-                            tr(
-                                "goal.not_needed",
-                            )
+                            tr("goal.not_needed")
                         },
                         Modifier.width(110.dp),
                         color = Palette.muted,

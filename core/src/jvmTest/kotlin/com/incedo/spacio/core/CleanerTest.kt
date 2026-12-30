@@ -260,9 +260,7 @@ class CleanerTest {
         for (name in listOf("online", "lokaal", "half")) {
             file("$name/package.json")
             file("$name/.gitignore", ".env\nnode_modules\n")
-            file(
-                "$name/node_modules/a.js",
-            )
+            file("$name/node_modules/a.js")
             git(name, "init", "-b", "main")
             git(name, "add", ".")
             git(name, "commit", "-m", "begin")
@@ -309,10 +307,7 @@ class CleanerTest {
         assertEquals("github-werk/a/b", GitCheck.place("git@github-werk:a/b.git"))
         assertEquals("git.bedrijf.nl:2222/a/b", GitCheck.place("ssh://git@git.bedrijf.nl:2222/a/b"))
         for (local in listOf("/Volumes/usb/b.git", "../b", "file:///tmp/b", "http://localhost:3000/a/b")) {
-            assertEquals(
-                null,
-                GitCheck.place(local),
-            )
+            assertEquals(null, GitCheck.place(local))
         }
     }
 

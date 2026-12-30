@@ -90,10 +90,7 @@ object PathProtection {
 
     fun of(path: String, home: String): Protection? {
         if (listOf("/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/private/var", "/opt").any {
-                isWithin(
-                    path,
-                    it,
-                )
+                isWithin(path, it)
             } &&
             !isWithin(path, home) && !path.startsWith("/private/var/folders/")
         ) {

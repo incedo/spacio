@@ -75,10 +75,7 @@ fun ColumnScope.HistoryScreen(model: AppModel, ui: UiState, actions: FileActions
                 if (scan.root == System.getProperty("user.home")) {
                     tr("history.in_home")
                 } else {
-                    tr(
-                        "history.in_folder",
-                        shortPath(scan.root),
-                    )
+                    tr("history.in_folder", shortPath(scan.root))
                 },
             )
             Small(tr("history.from_to", Size(growth.before.folders[""] ?: 0), Size(growth.now.folders[""] ?: 0)))
@@ -119,9 +116,7 @@ fun ColumnScope.HistoryScreen(model: AppModel, ui: UiState, actions: FileActions
                         val about = if (change.before == 0L) {
                             tr("history.app_new")
                         } else if (change.now == 0L) {
-                            tr(
-                                "history.app_gone",
-                            )
+                            tr("history.app_gone")
                         } else {
                             tr("history.app_all")
                         }
@@ -193,9 +188,7 @@ private fun LazyListScope.changes(all: List<Change>, nothing: String, row: @Comp
             items(part.take(SHOWN), key = { "$title ${it.rest} ${it.key}" }) { row(it) }
             if (part.size > SHOWN) {
                 item {
-                    Note(
-                        tr("history.more", part.size - SHOWN, difference(part.drop(SHOWN).sumOf { it.bytes })),
-                    )
+                    Note(tr("history.more", part.size - SHOWN, difference(part.drop(SHOWN).sumOf { it.bytes })))
                 }
             }
         }
@@ -256,10 +249,7 @@ private fun Line(
             } else if (change.before == 0L) {
                 tr("history.new")
             } else if (change.now == 0L) {
-                tr(
-                    "history.was",
-                    Size(change.before),
-                )
+                tr("history.was", Size(change.before))
             } else {
                 "${formatBytes(change.before)} → ${formatBytes(change.now)}"
             },

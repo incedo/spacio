@@ -83,10 +83,7 @@ fun ColumnScope.AppsScreen(model: AppModel, ui: UiState, actions: FileActions) {
     }
     if (result == null) {
         return if (model.isCountingApps) {
-            Waiting(
-                tr("apps.counting"),
-                text = model.countingApps?.let(::text) ?: tr("apps.changes_nothing"),
-            )
+            Waiting(tr("apps.counting"), text = model.countingApps?.let(::text) ?: tr("apps.changes_nothing"))
         } else {
             Empty(tr("apps.failed"), tr("apps.failed.why")) {
                 PrimaryButton(tr("button.count_apps")) { model.countApps() }
@@ -135,10 +132,7 @@ fun ColumnScope.AppsScreen(model: AppModel, ui: UiState, actions: FileActions) {
                 }
             }
             for (row in shares.filter { it.third > 0 }.chunked(3)) {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     for ((label, tint, bytes) in row) {
                         Row(
                             Modifier.weight(1f),
@@ -176,10 +170,7 @@ private fun ColumnScope.Apps(result: AppsResult, model: AppModel, ui: UiState, a
         PlainButton(tr("apps.least_used"), on = !ui.appsBySize) { ui.appsBySize = false }
         PlainButton(tr("apps.largest"), on = ui.appsBySize) { ui.appsBySize = true }
         for (kind in PartKind.entries) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Box(Modifier.size(9.dp).background(color(kind), CircleShape))
                 Small(text(kind.label))
             }
@@ -353,9 +344,7 @@ private fun AppRow(
             Box(Modifier.width(76.dp)) {
                 if (limits != null) if (limits.delete == null) {
                     LinkText(tr("button.delete")) {
-                        ui.deleting = listOf(
-                            app.path,
-                        )
+                        ui.deleting = listOf(app.path)
                     }
                 } else {
                     Small(
@@ -380,9 +369,7 @@ private fun AppRow(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 Box(Modifier.size(9.dp).background(color(kind), CircleShape))
-                                Strong(
-                                    "${text(kind.label)}, ${formatBytes(parts.sumOf { it.bytes })}",
-                                )
+                                Strong("${text(kind.label)}, ${formatBytes(parts.sumOf { it.bytes })}")
                                 Text(text(kind.explanation), color = Palette.muted)
                             }
                             for (part in parts) PlaceRow(part.path, part.bytes, actions)
@@ -414,10 +401,7 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
         if (it != limits.delete) {
             Column {
                 Strong(tr("apps.no_park"))
-                Text(
-                    text(it.reason),
-                    color = Palette.muted,
-                )
+                Text(text(it.reason), color = Palette.muted)
             }
         }
         return
@@ -438,10 +422,7 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
 
                 stored == null -> {
                     Strong(tr("apps.park.offer"))
-                    Text(
-                        tr("apps.park.offer.why"),
-                        color = Palette.muted,
-                    )
+                    Text(tr("apps.park.offer.why"), color = Palette.muted)
                 }
 
                 asking -> {
@@ -451,9 +432,7 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
                             if (stored.backupFolder == null) {
                                 " " + tr("apps.take_off.only_nas")
                             } else {
-                                " " + tr(
-                                    "apps.take_off.second",
-                                )
+                                " " + tr("apps.take_off.second")
                             },
                         color = Palette.orange,
                     )
@@ -464,9 +443,7 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
                         if (stored.backupFolder == null) {
                             tr("apps.package_checked")
                         } else {
-                            tr(
-                                "apps.package_checked_twice",
-                            )
+                            tr("apps.package_checked_twice")
                         },
                     )
                     Text(
@@ -482,10 +459,7 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
 
             making -> {
                 PlainButton(tr("button.cancel")) { ui.parking = null }
-                PrimaryButton(
-                    tr("button.make_package"),
-                    enabled = !model.isBusy,
-                ) {
+                PrimaryButton(tr("button.make_package"), enabled = !model.isBusy) {
                     ui.parking = null
                     model.freeze(app)
                 }
@@ -495,10 +469,7 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
 
             asking -> {
                 PlainButton(tr("button.cancel")) { asking = false }
-                PrimaryButton(
-                    tr("button.take_off"),
-                    enabled = !model.isBusy,
-                ) { model.removeFrozen(stored) }
+                PrimaryButton(tr("button.take_off"), enabled = !model.isBusy) { model.removeFrozen(stored) }
             }
 
             else -> {
@@ -582,9 +553,7 @@ private fun ColumnScope.DeleteApps(chosen: List<InstalledApp>, result: AppsResul
         app.bytes(PartKind.App) + (if (withCache) cache(app) else 0) +
             (
                 if (app.path in withData) {
-                    data(
-                        app,
-                    )
+                    data(app)
                 } else {
                     0
                 }
@@ -717,17 +686,11 @@ private fun FolderRow(folder: LibraryFolder, result: AppsResult, actions: FileAc
     val home = result.library.removeSuffix("/Library")
     val about = when {
         folder.users.isNotEmpty() -> folder.users.take(4).joinToString(", ").let {
-            tr(
-                "apps.users",
-                if (folder.users.size > 4) tr("and_more", it, folder.users.size - 4) else it,
-            )
+            tr("apps.users", if (folder.users.size > 4) tr("and_more", it, folder.users.size - 4) else it)
         }
 
         else -> Explain.of(folder.path, home)?.let(::text) ?: folder.changedMillis?.let {
-            tr(
-                "apps.last_changed",
-                agoText(((result.atMillis - it) / DAY_MILLIS).coerceAtLeast(0)),
-            )
+            tr("apps.last_changed", agoText(((result.atMillis - it) / DAY_MILLIS).coerceAtLeast(0)))
         }.orEmpty()
     }
     Row(
@@ -738,10 +701,7 @@ private fun FolderRow(folder: LibraryFolder, result: AppsResult, actions: FileAc
         Column(Modifier.weight(1f)) {
             Text(shortPath(folder.path, home), maxLines = 1)
             if (about.isNotEmpty()) {
-                Small(
-                    about,
-                    maxLines = 1,
-                )
+                Small(about, maxLines = 1)
             }
         }
         LinkText(tr("button.show_in_finder")) { actions.reveal(folder.path) }

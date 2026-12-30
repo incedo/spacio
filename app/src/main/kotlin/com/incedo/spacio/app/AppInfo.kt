@@ -11,19 +11,14 @@ object AppInfo {
     val name: String = properties.getProperty("name")
     val version: String = properties.getProperty("version")
     val icon: java.awt.image.BufferedImage by lazy {
-        javax.imageio.ImageIO.read(
-            AppInfo::class.java.getResource("/icon.png"),
-        )
+        javax.imageio.ImageIO.read(AppInfo::class.java.getResource("/icon.png"))
     }
 
     /** De app zoals die in Finder staat. Null als hij vanuit de broncode draait. */
     val bundle: File? = ProcessHandle.current().info().command().orElse(null)?.let(::File)
         ?.let { program ->
             generateSequence(program) { it.parentFile }.find {
-                it.name.endsWith(".app") && File(
-                    it,
-                    "Contents/MacOS/${program.name}",
-                ) == program
+                it.name.endsWith(".app") && File(it, "Contents/MacOS/${program.name}") == program
             }
         }
 }

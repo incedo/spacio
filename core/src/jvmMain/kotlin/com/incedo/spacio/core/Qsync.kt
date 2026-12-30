@@ -10,17 +10,13 @@ import kotlin.io.path.Path
  */
 object Qsync {
     fun localFolders(home: String): Set<String> = paths(home).filterTo(HashSet()) {
-        isWithin(it, home) || it.startsWith(
-            "/Volumes/",
-        ) && it.count { c -> c == '/' } > 1
+        isWithin(it, home) || (it.startsWith("/Volumes/") && it.count { c -> c == '/' } > 1)
     }
 
     /** De mappen aan de kant van de NAS, zoals /data. Het eerste deel is de naam van de gedeelde map. */
     fun remoteFolders(home: String): Set<String> = paths(home).filterTo(HashSet()) {
         !it.startsWith("/Users/") &&
-            !it.startsWith(
-                "/Volumes",
-            ) && !isWithin(it, home) && it.length > 1
+            !it.startsWith("/Volumes") && !isWithin(it, home) && it.length > 1
     }
 
     private var last: Triple<String, Long, Set<String>>? = null
@@ -30,7 +26,8 @@ object Qsync {
         val file = Path(home, ".Qsync", "NAS", "qsNASPairListInfo")
         val changed = runCatching { Files.getLastModifiedTime(file).toMillis() }.getOrNull() ?: return emptySet()
         last?.let { if (it.first == home && it.second == changed) return it.third }
-        // Is de lijst niet te lezen, dan is er wel een koppeling maar onbekend waar. De vaste map van Qsync is dan het minste.
+        // Is de lijst niet te lezen, dan is er wel een koppeling maar onbekend waar. De vaste map van Qsync is dan het
+        // minste.
         val found = runCatching { read(file) }.getOrNull() ?: return setOf("$home/Qsync")
         last = Triple(home, changed, found)
         return found

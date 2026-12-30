@@ -127,7 +127,8 @@ internal object FolderReader {
                     else -> Item.Type.Other
                 }
                 Item(
-                    path.fileName.toString(), type, (values["dev"] as Number).toInt(), (values["ino"] as Number).toLong(), (values["nlink"] as Number).toInt(),
+                    path.fileName.toString(), type, (values["dev"] as Number).toInt(),
+                    (values["ino"] as Number).toLong(), (values["nlink"] as Number).toInt(),
                     size, stat.allocated, (values["lastModifiedTime"] as FileTime).toMillis(), stat.cloudOnly,
                 )
             } catch (_: IOException) {

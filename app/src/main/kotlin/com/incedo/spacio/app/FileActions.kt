@@ -10,7 +10,10 @@ interface FileActions {
     fun openDiskAccess()
     fun openTerminal()
 
-    /** Laat macOS verbinden met een gedeelde map. macOS vraagt zelf om naam en wachtwoord en bewaart die in de Sleutelhanger. */
+    /**
+     * Laat macOS verbinden met een gedeelde map. macOS vraagt zelf om naam en wachtwoord en bewaart die in de
+     * Sleutelhanger.
+     */
     fun connect(address: String)
 
     /** Sluit de app netjes af en opent hem weer. */

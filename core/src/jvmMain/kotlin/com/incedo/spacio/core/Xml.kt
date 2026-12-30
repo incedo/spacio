@@ -7,7 +7,10 @@ import java.nio.file.Path
 import java.util.concurrent.TimeUnit
 import javax.xml.parsers.DocumentBuilderFactory
 
-/** Leest instellingen van andere programma's. Een bestand mag een DTD op internet noemen, maar die wordt nooit opgehaald. */
+/**
+ * Leest instellingen van andere programma's. Een bestand mag een DTD op internet noemen, maar die wordt nooit
+ * opgehaald.
+ */
 internal fun parseXml(bytes: ByteArray): Document = DocumentBuilderFactory.newInstance().apply {
     setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false)
     setFeature("http://xml.org/sax/features/external-general-entities", false)

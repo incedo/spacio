@@ -183,9 +183,9 @@ fun <T> Choice(options: List<Pair<T, String>>, value: T, modifier: Modifier = Mo
         DropdownMenu(open, { open = false }) {
             for ((option, label) in options) {
                 DropdownMenuItem({ Text(label) }, {
-                open = false
-                onChange(option)
-            })
+                    open = false
+                    onChange(option)
+                })
             }
         }
     }
@@ -299,24 +299,22 @@ fun TableHead(vararg columns: Pair<String, Float>) {
     HorizontalDivider(color = Palette.line)
 }
 
-fun shortPath(path: String, home: String = System.getProperty("user.home")): String =
-    if (path == home) {
-        tr("home_folder")
-    } else if (path.startsWith("$home/")) {
-        "~" + path.removePrefix(home)
-    } else {
-        path
-    }
+fun shortPath(path: String, home: String = System.getProperty("user.home")): String = if (path == home) {
+    tr("home_folder")
+} else if (path.startsWith("$home/")) {
+    "~" + path.removePrefix(home)
+} else {
+    path
+}
 
 /** Lange tijden in maanden of jaren, want dan zegt een aantal dagen weinig. */
-private fun period(days: Long, daysKey: String, monthsKey: String, yearsKey: String): String =
-    if (days >= 730) {
-        tr(yearsKey, days / 365)
-    } else if (days >= 90) {
-        tr(monthsKey, days / 30)
-    } else {
-        tr(daysKey, days)
-    }
+private fun period(days: Long, daysKey: String, monthsKey: String, yearsKey: String): String = if (days >= 730) {
+    tr(yearsKey, days / 365)
+} else if (days >= 90) {
+    tr(monthsKey, days / 30)
+} else {
+    tr(daysKey, days)
+}
 
 fun daysText(days: Long): String = period(days, "days", "months", "years")
 fun agoText(days: Long): String = if (days <= 0) tr("today") else period(days, "ago.days", "ago.months", "ago.years")

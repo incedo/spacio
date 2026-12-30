@@ -53,10 +53,7 @@ class AppsTest {
         app("Twee", "com.b.twee")
         app("Drie", "com.b.drie")
         app("Open", "com.c.open")
-        app(
-            "Spotlight",
-            "com.c.spotlight",
-        )
+        app("Spotlight", "com.c.spotlight")
         app("Spoorloos", "com.c.spoorloos")
         file("Library/Application Support/Een/projecten.db", 400)
         file("Library/Application Support/Een/Code Cache/js/x", 390)

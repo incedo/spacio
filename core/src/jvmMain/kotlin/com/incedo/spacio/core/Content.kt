@@ -49,7 +49,9 @@ object Content {
         return digest.digest().toHex()
     }
 
-    /** Vingerafdruk van begin, midden en eind. Verschilt die, dan zijn de bestanden zeker anders. Gelijk zegt nog niets. */
+    /**
+     * Vingerafdruk van begin, midden en eind. Verschilt die, dan zijn de bestanden zeker anders. Gelijk zegt nog niets.
+     */
     fun sample(path: Path): String {
         requireLocal(path)
         val digest = MessageDigest.getInstance("SHA-256")

@@ -87,9 +87,7 @@ class RulesTest {
         val weights = listOf(48.0, 32.0, 24.0, 16.0, 8.0, 0.5)
         val areas = treemap(weights, 800.0, 500.0)
         areas.forEachIndexed { i, area ->
-            assertTrue(
-                kotlin.math.abs(area.width * area.height - weights[i] / weights.sum()) < 1e-9,
-            )
+            assertTrue(kotlin.math.abs(area.width * area.height - weights[i] / weights.sum()) < 1e-9)
         }
         assertTrue(
             areas.all { it.x >= -1e-9 && it.y >= -1e-9 && it.x + it.width < 1 + 1e-9 && it.y + it.height < 1 + 1e-9 },

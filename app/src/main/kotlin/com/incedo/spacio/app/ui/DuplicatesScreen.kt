@@ -75,9 +75,7 @@ fun ColumnScope.DuplicatesScreen(model: AppModel, ui: UiState, actions: FileActi
         } else if (extra ==
             0L
         ) {
-            tr(
-                "duplicates.none_cost",
-            )
+            tr("duplicates.none_cost")
         } else {
             tr("duplicates.can_free", Size(extra))
         },
@@ -115,10 +113,7 @@ fun ColumnScope.DuplicatesScreen(model: AppModel, ui: UiState, actions: FileActi
     }
     if (model.removals.isNotEmpty()) {
         Box(Modifier.padding(start = 24.dp, end = 24.dp, top = 12.dp)) {
-            TrashNote(
-                model,
-                actions,
-            )
+            TrashNote(model, actions)
         }
     }
     if (!found.similarDone) {
@@ -202,9 +197,7 @@ private fun GroupRow(model: AppModel, group: DuplicateGroup, actions: FileAction
             } else {
                 Palette.surface
             },
-        ).padding(
-            12.dp,
-        ),
+        ).padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(Modifier.weight(1.6f)) {
@@ -232,10 +225,7 @@ private fun GroupRow(model: AppModel, group: DuplicateGroup, actions: FileAction
                             overflow = androidx.compose.ui.text.style.TextOverflow.MiddleEllipsis,
                         )
                         if (file == group.suggestedKeep) {
-                            Small(
-                                tr("duplicates.suggestion", group.suggestionReason),
-                                color = Palette.green,
-                            )
+                            Small(tr("duplicates.suggestion", group.suggestionReason), color = Palette.green)
                         }
                         locked?.let { Small(tr("duplicates.always_stays", it)) }
                     }
@@ -282,10 +272,7 @@ private fun ConfirmTrash(extras: List<Pair<FileEntry, FileEntry>>, sharing: Bool
                     Text(shortPath(extra.path))
                 }
                 Column(Modifier.weight(1f)) {
-                    Small(
-                        if (sharing) tr("duplicates.shares_with") else tr("space.stays"),
-                        color = Palette.green,
-                    )
+                    Small(if (sharing) tr("duplicates.shares_with") else tr("space.stays"), color = Palette.green)
                     Text(shortPath(keep.path))
                 }
                 Strong(formatBytes(extra.allocated), Modifier.width(70.dp))
@@ -298,10 +285,7 @@ private fun ConfirmTrash(extras: List<Pair<FileEntry, FileEntry>>, sharing: Bool
 private fun ColumnScope.Judge(model: AppModel, actions: FileActions) {
     val found = model.comparison
     if (found.similar.isEmpty() && found.uncertain.isEmpty()) {
-        return Empty(
-            tr("review.none"),
-            if (found.similarDone) tr("review.none.why") else tr("review.none_yet"),
-        )
+        return Empty(tr("review.none"), if (found.similarDone) tr("review.none.why") else tr("review.none_yet"))
     }
     var chosen by remember { mutableStateOf(0) }
     // Na het opruimen schuift de lijst op en blijft de keuze binnen de lijst.
@@ -311,9 +295,7 @@ private fun ColumnScope.Judge(model: AppModel, actions: FileActions) {
             val names =
                 found.similar.map { it.first.name to tr("review.resembles", it.second.name) } +
                     found.uncertain.map {
-                        it.path.substringAfterLast(
-                            '/',
-                        ) to tr("review.not_comparable")
+                        it.path.substringAfterLast('/') to tr("review.not_comparable")
                     }
             items(names.size) { i ->
                 Column(

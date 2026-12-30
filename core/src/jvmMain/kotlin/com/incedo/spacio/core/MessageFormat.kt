@@ -21,9 +21,7 @@ internal object MessageFormat {
         plain(text)
     } else {
         runCatching {
-            message(
-                Json.parseToJsonElement(text).jsonArray,
-            )
+            message(Json.parseToJsonElement(text).jsonArray)
         }.getOrElse { plain(text) }
     }
 

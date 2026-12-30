@@ -102,9 +102,7 @@ fun AppScreen(
     actions: FileActions,
     ui: UiState = remember { UiState() },
     isDark: Boolean = isSystemInDarkTheme(),
-) = SpacioTheme(
-    isDark,
-) {
+) = SpacioTheme(isDark) {
     val focused = LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(focused) { if (focused) model.refreshIfOld() }
     LaunchedEffect(focused, model.folders) { if (focused) model.refreshAllSpace() }
@@ -171,9 +169,7 @@ private fun Sidebar(model: AppModel, ui: UiState) {
                             .clickable {
                                 ui.screen = screen
                                 model.dismissMessage()
-                            }.semantics { selected = on }.padding(
-                                horizontal = 12.dp,
-                            ),
+                            }.semantics { selected = on }.padding(horizontal = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -235,9 +231,7 @@ private fun SpaceNote(title: String, space: DiskSpace, note: String?) = Column(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Strong(title, Modifier.weight(1f), size = 14, maxLines = 1)
-        Small(
-            tr("space.of", Size(space.total)),
-        )
+        Small(tr("space.of", Size(space.total)))
     }
     Bar(
         1f - space.free.toFloat() / space.total,

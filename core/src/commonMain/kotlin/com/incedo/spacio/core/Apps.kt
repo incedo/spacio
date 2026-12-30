@@ -69,10 +69,7 @@ data class AppsResult(
     /** Hoeveel [kind] er in Bibliotheek staat. Wat een app ergens anders bewaart telt hier niet mee. */
     fun libraryBytes(kind: PartKind): Long = apps.sumOf { app ->
         app.parts.filter {
-            it.kind == kind && isWithin(
-                it.path,
-                library,
-            )
+            it.kind == kind && isWithin(it.path, library)
         }.sumOf { it.bytes }
     }
     fun libraryBytes(kind: LibraryKind): Long = folders.filter { it.kind == kind }.sumOf { it.bytes }
@@ -103,10 +100,7 @@ class AppNames(private val known: List<Known>) {
         val names = if (vendor == null) {
             setOf(plain(folder))
         } else {
-            setOf(
-                plain(vendor + folder),
-                plain(folder.trimEnd { it.isDigit() || it == '.' }),
-            )
+            setOf(plain(vendor + folder), plain(folder.trimEnd { it.isDigit() || it == '.' }))
         }
         return known.filter { app -> app.names.any { it in names } }
     }

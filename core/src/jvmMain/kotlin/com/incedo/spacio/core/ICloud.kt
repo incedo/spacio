@@ -5,7 +5,10 @@ import java.nio.file.LinkOption
 import java.nio.file.attribute.UserDefinedFileAttributeView
 import kotlin.io.path.Path
 
-/** Staat een bestand alleen in iCloud, dan zou lezen het eerst downloaden. Op een volle schijf is dat precies wat je niet wilt. */
+/**
+ * Staat een bestand alleen in iCloud, dan zou lezen het eerst downloaden. Op een volle schijf is dat precies wat je
+ * niet wilt.
+ */
 class CloudOnlyException(name: String) :
     java.io.IOException(name),
     Explained {
@@ -14,7 +17,8 @@ class CloudOnlyException(name: String) :
 
 internal object ICloud {
     /**
-     * Mappen als Documenten en Bureaublad die met iCloud gelijk lopen. Wat je daar weghaalt, verdwijnt ook op andere apparaten.
+     * Mappen als Documenten en Bureaublad die met iCloud gelijk lopen. Wat je daar weghaalt, verdwijnt ook op andere
+     * apparaten.
      * Eén aanwijzing is genoeg, want ten onrechte beschermen kan geen kwaad.
      */
     fun syncedFolders(home: String): Set<String> = mapOf(

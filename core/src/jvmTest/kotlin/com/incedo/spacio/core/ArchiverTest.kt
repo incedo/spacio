@@ -45,9 +45,7 @@ class ArchiverTest {
     }
 
     private fun assertNoLeftovers() = Files.walk(folders.nas).use { files ->
-        assertTrue(
-            files.noneMatch { it.name.endsWith(".deel") },
-        )
+        assertTrue(files.noneMatch { it.name.endsWith(".deel") })
     }
 
     @Test

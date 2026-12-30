@@ -47,9 +47,7 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
         Choice(
             listOf<Pair<String?, String>>(null to tr("settings.language.system", Language.nameOf(Language.ofMac))) +
                 Translations.languages.map {
-                    it to Language.nameOf(
-                        it,
-                    )
+                    it to Language.nameOf(it)
                 }.sortedBy { it.second },
             Language.chosen,
         ) { model.changeLanguage(it) }
@@ -98,15 +96,11 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
         Text(tr("settings.filter.why"), color = Palette.muted)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             NumberField(model.filter.minBytes / 1e9, tr("settings.min_size")) {
-                model.changeFilter(
-                    model.filter.copy(minBytes = (it * 1e9).toLong()),
-                )
+                model.changeFilter(model.filter.copy(minBytes = (it * 1e9).toLong()))
             }
             Text(tr("settings.gb_and"))
             NumberField(model.filter.minAgeDays.toDouble(), tr("settings.min_days")) {
-                model.changeFilter(
-                    model.filter.copy(minAgeDays = it.toInt()),
-                )
+                model.changeFilter(model.filter.copy(minAgeDays = it.toInt()))
             }
             Text(tr("settings.days"))
         }
@@ -145,9 +139,7 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
 @Composable
 private fun NumberField(value: Double, label: String, onChange: (Double) -> Unit) {
     var text by remember {
-        mutableStateOf(
-            if (value % 1.0 == 0.0) value.toLong().toString() else value.toString().replace('.', ','),
-        )
+        mutableStateOf(if (value % 1.0 == 0.0) value.toLong().toString() else value.toString().replace('.', ','))
     }
     Input(text, label, Modifier.width(80.dp)) { next ->
         text = next.filter { it.isDigit() || it == ',' || it == '.' }.take(6)

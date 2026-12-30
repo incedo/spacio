@@ -7,7 +7,10 @@ import kotlin.io.path.Path
 
 /** De ruimte op de schijf zoals Finder die toont, en wat er in de prullenmand ligt. */
 object MacSpace {
-    /** Finder telt ruimte die macOS zelf kan vrijmaken als vrij. Weet macOS het niet, dan telt alleen wat nu echt vrij is. */
+    /**
+     * Finder telt ruimte die macOS zelf kan vrijmaken als vrij. Weet macOS het niet, dan telt alleen wat nu echt vrij
+     * is.
+     */
     fun of(folder: String): DiskSpace {
         val direct = File(folder).let { DiskSpace(it.totalSpace, it.usableSpace) }
         val shown = runCatching { MacTrash.shownAsFree(folder) }.getOrNull() ?: 0

@@ -4,10 +4,11 @@ package com.incedo.spacio.core
 data class Size(val bytes: Long)
 
 /**
- * Een tekst voor de gebruiker, los van de taal. [key] verwijst naar een regel in de vertaalbestanden en [args] vult de open plekken in.
+ * Een tekst voor de gebruiker, los van de taal. [key] verwijst naar een regel in de vertaalbestanden en [args] vult de
+ * open plekken in.
  *
- * Een argument is een naam of pad (String), een aantal (Long), een [Size] of weer een [Message]. Twee berichten zijn gelijk als ze
- * hetzelfde zeggen, in welke taal ook. Maak er een met [msg], [plain] of [joined].
+ * Een argument is een naam of pad (String), een aantal (Long), een [Size] of weer een [Message]. Twee berichten zijn
+ * gelijk als ze hetzelfde zeggen, in welke taal ook. Maak er een met [msg], [plain] of [joined].
  */
 data class Message internal constructor(val key: String, val args: List<Any> = emptyList()) {
     /** De tekst zelf als die in elke taal hetzelfde is, zoals een bestandsnaam. Anders null. */

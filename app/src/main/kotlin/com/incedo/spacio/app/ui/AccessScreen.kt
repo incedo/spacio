@@ -73,10 +73,7 @@ fun ColumnScope.AccessScreen(access: AccessModel, actions: FileActions) {
             LinkText(tr("button.not_now")) { access.skip() }
         }
         if (access.isHelping) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(tr("access.stuck"), color = Palette.muted)
                 LinkText(tr("button.reopen", AppInfo.name)) { actions.restart() }
             }
@@ -139,8 +136,6 @@ private class FileTransfer(private val file: File) : Transferable {
     override fun getTransferData(flavor: DataFlavor): Any = if (isDataFlavorSupported(flavor)) {
         listOf(file)
     } else {
-        throw UnsupportedFlavorException(
-            flavor,
-        )
+        throw UnsupportedFlavorException(flavor)
     }
 }

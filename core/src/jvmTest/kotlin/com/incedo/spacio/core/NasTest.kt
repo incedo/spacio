@@ -42,17 +42,17 @@ class NasTest {
     private fun scan() = runBlocking { Scanner(home = home).scan(folders.mac) }
     private val rules = Rules(emptySet(), ArchiveFilter(1, 180), System.currentTimeMillis())
     private fun propose(comparison: Comparison = Comparison()) = NasProposal.of(scan(), comparison, rules, home) {
-        LastUse.of(
-            it.path,
-        )
+        LastUse.of(it.path)
     }
 
     @Test
     fun voorstelLaatStaanWatNietMeeMoet() {
         for (path in listOf(
             "Movies/oud.mov", "Movies/Exports/film.mp4", "Downloads/app.dmg", "Documents/map.zip", "Documents/raar.xyz",
-            "Pictures/Photos Library.photoslibrary/originals/a.mov", "Music/Music/Media/lied.wav", "Documents/klanten.sqlite",
-            "werk/site/package.json", "werk/site/public/film.mp4", "werk/site/node_modules/a.mp4", "data/klant/opname.mov", "Downloads/half.crdownload",
+            "Pictures/Photos Library.photoslibrary/originals/a.mov", "Music/Music/Media/lied.wav",
+            "Documents/klanten.sqlite",
+            "werk/site/package.json", "werk/site/public/film.mp4", "werk/site/node_modules/a.mp4",
+            "data/klant/opname.mov", "Downloads/half.crdownload",
         )) {
             folders.file(folders.mac, path)
         }

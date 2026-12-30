@@ -318,8 +318,8 @@ class ScanAndCompareTest {
                 // Net als een aanroep naar macOS trekt dit zich niets aan van afbreken.
                 while (true) {
                     try {
-                    Thread.sleep(60_000)
-                } catch (_: InterruptedException) { }
+                        Thread.sleep(60_000)
+                    } catch (_: InterruptedException) { }
                 }
             }
             override fun frames(path: String): List<Long?>? = null

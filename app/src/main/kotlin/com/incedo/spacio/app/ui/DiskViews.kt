@@ -87,9 +87,7 @@ fun OverviewSwitch(model: AppModel, ui: UiState) = Row(horizontalArrangement = A
     PlainButton(tr("view.items"), on = overviewView(model) == null) { model.changeOverviewView("") }
     for (view in DiskView.entries) {
         PlainButton(text(view.label), on = overviewView(model) == view) {
-            model.changeOverviewView(
-                view.name,
-            )
+            model.changeOverviewView(view.name)
             ui.view = view
         }
     }
@@ -112,7 +110,10 @@ class TreeKey(val scan: ScanResult, val comparison: Comparison?, val pins: Set<S
 
 class BuiltTree(val key: TreeKey, val root: Node)
 
-/** Maakt de boom op de achtergrond, ook als een ander scherm open is. Zo staat hij er al als je de kaart opent, en blijft hij staan als je wisselt. */
+/**
+ * Maakt de boom op de achtergrond, ook als een ander scherm open is. Zo staat hij er al als je de kaart opent, en
+ * blijft hij staan als je wisselt.
+ */
 @Composable
 fun TreeBuilder(model: AppModel, ui: UiState) {
     val scan = model.scan
@@ -146,11 +147,7 @@ fun folderColors(root: Node?): FolderColors {
     return remember(root, palette) {
         root?.children.orEmpty().mapIndexed { i, node ->
             node.path to
-                (
-                    palette.folders.getOrNull(
-                        i,
-                    ) ?: palette.rest
-                    )
+                (palette.folders.getOrNull(i) ?: palette.rest)
         }.toMap()
     }
 }
@@ -292,7 +289,9 @@ fun NestedMap(
     }
 }
 
-/** Dezelfde mappen als ringen: van binnen naar buiten steeds een map dieper. Een klik in het midden gaat een map terug. */
+/**
+ * Dezelfde mappen als ringen: van binnen naar buiten steeds een map dieper. Een klik in het midden gaat een map terug.
+ */
 @Composable
 fun Rings(
     model: AppModel,
@@ -347,9 +346,7 @@ fun Rings(
                         detectTapGestures { at ->
                             if (isMiddle(at, size)) {
                                 if (folder !== root) {
-                                    onUp(
-                                        folder.path.substringBeforeLast('/').takeIf { it != root.path },
-                                    )
+                                    onUp(folder.path.substringBeforeLast('/').takeIf { it != root.path })
                                 }
                             } else {
                                 arcAt(at, size)?.node?.let(onPick)
@@ -367,10 +364,7 @@ fun Rings(
                                         null
                                     } else {
                                         event.changes.firstOrNull()?.let {
-                                            arcAt(
-                                                it.position,
-                                                size,
-                                            )
+                                            arcAt(it.position, size)
                                         }
                                     }
                             }
@@ -387,7 +381,7 @@ fun Rings(
                     val gap = Math.toDegrees(1.5 * density / middle.toDouble()).coerceAtMost(arc.sweep / 3)
                     val inside =
                         chosen == null ||
-                            arc.start < chosen.start + chosen.sweep && chosen.start < arc.start + arc.sweep
+                            (arc.start < chosen.start + chosen.sweep && chosen.start < arc.start + arc.sweep)
                     drawArc(
                         fills[i],
                         (arc.start - 90 + gap / 2).toFloat(),
@@ -407,9 +401,7 @@ fun Rings(
                     if (shown != null) {
                         shown.node?.shownName ?: tr("view.other")
                     } else if (folder === root) {
-                        shortPath(
-                            root.path,
-                        )
+                        shortPath(root.path)
                     } else {
                         folder.name
                     },

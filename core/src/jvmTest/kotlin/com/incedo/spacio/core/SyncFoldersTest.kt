@@ -16,7 +16,9 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** Mappen die gelijklopen met een andere plek, met nagemaakte instellingen in dezelfde vorm als die van de programma's. */
+/**
+ * Mappen die gelijklopen met een andere plek, met nagemaakte instellingen in dezelfde vorm als die van de programma's.
+ */
 class SyncFoldersTest {
     private val folders = TestFolders()
     private val home = folders.mac.toString()
@@ -35,9 +37,7 @@ class SyncFoldersTest {
 
     private fun settings(path: String, content: String) = folders.mac.resolve(path).also {
         it.parent.createDirectories()
-    }.writeText(
-        content,
-    )
+    }.writeText(content)
     private fun iCloud() =
         folders.mac.resolve("Library/Mobile Documents/com~apple~CloudDocs/Documents").createDirectories()
     private fun service(path: String) = SyncFolders.read(home).serviceOf("$home/$path")
@@ -136,9 +136,9 @@ class SyncFoldersTest {
                 "server/a" to SyncService.Nextcloud, "café, zaak/a" to SyncService.Nextcloud,
                 "nieuw/a" to SyncService.Nextcloud, "gewoon" to null, "wolkje" to null,
             ),
-            listOf("wolk/a", "zaak", "delen/a", "foto's/a", "server/a", "café, zaak/a", "nieuw/a", "gewoon", "wolkje").associateWith(
-                ::service,
-            ),
+            listOf(
+                "wolk/a", "zaak", "delen/a", "foto's/a", "server/a", "café, zaak/a", "nieuw/a", "gewoon", "wolkje",
+            ).associateWith(::service),
         )
         folders.file(folders.mac, "wolk/film.mov")
         assertEquals(

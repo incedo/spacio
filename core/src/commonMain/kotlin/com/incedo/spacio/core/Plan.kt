@@ -9,7 +9,10 @@ enum class PlanAction(val label: Message) {
 data class PlanItem(val file: FileEntry, val action: PlanAction)
 
 object Plan {
-    /** Eerst wat al op de NAS staat, dan wat nog gekopieerd moet worden, dan dubbele bestanden. Elk van groot naar klein. */
+    /**
+     * Eerst wat al op de NAS staat, dan wat nog gekopieerd moet worden, dan dubbele bestanden. Elk van groot naar
+     * klein.
+     */
     fun candidates(scan: ScanResult, comparison: Comparison, groups: Map<String, Group>): List<PlanItem> =
         scan.counted.mapNotNull { file ->
             when (groups[file.path]) {
@@ -38,10 +41,7 @@ object Plan {
 enum class SideState(val sign: String, val label: Message) {
     Identical("=", msg("verification.identical")),
     OnlyMac("→", msg("side.only_mac")),
-    Different(
-        "≠",
-        msg("side.different"),
-    ),
+    Different("≠", msg("side.different")),
     OnlyNas("←", msg("side.only_nas")),
 }
 
@@ -66,9 +66,7 @@ object SideBySide {
         val folders = files.mapNotNullTo(HashSet()) { onNas(it.parent) }
         val missing = comparison.nasFiles.filter {
             it.parent in folders && it.path !in used && it.path !in local &&
-                !it.name.startsWith(
-                    ".",
-                )
+                !it.name.startsWith(".")
         }
         return rows.sortedByDescending { it.mac!!.allocated } + missing.map { SideRow(SideState.OnlyNas, null, it) }
     }

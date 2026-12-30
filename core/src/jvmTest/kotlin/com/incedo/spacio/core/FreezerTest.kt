@@ -28,9 +28,7 @@ class FreezerTest {
     /** Met scripts/test-volumes.sh is dit een exFAT-schijf, die net als sommige NAS-mappen niet alle kenmerken kent. */
     private val nas =
         System.getenv("SPACIO_TEST_VOLUMES")?.let { Path.of(it, "nas", base.name).createDirectories().toRealPath() }
-            ?: base.resolve(
-                "nas",
-            ).createDirectories()
+            ?: base.resolve("nas").createDirectories()
     private val backup = base.resolve("backup").createDirectories()
     private val bin = base.resolve("trash").createDirectories()
     private val apps = home.resolve("Applications")
@@ -40,10 +38,7 @@ class FreezerTest {
         if (path.name == refuse) {
             null
         } else {
-            Files.move(
-                path,
-                bin.resolve("${path.name}-${System.nanoTime()}"),
-            )
+            Files.move(path, bin.resolve("${path.name}-${System.nanoTime()}"))
         }
     }
     private var running = emptyList<String>()
@@ -83,7 +78,8 @@ class FreezerTest {
 
     private fun make(): InstalledApp {
         val program = app.resolve("Contents/MacOS/Proefapp").also { it.parent.createDirectories() }
-        // Een programma van macOS zelf mag na een andere handtekening niet meer starten, dus dit is een eigen programma.
+        // Een programma van macOS zelf mag na een andere handtekening niet meer starten, dus dit is een eigen
+        // programma.
         val code = base.resolve("proef.c").also { it.writeText("int main(void) { return 0; }") }
         assertEquals(0, ProcessBuilder("/usr/bin/clang", "-o", program.toString(), code.toString()).start().waitFor())
         app.resolve("Contents/Info.plist").writeText(
@@ -321,10 +317,7 @@ class FreezerTest {
 
         for (folder in listOf(frozen.nasFolder, frozen.backupFolder!!)) {
             Path.of(folder, frozen.parts[1].file).let { file ->
-                Files.write(
-                    file,
-                    Files.readAllBytes(file).copyOf(200),
-                )
+                Files.write(file, Files.readAllBytes(file).copyOf(200))
             }
         }
         assertFailsWith<CheckFailed> { freezer().restore(frozen) }
@@ -333,9 +326,7 @@ class FreezerTest {
     }
 
     private fun run(vararg command: String): String = ProcessBuilder(*command).redirectErrorStream(true).start().let {
-        String(
-            it.inputStream.readAllBytes(),
-        ).also { _ -> assertEquals(0, it.waitFor()) }
+        String(it.inputStream.readAllBytes()).also { _ -> assertEquals(0, it.waitFor()) }
     }
 
     /** Een koppeling in de gegevens van een app mag nooit de weg wijzen naar bestanden daarbuiten. */
@@ -356,10 +347,7 @@ class FreezerTest {
         // Het laatste deel is kapot, dus de gegevens met de koppelingen zijn dan al uitgepakt en worden weer opgeruimd.
         for (folder in listOf(removed.nasFolder, removed.backupFolder!!)) {
             Path.of(folder, removed.parts.last().file).let { file ->
-                Files.write(
-                    file,
-                    Files.readAllBytes(file).copyOf(20),
-                )
+                Files.write(file, Files.readAllBytes(file).copyOf(20))
             }
         }
         assertFailsWith<CheckFailed> { freezer().restore(removed) }

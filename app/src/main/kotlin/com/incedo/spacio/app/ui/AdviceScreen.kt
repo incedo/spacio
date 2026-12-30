@@ -91,10 +91,7 @@ fun ColumnScope.AdviceScreen(model: AppModel, ui: UiState, actions: FileActions)
             Strong(text(advice.summary), Modifier.widthIn(max = 760.dp), size = 20)
             Small(
                 tr("advice.source", advice.source) + if (advice.rejected > 0) {
-                    " " + tr(
-                        "advice.rejected",
-                        advice.rejected,
-                    )
+                    " " + tr("advice.rejected", advice.rejected)
                 } else {
                     ""
                 },
@@ -161,9 +158,7 @@ fun ColumnScope.AdviceScreen(model: AppModel, ui: UiState, actions: FileActions)
                             Small(tr("advice.ignored"))
                         } else {
                             suggestion?.let {
-                                Small(
-                                    text(it.reason) + if (it.uncertain) " " + tr("advice.uncertain") else "",
-                                )
+                                Small(text(it.reason) + if (it.uncertain) " " + tr("advice.uncertain") else "")
                             }
                         }
                     }
@@ -190,10 +185,7 @@ fun ColumnScope.AdviceScreen(model: AppModel, ui: UiState, actions: FileActions)
                                 if (fact.code in ignored) ignored - fact.code else ignored + fact.code
                         }
                         LinkText(if (path in model.pins) tr("button.unpin") else tr("button.pin")) {
-                            model.setPinned(
-                                path,
-                                path !in model.pins,
-                            )
+                            model.setPinned(path, path !in model.pins)
                         }
                         LinkText("Finder") { actions.reveal(path) }
                     }

@@ -36,7 +36,8 @@ fun main() {
         ?: Path(System.getProperty("user.home"), "Library", "Application Support", "com.incedo.spacio")
     // Met SPACIO_HOME kijkt de app in een nagebootste thuismap, zodat testen eigen bestanden nooit raakt.
     val home = System.getenv("SPACIO_HOME")?.let(::Path) ?: Path(System.getProperty("user.home"))
-    // De toegang hoort bij de app zelf, dus die controle gaat ook bij testen over de echte thuismap. Er wordt niets gelezen.
+    // De toegang hoort bij de app zelf, dus die controle gaat ook bij testen over de echte thuismap. Er wordt niets
+    // gelezen.
     val userHome = Path(System.getProperty("user.home"))
     val store = try {
         Store(data.resolve("index.sqlite"))
@@ -95,10 +96,7 @@ fun main() {
         val mainWindow = rememberWindowState(size = DpSize(1280.dp, 820.dp))
         // Vlak onder de knop, want op een groot scherm valt een venster in de hoek niet op.
         val helperPosition = mainWindow.position.takeIf { it.isSpecified }?.let {
-            WindowPosition(
-                it.x + 264.dp,
-                it.y + 400.dp,
-            )
+            WindowPosition(it.x + 264.dp, it.y + 400.dp)
         } ?: WindowPosition(Alignment.Center)
         if (model.access.isHelping) {
             Window(
@@ -110,9 +108,7 @@ fun main() {
             ) {
                 AccessHelper(AppInfo.bundle, isSystemInDarkTheme()) {
                     AppInfo.bundle?.let {
-                        MacFileActions { null }.reveal(
-                            it.path,
-                        )
+                        MacFileActions { null }.reveal(it.path)
                     }
                 }
             }

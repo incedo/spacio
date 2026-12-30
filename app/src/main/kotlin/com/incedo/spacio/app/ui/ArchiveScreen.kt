@@ -86,10 +86,7 @@ private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
                 if (nas == null) {
                     tr("not_chosen")
                 } else if (!model.comparison.nasChecked) {
-                    tr(
-                        "archiving.unreachable",
-                        shortPath(nas),
-                    )
+                    tr("archiving.unreachable", shortPath(nas))
                 } else {
                     shortPath(nas)
                 },
@@ -204,10 +201,7 @@ private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
             ) {
                 Column {
                     Strong(task.name, size = 20)
-                    Text(
-                        "${formatBytes(task.size)} · ${text(task.state.label)}",
-                        color = Palette.muted,
-                    )
+                    Text("${formatBytes(task.size)} · ${text(task.state.label)}", color = Palette.muted)
                 }
                 task.message?.let {
                     Panel(
@@ -248,9 +242,7 @@ private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
                                 } else if (i == task.stepsDone) {
                                     text(task.state.label)
                                 } else {
-                                    tr(
-                                        "step.not_yet",
-                                    )
+                                    tr("step.not_yet")
                                 },
                             )
                         }

@@ -11,10 +11,7 @@ class RingsTest {
     @Test
     fun ringenVullenDeCirkelEnBlijvenBinnenHunMap() {
         val files = listOf(file("/m/a/groot", 500), file("/m/a/b/diep", 250), file("/m/los", 245)) + List(5) {
-            file(
-                "/m/snipper$it",
-                1,
-            )
+            file("/m/snipper$it", 1)
         }
         val root = FileTree.build(
             ScanResult("/m", files, finishedAtMillis = 0, freeBytes = 0),
@@ -27,9 +24,7 @@ class RingsTest {
         assertEquals(5L, inner.single { it.node == null }.bytes)
         val a = inner.single { it.node?.name == "a" }
         for (arc in arcs.filter { it.level > 0 }) {
-            assertTrue(
-                arc.start >= a.start - 1e-6 && arc.start + arc.sweep <= a.start + a.sweep + 1e-6,
-            )
+            assertTrue(arc.start >= a.start - 1e-6 && arc.start + arc.sweep <= a.start + a.sweep + 1e-6)
         }
         assertEquals("diep", arcs.single { it.level == 2 }.node?.name)
         assertEquals(

@@ -8,7 +8,10 @@ import com.sun.jna.Pointer
 import com.sun.jna.ptr.IntByReference
 import java.awt.image.BufferedImage
 
-/** Verkleinde beelden via macOS zelf. Daardoor werken ook HEIC en raw, en komt een grote foto nooit helemaal in het geheugen. */
+/**
+ * Verkleinde beelden via macOS zelf. Daardoor werken ook HEIC en raw, en komt een grote foto nooit helemaal in het
+ * geheugen.
+ */
 object MacImages {
     class Picture(val width: Int, val height: Int, val image: BufferedImage)
 

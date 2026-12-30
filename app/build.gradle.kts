@@ -91,7 +91,8 @@ tasks.register<SystemTexts>("systemTexts") {
 compose.desktop {
     application {
         mainClass = "com.incedo.spacio.app.MainKt"
-        // De meegeleverde Java moet dezelfde zijn als waarvoor de code gebouwd is, welke Java er ook standaard op de Mac staat.
+        // De meegeleverde Java moet dezelfde zijn als waarvoor de code gebouwd is, welke Java er ook standaard op de
+        // Mac staat.
         javaHome =
             javaToolchains.launcherFor {
                 languageVersion.set(JavaLanguageVersion.of(21))
@@ -102,7 +103,8 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg)
             packageName = appName
-            // Niet in de standaardmap: daar kan nog een exemplaar uit draaien, en dat mag niet onder de gebruiker veranderen.
+            // Niet in de standaardmap: daar kan nog een exemplaar uit draaien, en dat mag niet onder de gebruiker
+            // veranderen.
             outputBaseDir.set(layout.buildDirectory.dir("uitvoer"))
             packageVersion = appVersion
             modules("java.net.http", "java.sql", "jdk.unsupported", "jdk.localedata")

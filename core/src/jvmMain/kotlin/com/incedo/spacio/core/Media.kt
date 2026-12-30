@@ -8,7 +8,10 @@ import kotlinx.coroutines.sync.withPermit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.io.path.Path
 
-/** Leest kenmerken van foto's en video's. Wat al eens berekend is, komt uit de index, en een bestand dat blijft hangen valt af. */
+/**
+ * Leest kenmerken van foto's en video's. Wat al eens berekend is, komt uit de index, en een bestand dat blijft hangen
+ * valt af.
+ */
 internal class Media(
     private val cache: HashCache,
     private val patienceMillis: Long,

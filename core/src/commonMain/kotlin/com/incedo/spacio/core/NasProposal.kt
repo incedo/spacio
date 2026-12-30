@@ -1,6 +1,9 @@
 package com.incedo.spacio.core
 
-/** Soorten bestanden die zonder veel last op een NAS kunnen staan. [sure] is false als alleen de gebruiker dat kan beoordelen. */
+/**
+ * Soorten bestanden die zonder veel last op een NAS kunnen staan. [sure] is false als alleen de gebruiker dat kan
+ * beoordelen.
+ */
 enum class MoveKind(val label: Message, val why: Message, val sure: Boolean = true) {
     Videos(msg("move.videos"), msg("move.videos.why")),
     Exports(msg("move.exports"), msg("move.exports.why")),
@@ -35,8 +38,10 @@ data class NasProposal(val items: List<MoveItem>, val stays: List<Pair<StayReaso
         const val MIN_BYTES = 100_000_000L
 
         private val databases = setOf(
-            "db", "db3", "sqlite", "sqlite3", "realm", "mdb", "accdb", "mdf", "ldf", "ibd", "dbf", "duckdb", "pst", "ost", "olm", "mbox", "lrcat",
-            "vmdk", "vdi", "vhd", "vhdx", "qcow", "qcow2", "hdd", "img", "raw", "sparseimage", "gguf", "ggml", "safetensors", "ckpt", "pt", "pth", "onnx",
+            "db", "db3", "sqlite", "sqlite3", "realm", "mdb", "accdb", "mdf", "ldf", "ibd", "dbf", "duckdb", "pst",
+            "ost", "olm", "mbox", "lrcat",
+            "vmdk", "vdi", "vhd", "vhdx", "qcow", "qcow2", "hdd", "img", "raw", "sparseimage", "gguf", "ggml",
+            "safetensors", "ckpt", "pt", "pth", "onnx",
         )
         private val unfinished =
             setOf("crdownload", "download", "part", "partial", "torrent", "tmp", "wal", "shm", "lock")
@@ -59,8 +64,9 @@ data class NasProposal(val items: List<MoveItem>, val stays: List<Pair<StayReaso
         }
 
         /**
-         * Maakt het voorstel. [lastUsed] geeft per bestand wanneer het voor het laatst geopend, gewijzigd of op deze Mac gezet is
-         * en wordt alleen gevraagd voor bestanden die verder aan alles voldoen. Er wordt niets gekozen of verplaatst.
+         * Maakt het voorstel. [lastUsed] geeft per bestand wanneer het voor het laatst geopend, gewijzigd of op deze
+         * Mac gezet is en wordt alleen gevraagd voor bestanden die verder aan alles voldoen. Er wordt niets gekozen of
+         * verplaatst.
          */
         fun of(
             scan: ScanResult,
@@ -71,7 +77,7 @@ data class NasProposal(val items: List<MoveItem>, val stays: List<Pair<StayReaso
         ): NasProposal {
             val projects = HashMap<String, Boolean>()
             fun inProject(folder: String): Boolean = projects.getOrPut(folder) {
-                folder in scan.projects || '/' in folder.drop(1) && inProject(folder.substringBeforeLast('/'))
+                folder in scan.projects || ('/' in folder.drop(1) && inProject(folder.substringBeforeLast('/')))
             }
             // Mappen waarin Muziek en TV zelf hun bestanden beheren.
             val managed = listOf("Music/Music", "Music/iTunes", "Movies/TV", "Music/Audio Music Apps").map {
@@ -85,10 +91,7 @@ data class NasProposal(val items: List<MoveItem>, val stays: List<Pair<StayReaso
                 protection == Protection.Synced || protection == Protection.CloudOnly -> StayReason.Synced
 
                 protection == Protection.ManagedLibrary || protection == Protection.System || managed.any {
-                    isWithin(
-                        path,
-                        it,
-                    )
+                    isWithin(path, it)
                 } -> StayReason.Libraries
 
                 protection == Protection.ProjectInternals || inProject(path.substringBeforeLast('/')) -> StayReason.Projects
@@ -112,7 +115,8 @@ data class NasProposal(val items: List<MoveItem>, val stays: List<Pair<StayReaso
                 ) {
                     continue
                 }
-                // Een dubbel exemplaar hoef je niet te verplaatsen, dat kan weg. Alleen het exemplaar dat blijft telt mee.
+                // Een dubbel exemplaar hoef je niet te verplaatsen, dat kan weg. Alleen het exemplaar dat blijft telt
+                // mee.
                 if (rules.selectionBlocker(file) != null || file.path in extras) continue
                 val used = maxOf(lastUsed(file), file.modifiedMillis)
                 if (rules.nowMillis - used < rules.filter.minAgeDays * DAY_MILLIS) continue

@@ -23,7 +23,10 @@ import kotlin.io.path.name
 
 /** Wat macOS over apps weet. Vervangbaar in tests. */
 interface AppFacts {
-    /** Wanneer Spotlight een app het laatst zag openen, per pad. Ontbreekt vaak, en begint opnieuw als macOS de index vernieuwt. */
+    /**
+     * Wanneer Spotlight een app het laatst zag openen, per pad. Ontbreekt vaak, en begint opnieuw als macOS de index
+     * vernieuwt.
+     */
     fun lastOpened(apps: List<String>): Map<String, Long>
 
     /** De maker volgens de handtekening. */
@@ -47,19 +50,14 @@ object MacAppFacts : AppFacts {
             part.zip(dates).mapNotNull { (app, date) ->
                 runCatching {
                     app to
-                        OffsetDateTime.parse(
-                            date.trim(),
-                            DATE,
-                        ).toInstant().toEpochMilli()
+                        OffsetDateTime.parse(date.trim(), DATE).toInstant().toEpochMilli()
                 }.getOrNull()
             }
         }
     }.toMap()
 
     override fun team(app: String): String? = output(20, "/usr/bin/codesign", "-dv", app)?.lineSequence()?.find {
-        it.startsWith(
-            "TeamIdentifier=",
-        )
+        it.startsWith("TeamIdentifier=")
     }?.substringAfter('=')?.takeIf { it.length == 10 }
 
     override fun openPrograms(): List<String> = output(10, "/bin/ps", "-axo", "comm=")?.lines().orEmpty()
@@ -67,15 +65,11 @@ object MacAppFacts : AppFacts {
     override fun registeredIds(): Set<String>? {
         val tool = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
         val process = runCatching {
-            ProcessBuilder(tool, "-dump", "Bundle").redirectError(
-                ProcessBuilder.Redirect.DISCARD,
-            ).start()
+            ProcessBuilder(tool, "-dump", "Bundle").redirectError(ProcessBuilder.Redirect.DISCARD).start()
         }.getOrNull() ?: return null
         // De lijst is tientallen megabytes, dus alleen de regels met een naam blijven bewaard.
         val ids = process.inputStream.bufferedReader().useLines { lines ->
-            lines.filter { it.startsWith("identifier:") }.mapTo(
-                HashSet(),
-            ) { it.substringAfter(':').trim() }
+            lines.filter { it.startsWith("identifier:") }.mapTo(HashSet()) { it.substringAfter(':').trim() }
         }
         return ids.takeIf { process.waitFor(5, TimeUnit.SECONDS) && process.exitValue() == 0 && it.size > 50 }
     }
@@ -254,10 +248,7 @@ class AppFinder(
     }
 
     private fun extras(app: Found): List<String> = homeFolders[app.id].orEmpty().map { "$home/$it" }.filter {
-        Files.isDirectory(
-            Path(it),
-            LinkOption.NOFOLLOW_LINKS,
-        )
+        Files.isDirectory(Path(it), LinkOption.NOFOLLOW_LINKS)
     }
 
     private fun roots(unreadable: ConcurrentLinkedQueue<String>): List<Root> = list(library, unreadable).filter {
@@ -288,16 +279,14 @@ class AppFinder(
 
     /** Bij een app van de iPhone heet de map naar een nummer en staat de naam in een bestand erin. */
     private fun Root.containerId(): String? = if (parent == "Containers" && UUID.matches(name)) {
-        plist(
-            Path(path, ".com.apple.containermanagerd.metadata.plist"),
-        )?.get("MCMMetadataIdentifier")
+        plist(Path(path, ".com.apple.containermanagerd.metadata.plist"))?.get("MCMMetadataIdentifier")
     } else {
         null
     }
 
     /**
-     * Een restant noemen we alleen wat naar een app heet waarvan macOS de maker nergens meer kent, waar geen achtergrondprogramma
-     * van is en wat al lang stil ligt. Al het andere is onbekend.
+     * Een restant noemen we alleen wat naar een app heet waarvan macOS de maker nergens meer kent, waar geen
+     * achtergrondprogramma van is en wat al lang stil ligt. Al het andere is onbekend.
      */
     private fun kindOf(root: Root, tally: Tally, registered: Set<String>?, startup: Set<String>?): LibraryKind {
         val id =
@@ -348,28 +337,20 @@ class AppFinder(
                 for (item in list(folder, unreadable) { tally.complete = false }) {
                     when (item.type) {
                         Item.Type.Folder -> if (!item.cloudOnly) {
-                            step(
-                                "$folder/${item.name}",
-                                cache || item.name in cacheNames,
-                            )
+                            step("$folder/${item.name}", cache || item.name in cacheNames)
                         }
 
                         Item.Type.File -> {
                             if (item.links <= 1 ||
                                 tally.shared.add(item.inode)
                             ) {
-                                (if (cache) tally.cache else tally.data).addAndGet(
-                                    item.allocated,
-                                )
+                                (if (cache) tally.cache else tally.data).addAndGet(item.allocated)
                             }
                             // Dit bestand werkt macOS zelf bij, dus dat zegt niets over gebruik.
                             if (item.name != ".com.apple.containermanagerd.metadata.plist" && item.name != ".DS_Store" &&
                                 item.modifiedMillis <= now()
                             ) {
-                                tally.newest.accumulateAndGet(
-                                    item.modifiedMillis,
-                                    ::maxOf,
-                                )
+                                tally.newest.accumulateAndGet(item.modifiedMillis, ::maxOf)
                             }
                         }
 
@@ -412,7 +393,11 @@ class AppFinder(
 
         /** Alleen namen die in elke app hetzelfde betekenen. Bij twijfel telt iets als gegevens. */
         internal val cacheNames =
-            setOf("Caches", "Cache", "Code Cache", "GPUCache", "CachedData", "DawnCache", "DawnGraphiteCache", "DawnWebGPUCache", "ShaderCache", "GrShaderCache", "GraphiteDawnCache", "CachedExtensionVSIXs", "component_crx_cache")
+            setOf(
+                "Caches", "Cache", "Code Cache", "GPUCache", "CachedData", "DawnCache", "DawnGraphiteCache",
+                "DawnWebGPUCache", "ShaderCache", "GrShaderCache", "GraphiteDawnCache", "CachedExtensionVSIXs",
+                "component_crx_cache",
+            )
         private val tooGeneral =
             setOf("app", "electron", "launcher", "applet", "main", "desktop", "cache", "caches", "logs", "data")
         private val aliases = mapOf(
@@ -428,18 +413,27 @@ class AppFinder(
             "io.rancherdesktop.app" to listOf(".rd"),
         )
         private val fromMac = setOf(
-            "Accessibility", "Accounts", "Android", "AppleMediaServices", "Application Scripts", "Assistant", "Assistants", "Audio", "Autosave Information", "Biome", "Calendars", "CallServices", "CloudStorage",
-            "ColorPickers", "Colors", "Compositions", "Contacts", "ContainerManager", "Cookies", "CoreFollowUp", "DES", "Daemon Containers", "DataAccess", "DataDeliveryServices", "Developer", "DoNotDisturb",
-            "DuetExpertCenter", "Favorites", "Finance", "FinanceBackup", "FontCollections", "Fonts", "FrontBoard", "GameKit", "HomeKit", "IdentityServices", "Input Methods", "IntelligencePlatform", "Intents",
-            "Internet Plug-Ins", "Keyboard", "Keyboard Layouts", "KeyboardServices", "Keychains", "LanguageModeling", "LaunchAgents", "LockdownMode", "Mail", "MediaAnalysis", "Messages", "Metadata",
-            "Mobile Documents", "News", "PPM", "Passes", "PersonalizationPortrait", "Photos", "PreferencePanes", "Preferences", "Printers", "PrivateCloudCompute", "Reminders", "Safari", "SafariSafeBrowsing",
-            "SafariSandboxBroker", "Screen Savers", "Scripts", "Services", "Sharing", "Shortcuts", "Sounds", "Spelling", "Spotlight", "Staging", "StatusKit", "Suggestions", "SyncedPreferences", "Translation",
+            "Accessibility", "Accounts", "Android", "AppleMediaServices", "Application Scripts", "Assistant",
+            "Assistants", "Audio", "Autosave Information", "Biome", "Calendars", "CallServices", "CloudStorage",
+            "ColorPickers", "Colors", "Compositions", "Contacts", "ContainerManager", "Cookies", "CoreFollowUp", "DES",
+            "Daemon Containers", "DataAccess", "DataDeliveryServices", "Developer", "DoNotDisturb",
+            "DuetExpertCenter", "Favorites", "Finance", "FinanceBackup", "FontCollections", "Fonts", "FrontBoard",
+            "GameKit", "HomeKit", "IdentityServices", "Input Methods", "IntelligencePlatform", "Intents",
+            "Internet Plug-Ins", "Keyboard", "Keyboard Layouts", "KeyboardServices", "Keychains", "LanguageModeling",
+            "LaunchAgents", "LockdownMode", "Mail", "MediaAnalysis", "Messages", "Metadata",
+            "Mobile Documents", "News", "PPM", "Passes", "PersonalizationPortrait", "Photos", "PreferencePanes",
+            "Preferences", "Printers", "PrivateCloudCompute", "Reminders", "Safari", "SafariSafeBrowsing",
+            "SafariSandboxBroker", "Screen Savers", "Scripts", "Services", "Sharing", "Shortcuts", "Sounds", "Spelling",
+            "Spotlight", "Staging", "StatusKit", "Suggestions", "SyncedPreferences", "Translation",
             "Trial", "UnifiedAssetFramework", "Weather", "homeenergyd", "iTunes", "studentd",
         )
         private val fromMacInside = setOf(
-            "AddressBook", "Animoji", "App Store", "Apple", "CallHistoryDB", "CallHistoryTransactions", "ControlCenter", "CrashReporter", "DifferentialPrivacy", "DiskImages", "Dock", "FaceTime", "FileProvider",
-            "Knowledge", "MobileSync", "Music", "Spotlight", "SyncServices", "contactsd", "homeenergyd", "iCloud", "icdd", "identityservicesd", "lifecycle", "locationaccessstored", "networkserviceproxy",
-            "privatecloudcomputed", "stickersd", "DiagnosticReports", "CloudKit", "GeoServices", "PassKit", "FamilyCircle", "familycircled", "askpermissiond",
+            "AddressBook", "Animoji", "App Store", "Apple", "CallHistoryDB", "CallHistoryTransactions", "ControlCenter",
+            "CrashReporter", "DifferentialPrivacy", "DiskImages", "Dock", "FaceTime", "FileProvider",
+            "Knowledge", "MobileSync", "Music", "Spotlight", "SyncServices", "contactsd", "homeenergyd", "iCloud",
+            "icdd", "identityservicesd", "lifecycle", "locationaccessstored", "networkserviceproxy",
+            "privatecloudcomputed", "stickersd", "DiagnosticReports", "CloudKit", "GeoServices", "PassKit",
+            "FamilyCircle", "familycircled", "askpermissiond",
         )
 
         /** De tekstwaarden op het hoogste niveau van een plist. */
@@ -449,7 +443,9 @@ class AppFinder(
                 it.nodeName != "#text" &&
                     it.nodeName != "#comment"
             }
-            nodes.zipWithNext().filter { (key, value) -> key.nodeName == "key" && value.nodeName == "string" }.associate { (key, value) ->
+            nodes.zipWithNext().filter { (key, value) -> key.nodeName == "key" && value.nodeName == "string" }.associate {
+                    (key, value),
+                ->
                 key.textContent to
                     value.textContent
             }

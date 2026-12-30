@@ -9,7 +9,9 @@ import com.incedo.spacio.core.Safety.Check
 import com.incedo.spacio.core.Safety.Safe
 import com.incedo.spacio.core.Safety.Tool
 
-/** Een vaste plek waarvan bekend is wat er staat. Met [each] krijgt elke map daarbinnen een eigen regel, op die diepte. */
+/**
+ * Een vaste plek waarvan bekend is wat er staat. Met [each] krijgt elke map daarbinnen een eigen regel, op die diepte.
+ */
 internal class KnownPlace(
     val path: String,
     val group: CleanGroup,
@@ -169,12 +171,17 @@ internal val knownPlaces: List<KnownPlace> = buildList {
         ),
     )
     add(
-        KnownPlace(".android/avd", AppBuilding, msg("emulator.title"), msg("emulator.what"), msg("emulator.effect"), Check, app = "Android Studio", each = 1, name = {
-            msg(
-                "emulator.name",
-                it.removeSuffix(".avd").replace('_', ' '),
-            )
-        }),
+        KnownPlace(
+            ".android/avd",
+            AppBuilding,
+            msg("emulator.title"),
+            msg("emulator.what"),
+            msg("emulator.effect"),
+            Check,
+            app = "Android Studio",
+            each = 1,
+            name = { msg("emulator.name", it.removeSuffix(".avd").replace('_', ' ')) },
+        ),
     )
     add(
         KnownPlace(
@@ -262,9 +269,7 @@ internal val knownPlaces: List<KnownPlace> = buildList {
     add(
         KnownPlace(
             "Library/Caches/JetBrains", Editors, plain("JetBrains"), msg("jetbrains.what"),
-            msg(
-                "jetbrains.effect",
-            ),
+            msg("jetbrains.effect"),
             Check, app = "JetBrains", each = 1, name = { msg("jetbrains.name", it) },
         ),
     )

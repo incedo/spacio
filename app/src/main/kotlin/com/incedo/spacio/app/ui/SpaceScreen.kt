@@ -111,7 +111,9 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
     var focused by remember { mutableStateOf<String?>(null) }
 
     Column(
-        Modifier.weight(1f).padding(horizontal = 24.dp, vertical = 16.dp).focusRequester(focus).focusable().onPreviewKeyEvent { event ->
+        Modifier.weight(1f).padding(horizontal = 24.dp, vertical = 16.dp).focusRequester(focus).focusable().onPreviewKeyEvent {
+                event,
+            ->
             val path = focused
             when {
                 path == null || event.type != KeyEventType.KeyDown -> false
@@ -170,19 +172,14 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
                 LinkText(tr("button.preview")) { actions.preview(path) }
                 LinkText(tr("button.show_in_finder")) { actions.reveal(path) }
                 LinkText(if (path in model.pins) tr("button.unpin") else tr("button.pin")) {
-                    model.setPinned(
-                        path,
-                        path !in model.pins,
-                    )
+                    model.setPinned(path, path !in model.pins)
                 }
             }
         }
     }
     Footer(selectionText(model)) {
         PlainButton(tr("button.clear_selection"), enabled = model.selection.isNotEmpty()) {
-            model.replaceSelection(
-                emptyList(),
-            )
+            model.replaceSelection(emptyList())
         }
         PrimaryButton(tr("button.view_selection"), enabled = model.selection.isNotEmpty()) {
             reviewing =
@@ -193,9 +190,7 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
 
 /** Een app of beheerde bibliotheek is één geheel. Daar valt niets in te kiezen. */
 private fun isLibrary(node: Node) =
-    node.isFolder && node.children.isEmpty() || node.isFolder && !node.selectable && node.name.contains(
-        '.',
-    ) && !node.name.startsWith(".")
+    node.isFolder && (node.children.isEmpty() || (!node.selectable && '.' in node.name && !node.name.startsWith(".")))
 
 private fun selectionText(model: AppModel): String {
     val files = model.selectedFiles()
@@ -227,9 +222,7 @@ private fun Filters(root: Node?, folder: Node?, ui: UiState) {
         if (root != null && folder != null) {
             Crumbs(root, folder, ui, Modifier.weight(1f))
         } else {
-            Spacer(
-                Modifier.weight(1f),
-            )
+            Spacer(Modifier.weight(1f))
         }
         Input(ui.filter.query, tr("filter.name"), Modifier.width(150.dp)) { ui.filter = ui.filter.copy(query = it) }
         Choice(
@@ -446,9 +439,7 @@ internal fun TreeList(
                         if (file == null) {
                             ""
                         } else if (node.selectable) {
-                            model.comparison.nasStatus(file).label.let(
-                                ::text,
-                            )
+                            model.comparison.nasStatus(file).label.let(::text)
                         } else {
                             tr("space.stays")
                         },
@@ -494,9 +485,7 @@ private fun Review(model: AppModel, files: List<FileEntry>, modifier: Modifier) 
                 }
                 Column(Modifier.weight(1f)) {
                     Small(tr("selection.to"))
-                    Text(
-                        target?.let(::shortPath) ?: tr("selection.no_nas"),
-                    )
+                    Text(target?.let(::shortPath) ?: tr("selection.no_nas"))
                 }
                 Text(
                     if (copy != null) tr("selection.copy_found") else tr("selection.to_copy"),

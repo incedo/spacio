@@ -94,10 +94,7 @@ class GrowthTest {
             assertEquals(full, store.sizes("/u", start))
             for (day0 in 0..9) {
                 for (hour in listOf(1, 5, 9)) {
-                    store.saveSizes(
-                        "/u",
-                        full.copy(atMillis = start + day0 * day + hour * 3_600_000L),
-                    )
+                    store.saveSizes("/u", full.copy(atMillis = start + day0 * day + hour * 3_600_000L))
                 }
             }
             val kept = store.measuredAt("/u")

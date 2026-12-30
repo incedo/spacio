@@ -1,16 +1,41 @@
 # Afwijkingen van de standaardregels van detekt. Bij elke afwijking staat waarom.
 
+complexity:
+  LongMethod:
+    # Een scherm in Compose is één opsomming van wat je ziet. Tests doorlopen een heel verhaal.
+    ignoreAnnotated: ['Composable', 'Test']
+  CyclomaticComplexMethod:
+    ignoreAnnotated: ['Composable', 'Test']
+  LargeClass:
+    excludes: ['**/*Test/**', '**/test/**']
+  TooManyFunctions:
+    # Een bestand met schermonderdelen heeft veel kleine functies.
+    excludes: ['**/app/ui/**', '**/*Test/**', '**/test/**', '**/MacImages.kt']
+
 naming:
   FunctionNaming:
-    # Compose schrijft schermonderdelen met een hoofdletter.
+    # Compose schrijft schermonderdelen met een hoofdletter, en Apple's eigen functies houden hun naam.
     ignoreAnnotated: ['Composable']
+    excludes: ['**/MacImages.kt']
+  MatchingDeclarationName:
+    excludes: ['**/Theme.kt']
 
 style:
   MagicNumber:
-    # Maten en kleuren van schermen staan waar ze gebruikt worden, en tests noemen hun eigen getallen.
-    excludes: ['**/app/ui/**', '**/*Test/**', '**/test/**', '**/*.kts']
-    ignorePropertyDeclaration: true
+    # Een grens of wachttijd leest het best naast de aanroep waar hij bij hoort. Wat vaker voorkomt, heeft een naam.
+    active: false
+  MaxLineLength:
+    # De opmaker breekt af bij 120. Een enkele aanroep die zich niet mooi laat breken, mag iets langer.
+    maxLineLength: 140
+    excludes: ['**/*Test/**', '**/test/**', '**/Icons.kt']
   ReturnCount:
     # Controles vooraan in een functie die meteen stoppen, lezen makkelijker dan geneste voorwaarden.
     excludeGuardClauses: true
-    max: 3
+    max: 5
+  StringShouldBeRawString:
+    active: false
+
+ktlint:
+  MaximumLineLength:
+    # Zelfde controle als style > MaxLineLength.
+    active: false

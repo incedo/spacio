@@ -54,7 +54,10 @@ internal object SimilarImages {
         return "${picture.width} ${picture.height} ${hash(picture.image) ?: return null}"
     }
 
-    /** Vergelijkt per rij de gemiddelde helderheid van buurvlakken. Egale beelden vallen af, die lijken anders allemaal op elkaar. */
+    /**
+     * Vergelijkt per rij de gemiddelde helderheid van buurvlakken. Egale beelden vallen af, die lijken anders allemaal
+     * op elkaar.
+     */
     fun hash(image: BufferedImage): Long? {
         val gray = average(image, 9, 8)
         if (gray.max() - gray.min() < 16) return null

@@ -10,7 +10,9 @@ import com.sun.jna.ptr.PointerByReference
 import java.nio.file.Path
 import kotlin.io.path.Path
 
-/** NSFileManager verplaatst naar de prullenmand en vertelt waar het bestand terechtkwam. Dat laatste kan java.awt niet. */
+/**
+ * NSFileManager verplaatst naar de prullenmand en vertelt waar het bestand terechtkwam. Dat laatste kan java.awt niet.
+ */
 internal object MacTrash {
     private val objc: NativeLibrary by lazy {
         NativeLibrary.getInstance("/System/Library/Frameworks/Foundation.framework/Foundation")
@@ -91,7 +93,10 @@ internal object MacClone {
 
     fun clone(source: Path, target: Path): Boolean = libC.clonefile(source.toString(), target.toString(), 0) == 0
 
-    /** De bytes die alleen dit bestand gebruikt en die dus vrijkomen als het weggaat. Null als het bestandssysteem dit niet weet. */
+    /**
+     * De bytes die alleen dit bestand gebruikt en die dus vrijkomen als het weggaat. Null als het bestandssysteem dit
+     * niet weet.
+     */
     fun privateBytes(path: String): Long? {
         val wanted = Memory(24).apply {
             clear()

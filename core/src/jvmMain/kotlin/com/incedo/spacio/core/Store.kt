@@ -98,16 +98,12 @@ class Store(file: Path) :
     fun sizes(root: String, at: Long): Sizes? =
         query("SELECT content FROM sizes WHERE root = ? AND at = ?", root, at) { it.getBytes(1) }.firstOrNull()?.let {
             runCatching {
-                SizesFile.read(
-                    it,
-                )
+                SizesFile.read(it)
             }.getOrNull()
         }
             ?: query("SELECT folder, bytes FROM snapshot WHERE root = ? AND at = ?", root, at) {
                 it.getString(1) to
-                    it.getLong(
-                        2,
-                    )
+                    it.getLong(2)
             }.takeIf { it.isNotEmpty() }?.let { rows ->
                 Sizes(at, rows.toMap() - "Losse bestanden" + ("" to rows.sumOf { it.second }), onlyTop = true)
             }
@@ -122,7 +118,10 @@ class Store(file: Path) :
 
     private val unsaved = ArrayList<Array<Any?>>()
 
-    /** Alleen om een volgende scan sneller te maken. Gaat per groep naar de schijf, want per bestand kost dat meer tijd dan het lezen. */
+    /**
+     * Alleen om een volgende scan sneller te maken. Gaat per groep naar de schijf, want per bestand kost dat meer tijd
+     * dan het lezen.
+     */
     override fun save(path: String, fingerprint: Fingerprint, hash: String): Unit = synchronized(db) {
         unsaved += arrayOf(path, fingerprint.size, fingerprint.modifiedNanos, fingerprint.fileId, hash)
         if (unsaved.size >= 500) flush()
@@ -193,7 +192,10 @@ class Store(file: Path) :
         atMillis,
     )
 
-    /** Verplaatst naar de prullenmand en onthoudt waar het ligt. Lukt onthouden niet, bijvoorbeeld op een volle schijf, dan gaat het meteen terug. */
+    /**
+     * Verplaatst naar de prullenmand en onthoudt waar het ligt. Lukt onthouden niet, bijvoorbeeld op een volle schijf,
+     * dan gaat het meteen terug.
+     */
     fun moveToTrash(trash: Trash, title: Message, path: java.nio.file.Path, bytes: Long, atMillis: Long): Removal {
         val trashed = trash.move(path)
         if (trashed == null || java.nio.file.Files.exists(path, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
@@ -238,9 +240,7 @@ class Store(file: Path) :
 
     /** De apps die op de NAS geparkeerd zijn, nieuwste eerst. */
     fun frozen(): List<FrozenApp> = query("SELECT content FROM frozen ORDER BY at DESC") {
-        Freezer.fromJson(
-            it.getString(1),
-        )
+        Freezer.fromJson(it.getString(1))
     }
 
     fun deleteRemoval(id: Long) = update("DELETE FROM removal WHERE id = ?", id)
@@ -284,9 +284,6 @@ class Store(file: Path) :
     }
 
     private fun PreparedStatement.bind(values: Array<out Any?>) = values.forEachIndexed { i, value ->
-        setObject(
-            i + 1,
-            value,
-        )
+        setObject(i + 1, value)
     }
 }

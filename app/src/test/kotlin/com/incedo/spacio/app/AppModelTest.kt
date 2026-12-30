@@ -240,17 +240,14 @@ class AppModelTest {
         now: () -> Long = System::currentTimeMillis,
         facts: com.incedo.spacio.core.AppFacts = com.incedo.spacio.core.MacAppFacts,
         bin: Trash = Trash {
-            Files.move(
-                it,
-                trash.resolve("${it.name}-${System.nanoTime()}"),
-            )
+            Files.move(it, trash.resolve("${it.name}-${System.nanoTime()}"))
         },
     ) = AppModel(
         store, CoroutineScope(work + thread.asCoroutineDispatcher()), archiver, Scanner(home = "/nergens"),
         cleaner = Cleaner(store, mac, bin, now = now, runningApps = {
             emptySet()
         }, openFiles = { emptyList() }),
-            homeFolder = mac.toString(),
+        homeFolder = mac.toString(),
         lastScan = LastScan(base.resolve("last-scan.bin")),
         appFinder = com.incedo.spacio.core.AppFinder(
             mac,
@@ -382,10 +379,7 @@ class AppModelTest {
         val list = first.cleanup!!.items
         assertEquals(2, list.size)
         file(mac, "weer-bezig/index.js", "nieuw werk").let {
-            Files.setLastModifiedTime(
-                it,
-                FileTime.fromMillis(System.currentTimeMillis()),
-            )
+            Files.setLastModifiedTime(it, FileTime.fromMillis(System.currentTimeMillis()))
         }
 
         val second = remembering()

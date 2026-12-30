@@ -6,9 +6,7 @@ enum class ArchiveStep(val title: Message) {
     Copy(msg("step.copy")),
     Verify(msg("step.verify")),
     Backup(msg("step.backup")),
-    Confirm(
-        msg("step.confirm"),
-    ),
+    Confirm(msg("step.confirm")),
 }
 
 enum class TaskState(val label: Message) {

@@ -3,9 +3,7 @@ package com.incedo.spacio.core
 enum class NasStatus(val label: Message) {
     Copy(msg("nas.copy")),
     NoCopy(msg("nas.no_copy")),
-    Unknown(
-        msg("nas.unknown"),
-    ),
+    Unknown(msg("nas.unknown")),
 }
 
 fun Comparison.nasStatus(file: FileEntry): NasStatus = when {
@@ -25,8 +23,8 @@ data class ViewFilter(
 }
 
 /**
- * Een map of bestand met alles eronder opgeteld. De tegelkaart en de lijst tekenen allebei deze boom,
- * zodat ze altijd dezelfde bestanden en groottes tonen.
+ * Een map of bestand met alles eronder opgeteld. De tegelkaart en de lijst tekenen allebei deze boom, zodat ze altijd
+ * dezelfde bestanden en groottes tonen.
  */
 class Node internal constructor(
     val path: String,
@@ -64,7 +62,10 @@ class Node internal constructor(
     private var countedFor: Set<String>? = null
     private var counted = 0
 
-    /** Hoeveel daarvan gekozen zijn. Onthoudt het antwoord, want elke tegel vraagt dit bij elke tekening. Alleen voor het scherm. */
+    /**
+     * Hoeveel daarvan gekozen zijn. Onthoudt het antwoord, want elke tegel vraagt dit bij elke tekening. Alleen voor
+     * het scherm.
+     */
     fun chosenCount(selection: Set<String>): Int {
         if (selectableCount == 0 || selection.isEmpty()) return 0
         if (file != null) return if (path in selection) 1 else 0
@@ -105,9 +106,7 @@ object FileTree {
         fun folder(relative: String): Folder = if (relative.isEmpty()) {
             root
         } else {
-            known[relative] ?: Folder(
-                root.path.trimEnd('/') + "/" + relative,
-            ).also {
+            known[relative] ?: Folder(root.path.trimEnd('/') + "/" + relative).also {
                 known[relative] = it
                 folder(relative.substringBeforeLast('/', "")).folders += it
             }
@@ -169,10 +168,7 @@ fun treemap(weights: List<Double>, width: Double, height: Double): List<Area> {
             val sum = scaled.subList(start, end).sum()
             val thickness = sum / side
             return (start until end).maxOf {
-                maxOf(
-                    thickness * thickness / scaled[it],
-                    scaled[it] / (thickness * thickness),
-                )
+                maxOf(thickness * thickness / scaled[it], scaled[it] / (thickness * thickness))
             }
         }
         var end = start + 1
@@ -196,10 +192,16 @@ fun treemap(weights: List<Double>, width: Double, height: Double): List<Area> {
     return result.map { Area(it.x / width, it.y / height, it.width / width, it.height / height) }
 }
 
-/** Een stuk van een ring, in graden vanaf boven. [node] is null voor wat te klein is om los te tonen. [rank] is de plek van zijn map in de binnenste ring. */
+/**
+ * Een stuk van een ring, in graden vanaf boven. [node] is null voor wat te klein is om los te tonen. [rank] is de plek
+ * van zijn map in de binnenste ring.
+ */
 data class Arc(val node: Node?, val level: Int, val start: Double, val sweep: Double, val rank: Int, val bytes: Long)
 
-/** De onderdelen van [folder] als ringen: binnenin zijn mappen, daarbuiten wat daar weer in zit. Smalle stukjes gaan samen in één boog. */
+/**
+ * De onderdelen van [folder] als ringen: binnenin zijn mappen, daarbuiten wat daar weer in zit. Smalle stukjes gaan
+ * samen in één boog.
+ */
 fun rings(folder: Node, levels: Int = 3, minimumDegrees: Double = 1.5): List<Arc> = buildList {
     if (folder.bytes <= 0) return@buildList
     val perByte = 360.0 / folder.bytes

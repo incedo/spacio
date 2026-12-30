@@ -19,7 +19,10 @@ import java.util.concurrent.atomic.AtomicLong
 /** Leest een map met meerdere mappen tegelijk, zonder iets te wijzigen. Annuleren kan op elk moment. */
 class Scanner(
     private val home: String = System.getProperty("user.home"),
-    /** Kleinere bestanden tellen wel mee in hun map, maar krijgen geen eigen regel. Dat houdt miljoenen bestanden werkbaar. */
+    /**
+     * Kleinere bestanden tellen wel mee in hun map, maar krijgen geen eigen regel. Dat houdt miljoenen bestanden
+     * werkbaar.
+     */
     private val smallFileBytes: Long = 0,
     private val now: () -> Long = System::currentTimeMillis,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(PARALLEL),
@@ -29,7 +32,10 @@ class Scanner(
         val count = AtomicInteger()
     }
 
-    /** In deze mappen staat van alles door elkaar. Eén los projectbestand maakt ze nog geen project, anders zou je hele thuismap op slot gaan. */
+    /**
+     * In deze mappen staat van alles door elkaar. Eén los projectbestand maakt ze nog geen project, anders zou je hele
+     * thuismap op slot gaan.
+     */
     private val general =
         setOf(home) + listOf("Desktop", "Documents", "Downloads", "Movies", "Music", "Pictures").map { "$home/$it" }
 
@@ -45,7 +51,10 @@ class Scanner(
         val recent = now() - ACTIVE_DAYS * DAY_MILLIS
         val synced = SyncFolders.read(home).paths
 
-        /** [bucket] is de map waar losse kleine bestanden bij tellen. [closed] betekent dat de hele map als één geheel telt. */
+        /**
+         * [bucket] is de map waar losse kleine bestanden bij tellen. [closed] betekent dat de hele map als één geheel
+         * telt.
+         */
         fun folder(path: String, device: Int?, bucket: String, depth: Int, closed: Boolean) {
             scope.launch {
                 scope.ensureActive()
@@ -70,7 +79,8 @@ class Scanner(
                         Item.Type.File -> file(child, item, bucket, closed, inside)
 
                         Item.Type.Folder -> {
-                            // Andere schijven horen er niet bij, en een map die alleen in de cloud staat zou door lezen gedownload worden.
+                            // Andere schijven horen er niet bij, en een map die alleen in de cloud staat zou door lezen
+                            // gedownload worden.
                             if (item.cloudOnly || (device != null && item.device != device)) continue
                             val protection = PathProtection.of(child, home)
                             val whole =
@@ -94,15 +104,9 @@ class Scanner(
             val total = count.incrementAndGet()
             if (total % 2000 == 0) onProgress(total)
             if (item.modifiedMillis >= recent) recentFolders += path.substringBeforeLast('/')
-            if (smallFileBytes > 0 &&
-                (
-                    closed || item.size < smallFileBytes && !(
-                        item.size >= SMALL_PICTURE_BYTES && isPicture(
-                            item.name,
-                        )
-                        )
-                    )
-            ) {
+            // Een kleine foto telt wel los mee, want die kan op een andere foto lijken.
+            val comparable = item.size >= SMALL_PICTURE_BYTES && isPicture(item.name)
+            if (smallFileBytes > 0 && (closed || (item.size < smallFileBytes && !comparable))) {
                 if (item.links > 1 && !linked.add(item.inode)) return
                 small.getOrPut(bucket) { Bucket() }.let {
                     it.bytes.addAndGet(item.allocated)
@@ -139,9 +143,7 @@ class Scanner(
             if (it.primaryLink) {
                 it
             } else {
-                it.copy(
-                    primaryLink = it.fileId.toLong() !in run.linked && seen.add(it.fileId),
-                )
+                it.copy(primaryLink = it.fileId.toLong() !in run.linked && seen.add(it.fileId))
             }
         }
         ScanResult(
@@ -192,7 +194,8 @@ class Scanner(
         internal val PARALLEL = Runtime.getRuntime().availableProcessors().coerceIn(4, 16)
         private const val ACTIVE_DAYS = 30L
         private val markerNames = setOf(
-            ".git", "package.json", "build.gradle", "build.gradle.kts", "pom.xml", "Cargo.toml", "pyproject.toml", "Package.swift", "go.mod",
+            ".git", "package.json", "build.gradle", "build.gradle.kts", "pom.xml", "Cargo.toml", "pyproject.toml",
+            "Package.swift", "go.mod",
         )
         private val markerExtensions =
             setOf("fcpbundle", "prproj", "drp", "aep", "logicx", "als", "blend", "xcodeproj", "indd")

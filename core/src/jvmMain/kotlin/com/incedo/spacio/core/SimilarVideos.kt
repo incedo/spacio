@@ -44,12 +44,11 @@ object SimilarVideos {
             .filter { it.name.substringAfterLast('.', "").lowercase() in readable && it.path !in extras }
             .sortedByDescending { it.size }.take(MAX_VIDEOS)
         val videos =
-            media.read(chosen, "duur", "compare.videos", PARALLEL) { answer.seconds(it)?.toString() }.map { (file, seconds) ->
-            Video(
-                file,
-                seconds.toDouble(),
-            )
-        }.sortedBy { it.seconds }
+            media.read(chosen, "duur", "compare.videos", PARALLEL) { answer.seconds(it)?.toString() }.map {
+                    (file, seconds),
+                ->
+                Video(file, seconds.toDouble())
+            }.sortedBy { it.seconds }
 
         // Beelden lezen kost het meest, dus dat gebeurt alleen bij video's die even lang zijn.
         val candidates = ArrayList<Pair<Video, Video>>()
@@ -69,17 +68,17 @@ object SimilarVideos {
         }.mapValues { (_, text) -> text.split(' ').map { it.toLongOrNull() } }
         ensureActive()
         candidates.filter { (a, b) ->
-            alike(
-                hashes[a.file] ?: return@filter false,
-                hashes[b.file] ?: return@filter false,
-            )
+            alike(hashes[a.file] ?: return@filter false, hashes[b.file] ?: return@filter false)
         }.take(MAX_PAIRS).map { (a, b) ->
             val (large, small) = if (a.file.size >= b.file.size) a to b else b to a
             SimilarPair(large.file, small.file, length(large.seconds), length(small.seconds))
         }
     }
 
-    /** Minstens drie beelden moeten iets laten zien, en elk beeld moet kloppen. Een egaal beeld telt alleen als het dat in beide is. */
+    /**
+     * Minstens drie beelden moeten iets laten zien, en elk beeld moet kloppen. Een egaal beeld telt alleen als het dat
+     * in beide is.
+     */
     private fun alike(a: List<Long?>, b: List<Long?>): Boolean = a.count { it != null } >= 3 && a.zip(b).all { (x, y) ->
         if (x == null || y == null) x == y else java.lang.Long.bitCount(x xor y) <= MAX_DISTANCE
     }

@@ -64,9 +64,7 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
                         chosen = item.id
                         other =
                             null
-                    }.padding(
-                        vertical = 10.dp,
-                    ),
+                    }.padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -99,9 +97,7 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
             Strong(tr("restoring.where"))
             Target(tr("restoring.original"), shortPath(original), other == null) { other = null }
             Target(tr("restoring.other"), other?.let(::shortPath) ?: tr("restoring.choose_folder"), other != null) {
-                actions.chooseFolder(
-                    tr("restoring.choose_target"),
-                )?.let { other = it }
+                actions.chooseFolder(tr("restoring.choose_target"))?.let { other = it }
             }
             HorizontalDivider(color = Palette.line)
             Text(tr("restoring.steps"))

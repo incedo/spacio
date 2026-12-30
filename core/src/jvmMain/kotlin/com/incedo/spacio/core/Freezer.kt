@@ -73,8 +73,9 @@ data class FrozenApp(
 /**
  * Zet een app met zijn gegevens als gecontroleerd pakket op de NAS en later weer terug.
  *
- * Het inpakken doet Apple Archive van macOS, dat rechten, koppelingen, datums en kenmerken bewaart en alles daarna ook weer
- * met de bron kan vergelijken. Er gaat pas iets van de Mac af in een aparte stap, nadat het pakket op de NAS opnieuw is gelezen.
+ * Het inpakken doet Apple Archive van macOS, dat rechten, koppelingen, datums en kenmerken bewaart en alles daarna ook
+ * weer met de bron kan vergelijken. Er gaat pas iets van de Mac af in een aparte stap, nadat het pakket op de NAS
+ * opnieuw is gelezen.
  */
 class Freezer(
     private val store: Store,
@@ -106,16 +107,14 @@ class Freezer(
     private class Listing(val paths: List<String>, val skipped: List<String>, val bytes: Long, val mark: String)
 
     /**
-     * De pakketten, nieuwste eerst. Stopte Spacio net voor het verplaatsen, dan staat een app als weggehaald in het register
-     * terwijl alles er nog is. Zo'n app telt als gewoon ingepakt, zodat weghalen alsnog kan.
+     * De pakketten, nieuwste eerst. Stopte Spacio net voor het verplaatsen, dan staat een app als weggehaald in het
+     * register terwijl alles er nog is. Zo'n app telt als gewoon ingepakt, zodat weghalen alsnog kan.
      */
     fun all(): List<FrozenApp> = store.frozen().map { app ->
         if (app.state == FrozenState.Removed &&
             app.parts.all { Files.exists(Path(it.path), LinkOption.NOFOLLOW_LINKS) }
         ) {
-            app.copy(
-                state = FrozenState.Stored,
-            )
+            app.copy(state = FrozenState.Stored)
         } else {
             app
         }
@@ -128,9 +127,7 @@ class Freezer(
         val service = AppNames.maker(app.id).let { maker ->
             serviceFolders.any { folder ->
                 names(folder).any {
-                    AppNames.maker(
-                        it,
-                    ) == maker
+                    AppNames.maker(it) == maker
                 }
             }
         }
@@ -160,9 +157,7 @@ class Freezer(
                 service -> Limit(msg("limit.service"), msg("limit.service.why"))
 
                 parts.any { isWithin(it, "$home/Library/Containers") || isWithin(it, "$home/Library/Group Containers") } ||
-                    Files.exists(
-                        Path(home, "Library/Containers", app.id),
-                    ) ->
+                    Files.exists(Path(home, "Library/Containers", app.id)) ->
                     Limit(msg("limit.shielded"), msg("limit.shielded.why"))
 
                 foreign -> Limit(msg("limit.app_store"), msg("limit.app_store.why"))
@@ -196,11 +191,10 @@ class Freezer(
             val before = sources.map { list(it, pulse) }
             val bytes = before.sumOf { it.bytes }
             val nas = archiver.checkDestination(places, bytes, creating = true)
-            // Een tweede kopie is bij apps extra. Is die schijf er niet of vol, dan gaat het pakket alleen naar de NAS en zegt het scherm dat.
+            // Een tweede kopie is bij apps extra. Is die schijf er niet of vol, dan gaat het pakket alleen naar de NAS
+            // en zegt het scherm dat.
             val backup = places.backup?.let { runCatching { archiver.requireBackup(places) }.getOrNull() }?.takeIf {
-                freeSpace(
-                    it,
-                ) >= bytes + bytes / 20
+                freeSpace(it) >= bytes + bytes / 20
             }
             val signed = isSigned(app.path)
             val at = now()
@@ -221,9 +215,7 @@ class Freezer(
                     onProgress(msg("park.checking", app.name, index + 1, sources.size))
                     check(part.resolve(file), hash, source, seen, pulse)
                     if (list(source, pulse).mark != seen.mark) {
-                        throw CheckFailed(
-                            msg("park.changed_while_packing", app.name),
-                        )
+                        throw CheckFailed(msg("park.changed_while_packing", app.name))
                     }
                     FrozenPart(source.path, file, hash, seen.bytes, seen.mark, seen.skipped, source.isFile)
                 }
@@ -231,9 +223,9 @@ class Freezer(
                     FrozenApp(
                         key, app.id, app.name, parts,
                         app.looseCaches("$home/Library").map {
-                        it.path
-                    },
-                        final.toString(), null, at, signed
+                            it.path
+                        },
+                        final.toString(), null, at, signed,
                     )
                 describe(frozen, part)
                 if (backup != null) {
@@ -273,9 +265,7 @@ class Freezer(
 
     /** Maakt later alsnog een tweede kopie van een pakket dat al op de NAS staat. */
     suspend fun addBackup(frozen: FrozenApp, places: Places, onProgress: (Message) -> Unit = {}): FrozenApp =
-        withContext(
-            dispatcher,
-        ) {
+        withContext(dispatcher) {
             guarded { pulse ->
                 archiver.checkDestination(places, 0, creating = false)
                 val backup = archiver.requireBackup(places)
@@ -311,13 +301,12 @@ class Freezer(
         }
 
     /**
-     * Pas na toestemming. Leest het pakket op de NAS opnieuw en verplaatst dan de app en zijn gegevens naar de prullenmand.
+     * Pas na toestemming. Leest het pakket op de NAS opnieuw en verplaatst dan de app en zijn gegevens naar de
+     * prullenmand.
      * Anders dan bij archiveren is een tweede kopie hier niet verplicht. Is die er wel, dan moet hij ook kloppen.
      */
     suspend fun remove(frozen: FrozenApp, places: Places, rules: Rules, onProgress: (Message) -> Unit = {}): FrozenApp =
-        withContext(
-            dispatcher,
-        ) {
+        withContext(dispatcher) {
             guarded { pulse ->
                 if (frozen.state == FrozenState.Removed) throw CheckFailed(msg("park.already_gone", frozen.name))
                 val sources =
@@ -325,9 +314,7 @@ class Freezer(
                 val caches = frozen.caches.filter { Files.isDirectory(Path(it), LinkOption.NOFOLLOW_LINKS) }
                 val paths = sources.map { it.path } + caches
                 rules.pins.find { pin -> paths.any { isWithin(pin, it) || isWithin(it, pin) } }?.let {
-                    throw CheckFailed(
-                        msg("never_clean", frozen.name),
-                    )
+                    throw CheckFailed(msg("never_clean", frozen.name))
                 }
                 requireClosed(frozen.name, frozen.parts[0].path, paths)
                 archiver.checkDestination(places, 0, creating = false)
@@ -337,17 +324,13 @@ class Freezer(
                 for (folder in listOfNotNull(nas, frozen.backupFolder?.let(::Path)?.takeIf { Files.isDirectory(it) })) {
                     for (item in frozen.parts) {
                         if (Content.hash(folder.resolve(item.file)) != item.hash) {
-                            throw CheckFailed(
-                                msg("park.package_changed", frozen.name),
-                            )
+                            throw CheckFailed(msg("park.package_changed", frozen.name))
                         }
                     }
                 }
                 sources.forEachIndexed { index, source ->
                     if (list(source, pulse).mark != frozen.parts[index].mark) {
-                        throw CheckFailed(
-                            msg("park.changed", frozen.name),
-                        )
+                        throw CheckFailed(msg("park.changed", frozen.name))
                     }
                 }
                 requireClosed(frozen.name, frozen.parts[0].path, paths)
@@ -389,9 +372,7 @@ class Freezer(
             for (path in moved.reversed()) {
                 store.removals().find { it.path == path }?.let { removal ->
                     runCatching { Files.move(Path(removal.trashedPath), Path(path)) }.onSuccess {
-                        store.deleteRemoval(
-                            removal.id,
-                        )
+                        store.deleteRemoval(removal.id)
                     }
                 }
             }
@@ -418,10 +399,7 @@ class Freezer(
             }
             val caches = if (withCache) {
                 app.looseCaches("$home/Library").map { it.path to it.bytes }.filter {
-                    Files.isDirectory(
-                        Path(it.first),
-                        LinkOption.NOFOLLOW_LINKS,
-                    )
+                    Files.isDirectory(Path(it.first), LinkOption.NOFOLLOW_LINKS)
                 }
             } else {
                 emptyList()
@@ -429,9 +407,7 @@ class Freezer(
             val items = listOf(app.path to app.bytes(PartKind.App)) + data + caches
             for ((path, _) in items) if (Path(path).toRealPath() != Path(path)) throw CheckFailed(msg("is_link", path))
             rules.pins.find { pin -> items.any { isWithin(pin, it.first) || isWithin(it.first, pin) } }?.let {
-                throw CheckFailed(
-                    msg("never_clean", app.name),
-                )
+                throw CheckFailed(msg("never_clean", app.name))
             }
             requireClosed(app.name, app.path, items.map { it.first })
             pulse.commit { trashTogether(app.name, items) }
@@ -442,14 +418,10 @@ class Freezer(
     suspend fun undelete(removals: List<Removal>): Unit = withContext(dispatcher) {
         val name = removals.first().title
         removals.find { Files.exists(Path(it.path), LinkOption.NOFOLLOW_LINKS) }?.let {
-            throw CheckFailed(
-                msg("undelete.occupied", it.path, name),
-            )
+            throw CheckFailed(msg("undelete.occupied", it.path, name))
         }
         if (removals.any { !Files.exists(Path(it.trashedPath), LinkOption.NOFOLLOW_LINKS) }) {
-            throw CheckFailed(
-                msg("undelete.incomplete", name),
-            )
+            throw CheckFailed(msg("undelete.incomplete", name))
         }
         val back = ArrayList<Removal>()
         try {
@@ -471,9 +443,7 @@ class Freezer(
         guarded { pulse ->
             val folder =
                 listOfNotNull(frozen.nasFolder, frozen.backupFolder).map(::Path).find { Files.isDirectory(it) }
-                    ?: throw CheckFailed(
-                        msg("unpark.unreachable"),
-                    )
+                    ?: throw CheckFailed(msg("unpark.unreachable"))
             val taken = frozen.parts.filter { Files.exists(Path(it.path), LinkOption.NOFOLLOW_LINKS) }
             if (taken.isNotEmpty()) throw CheckFailed(msg("unpark.occupied", taken[0].path))
             val left = freeSpace(Path(home)) - frozen.bytes
@@ -490,20 +460,14 @@ class Freezer(
                     temporary.add(space)
                     val archive = folder.resolve(item.file)
                     if (feed(archive, pulse, "extract", "-d", space.toString()) != item.hash) {
-                        throw CheckFailed(
-                            msg("unpark.damaged", frozen.name),
-                        )
+                        throw CheckFailed(msg("unpark.damaged", frozen.name))
                     }
                     val only = if (item.isFile) arrayOf("-include-path", target.name) else emptyArray()
                     if (feed(archive, pulse, "verify", "-d", space.toString(), *only) != item.hash) {
-                        throw CheckFailed(
-                            msg("unpark.mismatch"),
-                        )
+                        throw CheckFailed(msg("unpark.mismatch"))
                     }
                     if (index == 0 && frozen.signed && !isSigned(space.toString())) {
-                        throw CheckFailed(
-                            msg("unpark.signature", frozen.name),
-                        )
+                        throw CheckFailed(msg("unpark.signature", frozen.name))
                     }
                     ready += (if (item.isFile) space.resolve(target.name) else space) to target
                 }
@@ -513,9 +477,7 @@ class Freezer(
                         // De app zelf als laatste, zodat hij er pas staat als zijn gegevens er zijn.
                         for ((from, to) in ready.reversed()) {
                             if (Files.exists(to, LinkOption.NOFOLLOW_LINKS)) {
-                                throw CheckFailed(
-                                    msg("unpark.occupied_now", to),
-                                )
+                                throw CheckFailed(msg("unpark.occupied_now", to))
                             }
                             Files.move(from, to)
                             done += from to to
@@ -556,9 +518,7 @@ class Freezer(
         }
         val settings = "$home/Library/Preferences/${app.id}.plist"
         val file = if (Files.isRegularFile(Path(settings), LinkOption.NOFOLLOW_LINKS)) {
-            listOf(
-                Source(settings, isFile = true, keepCaches = true),
-            )
+            listOf(Source(settings, isFile = true, keepCaches = true))
         } else {
             emptyList()
         }
@@ -566,9 +526,7 @@ class Freezer(
         // Een koppeling kan naar iets anders wijzen dan wat er is opgeteld.
         for (source in all) {
             if (Path(source.path).toRealPath() != Path(source.path)) {
-                throw CheckFailed(
-                    msg("is_link", source.path),
-                )
+                throw CheckFailed(msg("is_link", source.path))
             }
         }
         return all
@@ -616,9 +574,7 @@ class Freezer(
         }
         if (seen.skipped.isNotEmpty()) {
             add("-exclude-path-list")
-            add(
-                Files.writeString(lists, seen.skipped.joinToString("\n")).toString(),
-            )
+            add(Files.writeString(lists, seen.skipped.joinToString("\n")).toString())
         }
     }
 
@@ -647,30 +603,27 @@ class Freezer(
             if (feed(archive, pulse, "verify", "-d", source.base, *options(source, seen, lists).toTypedArray()) !=
                 hash
             ) {
-                throw CheckFailed(
-                    msg("park.differs"),
-                )
+                throw CheckFailed(msg("park.differs"))
             }
             val names = ArrayList<String>()
             if (feed(archive, pulse, "list", onLine = { names += it }) != hash) {
-                throw CheckFailed(
-                    msg("park.unreadable"),
-                )
+                throw CheckFailed(msg("park.unreadable"))
             }
             // Een naam kan een regeleinde bevatten, dus vergelijk per regel.
             if (names.filter { it.isNotEmpty() }.sorted() !=
                 seen.paths.flatMap { it.split('\n') }.filter { it.isNotEmpty() }.sorted()
             ) {
-                throw CheckFailed(
-                    msg("park.incomplete"),
-                )
+                throw CheckFailed(msg("park.incomplete"))
             }
         } finally {
             Files.deleteIfExists(lists)
         }
     }
 
-    /** Geeft het pakket aan Apple Archive en telt ondertussen de inhoudshash. Null als Apple Archive een fout of verschil meldt. */
+    /**
+     * Geeft het pakket aan Apple Archive en telt ondertussen de inhoudshash. Null als Apple Archive een fout of
+     * verschil meldt.
+     */
     private suspend fun feed(
         archive: Path,
         pulse: Pulse,
@@ -681,9 +634,7 @@ class Freezer(
         val reader = thread(isDaemon = true) {
             runCatching {
                 process.inputStream.bufferedReader().forEachLine {
-                    onLine?.invoke(
-                        it,
-                    )
+                    onLine?.invoke(it)
                 }
             }
         }
@@ -754,9 +705,7 @@ class Freezer(
     private fun requireClosed(name: String, app: String, paths: List<String>) {
         if (facts.openPrograms().any { it.startsWith("$app/") }) throw CheckFailed(msg("quit_first", name))
         openFiles().find { file -> paths.any { isWithin(file.path, it) } }?.let {
-            throw CheckFailed(
-                msg("still_in_use", name, it.program),
-            )
+            throw CheckFailed(msg("still_in_use", name, it.program))
         }
     }
 
@@ -771,15 +720,11 @@ class Freezer(
             return true
         }
         val points = names(app.resolve("Contents/PlugIns")).filter { it.endsWith(".appex") }.map {
-            app.resolve(
-                "Contents/PlugIns/$it/Contents/Info.plist",
-            )
+            app.resolve("Contents/PlugIns/$it/Contents/Info.plist")
         }
         if (points.any { file ->
                 runCatching {
-                    String(
-                        run("/usr/bin/plutil", "-convert", "xml1", "-o", "-", file.toString()).second,
-                    )
+                    String(run("/usr/bin/plutil", "-convert", "xml1", "-o", "-", file.toString()).second)
                 }.getOrDefault("").let { "com.apple.fileprovider" in it || "com.apple.networkextension" in it }
             }
         ) {
@@ -791,9 +736,7 @@ class Freezer(
 
     private fun names(folder: Path): List<String> = runCatching {
         Files.list(folder).use { stream -> stream.map { it.name }.toList() }
-    }.getOrDefault(
-        emptyList(),
-    )
+    }.getOrDefault(emptyList())
 
     private fun run(vararg command: String): Pair<Int, ByteArray> {
         val process = ProcessBuilder(*command).redirectError(ProcessBuilder.Redirect.DISCARD).start()
@@ -822,8 +765,8 @@ class Freezer(
     /**
      * Ruimt een eigen, tijdelijke map op. Bestanden in een teruggezette map kunnen op slot staan.
      *
-     * De gegevens van een app kunnen koppelingen naar mappen elders bevatten. Die worden
-     * weggehaald en nooit gevolgd, zodat er buiten deze map niets verandert.
+     * De gegevens van een app kunnen koppelingen naar mappen elders bevatten. Die worden weggehaald en nooit gevolgd,
+     * zodat er buiten deze map niets verandert.
      */
     private fun discard(folder: Path) {
         if (!Files.exists(folder, LinkOption.NOFOLLOW_LINKS)) return
@@ -836,9 +779,7 @@ class Freezer(
     companion object {
         /** De map met pakketten. Tot en met versie 1.9 had die een Nederlandse naam, en die blijft dan in gebruik. */
         internal fun shelf(root: Path): Path =
-            root.resolve("Geparkeerde apps").takeIf { Files.isDirectory(it) } ?: root.resolve(
-                "Parked apps",
-            )
+            root.resolve("Geparkeerde apps").takeIf { Files.isDirectory(it) } ?: root.resolve("Parked apps")
 
         private const val AA = "/usr/bin/aa"
         private const val SPARE_BYTES = 1_000_000_000L
@@ -861,19 +802,14 @@ class Freezer(
             } else {
                 '-'
             }
-        }.joinToString(
-            "",
-        ).trim(' ', '.').take(60).ifEmpty { "app" }
+        }.joinToString("").trim(' ', '.').take(60).ifEmpty { "app" }
 
         internal fun toJson(app: FrozenApp): JsonObject = buildJsonObject {
             put("key", app.key)
             put("id", app.id)
             put("name", app.name)
             put("nas", app.nasFolder)
-            put(
-                "backup",
-                app.backupFolder,
-            )
+            put("backup", app.backupFolder)
             put("at", app.atMillis)
             put("signed", app.signed)
             put("state", app.state.name)
@@ -887,10 +823,7 @@ class Freezer(
                             put("file", part.file)
                             put("sha256", part.hash)
                             put("bytes", part.bytes)
-                            put(
-                                "mark",
-                                part.mark,
-                            )
+                            put("mark", part.mark)
                             put("isFile", part.isFile)
                             put("skipped", JsonArray(part.skipped.map(::JsonPrimitive)))
                         }
@@ -917,9 +850,7 @@ class Freezer(
                     )
                 },
                 app.texts("caches"), app.text("nas"), app["backup"]?.jsonPrimitive?.contentOrNull, app.getValue("at").jsonPrimitive.long,
-                app.getValue(
-                    "signed",
-                ).jsonPrimitive.boolean,
+                app.getValue("signed").jsonPrimitive.boolean,
                 FrozenState.valueOf(app.text("state")),
             )
         }

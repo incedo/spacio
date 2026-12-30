@@ -9,7 +9,9 @@ import com.incedo.spacio.core.Translation
 import com.incedo.spacio.core.Translations
 import java.util.Locale
 
-/** De taal waarin de app nu praat. Alle schermen lezen [texts], dus na een wissel staat meteen alles in de nieuwe taal. */
+/**
+ * De taal waarin de app nu praat. Alle schermen lezen [texts], dus na een wissel staat meteen alles in de nieuwe taal.
+ */
 object Language {
     private const val SETTING = "language"
 
@@ -38,9 +40,7 @@ object Language {
     /** Hoe de sprekers zelf hun taal noemen, zodat iedereen de eigen taal herkent. */
     fun nameOf(language: String): String = Locale.of(language).let {
         it.getDisplayLanguage(it).replaceFirstChar { first ->
-            first.titlecase(
-                it,
-            )
+            first.titlecase(it)
         }
     }
 }

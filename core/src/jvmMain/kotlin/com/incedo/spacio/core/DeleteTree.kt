@@ -8,10 +8,12 @@ import java.nio.file.SimpleFileVisitor
 import java.nio.file.attribute.BasicFileAttributes
 
 /**
- * Wist een map met alles erin, voorgoed. Alleen voor tijdelijke mappen die Spacio zelf maakte, nooit voor iets van de gebruiker.
+ * Wist een map met alles erin, voorgoed. Alleen voor tijdelijke mappen die Spacio zelf maakte, nooit voor iets van de
+ * gebruiker.
  *
- * Een koppeling wordt zelf verwijderd en nooit gevolgd. File.deleteRecursively volgt koppelingen wel en wist dan bestanden
- * buiten de map. Path.deleteRecursively struikelt over de ._-bestanden op een NAS, die tegelijk met hun hoofdbestand verdwijnen.
+ * Een koppeling wordt zelf verwijderd en nooit gevolgd. File.deleteRecursively volgt koppelingen wel en wist dan
+ * bestanden buiten de map. Path.deleteRecursively struikelt over de ._-bestanden op een NAS, die tegelijk met hun
+ * hoofdbestand verdwijnen.
  */
 fun Path.deleteTree() {
     Files.walkFileTree(

@@ -14,9 +14,7 @@ internal object SizesFile {
                     if ('\n' !in
                         name
                     ) {
-                        out.write(
-                            "$kind$size\t$name\n",
-                        )
+                        out.write("$kind$size\t$name\n")
                     }
                 }
             }
@@ -30,10 +28,7 @@ internal object SizesFile {
         val (at, free) = input.readLine().split('\t')
         val maps = mapOf('m' to HashMap<String, Long>(), 's' to HashMap(), 'a' to HashMap())
         for (line in input.lineSequence()) {
-            maps[line[0]]?.put(
-                line.substringAfter('\t'),
-                line.substring(1, line.indexOf('\t')).toLong(),
-            )
+            maps[line[0]]?.put(line.substringAfter('\t'), line.substring(1, line.indexOf('\t')).toLong())
         }
         Sizes(
             at.toLong(),

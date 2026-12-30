@@ -43,7 +43,10 @@ class SyncFolders private constructor(private val home: String, private val fold
     }
 
     companion object {
-        /** Leest de instellingen opnieuw. Bewaar het antwoord hooguit zolang één zoektocht duurt, want een koppeling kan er zo bij komen. */
+        /**
+         * Leest de instellingen opnieuw. Bewaar het antwoord hooguit zolang één zoektocht duurt, want een koppeling kan
+         * er zo bij komen.
+         */
         fun read(home: String): SyncFolders = SyncFolders(
             home,
             listOf(
@@ -69,25 +72,29 @@ class SyncFolders private constructor(private val home: String, private val fold
             "$home/Dropbox",
         ) { file ->
             Json.parseToJsonElement(Files.readString(file)).jsonObject.values.mapNotNull {
-                (it as? JsonObject)?.get(
-                    "path",
-                )?.jsonPrimitive?.content
+                (it as? JsonObject)?.get("path")?.jsonPrimitive?.content
             }
         }
 
-        /** Vanaf versie 33 bewaart Nextcloud zijn instellingen in een afgeschermde map. Een oude lijst kan er nog naast staan. */
-        private fun nextcloud(home: String): Set<String> =
-            listOf("Library/Containers/com.nextcloud.desktopclient/Data/Library/Preferences", "Library/Preferences").flatMapTo(
-                HashSet(),
-            ) { place ->
-                configured(Path(home, place, "Nextcloud", "nextcloud.cfg"), "$home/Nextcloud") { file ->
-                    Files.readAllLines(file).filter { "localPath=" in it }.map {
-                        qtText(it.substringAfter("localPath="))
-                    }
+        /**
+         * Vanaf versie 33 bewaart Nextcloud zijn instellingen in een afgeschermde map. Een oude lijst kan er nog naast
+         * staan.
+         */
+        private fun nextcloud(home: String): Set<String> = listOf(
+            "Library/Containers/com.nextcloud.desktopclient/Data/Library/Preferences",
+            "Library/Preferences",
+        ).flatMapTo(HashSet()) { place ->
+            configured(Path(home, place, "Nextcloud", "nextcloud.cfg"), "$home/Nextcloud") { file ->
+                Files.readAllLines(file).filter { "localPath=" in it }.map {
+                    qtText(it.substringAfter("localPath="))
                 }
             }
+        }
 
-        /** Alleen de mappen direct onder de hoofdmap. Onder 'defaults' staat een voorbeeld dat naar de hele thuismap wijst. */
+        /**
+         * Alleen de mappen direct onder de hoofdmap. Onder 'defaults' staat een voorbeeld dat naar de hele thuismap
+         * wijst.
+         */
         private fun syncthing(home: String): Set<String> = configured(
             Path(home, "Library/Application Support/Syncthing/config.xml"),
             "$home/Sync",

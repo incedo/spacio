@@ -63,9 +63,7 @@ class RealVolumesTest {
         val home = Files.createDirectories(volume.resolve("thuis"))
         for (name in listOf("package.json", "package-lock.json", "node_modules/a.js")) {
             home.resolve("app/$name").also {
-                Files.createDirectories(
-                    it.parent,
-                )
+                Files.createDirectories(it.parent)
             }.writeBytes(ByteArray(100_000))
         }
         val store = Store(volume.resolve("gegevens/index.sqlite"))
@@ -75,9 +73,7 @@ class RealVolumesTest {
             try {
                 Files.newOutputStream(volume.resolve("vulling-$size")).use { output ->
                     repeat(100_000) {
-                        output.write(
-                            ByteArray(size),
-                        )
+                        output.write(ByteArray(size))
                     }
                 }
             } catch (_: java.io.IOException) {

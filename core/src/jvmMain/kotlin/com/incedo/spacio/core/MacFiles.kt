@@ -18,7 +18,10 @@ internal object MacStat {
         fun lstat(path: String, buffer: Pointer): Int
     }
 
-    /** Op een Intel-Mac heet de functie met dezelfde indeling anders. De gewone naam geeft daar nog de indeling van voor 2007. */
+    /**
+     * Op een Intel-Mac heet de functie met dezelfde indeling anders. De gewone naam geeft daar nog de indeling van voor
+     * 2007.
+     */
     internal fun functionName(architecture: String): String = if (architecture ==
         "aarch64"
     ) {

@@ -86,7 +86,10 @@ fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileAction
         if (model.folders[Folder.Backup] == null) {
             item(key = "back-up") {
                 Panel {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
                         Column(Modifier.weight(1f)) {
                             Strong(tr("proposal.backup"))
                             Text(tr("proposal.backup.why"))
@@ -113,11 +116,10 @@ fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileAction
                     Strong(tr("proposal.can_go"), Modifier.weight(1f), size = 20)
                     if (sure.isNotEmpty()) {
                         val all = sure.all { it.file.path in model.selection }
-                        PlainButton(if (all) tr("button.clear_choice") else tr("button.choose_all", Size(proposal.bytes))) {
-                            model.select(
-                                sure.map { it.file.path },
-                                !all,
-                            )
+                        PlainButton(
+                            if (all) tr("button.clear_choice") else tr("button.choose_all", Size(proposal.bytes)),
+                        ) {
+                            model.select(sure.map { it.file.path }, !all)
                         }
                     }
                 }
@@ -165,10 +167,7 @@ fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileAction
                         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                             Column(Modifier.weight(1f)) {
                                 Strong(text(reason.label))
-                                Text(
-                                    text(reason.why),
-                                    color = Palette.muted,
-                                )
+                                Text(text(reason.why), color = Palette.muted)
                             }
                             Text(formatBytes(bytes), textAlign = TextAlign.End)
                         }
@@ -223,9 +222,7 @@ private fun MacAndNas(model: AppModel, possible: Long, chosen: Long) {
                 ) {
                     tr("place.nas.none")
                 } else if (model.nasLink.reachable == false) {
-                    tr(
-                        "place.nas.offline",
-                    )
+                    tr("place.nas.offline")
                 } else {
                     tr("checking")
                 },
@@ -237,7 +234,13 @@ private fun MacAndNas(model: AppModel, possible: Long, chosen: Long) {
         } else {
             Place(
                 tr("place.nas"),
-                if (nas.free > move) tr("place.nas.fits", Size(nas.free)) else tr("place.nas.too_small", Size(nas.free)),
+                if (nas.free >
+                    move
+                ) {
+                    tr("place.nas.fits", Size(nas.free))
+                } else {
+                    tr("place.nas.too_small", Size(nas.free))
+                },
                 nas.total,
                 nas.total - nas.free,
                 move,
@@ -292,9 +295,7 @@ private fun KindCard(
                 Palette.line
             },
             RoundedCornerShape(12.dp),
-        ).clip(
-            RoundedCornerShape(12.dp),
-        ),
+        ).clip(RoundedCornerShape(12.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(18.dp),
@@ -321,10 +322,7 @@ private fun KindCard(
                 Text(text(kind.why), color = if (kind.sure) Palette.muted else Palette.orange)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Strong(
-                    formatBytes(found.sumOf { it.file.allocated }),
-                    size = 18,
-                )
+                Strong(formatBytes(found.sumOf { it.file.allocated }), size = 18)
                 Small(filesText(found.size))
             }
             Text(if (open) "⌄" else "›", Modifier.width(14.dp), color = Palette.muted, textAlign = TextAlign.Center)
@@ -345,10 +343,7 @@ private fun KindCard(
                     )
                     Column(Modifier.weight(1f)) {
                         Text(item.file.name, maxLines = 1)
-                        Small(
-                            shortPath(item.file.parent),
-                            maxLines = 1,
-                        )
+                        Small(shortPath(item.file.parent), maxLines = 1)
                     }
                     Column(Modifier.width(190.dp)) {
                         Text(unusedText((now - item.lastUsedMillis) / DAY_MILLIS))
@@ -406,9 +401,7 @@ fun NasLink(model: AppModel, actions: FileActions) {
                 }
                 if (problem == null) {
                     PrimaryButton(tr("button.use_this"), enabled = !model.isBusy) {
-                        model.useShare(
-                            share,
-                        )
+                        model.useShare(share)
                     }
                 }
             }

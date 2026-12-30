@@ -22,7 +22,8 @@ class NoAnswerException(path: String) :
 }
 
 /**
- * Voert werk aan één bestand uit op een eigen thread. Komt daar niets meer uit, dan gaat de app verder zonder die thread.
+ * Voert werk aan één bestand uit op een eigen thread. Komt daar niets meer uit, dan gaat de app verder zonder die
+ * thread.
  * Een aanroep naar macOS is namelijk niet af te breken, en zou anders alles ophouden, ook het stoppen.
  */
 object TimeLimit {
@@ -34,7 +35,9 @@ object TimeLimit {
         }
     }
 
-    /** [progress] loopt op zolang er iets gebeurt, zodat een groot bestand alle tijd krijgt en alleen stilstand telt. */
+    /**
+     * [progress] loopt op zolang er iets gebeurt, zodat een groot bestand alle tijd krijgt en alleen stilstand telt.
+     */
     suspend fun <T> run(path: String, millis: Long, progress: () -> Long = { 0 }, block: () -> T): T {
         val answer = CompletableDeferred<Result<T>>()
         val work = threads.submit { answer.complete(runCatching(block)) }

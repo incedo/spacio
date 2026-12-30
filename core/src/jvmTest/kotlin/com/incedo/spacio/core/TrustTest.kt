@@ -59,9 +59,7 @@ class TrustTest {
         file("groot/pnpm-lock.yaml")
         file("groot/package.json")
         file("groot/packages/a/package.json")
-        file(
-            "groot/packages/a/node_modules/b.js",
-        )
+        file("groot/packages/a/node_modules/b.js")
         file("bot/requirements.txt", "flask\nrequests>=2")
         file("bot/.venv/pyvenv.cfg")
         file("telefoon/build.gradle.kts")
@@ -145,10 +143,7 @@ class TrustTest {
             assertEquals(Safety.Check, result.items.single().safety)
         } finally {
             for (folder in listOf(closed, part)) {
-                Files.setPosixFilePermissions(
-                    folder,
-                    PosixFilePermissions.fromString("rwx------"),
-                )
+                Files.setPosixFilePermissions(folder, PosixFilePermissions.fromString("rwx------"))
             }
         }
         assertTrue(find().unreadable.isEmpty())

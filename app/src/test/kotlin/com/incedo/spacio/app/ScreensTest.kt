@@ -240,9 +240,9 @@ class ScreensTest {
         press("Kaart")
         if (demo != null) {
             repeat(4) {
-            Thread.sleep(100)
-            waitForIdle()
-        }
+                Thread.sleep(100)
+                waitForIdle()
+            }
         }
         shot("06-filter")
         press("Wis filters")
@@ -273,9 +273,9 @@ class ScreensTest {
         press("Zelf beoordelen, ${model.comparison.similar.size + model.comparison.uncertain.size}")
         if (demo != null) {
             repeat(10) {
-            Thread.sleep(100)
-            waitForIdle()
-        }
+                Thread.sleep(100)
+                waitForIdle()
+            }
         }
         shot("11-beoordelen")
 
@@ -472,10 +472,7 @@ class ScreensTest {
         kotlinx.coroutines.runBlocking {
             assertEquals(false, model.access.refresh())
             afterRestart = true
-            assertEquals(
-                true,
-                model.access.refresh(),
-            )
+            assertEquals(true, model.access.refresh())
             afterRestart = false
         }
         waitForIdle()
@@ -513,8 +510,8 @@ class ScreensTest {
                 asked.countDown()
                 while (true) {
                     try {
-                    Thread.sleep(60_000)
-                } catch (_: InterruptedException) { }
+                        Thread.sleep(60_000)
+                    } catch (_: InterruptedException) { }
                 }
             }
             override fun frames(path: String): List<Long?>? = null
@@ -580,7 +577,8 @@ class ScreensTest {
         }
         var dark by mutableStateOf(false)
         setContent { AppScreen(model, actions, ui, dark) }
-        // Het scherm vult zich nog en schuift de knop dan omlaag. Een klik op dat moment valt ernaast, dus klik tot het zoeken begint.
+        // Het scherm vult zich nog en schuift de knop dan omlaag. Een klik op dat moment valt ernaast, dus klik tot het
+        // zoeken begint.
         waitUntil(timeoutMillis = 10_000) { model.space.total > 0 }
         waitUntil(timeoutMillis = 10_000) {
             if (!model.isBusy && model.cleanup == null) press("Kijk wat er weg kan")
@@ -657,9 +655,7 @@ class ScreensTest {
             target.parent.createDirectories()
             java.io.RandomAccessFile(target.toFile(), "rw").use { out ->
                 repeat(megabytes) {
-                    out.write(
-                        ByteArray(1_000_000) { 7 },
-                    )
+                    out.write(ByteArray(1_000_000) { 7 })
                 }
             }
             Files.setLastModifiedTime(target, FileTime.fromMillis(now - days * DAY_MILLIS))

@@ -15,9 +15,7 @@ object OpenFiles {
         val own = ProcessHandle.current().pid().toString()
         val process = ProcessBuilder(
             "/usr/sbin/lsof", "-w", "-b", "-n", "-P", "+c", "0", "-u",
-            System.getProperty(
-                "user.name",
-            ),
+            System.getProperty("user.name"),
             "-F", "pcfan",
         )
             .redirectError(ProcessBuilder.Redirect.DISCARD).start()

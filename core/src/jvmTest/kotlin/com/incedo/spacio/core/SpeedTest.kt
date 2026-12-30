@@ -56,9 +56,7 @@ class SpeedTest {
         repeat(3) {
             val (result, time) = measureTimedValue {
                 runBlocking {
-                    Scanner(smallFileBytes = Scanner.SMALL_FILE_BYTES).scan(
-                        Path(folder),
-                    )
+                    Scanner(smallFileBytes = Scanner.SMALL_FILE_BYTES).scan(Path(folder))
                 }
             }
             println(

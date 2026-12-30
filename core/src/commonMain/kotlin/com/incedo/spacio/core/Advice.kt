@@ -2,18 +2,14 @@ package com.incedo.spacio.core
 
 enum class Verification(val label: Message) {
     Identical(msg("verification.identical")),
-    Missing(
-        msg("verification.missing"),
-    ),
+    Missing(msg("verification.missing")),
     Unknown(msg("verification.unknown")),
 }
 
 enum class ProjectState(val label: Message) {
     Pinned(msg("project.pinned")),
     Active(msg("project.active")),
-    Inactive(
-        msg("project.inactive"),
-    ),
+    Inactive(msg("project.inactive")),
 }
 
 /** Precies wat een model te zien krijgt. Naam en pad ontbreken hier met opzet. */
@@ -144,7 +140,10 @@ object Advisor {
         return (match.groupValues[1].replace(',', '.').toDouble() * factor).toLong()
     }
 
-    /** Het soort bestand waar de vraag over gaat. De woorden waaraan dat te zien is, staan per taal in de vertaalbestanden. */
+    /**
+     * Het soort bestand waar de vraag over gaat. De woorden waaraan dat te zien is, staan per taal in de
+     * vertaalbestanden.
+     */
     fun askedKind(question: String, words: (key: String) -> List<String>): FileKind? {
         val text = question.lowercase()
         return askedWords.entries.find { (_, key) -> words(key).any { it in text } }?.key

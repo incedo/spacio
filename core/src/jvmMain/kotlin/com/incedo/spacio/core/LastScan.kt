@@ -17,10 +17,15 @@ data class SavedState(
     val comparison: Comparison,
     val cleanup: CleanupResult?,
     val apps: AppsResult? = null,
-)
+) {
+    /** Of dit precies dezelfde resultaten zijn. Vergelijkt geen inhoud, want dat duurt bij een volle schijf te lang. */
+    fun sameAs(other: SavedState): Boolean =
+        scan === other.scan && comparison === other.comparison && cleanup === other.cleanup && apps === other.apps
+}
 
 /**
- * Bewaart het laatste resultaat, zodat de app het bij een volgende start meteen kan tonen. Het is alleen om te bekijken:
+ * Bewaart het laatste resultaat, zodat de app het bij een volgende start meteen kan tonen. Het is alleen om te
+ * bekijken:
  * vlak voordat er iets verandert, controleert de app elk bestand opnieuw op de schijf.
  */
 class LastScan(private val file: Path) {
@@ -32,9 +37,7 @@ class LastScan(private val file: Path) {
             null
         } else {
             DataInputStream(GZIPInputStream(Files.newInputStream(file), BUFFER).buffered(BUFFER)).use {
-                Reader(
-                    it,
-                ).state()
+                Reader(it).state()
             }
         }
     } catch (_: Exception) {
@@ -50,9 +53,7 @@ class LastScan(private val file: Path) {
         Files.createFile(part, PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")))
         val zip = object : GZIPOutputStream(Files.newOutputStream(part), BUFFER) {
             init {
-                def.setLevel(
-                    Deflater.BEST_SPEED,
-                )
+                def.setLevel(Deflater.BEST_SPEED)
             }
         }
         DataOutputStream(zip.buffered(BUFFER)).use { Writer(it).state(state) }
@@ -90,10 +91,7 @@ class LastScan(private val file: Path) {
                 text(folder.path)
                 text(folder.kind.name)
                 out.writeLong(folder.bytes)
-                optional(
-                    folder.changedMillis,
-                    out::writeLong,
-                )
+                optional(folder.changedMillis, out::writeLong)
                 list(folder.users, ::text)
             }
         }
@@ -109,9 +107,7 @@ class LastScan(private val file: Path) {
         }
         private fun <T : Any> optional(value: T?, write: (T) -> Unit) {
             out.writeBoolean(value != null)
-            value?.let(
-                write,
-            )
+            value?.let(write)
         }
 
         private fun entry(it: FileEntry) {
@@ -119,15 +115,11 @@ class LastScan(private val file: Path) {
             out.writeLong(it.size)
             out.writeLong(it.allocated)
             out.writeLong(it.modifiedMillis)
-            text(
-                it.fileId,
-            )
+            text(it.fileId)
             out.writeBoolean(it.primaryLink)
             out.writeBoolean(it.inActiveProject)
             optional(it.protection) { p ->
-                text(
-                    p.name,
-                )
+                text(p.name)
             }
         }
 
@@ -145,10 +137,7 @@ class LastScan(private val file: Path) {
             out.writeLong(it.finishedAtMillis)
             out.writeLong(it.freeBytes)
             list(it.projects, ::text)
-            list(
-                it.synced,
-                ::text,
-            )
+            list(it.synced, ::text)
         }
 
         private fun comparison(it: Comparison) {
@@ -156,9 +145,7 @@ class LastScan(private val file: Path) {
                 text(group.hash)
                 list(group.files, ::entry)
                 out.writeInt(group.files.indexOf(group.suggestedKeep))
-                message(
-                    group.suggestionReason,
-                )
+                message(group.suggestionReason)
                 list(group.ownBytes.entries) { (path, bytes) ->
                     text(path)
                     out.writeLong(bytes)
@@ -168,9 +155,7 @@ class LastScan(private val file: Path) {
                 entry(pair.first)
                 entry(pair.second)
                 text(pair.firstLabel)
-                text(
-                    pair.secondLabel,
-                )
+                text(pair.secondLabel)
             }
             list(it.uncertain) { item ->
                 text(item.path)
@@ -183,9 +168,7 @@ class LastScan(private val file: Path) {
             out.writeBoolean(it.nasChecked)
             list(it.nasFiles, ::entry)
             out.writeBoolean(it.exactDone)
-            out.writeBoolean(
-                it.similarDone,
-            )
+            out.writeBoolean(it.similarDone)
         }
 
         private fun cleanup(it: CleanupResult) {
@@ -195,9 +178,7 @@ class LastScan(private val file: Path) {
                 message(item.title)
                 message(item.what)
                 message(item.effect)
-                text(
-                    item.safety.name,
-                )
+                text(item.safety.name)
                 out.writeLong(item.bytes)
                 out.writeInt(item.fileCount)
                 optional(item.lastUsedMillis, out::writeLong)
@@ -207,10 +188,7 @@ class LastScan(private val file: Path) {
             out.writeLong(it.diskBytes)
             out.writeLong(it.freeBytes)
             out.writeLong(it.atMillis)
-            list(
-                it.unreadable,
-                ::text,
-            )
+            list(it.unreadable, ::text)
         }
     }
 
@@ -255,9 +233,7 @@ class LastScan(private val file: Path) {
         private fun message() = MessageFormat.read(text())
         private fun <T> list(read: () -> T): List<T> {
             val size = input.readInt()
-            return ArrayList<T>(
-                size.coerceIn(0, 1_000_000),
-            ).apply { repeat(size) { add(read()) } }
+            return ArrayList<T>(size.coerceIn(0, 1_000_000)).apply { repeat(size) { add(read()) } }
         }
         private fun <T> optional(read: () -> T): T? = if (input.readBoolean()) read() else null
 
@@ -288,9 +264,7 @@ class LastScan(private val file: Path) {
             }.toMap(),
             unreadable = list(::text), skippedLinks = input.readInt(), changedDuringScan = list(::text),
             finishedAtMillis = input.readLong(), freeBytes = input.readLong(), projects = list(::text).toSet(),
-            synced = list(
-                ::text,
-            ).toSet(),
+            synced = list(::text).toSet(),
         )
 
         private fun comparison() = Comparison(
@@ -318,14 +292,10 @@ class LastScan(private val file: Path) {
             items = list {
                 CleanItem(
                     path = text(), group = CleanGroup.valueOf(text()), title = message(), what = message(), effect = message(),
-                    safety = Safety.valueOf(
-                        text(),
-                    ),
+                    safety = Safety.valueOf(text()),
                     bytes = input.readLong(), fileCount = input.readInt(), lastUsedMillis = optional(input::readLong),
                     comeBack = optional(::text), toolCommand = optional(::text), app = optional(::text),
-                    caution = optional(
-                        ::message,
-                    ),
+                    caution = optional(::message),
                 )
             },
             diskBytes = input.readLong(),

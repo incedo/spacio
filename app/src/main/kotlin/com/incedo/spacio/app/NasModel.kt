@@ -50,10 +50,7 @@ class NasModel(
         val answer = ask(folder) {
             if (Files.isDirectory(Path(folder))) {
                 File(folder).let {
-                    DiskSpace(
-                        it.totalSpace,
-                        it.usableSpace,
-                    )
+                    DiskSpace(it.totalSpace, it.usableSpace)
                 }
             } else {
                 null

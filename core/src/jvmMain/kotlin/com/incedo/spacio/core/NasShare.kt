@@ -14,13 +14,17 @@ import kotlin.io.path.Path
 data class NasShare(val server: String, val share: String, val path: String, val address: String)
 
 object NasShares {
-    /** De eigen map op een gedeelde map. Tot en met versie 1.9 had die een Nederlandse naam, en die blijft dan in gebruik. */
+    /**
+     * De eigen map op een gedeelde map. Tot en met versie 1.9 had die een Nederlandse naam, en die blijft dan in
+     * gebruik.
+     */
     fun archiveFolder(share: Path): Path =
-        share.resolve("Spacio-archief").takeIf { Files.isDirectory(it) } ?: share.resolve(
-            "Spacio archive",
-        )
+        share.resolve("Spacio-archief").takeIf { Files.isDirectory(it) } ?: share.resolve("Spacio archive")
 
-    /** Vraagt alleen aan macOS wat er verbonden is en raakt de NAS zelf niet aan, dus dit blijft nooit hangen op een weggevallen NAS. */
+    /**
+     * Vraagt alleen aan macOS wat er verbonden is en raakt de NAS zelf niet aan, dus dit blijft nooit hangen op een
+     * weggevallen NAS.
+     */
     fun connected(): List<NasShare> = try {
         val process = ProcessBuilder("/sbin/mount").redirectError(ProcessBuilder.Redirect.DISCARD).start()
         val text = process.inputStream.bufferedReader().use { it.readText() }
@@ -46,19 +50,14 @@ object NasShares {
     }
 
     private fun decode(text: String) =
-        runCatching { URLDecoder.decode(text.replace("+", "%2B"), Charsets.UTF_8) }.getOrDefault(
-            text,
-        )
+        runCatching { URLDecoder.decode(text.replace("+", "%2B"), Charsets.UTF_8) }.getOrDefault(text)
 
     /** Maakt van wat iemand intikt een adres dat Finder kan openen, of null als het geen servernaam is. */
     fun address(input: String): String? {
         val text = input.trim().replace('\\', '/').removePrefix("smb:").trim('/')
         return if (Regex("""(?:[A-Za-z0-9._-]+@)?[A-Za-z0-9][A-Za-z0-9._-]*(/[\p{L}0-9 ._-]+)*""").matches(text)) {
             "smb://" +
-                text.replace(
-                    " ",
-                    "%20",
-                )
+                text.replace(" ", "%20")
         } else {
             null
         }
@@ -74,10 +73,7 @@ object NasShares {
         val remote = "/" + share.share.trim('/') + path.removePrefix(share.path)
         // Hoofdletters maken voor een gedeelde map niet uit.
         if (Qsync.remoteFolders(home).any {
-                isWithin(remote.lowercase(), it.lowercase()) || isWithin(
-                    it.lowercase(),
-                    remote.lowercase(),
-                )
+                isWithin(remote.lowercase(), it.lowercase()) || isWithin(it.lowercase(), remote.lowercase())
             }
         ) {
             return msg("sync.qsync_target")
