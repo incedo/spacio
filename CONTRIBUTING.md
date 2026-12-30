@@ -44,3 +44,8 @@ one command, and say which command.
 
 Not yet reviewed by a native speaker: every language except Dutch. Irish and Maltese need it most. Tell us in your pull
 request if you are a native speaker, so we can update this list.
+
+## Licence
+
+Spacio is available under the [Apache License 2.0](LICENSE). By contributing, you agree that your contribution falls under
+the same licence.

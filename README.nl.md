@@ -89,3 +89,7 @@ De app weigert in deze gevallen, en `TrustTest` bootst ze na:
 De app vraagt bij de start om Volledige schijftoegang en opent de juiste pagina. Een app kan dat niet zelf aanzetten.
 macOS koppelt de toegang aan de handtekening. `scripts/build-app.sh` ondertekent met het Apple Development-certificaat op deze Mac,
 zodat die bij een nieuwe build blijft staan. Zonder certificaat vervalt de toegang bij elke build.
+
+## Licentie
+
+Spacio valt onder de [Apache-licentie 2.0](LICENSE).

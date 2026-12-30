@@ -59,3 +59,7 @@ language has been reviewed by a native speaker yet, so corrections are very welc
 | `app` | One model per part of the app, coordinated by `AppModel`, and one file per screen in `ui` |
 
 Third-party components and their licences are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Licence
+
+Spacio is available under the [Apache License 2.0](LICENSE).
