@@ -41,6 +41,7 @@ internal object ICloud {
         val file = Path(home, "Library/Preferences/com.apple.finder.plist")
         if (!Files.isReadable(file)) return false
         val answer = Command.run("/usr/bin/defaults", "read", file.toString().removeSuffix(".plist"), name, seconds = 5)
-        return answer?.output?.decodeToString()?.trim() == "1"
+        // Zonder antwoord is de map voor de zekerheid beschermd.
+        return answer == null || answer.output.decodeToString().trim() == "1"
     }
 }

@@ -30,7 +30,9 @@ interface AppFacts {
 
     /** De maker volgens de handtekening. */
     fun team(app: String): String?
-    fun openPrograms(): List<String>
+
+    /** Paden van alle programma's die nu draaien. Null als macOS dat niet kon zeggen. */
+    fun openPrograms(): List<String>?
 
     /** Alle programma's die macOS kent, ook onderdelen van andere apps. Null als dat niet te zien is. */
     fun registeredIds(): Set<String>?
@@ -54,7 +56,8 @@ object MacAppFacts : AppFacts {
         it.startsWith("TeamIdentifier=")
     }?.substringAfter('=')?.takeIf { it.length == 10 }
 
-    override fun openPrograms(): List<String> = output(10, "/bin/ps", "-axo", "comm=")?.lines().orEmpty()
+    override fun openPrograms(): List<String>? =
+        output(10, "/bin/ps", "-axo", "comm=")?.lines()?.filter { it.isNotBlank() }?.ifEmpty { null }
 
     override fun registeredIds(): Set<String>? {
         val tool = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
@@ -108,7 +111,7 @@ class AppFinder(
             val teams = found.map { async { it.path to facts.team(it.path) } }.awaitAll().toMap()
             val names = AppNames(found.map { AppNames.Known(it.path, it.id, it.names, teams[it.path]) })
             val opened = facts.lastOpened(found.map { it.path })
-            val open = facts.openPrograms()
+            val open = facts.openPrograms().orEmpty()
 
             onProgress(msg("apps.library"))
             val roots = roots(unreadable)

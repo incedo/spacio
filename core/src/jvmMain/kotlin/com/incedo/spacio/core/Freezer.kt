@@ -427,7 +427,8 @@ class Freezer(
     }
 
     private fun requireClosed(name: String, app: String, paths: List<String>) {
-        if (facts.openPrograms().any { it.startsWith("$app/") }) throw CheckFailed(msg("quit_first", name))
+        val programs = facts.openPrograms() ?: throw CheckFailed(msg("open_files.unknown"))
+        if (programs.any { it.startsWith("$app/") }) throw CheckFailed(msg("quit_first", name))
         openFiles().find { file -> paths.any { isWithin(file.path, it) } }?.let {
             throw CheckFailed(msg("still_in_use", name, it.program))
         }

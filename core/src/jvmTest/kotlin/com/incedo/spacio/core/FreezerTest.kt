@@ -40,7 +40,7 @@ class FreezerTest {
             Files.move(path, bin.resolve("${path.name}-${System.nanoTime()}"))
         }
     }
-    private var running = emptyList<String>()
+    private var running: List<String>? = emptyList()
     private var opened = emptyList<OpenFile>()
     private val facts = object : AppFacts {
         override fun lastOpened(apps: List<String>) = emptyMap<String, Long>()
@@ -203,6 +203,10 @@ class FreezerTest {
         home.resolve("Library/Group Containers/ABCDEFGHIJ.samen").createDirectories().resolve("x").writeText(
             "van meer apps",
         )
+        // Geen antwoord van macOS is geen bewijs dat de app dicht is.
+        running = null
+        assertFailsWith<CheckFailed> { freezer().delete(found, true, true, rules) }
+        assertTrue(app.exists())
         running = listOf("$app/Contents/MacOS/Proefapp")
         assertFailsWith<CheckFailed> { freezer().delete(found, true, true, rules) }
         running = emptyList()

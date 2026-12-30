@@ -23,8 +23,13 @@ object NasShares {
      * Vraagt alleen aan macOS wat er verbonden is en raakt de NAS zelf niet aan, dus dit blijft nooit hangen op een
      * weggevallen NAS.
      */
-    fun connected(): List<NasShare> =
-        Command.run("/sbin/mount", seconds = 5)?.output?.decodeToString().orEmpty().lines().mapNotNull(::parse)
+    fun connected(): List<NasShare> = read().orEmpty()
+
+    /** Als [connected], maar stopt als macOS geen antwoord geeft. Voor controles waar "niets verbonden" iets toelaat. */
+    fun connectedForSure(): List<NasShare> = read() ?: throw CheckFailed(msg("nas_no_answer"))
+
+    private fun read(): List<NasShare>? = Command.run("/sbin/mount", seconds = 5)?.takeIf { it.succeeded }
+        ?.output?.decodeToString()?.lines()?.mapNotNull(::parse)
 
     private val line = Regex("""^//(?:([^@/]*)@)?([^/]+)/(.+?) on (/.+) \((smbfs|afpfs)\b.*\)$""")
 

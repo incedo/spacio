@@ -60,7 +60,7 @@ class Archiver(
     private val home: String = System.getProperty("user.home"),
     /** Zo lang mag een NAS niets van zich laten horen. Een schijf in rust heeft soms een halve minuut nodig. */
     private val patienceMillis: Long = 120_000,
-    private val shares: () -> List<NasShare> = NasShares::connected,
+    private val shares: () -> List<NasShare> = NasShares::connectedForSure,
 ) {
     /** Stap 1 tot en met 4. Deze stappen wijzigen of verplaatsen de bron nooit. */
     suspend fun prepare(
