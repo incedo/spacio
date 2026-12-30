@@ -5,12 +5,20 @@ complexity:
     # Een scherm in Compose is één opsomming van wat je ziet. Tests doorlopen een heel verhaal.
     ignoreAnnotated: ['Composable', 'Test']
   CyclomaticComplexMethod:
+    # Een when met één regel per geval is een tabel, geen ingewikkelde functie.
+    ignoreSimpleWhenEntries: true
     ignoreAnnotated: ['Composable', 'Test']
   LargeClass:
     excludes: ['**/*Test/**', '**/test/**']
   TooManyFunctions:
     # Een bestand met schermonderdelen heeft veel kleine functies.
     excludes: ['**/app/ui/**', '**/*Test/**', '**/test/**', '**/MacImages.kt']
+    allowedFunctionsPerClass: 20
+
+exceptions:
+  TooGenericExceptionCaught:
+    # Alleen waar een verplaatsing bij elke fout terug moet, of waar een taak zijn fout in beeld brengt.
+    active: true
 
 naming:
   FunctionNaming:
@@ -28,6 +36,9 @@ style:
     # De opmaker breekt af bij 120. Een enkele aanroep die zich niet mooi laat breken, mag iets langer.
     maxLineLength: 140
     excludes: ['**/*Test/**', '**/test/**', '**/Icons.kt']
+  ThrowsCount:
+    # Elke controle vooraf stopt met een eigen uitleg. Dat zijn er juist graag veel.
+    active: false
   ReturnCount:
     # Controles vooraan in een functie die meteen stoppen, lezen makkelijker dan geneste voorwaarden.
     excludeGuardClauses: true
