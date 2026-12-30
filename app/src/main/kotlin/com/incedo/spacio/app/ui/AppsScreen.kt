@@ -200,7 +200,7 @@ private fun AppRow(app: InstalledApp, result: AppsResult, largest: Long, open: B
             Strong(formatBytes(app.bytes), Modifier.width(80.dp))
             Box(Modifier.width(132.dp)) {
                 when {
-                    limits == null -> Unit
+                    limits == null -> Small(tr("checking"))
                     limits.park != null -> Small(tr("apps.cannot_park", limits.park!!.label), maxLines = 2)
                     frozen?.state == FrozenState.Stored -> Small(tr("apps.package_on_nas"), color = Palette.green)
                     else -> LinkText(tr("button.park")) { if (!open) onToggle(); ui.parking = app.path }

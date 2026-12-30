@@ -709,6 +709,8 @@
     <string name="limit.synced.why">En del av den här appen finns i en mapp som synkroniseras med en annan plats.</string>
     <string name="limit.system">djupt i macOS</string>
     <string name="limit.system.why">Den här appen har en del som sitter djupt i macOS, till exempel en VPN, ett antivirusprogram eller en skivanslutning. Den delen följer inte med och kan inte bara läggas tillbaka.</string>
+    <string name="limit.unknown">kunde inte kontrolleras</string>
+    <string name="limit.unknown.why">Spacio kunde inte kontrollera den här appen och låter den därför vara.</string>
 
     <string name="link.address">Namn eller IP-adress till din NAS</string>
     <string name="link.connected">Ansluten. Appen skapar en mapp %1$s där.</string>

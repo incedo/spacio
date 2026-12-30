@@ -709,6 +709,8 @@
     <string name="limit.synced.why">Una parte di questa app è in una cartella che si sincronizza con un altro posto.</string>
     <string name="limit.system">nel cuore di macOS</string>
     <string name="limit.system.why">Questa app ha una parte nel cuore di macOS, come una VPN, un antivirus o un collegamento a un disco. Quella parte non è inclusa e non si può semplicemente ripristinare.</string>
+    <string name="limit.unknown">non verificabile</string>
+    <string name="limit.unknown.why">Spacio non è riuscita a verificare questa app, quindi non la tocca.</string>
 
     <string name="link.address">Nome o indirizzo IP del NAS</string>
     <string name="link.connected">Collegato. L’app vi crea una cartella %1$s.</string>

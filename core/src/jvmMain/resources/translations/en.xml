@@ -708,6 +708,8 @@
     <string name="limit.synced.why">Part of this app is in a folder that syncs with another place.</string>
     <string name="limit.system">deep in macOS</string>
     <string name="limit.system.why">This app has a part that sits deep in macOS, such as a VPN, virus scanner or disk connection. That part does not come along and cannot simply be put back.</string>
+    <string name="limit.unknown">could not be checked</string>
+    <string name="limit.unknown.why">Spacio could not check this app, so it leaves it alone.</string>
 
     <string name="link.address">Name or IP address of your NAS</string>
     <string name="link.connected">Connected. The app makes a folder %1$s in it.</string>

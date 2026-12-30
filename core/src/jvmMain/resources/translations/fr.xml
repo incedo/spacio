@@ -709,6 +709,8 @@
     <string name="limit.synced.why">Une partie de cette app est dans un dossier synchronisé avec un autre emplacement.</string>
     <string name="limit.system">au cœur de macOS</string>
     <string name="limit.system.why">Cette app a un élément au cœur de macOS, comme un VPN, un antivirus ou une connexion de disque. Cet élément n’est pas inclus et ne peut pas être remis simplement.</string>
+    <string name="limit.unknown">impossible à vérifier</string>
+    <string name="limit.unknown.why">Spacio n’a pas pu vérifier cette app et n’y touche donc pas.</string>
 
     <string name="link.address">Nom ou adresse IP de votre NAS</string>
     <string name="link.connected">Connecté. L’app y crée un dossier %1$s.</string>

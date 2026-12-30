@@ -708,6 +708,8 @@
     <string name="limit.synced.why">Een deel van deze app staat in een map die gelijkloopt met een andere plek.</string>
     <string name="limit.system">zit diep in macOS</string>
     <string name="limit.system.why">Deze app heeft een onderdeel dat diep in macOS zit, zoals een VPN, virusscanner of schijfkoppeling. Dat gaat niet mee en kan niet zomaar terug.</string>
+    <string name="limit.unknown">niet na te kijken</string>
+    <string name="limit.unknown.why">Spacio kon deze app niet nakijken en laat hem daarom met rust.</string>
 
     <string name="link.address">Naam of IP-adres van je NAS</string>
     <string name="link.connected">Verbonden. De app maakt er een map %1$s in.</string>

@@ -462,9 +462,12 @@ class ScreensTest {
         }
         var dark by mutableStateOf(false)
         setContent { AppScreen(model, actions, ui, dark) }
-        // De vrije ruimte komt even later en schuift de knop omlaag. Een klik op dat moment valt ernaast.
+        // Het scherm vult zich nog en schuift de knop dan omlaag. Een klik op dat moment valt ernaast, dus klik tot het zoeken begint.
         waitUntil(timeoutMillis = 10_000) { model.space.total > 0 }
-        press("Kijk wat er weg kan")
+        waitUntil(timeoutMillis = 10_000) {
+            if (!model.isBusy && model.cleanup == null) press("Kijk wat er weg kan")
+            model.isBusy || model.cleanup != null
+        }
         await(model)
         // De kaart komt er vanzelf bij, zonder dat er al iets vergeleken is.
         waitUntil(timeoutMillis = 10_000) { model.proposal != null }

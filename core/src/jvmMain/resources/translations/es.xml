@@ -709,6 +709,8 @@
     <string name="limit.synced.why">Una parte de esta app está en una carpeta que se sincroniza con otro lugar.</string>
     <string name="limit.system">muy dentro de macOS</string>
     <string name="limit.system.why">Esta app tiene una parte muy dentro de macOS, como una VPN, un antivirus o una conexión de disco. Esa parte no se incluye y no se puede devolver sin más.</string>
+    <string name="limit.unknown">no se pudo comprobar</string>
+    <string name="limit.unknown.why">Spacio no ha podido comprobar esta app y por eso no la toca.</string>
 
     <string name="link.address">Nombre o dirección IP de tu NAS</string>
     <string name="link.connected">Conectado. La app crea dentro una carpeta %1$s.</string>

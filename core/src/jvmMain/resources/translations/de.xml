@@ -709,6 +709,8 @@
     <string name="limit.synced.why">Ein Teil dieser App liegt in einem Ordner, der mit einem anderen Ort abgeglichen wird.</string>
     <string name="limit.system">tief in macOS</string>
     <string name="limit.system.why">Diese App hat einen Teil tief in macOS, etwa ein VPN, einen Virenscanner oder eine Festplattenverbindung. Dieser Teil kommt nicht mit und lässt sich nicht einfach zurücklegen.</string>
+    <string name="limit.unknown">nicht prüfbar</string>
+    <string name="limit.unknown.why">Spacio konnte diese App nicht prüfen und lässt sie deshalb in Ruhe.</string>
 
     <string name="link.address">Name oder IP-Adresse deines NAS</string>
     <string name="link.connected">Verbunden. Die App legt darin einen Ordner %1$s an.</string>

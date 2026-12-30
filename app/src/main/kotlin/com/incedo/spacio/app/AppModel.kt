@@ -33,6 +33,7 @@ import com.incedo.spacio.core.Growth
 import com.incedo.spacio.core.InstalledApp
 import com.incedo.spacio.core.LastScan
 import com.incedo.spacio.core.LastUse
+import com.incedo.spacio.core.Limit
 import com.incedo.spacio.core.MacSpace
 import com.incedo.spacio.core.Message
 import com.incedo.spacio.core.NasProposal
@@ -71,6 +72,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.sync.Mutex
@@ -213,6 +215,33 @@ class AppModel(
     /** Per pad wat er met een app kan. Een app die ontbreekt is nog niet nagekeken. */
     var appLimits by mutableStateOf<Map<String, AppLimits>>(emptyMap())
         private set
+    private var checkingLimits: Job? = null
+    private var countAgain = false
+
+    /**
+     * Kijkt per app na wat ermee kan. Dat gebeurt meteen bij het tonen van de lijst, ook bij een bewaarde lijst, want de schijf
+     * bijwerken kan minuten duren. Mislukt het bij één app, dan merkt de rest daar niets van.
+     */
+    private fun checkLimits() {
+        val listed = apps?.apps ?: return
+        checkingLimits?.cancel()
+        checkingLimits = scope.launch {
+            val few = Dispatchers.IO.limitedParallelism(8)
+            appLimits = coroutineScope {
+                listed.map { app ->
+                    async(few) {
+                        app.path to try {
+                            freezer.limits(app)
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            Limit(msg("limit.unknown"), msg("limit.unknown.why")).let { AppLimits(it, it) }
+                        }
+                    }
+                }.awaitAll().toMap()
+            }
+        }
+    }
 
     /**
      * Verplaatst apps naar de prullenmand, elk met zijn cache als [withCache] dat zegt en met zijn gegevens als hij in [withData] staat.
@@ -281,12 +310,16 @@ class AppModel(
 
     /** Telt op de achtergrond. Er verandert niets op de schijf en de rest van de app blijft te gebruiken. */
     fun countApps() {
+        // Wat tijdens het tellen verandert, bijvoorbeeld een app die weggaat, staat anders na afloop weer in de lijst.
+        countAgain = isCountingApps
         if (isCountingApps) return
         isCountingApps = true
         counting = scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
             try {
                 val counted = appFinder.find { text -> scope.launch { countingApps = text } }
+                if (countAgain) return@launch
                 apps = counted
+                checkLimits()
                 // De apps zijn later klaar dan de scan, maar horen bij dezelfde meting.
                 scan?.takeIf { near(counted, it) }?.let { current ->
                     withContext(Dispatchers.IO) {
@@ -296,13 +329,13 @@ class AppModel(
                     }
                     compare()
                 }
-                appLimits = coroutineScope { counted.apps.map { app -> async(Dispatchers.IO.limitedParallelism(8)) { app.path to freezer.limits(app) } }.awaitAll().toMap() }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
                 // De vorige telling blijft staan, met een knop om het nog eens te proberen.
             } finally {
                 isCountingApps = false
+                if (countAgain && isActive) countApps()
             }
             save()
         }
@@ -350,6 +383,7 @@ class AppModel(
         cleanup = state.cleanup
         cleanupIsOld = state.cleanup != null
         if (apps == null) apps = state.apps
+        checkLimits()
         show(opened, kept)
         saved = SavedState(opened, comparison, cleanup, apps)
     }

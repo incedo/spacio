@@ -214,10 +214,11 @@ class AppModelTest {
         }
     }
 
-    private fun remembering(now: () -> Long = System::currentTimeMillis, bin: Trash = Trash { Files.move(it, trash.resolve("${it.name}-${System.nanoTime()}")) }) = AppModel(
+    private fun remembering(now: () -> Long = System::currentTimeMillis, facts: com.incedo.spacio.core.AppFacts = com.incedo.spacio.core.MacAppFacts, bin: Trash = Trash { Files.move(it, trash.resolve("${it.name}-${System.nanoTime()}")) }) = AppModel(
         store, CoroutineScope(work + thread.asCoroutineDispatcher()), archiver, Scanner(home = "/nergens"),
         cleaner = Cleaner(store, mac, bin, now = now, runningApps = { emptySet() }, openFiles = { emptyList() }), homeFolder = mac.toString(),
-        lastScan = LastScan(base.resolve("last-scan.bin")), appFinder = com.incedo.spacio.core.AppFinder(mac, listOf(mac.resolve("Applications"))),
+        lastScan = LastScan(base.resolve("last-scan.bin")), appFinder = com.incedo.spacio.core.AppFinder(mac, listOf(mac.resolve("Applications")), facts),
+        freezer = com.incedo.spacio.core.Freezer(store, archiver, mac, bin, facts, listOf(mac.resolve("Applications")), openFiles = { emptyList() }, serviceFolders = emptyList()),
     )
 
     private fun project(name: String, days: Long = 400) {
@@ -259,6 +260,45 @@ class AppModelTest {
         assertEquals(1, second.cleanup!!.items.size)
         assertTrue(a.exists() && !second.isBusy)
         assertNull(second.message)
+    }
+
+    /** De knoppen bij een app mogen niet wachten tot de hele schijf is bijgewerkt en alle apps opnieuw zijn geteld. */
+    @Test
+    fun knoppenBijAppsStaanErMeteenNaHetStarten() {
+        for (name in listOf("Een", "Twee")) {
+            file(mac, "Applications/$name.app/Contents/MacOS/$name", "programma")
+            file(mac, "Applications/$name.app/Contents/Info.plist", "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>CFBundleIdentifier</key><string>nl.proef.$name</string></dict></plist>")
+        }
+        val counting = java.util.concurrent.CountDownLatch(1)
+        fun facts(wait: Boolean) = object : com.incedo.spacio.core.AppFacts {
+            override fun lastOpened(apps: List<String>): Map<String, Long> {
+                if (wait) counting.await(20, java.util.concurrent.TimeUnit.SECONDS)
+                return emptyMap()
+            }
+            override fun team(app: String): String? = null
+            override fun openPrograms() = emptyList<String>()
+            override fun registeredIds(): Set<String>? = null
+        }
+        val first = remembering(facts = facts(false))
+        first.startScan(); first.await()
+        thread.submit { first.countApps() }.get()
+        until("tellen") { !first.isCountingApps && first.apps?.apps?.size == 2 }
+        val done = java.util.concurrent.CountDownLatch(1)
+        thread.submit { first.stop { done.countDown() } }
+        assertTrue(done.await(5, java.util.concurrent.TimeUnit.SECONDS))
+
+        val second = remembering(facts = facts(true))
+        until("nakijken") { second.appLimits.size == 2 }
+        assertTrue(second.appLimits.values.all { it.delete == null && it.park == null })
+
+        // Tijdens het tellen gaat er een app weg. Die mag daarna niet terugkomen in de lijst.
+        until("opnieuw tellen") { second.isCountingApps }
+        thread.submit { second.deleteApps(second.apps!!.apps.filter { it.name == "Een" }, withCache = true, withData = emptySet()) }.get()
+        until("verwijderen") { !second.isBusy }
+        assertEquals(listOf("Twee"), second.apps!!.apps.map { it.name }, second.message.toString())
+        counting.countDown()
+        until("klaar met tellen") { !second.isCountingApps }
+        assertEquals(listOf("Twee"), second.apps!!.apps.map { it.name })
     }
 
     /** Een project dat intussen weer in gebruik is, verdwijnt niet op grond van een oud lijstje. */
