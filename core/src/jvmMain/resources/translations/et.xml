@@ -1,0 +1,1386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Andke uuesti juurdepääs: %1$s</string>
+    <string name="access.already">Kui %1$s on juba loendis, jätke see samm vahele.</string>
+    <string name="access.done">Valmis. %1$s märkab seda ise ja avaneb vajadusel uuesti.</string>
+    <string name="access.drag">Lohistage ikoon väikesest aknast loendisse.</string>
+    <string name="access.drag_this">Lohistage see ikoon loendisse</string>
+    <string name="access.icon">%1$s, lohistage see loendisse</string>
+    <string name="access.lost">Uue versiooni tõttu on ketta juurdepääs aegunud. Selle taastate hetkega.</string>
+    <string name="access.no_drag">Kas lohistamine ei tööta? Näita Finderis</string>
+    <string name="access.once">Andke juurdepääs üks kord ja küsimusi enam ei tule</string>
+    <string name="access.promise">Ka juurdepääsuga ei korista %1$s midagi ilma teie nõusolekuta ja midagi ei saadeta internetti. Kui jätate selle vahele, töötab kõik, kuid macOS küsib iga kausta kohta eraldi. Saate seda teha ka hiljem Seadetes.</string>
+    <string name="access.remove_old">Klõpsake loendis vanal kirjel %1$s ja eemaldage see miinusnupuga.</string>
+    <string name="access.stuck">Kas lüliti on sees, aga midagi ei juhtu?</string>
+    <string name="access.switch">Lülitage sisse lüliti kirje %1$s kõrval. macOS küsib parooli või sõrmejälge.</string>
+    <string name="access.then_switch">Seejärel lülitage sisse lüliti kirje %1$s kõrval.</string>
+    <string name="access.turn_on">Lülitage loendis sisse %1$s</string>
+    <string name="access.usage">%1$s vaatab siin, kui palju ruumi teie failid võtavad. Ilma teie nõusolekuta ei muutu midagi.</string>
+    <string name="access.why">Muidu küsib macOS iga kausta kohta, kas %1$s tohib sinna vaadata. Selle saate sisse lülitada ainult teie, ükski rakendus ei saa seda ise teha.</string>
+    <string name="access.window">Andke juurdepääs: %1$s</string>
+
+    <string name="advice.app_fills">Rakendus lisab õiged nimed ise. Mudel neid ei näe.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">NASis juba identne ja %1$s päev muutmata.</item>
+        <item quantity="other">NASis juba identne ja %1$s päeva muutmata.</item>
+    </plurals>
+    <string name="advice.ask">Esitage küsimus oma failide kohta, näiteks:</string>
+    <string name="advice.collecting">Andmete kogumine</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">%1$s päev muutmata, kuid koopia NASis pole kinnitatud.</item>
+        <item quantity="other">%1$s päeva muutmata, kuid koopia NASis pole kinnitatud.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Koopia NASis pole veel kinnitatud.</string>
+    <string name="advice.copy_first_title">Kõigepealt kopeerida</string>
+    <string name="advice.example">Soovin vabastada 30 GB. Millised videod võivad minna NASi?</string>
+    <string name="advice.example_installers">Millised paigaldusfailid võib minu Macist eemaldada?</string>
+    <string name="advice.facts">Kasutatud andmed</string>
+    <string name="advice.ignored">Eiratud</string>
+    <string name="advice.keep">Ei vasta arhiveerimise reeglitele.</string>
+    <string name="advice.local">Kohalik mudel</string>
+    <string name="advice.model_failed">Kohalik mudel andis vea (%1$s).</string>
+    <string name="advice.model_sees">Mudel saab ainult ajutise koodi. See ei saa faile muuta.</string>
+    <string name="advice.on_nas">Juba NASis</string>
+    <string name="advice.on_nas.why">Sisu on identne. Pärast varukoopia kontrollimist võib kohaliku koopia eemaldada.</string>
+    <string name="advice.placeholder">Esitage küsimus oma failide kohta</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s ettepanek ei vastanud neile ja jäeti välja.</item>
+        <item quantity="other">%1$s ettepanekut ei vastanud neile ja jäeti välja.</item>
+    </plurals>
+    <string name="advice.scan_first">Skannige kõigepealt kaust.</string>
+    <string name="advice.show_model">Näita, mida mudel näeb</string>
+    <string name="advice.show_names">Näita õigeid nimesid</string>
+    <string name="advice.source">Allikas: %1$s. Rakendus kontrollib iga ettepanekut kindlate reeglitega.</string>
+    <string name="advice.source.model">kohalik mudel %1$s</string>
+    <string name="advice.source.rules">kindlad reeglid</string>
+    <string name="advice.stays">Jääb Maci</string>
+    <string name="advice.stays.why">Kinnitatud, kasutusel või algfiltrist väljas.</string>
+    <string name="advice.subtitle">Rakendus kogub andmed, tehisaru sorteerib ja selgitab.</string>
+    <string name="advice.summary.none">Ükski neist failidest ei sobi praegu NASi.</string>
+    <string name="advice.summary.not_on_nas">Sobib %1$s. Koopia NASis pole veel kinnitatud.</string>
+    <string name="advice.summary.on_nas">Sobivast mahust %1$s on %2$s ka NASis.</string>
+    <string name="advice.summary.short">Küsisite %1$s. Sobib %2$s, seega sellest ei piisa.</string>
+    <string name="advice.title">Küsi nõu tehisarult</string>
+    <string name="advice.uncertain">Ebakindel.</string>
+    <string name="advice.unusable">Kohalik mudel ei andnud kasutatavat vastust. See nõuanne tuleb kindlatest reeglitest.</string>
+    <string name="advice.waiting">Ootel: %1$s</string>
+    <string name="advice.words.archive">paigaldus, paigaldaja, zip, dmg</string>
+    <string name="advice.words.audio">heli, muusika, audio</string>
+    <string name="advice.words.document">dokument</string>
+    <string name="advice.words.photo">foto, pilt</string>
+    <string name="advice.words.video">video, film, eksport</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">%1$s päev tagasi</item>
+        <item quantity="other">%1$s päeva tagasi</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">%1$s kuu tagasi</item>
+        <item quantity="other">%1$s kuud tagasi</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">%1$s aasta tagasi</item>
+        <item quantity="other">%1$s aastat tagasi</item>
+    </plurals>
+
+    <string name="already_there">Asukohas %1$s on juba fail.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s ja veel %2$s</item>
+        <item quantity="other">%1$s ja veel %2$s</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio loob indeksi uuesti.</string>
+    <string name="android_studio.what">Android Studio indeks.</string>
+
+    <string name="apps.cache_of">Teie rakenduste vahemälu</string>
+    <string name="apps.can_take_off">Nüüd võite rakenduse ja selle andmed Macist eemaldada.</string>
+    <string name="apps.cannot_park">Ei saa hoiule panna: %1$s</string>
+    <string name="apps.changes_nothing">See ei muuda midagi.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">%1$s rakendus valitud, kokku %2$s.</item>
+        <item quantity="other">%1$s rakendust valitud, kokku %2$s.</item>
+    </plurals>
+    <string name="apps.counting">Teie rakenduste kokkuarvutamine</string>
+    <string name="apps.counting_button">Loendamine…</string>
+    <string name="apps.data_of">Rakenduste andmed</string>
+    <string name="apps.data_of_yours">Teie rakenduste andmed</string>
+    <string name="apps.delete.again">Saab uuesti paigaldada.</string>
+    <string name="apps.delete.data">Andmed ja seaded</string>
+    <string name="apps.delete.data.why">Siin võib olla projekte, sõnumeid või litsentse. Kui te seda ei märgi, leiab uus paigaldus kõik taas üles.</string>
+    <string name="apps.delete.footer">Kokku %1$s. Ruum vabaneb, kui tühjendate prügikasti.</string>
+    <string name="apps.delete.open">Sulgege kõigepealt rakendus, muidu jääb see alles.</string>
+    <string name="apps.delete.why">Kõik märgitu läheb prügikasti. Kuni te seda ei tühjenda, saate selle siit ühe klõpsuga tagasi panna. Kaustad, mida rakendus jagab teiste rakendustega, jäävad alles.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Kas eemaldada %1$s rakendus?</item>
+        <item quantity="other">Kas eemaldada %1$s rakendust?</item>
+    </plurals>
+    <string name="apps.delete_one">Kas eemaldada %1$s?</string>
+    <string name="apps.failed">Loendamine ebaõnnestus</string>
+    <string name="apps.failed.why">Midagi pole muudetud. Proovige uuesti.</string>
+    <string name="apps.in_trash">Prügikastis, %1$s</string>
+    <string name="apps.in_trash.why">Ruum vabaneb, kui tühjendate prügikasti. Seni saab kõik tagasi panna.</string>
+    <string name="apps.largest">Suurimad</string>
+    <string name="apps.last_changed">Viimati muudetud: %1$s</string>
+    <string name="apps.least_used">Vähim kasutatud</string>
+    <string name="apps.library">Teie teegikausta (Library) läbivaatamine</string>
+    <string name="apps.library_folder">Teie teegikaust (Library)</string>
+    <string name="apps.name_open">%1$s, praegu avatud</string>
+    <string name="apps.no_date">macOS pole nende kohta kuupäeva salvestanud. See ei tähenda, et te neid kunagi ei kasuta.</string>
+    <string name="apps.no_delete">Siin ei saa eemaldada</string>
+    <string name="apps.no_park">Seda rakendust ei saa hoiule panna</string>
+    <string name="apps.open_now">Praegu avatud</string>
+    <string name="apps.package_checked">Kontrollitud pakett teie NASis</string>
+    <string name="apps.package_checked_twice">Kontrollitud pakett teie NASis, koos teise koopiaga</string>
+    <string name="apps.package_on_nas">Pakett teie NASis</string>
+    <string name="apps.park.goes">See läheb kaasa: rakendus, selle andmed ja seaded</string>
+    <string name="apps.park.not">See ei lähe kaasa: vahemälu, Keychaini paroolid ja teiste rakendustega jagatud kaustad. Pärast tagasipanekut peate võib-olla uuesti sisse logima või litsentsi sisestama. Esialgu ei eemaldata Macist midagi.</string>
+    <string name="apps.park.offer">Kas te ei vaja seda mõnda aega? Pange NASi hoiule</string>
+    <string name="apps.park.offer.why">Rakendus ja selle andmed lähevad koos ühte paketti. Hiljem panete kõik ühe klõpsuga tagasi.</string>
+    <string name="apps.park_needs_nas">Rakendusi saate hoiule panna kohe, kui olete valinud NASi kausta. Eemaldamine juba töötab.</string>
+    <string name="apps.parked">Teie NASis hoiul, %1$s</string>
+    <string name="apps.parked_at">%1$s, kohas %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">%1$s rakenduses, mida kasutate harva</item>
+        <item quantity="other">%1$s rakenduses, mida kasutate harva</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Kasutamise märke pole vähemalt %1$s päev.</item>
+        <item quantity="other">Kasutamise märke pole vähemalt %1$s päeva.</item>
+    </plurals>
+    <string name="apps.removed">Eemaldatud: %1$s</string>
+    <string name="apps.searching">Teie rakenduste otsimine</string>
+    <string name="apps.second_copy_first">Kui seal on andmeid, mida te ei tohi kaotada, tehke kõigepealt teine koopia teisele andmekandjale.</string>
+    <string name="apps.subtitle">Kui palju võtavad teie rakendused koos kõigega, mida nad taustal hoiavad.</string>
+    <string name="apps.tab">Rakendused, %1$s</string>
+    <string name="apps.tab_library">Teek</string>
+    <string name="apps.take_off">Kas eemaldada Macist %1$s?</string>
+    <string name="apps.take_off.only_nas">Kui selle tühjendate, on NAS ainus koht, kus see veel olemas on.</string>
+    <string name="apps.take_off.second">Teine koopia on ka teie varukoopiate kettal.</string>
+    <string name="apps.take_off.why">Spacio loeb kõigepealt paketi uuesti läbi. Seejärel lähevad rakendus, selle andmed ja vahemälu prügikasti.</string>
+    <string name="apps.title">Rakendused ja teek</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">macOS ei lubanud Spaciol %1$s kausta vaadata. Selle sisu pole arvestatud.</item>
+        <item quantity="other">macOS ei lubanud Spaciol %1$s kausta vaadata. Nende sisu pole arvestatud.</item>
+    </plurals>
+    <string name="apps.users">Kokku %1$s</string>
+
+    <string name="archive.attribute_missing">NASi koopial puudub Finderi atribuut (%1$s).</string>
+    <string name="archive.checking_backup">Varukoopia kontrollimine</string>
+    <string name="archive.checking_copy">NASi koopia kontrollimine</string>
+    <string name="archive.checking_destination">Sihtkoha kontrollimine</string>
+    <string name="archive.choose_nas">Valige kõigepealt NASi kaust.</string>
+    <string name="archive.connection_lost">Ühendus või lugemine katkes. Originaal on endiselt Macis.</string>
+    <string name="archive.copy_changed">NASi koopia on muutunud.</string>
+    <string name="archive.copy_unreachable">NASi koopia pole praegu kättesaadav.</string>
+    <string name="archive.copying">NASi kopeerimine</string>
+    <string name="archive.date_differs">NASi koopia muutmiskuupäev erineb originaali omast.</string>
+    <string name="archive.hash_mismatch">NASi koopia ei vasta sisu salvestatud sõrmejäljele.</string>
+    <string name="archive.interrupted">Katkestatud. Originaal on endiselt Macis.</string>
+    <string name="archive.nas_full">NASis pole piisavalt vaba ruumi.</string>
+    <string name="archive.nas_unreachable">NASi kaust pole kättesaadav.</string>
+    <string name="archive.no_copy">Selle faili kohta pole teada ühtegi koopiat NASis.</string>
+    <string name="archive.not_checked">Kontrollimised pole veel lõppenud.</string>
+    <string name="archive.other_file">NASis on sellel teel juba teine fail. Rakendus ei kirjuta seda üle.</string>
+    <string name="archive.other_nas">See pole NASi kaust, mille varem ühendasite.</string>
+    <string name="archive.overlap">NASi kaust ja Maci kaust kattuvad.</string>
+    <string name="archive.pinned">See kaust on vahepeal kinnitatud.</string>
+    <string name="archive.read_back_differs">Tagasi loetud koopia erineb originaalist.</string>
+    <string name="archive.same_disk">NASi kaust on samal kettal kui Maci kaust.</string>
+    <string name="archive.source_changed">Originaal on muutunud.</string>
+    <string name="archive.source_changed_rescan">Originaal on muutunud. Skannige uuesti.</string>
+    <string name="archive.source_gone">Originaali pole enam sellel teel.</string>
+    <string name="archive.trash_failed">macOS ei saanud faili prügikasti teisaldada.</string>
+
+    <string name="archiving.agree">Ma ei vaja seda faili teel olles</string>
+    <string name="archiving.choose_nas">Valige kõigepealt kaust oma NASis.</string>
+    <string name="archiving.compared_again">Vahetult enne teisaldamist võrreldakse kõiki koopiaid veel kord.</string>
+    <string name="archiving.different">Kui sisu erineb, saab koopia oma nime. Midagi ei kirjutata üle.</string>
+    <string name="archiving.footer">Valitud %1$s, veel kopeerida %2$s. Maci failid jäävad alles, kuni kinnitate need ükshaaval.</string>
+    <string name="archiving.goes_to_trash">Läheb prügikasti</string>
+    <string name="archiving.no_copy">Koopiat veel pole</string>
+    <string name="archiving.no_tasks">Avatud ülesandeid pole</string>
+    <string name="archiving.no_tasks.why">Failid, mille kopeerite NASi, tulevad siia kontrollimiseks ja kinnitamiseks.</string>
+    <string name="archiving.none">Midagi pole veel valitud</string>
+    <string name="archiving.none.why">Ettepanek näitab, millest te Macis ilmselt puudust ei tunne. Saate valida ka ise vaates Kettaruum.</string>
+    <string name="archiving.not_found">Veel leidmata</string>
+    <string name="archiving.second_copy">Teine koopia</string>
+    <string name="archiving.stays_on_nas">Jääb NASi</string>
+    <string name="archiving.subtitle">Kopeerige, kontrollige, vaadake varukoopia üle ja koristage alles siis.</string>
+    <string name="archiving.tab_confirm">2. Kontrolli ja kinnita, %1$s</string>
+    <string name="archiving.tab_copy">1. Kopeeri NASi</string>
+    <string name="archiving.unreachable">%1$s, skannimise ajal kättesaamatu</string>
+
+    <string name="backup.choose">Valige varukoopiate kaust, et seda versiooni saaks kinnitada.</string>
+    <string name="backup.none_yet">Täpselt selle versiooniga varukoopiat pole veel leitud.</string>
+    <string name="backup.overlap">Varukoopiate kaust kattub Maci või NASi kaustaga ega lähe varukoopiana arvesse.</string>
+    <string name="backup.same_storage">Varukoopia on samal andmekandjal kui NASi kaust ega ole seega sõltumatu.</string>
+    <string name="backup.unreachable">Varukoopiate kaust pole kättesaadav.</string>
+
+    <string name="build_result">Ehitustulemus: %1$s</string>
+    <string name="build_result.what">Kõik, mille on ehitanud %1$s.</string>
+
+    <string name="built.title">ehitustulemus (%1$s)</string>
+    <string name="built.what">Vahetulemused, mis tekivad käivitamisel või ehitamisel iseenesest.</string>
+
+    <string name="busy">Hõivatud</string>
+
+    <string name="button.arrange_access">Korrasta korraga ära</string>
+    <string name="button.ask">Küsi</string>
+    <string name="button.back">Tagasi</string>
+    <string name="button.bring_back">Too Maci tagasi</string>
+    <string name="button.cancel">Loobu</string>
+    <string name="button.change">Muuda</string>
+    <string name="button.check_proposal">Kontrolli seda ettepanekut</string>
+    <string name="button.choose_all">Vali kõik, %1$s</string>
+    <string name="button.choose_backup">Vali varukoopiate kaust</string>
+    <string name="button.choose_duplicates">Vali duplikaatidest</string>
+    <string name="button.choose_folder">Vali kaust</string>
+    <string name="button.choose_suggested">Vali kõikjal soovitus</string>
+    <string name="button.clear_choice">Tühjenda valik</string>
+    <string name="button.clear_choices">Tühjenda valikud</string>
+    <string name="button.clear_filters">Tühjenda filtrid</string>
+    <string name="button.clear_selection">Eemalda kõik märked</string>
+    <string name="button.close">Sulge</string>
+    <string name="button.connect">Ühenda</string>
+    <string name="button.connect_nas">Ühendage oma NAS</string>
+    <string name="button.continue">Jätka</string>
+    <string name="button.continue_with">Jätka: %1$s</string>
+    <string name="button.copy">Kopeeri</string>
+    <string name="button.copy_to_nas">Kopeeri NASi</string>
+    <string name="button.count_apps">Arvuta rakendused kokku</string>
+    <string name="button.count_files">Arvuta failid kokku</string>
+    <string name="button.delete">Eemalda</string>
+    <string name="button.delete_dots">Eemalda…</string>
+    <string name="button.find">Vaata, mida võib eemaldada</string>
+    <string name="button.find_duplicates">Otsi duplikaate</string>
+    <string name="button.find_first">Vaata enne, mida võib eemaldada</string>
+    <string name="button.give_access">Anna juurdepääs</string>
+    <string name="button.ignore">Eira</string>
+    <string name="button.in_finder">Finderis</string>
+    <string name="button.make_package">Loo pakett</string>
+    <string name="button.move_to_trash">Teisalda prügikasti</string>
+    <string name="button.never">Ära kunagi korista</string>
+    <string name="button.not_now">Mitte praegu</string>
+    <string name="button.open_in_space">Ava kettaruumi vaates</string>
+    <string name="button.open_page">Ava õige leht</string>
+    <string name="button.open_terminal">Ava Terminal</string>
+    <string name="button.open_trash">Ava prügikast</string>
+    <string name="button.park">Pane NASi hoiule</string>
+    <string name="button.pin">Kinnita</string>
+    <string name="button.prepare_archive">Valmista arhiveerimine ette</string>
+    <string name="button.prepare_clean">Valmista koristus ette</string>
+    <string name="button.prepare_copy">Valmista kopeerimine ette</string>
+    <string name="button.preview">Eelvaade</string>
+    <string name="button.put_all_back">Pane kõik tagasi</string>
+    <string name="button.put_back">Pane tagasi</string>
+    <string name="button.recheck">Kontrolli kõike uuesti</string>
+    <string name="button.reconnect">Ühenda uuesti</string>
+    <string name="button.recount">Arvuta uuesti</string>
+    <string name="button.remove_task">Eemalda loendist</string>
+    <string name="button.reopen">Ava %1$s uuesti</string>
+    <string name="button.rescan">Skanni uuesti</string>
+    <string name="button.review_clean">Vaata üle ja korista</string>
+    <string name="button.scan">Skanni</string>
+    <string name="button.scan_files">Skanni minu failid</string>
+    <string name="button.search_again">Otsi uuesti</string>
+    <string name="button.second_copy">Tee teine koopia</string>
+    <string name="button.share">Jaga seda tulemust</string>
+    <string name="button.share_space">Säilita kõik, jaga ruumi</string>
+    <string name="button.show">Näita</string>
+    <string name="button.show_in_finder">Näita Finderis</string>
+    <string name="button.show_on_map">Näita kaardil</string>
+    <string name="button.stays_on_mac">Jääb Maci</string>
+    <string name="button.stop">Peata</string>
+    <string name="button.take_off">Eemalda Macist</string>
+    <string name="button.to_overview">Tagasi ülevaatesse</string>
+    <string name="button.to_settings">Ava seaded</string>
+    <string name="button.to_space">Ava kettaruum</string>
+    <string name="button.trash_this">Teisalda see prügikasti</string>
+    <string name="button.unpin">Vabasta</string>
+    <string name="button.use_this">Kasuta seda</string>
+    <string name="button.verify_copies">Kontrolli koopiaid</string>
+    <string name="button.view">Vaata</string>
+    <string name="button.view_app">Vaata rakendust</string>
+    <string name="button.view_in_cleanup">Vaata koristuse vaates</string>
+    <string name="button.view_per_app">Vaata rakenduste kaupa</string>
+    <string name="button.view_proposal">Vaata ettepanekut</string>
+    <string name="button.view_selection">Vaata valikut</string>
+
+    <string name="cache.effect">Rakendus laadib kõik uuesti alla. Sulgege see enne koristamist.</string>
+    <string name="cache.title">Vahemälu: %1$s</string>
+    <string name="cache.what">Selle rakenduse ajutised failid, näiteks juba laaditud pildid ja lehed.</string>
+
+    <string name="changed_during_check">%1$s muutus kontrollimise ajal.</string>
+
+    <string name="changed_since_scan">%1$s on pärast skannimist muutunud.</string>
+
+    <string name="changed_since_scan_rescan">%1$s on pärast skannimist muutunud. Skannige uuesti.</string>
+
+    <string name="checking">Kontrollimine…</string>
+
+    <string name="choose_item">Vali %1$s</string>
+
+    <string name="clean.changed">%1$s on pärast otsimist muutunud. Otsige uuesti.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s üksus on eelmisest korrast muutunud ja jääb alles. Vaadake see kõigepealt uuesti üle.</item>
+        <item quantity="other">%1$s üksust on eelmisest korrast muutunud ja jäävad alles. Vaadake need kõigepealt uuesti üle.</item>
+    </plurals>
+    <string name="clean.effect.automatic">See tuleb iseenesest tagasi, kui projekti uuesti käivitate või ehitate. Ühe korra võtab see kauem aega.</string>
+    <string name="clean.effect.packages">Projekt käivitub alles siis, kui olete paketid uuesti alla laadinud.</string>
+    <string name="clean.effect.rebuild">Selle peate ise uuesti ehitama.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">%1$s kaust kontrollitud</item>
+        <item quantity="other">%1$s kausta kontrollitud</item>
+    </plurals>
+    <string name="clean.linked">Seda kausta kasutab lingi kaudu ka projekt %1$s.</string>
+    <string name="clean.no_longer_safe">Pole enam kindel, et %1$s on ohutu eemaldada. Otsige uuesti.</string>
+    <string name="clean.no_package_list">Pakettide loendit ei leitud, seega ei pruugi te hiljem teada, mis siin oli.</string>
+    <string name="clean.no_versions">Kuskil pole kirjas, millised täpsed versioonid siin on. Hiljem võite saada uuemad, mille tõttu vana projekt võib töötamast lakata.</string>
+    <string name="clean.now_synced">%1$s on kaustas, mida pärast otsimist sünkroonitakse teise kohaga. Otsige uuesti.</string>
+    <string name="clean.outside_home">%1$s on väljaspool teie kodukausta.</string>
+    <string name="clean.partly_unreadable">Rakendus ei tohtinud osa sellest lugeda, seega pole kõike kontrollitud.</string>
+    <string name="clean.pinned">%1$s on kinnitatud.</string>
+    <string name="clean.quit_first">Sulgege kõigepealt %1$s. Seejärel võib eemaldada: %2$s.</string>
+    <string name="clean.rechecking">Kontrollimine, kas kõik on endiselt õige</string>
+    <string name="clean.release">Siin on teie rakenduse avaldamiseks valmis versioon. Hoidke see alles, kui seda veel vajate.</string>
+    <string name="clean.searching">Eemaldatava otsimine</string>
+    <string name="clean.tracked">See kaust on salvestatud giti, seega võib see olla rohkem kui ehitustulemus.</string>
+    <string name="clean.use_tool">Koristage %1$s programmi enda abil.</string>
+
+    <string name="cleanup.choose_safe">Vali kõik ohutu</string>
+    <string name="cleanup.choose_safe_in">Vali kõik ohutu: %1$s</string>
+    <string name="cleanup.confirm">Kõik läheb prügikasti. Kui mõtlete ümber, panete selle ühe klõpsuga tagasi.</string>
+    <string name="cleanup.denied">Kõike pole kontrollitud</string>
+    <string name="cleanup.denied.one">macOS ei lubanud rakendusel igale poole vaadata, näiteks %1$s. Seal võib olla veel midagi.</string>
+    <string name="cleanup.goes">See läheb prügikasti</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s üksus, kokku umbes %2$s. Eemaldage märge, et see alles jätta.</item>
+        <item quantity="other">%1$s üksust, kokku umbes %2$s. Eemaldage märge sellelt, mille soovite alles jätta.</item>
+    </plurals>
+    <string name="cleanup.move">Teisalda prügikasti %1$s</string>
+    <string name="cleanup.not_yet">Veel pole otsitud</string>
+    <string name="cleanup.not_yet.why">Rakendus vaatab teadaolevatesse kohtadesse ja teie projektidesse. Vaatamine ei muuda midagi.</string>
+    <string name="cleanup.nothing.why">Teadaolevates kohtades pole midagi suurt. Siin on teie Mac juba puhas.</string>
+    <string name="cleanup.subtitle">Mida programmid on hoidnud ja projektid, millega te enam ei tööta.</string>
+
+    <string name="column.file">Fail</string>
+    <string name="column.freed">Vabaneb</string>
+    <string name="column.name">Nimi</string>
+    <string name="column.nas_copy">NASi koopia</string>
+    <string name="column.project">Projekt</string>
+    <string name="column.share">Osakaal</string>
+    <string name="column.size">Suurus</string>
+    <string name="column.type">Liik</string>
+    <string name="column.unchanged">Muutmata</string>
+    <string name="column.which_stays">Milline koopia jääb?</string>
+
+    <string name="compare.photos">Sarnaste fotode otsimine: %1$s/%2$s, kohas %3$s</string>
+    <string name="compare.progress">%1$s, %2$s/%3$s faili, kohas %4$s</string>
+    <string name="compare.quick">Kiirvõrdlus</string>
+    <string name="compare.quick_nas">Kiirvõrdlus NASiga</string>
+    <string name="compare.read">%1$s/%2$s võrreldud</string>
+    <string name="compare.videos">Sarnaste videote otsimine: %1$s/%2$s, kohas %3$s</string>
+
+    <string name="connection_lost">Ühendus või lugemine katkes. Proovige uuesti.</string>
+
+    <string name="copied">Kopeeritud</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s päev</item>
+        <item quantity="other">%1$s päeva</item>
+    </plurals>
+
+    <string name="derived_data.what">Xcode'i vahetulemused.</string>
+
+    <string name="device_support.effect">Xcode laadib selle uuesti alla, kui ühendate selle versiooniga seadme.</string>
+    <string name="device_support.title">Tugi: %1$s</string>
+    <string name="device_support.version">Tugi: %1$s %2$s</string>
+    <string name="device_support.what">Abifailid vigade otsimiseks ühendatud seadmes, iga süsteemiversiooni kohta.</string>
+
+    <string name="disk.free">Vaba</string>
+    <string name="disk.label">Ketas: %1$s</string>
+    <string name="disk.other">Muu hõivatud</string>
+    <string name="disk.safe">Võib eemaldada</string>
+    <string name="disk.used">Hõivatud</string>
+
+    <string name="docker.effect">Ärge visake seda faili ise ära, sest kaotate ka andmebaasid. Käsk eemaldab peatatud konteinerid ja kasutamata tõmmised ning küsib teilt enne üle.</string>
+    <string name="docker.what">Kõik, mida Docker hoiab: tõmmised, konteinerid ja andmed, näiteks andmebaasid.</string>
+
+    <string name="duplicate.not_equal">Failid pole enam identsed.</string>
+    <string name="duplicate.one_gone">Ühte kahest failist pole enam olemas.</string>
+    <string name="duplicate.only_apfs">Ruumi jagamine töötab ainult Maci sama ketta piires (APFS).</string>
+    <string name="duplicate.same_file">Mõlemad teed viivad sama failini.</string>
+
+    <string name="duplicates.all_stay">Kõik failid jäävad alles</string>
+    <string name="duplicates.always_stays">Jääb alati: %1$s</string>
+    <string name="duplicates.busy.why">Üleval näete, kui kaugel rakendus on. Kettaruumi kaart on valmis.</string>
+    <string name="duplicates.can_free">Umbes %1$s võib vabaneda, kui jätate igast rühmast alles ühe koopia.</string>
+    <string name="duplicates.choose">Valige iga rühma kohta, milline koopia jääb.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">%1$s fail koristamiseks valitud, kokku %2$s.</item>
+        <item quantity="other">%1$s faili koristamiseks valitud, kokku %2$s.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Iga paari võrreldakse kõigepealt veel kord. Vana koopia läheb prügikasti.</string>
+    <string name="duplicates.confirm_trash">Iga paari võrreldakse vahetult enne teisaldamist uuesti. Rakendus prügikasti ei tühjenda.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s koopia, suurus %2$s</item>
+        <item quantity="other">%1$s koopiat, igaüks %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Kas see on õige?</string>
+    <string name="duplicates.none">Duplikaatfaile pole</string>
+    <string name="duplicates.none.why">Täpselt sama sisuga faile ei leitud.</string>
+    <string name="duplicates.none_cost">Ruumi võtvaid duplikaate pole.</string>
+    <string name="duplicates.not_all">Kõike pole veel võrreldud</string>
+    <string name="duplicates.not_all.why">Rakendus otsib täpselt sama sisuga koopiaid. Juba võrreldu jääb salvestatuks.</string>
+    <string name="duplicates.review">Otsustage ise, %1$s</string>
+    <string name="duplicates.share.why">macOS saab identsete failide sisu salvestada ainult ühe korra. Te ei märka midagi: kui hiljem ühte muudate, siis teine ei muutu.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Ühine ruum %1$s failile</item>
+        <item quantity="other">Ühine ruum %1$s failile</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">%1$s rühm on sama sisuga, kuid jagab juba kettal ruumi. Koristamisest pole kasu.</item>
+        <item quantity="other">%1$s rühma on sama sisuga, kuid jagavad juba kettal ruumi. Koristamisest pole kasu.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Veel %1$s rühm jagab juba ruumi ja pole siin loendis.</item>
+        <item quantity="other">Veel %1$s rühma jagab juba ruumi ja pole siin loendis.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Jagab ruumi:</string>
+    <string name="duplicates.similar_stopped">Need on kõik täpsed koopiad. Sarnaste fotode ja videote otsimine peatati.</string>
+    <string name="duplicates.still_similar">Need on kõik täpsed koopiad. Rakendus otsib veel sarnaseid fotosid ja videoid. Kas pole vaja? Klõpsake üleval nuppu Peata ja saate siin kohe jätkata.</string>
+    <string name="duplicates.subtitle">Leidke koopiad, millel on täpselt sama sisu.</string>
+    <string name="duplicates.suggestion">Soovitus: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Täpselt samad, %1$s rühm</item>
+        <item quantity="other">Täpselt samad, %1$s rühma</item>
+    </plurals>
+    <string name="duplicates.title">Duplikaatfailid</string>
+    <string name="duplicates.trash.why">Vasakul on see, mis läheb prügikasti, paremal see, mis jääb.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Teisalda %1$s fail prügikasti</item>
+        <item quantity="other">Teisalda %1$s faili prügikasti</item>
+    </plurals>
+    <string name="duplicates.unfinished">Rakendus alles võrdleb või on selle peatanud.</string>
+    <string name="duplicates.up_to">kuni %1$s</string>
+
+    <string name="editor.cache">%1$s, vahemälu</string>
+    <string name="editor.code">%1$s, salvestatud kood</string>
+    <string name="editor.code_cache">%1$s, koodi vahemälu</string>
+    <string name="editor.effect">%1$s loob selle uuesti ja käivitub ühe korra aeglasemalt.</string>
+    <string name="editor.extensions">%1$s, laiendused</string>
+    <string name="editor.what">Ajutised failid: %1$s. Teie seaded ja vestlused on mujal.</string>
+
+    <string name="emulator.effect">Telefon ja kõik selles olev kaob. Android Studios saate luua uue.</string>
+    <string name="emulator.name">Androidi telefon %1$s</string>
+    <string name="emulator.title">Androidi emulaator</string>
+    <string name="emulator.what">Simuleeritud Androidi telefon koos sinna pandud rakenduste ja andmetega.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s fail</item>
+        <item quantity="other">%1$s faili</item>
+    </plurals>
+
+    <string name="filter.any_age">Igas vanuses</string>
+    <string name="filter.any_nas">Iga NASi olek</string>
+    <string name="filter.any_size">Igas suuruses</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Alates %1$s päevast</item>
+        <item quantity="other">Alates %1$s päevast</item>
+    </plurals>
+    <string name="filter.from_size">Alates %1$s</string>
+    <string name="filter.name">Otsi nime järgi</string>
+    <string name="filter.one_year">Alates 1 aastast</string>
+    <string name="filter.sort">Liik: %1$s</string>
+
+    <string name="folder.build">Sageli rakenduse ehitamise tulemus.</string>
+    <string name="folder.cache">Terminali programmide ajutised failid, näiteks Hugging Face'i tehisaru mudelid.</string>
+    <string name="folder.cargo">Rusti paketid ja tööriistad.</string>
+    <string name="folder.claude">Claude Code'i vestlused ja seaded.</string>
+    <string name="folder.codex">Codexi vestlused ja seaded.</string>
+    <string name="folder.cursor">Cursori laiendused ja seaded.</string>
+    <string name="folder.deriveddata">Xcode'i vahetulemused. Xcode loob need uuesti.</string>
+    <string name="folder.dist">Sageli rakenduse või veebisaidi ehitatud versioon.</string>
+    <string name="folder.docker">Dockeri seaded. Tõmmised on mujal.</string>
+    <string name="folder.downloads">Kõik, mille olete kunagi alla laadinud. Siin on sageli palju sellist, mida vajasite ainult ühe korra.</string>
+    <string name="folder.ds_store">Finder jätab selle abil meelde, milline kaust välja näeb.</string>
+    <string name="folder.git">Projekti ajalugu. Kui selle kausta eemaldate, kaotate kõik vanad versioonid.</string>
+    <string name="folder.gradle">Gradle'i allalaadimised ja vahetulemused. Gradle ehitab Androidi ja Kotlini rakendusi.</string>
+    <string name="folder.library">Siin hoiavad teie rakendused oma andmeid, seadeid ja vahemälu. Parem on valida koristuse vaates kui selles kaustas ise toimetada.</string>
+    <string name="folder.library_android">Androidi SDK, mida on vaja Androidi rakenduste ehitamiseks.</string>
+    <string name="folder.library_application_support">Teie rakenduste andmed, näiteks andmebaasid, vestlused ja projektid. Ärge seda puutuge.</string>
+    <string name="folder.library_caches">Rakenduste ajutised failid. Koristuse vaade näitab, mida võib eemaldada.</string>
+    <string name="folder.library_cloudstorage">Teie failid näiteks Google Drive'is, Dropboxis või OneDrive'is.</string>
+    <string name="folder.library_containers">Üksikute rakenduste kaitstud andmed. Ärge seda puutuge.</string>
+    <string name="folder.library_developer">Kõik Xcode'ist: simulaatorid, ehitustulemused ja abifailid.</string>
+    <string name="folder.library_group_containers">Andmed, mida sama tootja rakendused omavahel jagavad. Ärge seda puutuge.</string>
+    <string name="folder.library_mail">Teie e-kirjad koos kõigi manustega.</string>
+    <string name="folder.library_messages">Teie sõnumid koos kõigi saadud fotode ja videotega.</string>
+    <string name="folder.library_mobile_documents">Teie failid iCloud Drive'is. Mida siit ära viskate, kaob ka teie teistest seadmetest.</string>
+    <string name="folder.library_photos">Rakenduse Photos abifailid.</string>
+    <string name="folder.lmstudio">LM Studio tehisaru mudelid ja vestlused.</string>
+    <string name="folder.m2">Java ja Kotlini projektide teegid.</string>
+    <string name="folder.next">Next.js-i veebisaidi vahetulemused.</string>
+    <string name="folder.node_modules">Teiste paketid, millele JavaScripti projekt tugineb. Saate need uuesti alla laadida käsuga npm install.</string>
+    <string name="folder.npm">npm-i alles hoitud allalaadimised.</string>
+    <string name="folder.nvm">Node.js-i paigaldatud versioonid.</string>
+    <string name="folder.ollama">Ollamaga alla laaditud tehisaru mudelid.</string>
+    <string name="folder.pods">Teiste paketid iPhone'i rakenduse jaoks.</string>
+    <string name="folder.rustup">Rusti paigaldatud versioonid.</string>
+    <string name="folder.ssh">Teie võtmed serveritesse ja GitHubi sisselogimiseks. Ärge neid kunagi puutuge.</string>
+    <string name="folder.target">Sageli Rusti või Java projekti ehitamise tulemus.</string>
+    <string name="folder.trash">Prügikast. Ruum vabaneb, kui selle tühjendate.</string>
+    <string name="folder.venv">Eraldi Python ühe projekti pakettidega.</string>
+    <string name="folder.vscode">Visual Studio Code'i laiendused.</string>
+
+    <string name="folder_name.backup">Varukoopiate kaust</string>
+    <string name="folder_name.choose.backup">Valige varukoopiate kaust</string>
+    <string name="folder_name.choose.mac">Valige Maci kaust</string>
+    <string name="folder_name.choose.nas">Valige NASi kaust</string>
+    <string name="folder_name.mac">Maci kaust</string>
+    <string name="folder_name.nas">NASi kaust</string>
+
+    <string name="goal.clean">Korista see, mida on ohutu eemaldada</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Koristage ja seejärel %1$s fail, kokku %2$s</item>
+        <item quantity="other">Koristage ja seejärel %1$s faili, kokku %2$s</item>
+    </plurals>
+    <string name="goal.easy">Saate hakkama oma faile puutumata</string>
+    <plurals name="goal.enough">
+        <item quantity="one">%1$s failist piisab, kokku %2$s</item>
+        <item quantity="other">%1$s failist piisab, kokku %2$s</item>
+    </plurals>
+    <string name="goal.footer">See on ettepanek. Midagi pole märgitud ega teisaldatud. Tegelik võit võib olla väiksem.</string>
+    <string name="goal.label">Eesmärk</string>
+    <string name="goal.max">%1$s on selle skannimise maksimum</string>
+    <string name="goal.maybe">Võib-olla ei pea te oma faile puutuma.</string>
+    <string name="goal.none">Ettepanekuid pole</string>
+    <string name="goal.none.why">Pole duplikaate ega faile, mis vastaksid algfiltrile. Seadetes saate filtrit laiendada.</string>
+    <string name="goal.not_needed">pole vaja</string>
+    <string name="goal.order">Järjekord: kõigepealt see, mille programmid ise uuesti loovad, siis see, mis on juba NASis, seejärel kopeeritav ja lõpuks duplikaadid.</string>
+    <string name="goal.subtitle">Rakendus sorteerib failid. Otsustate teie.</string>
+    <string name="goal.title">Kui palju ruumi soovite vabastada?</string>
+
+    <string name="gone">%1$s pole enam olemas.</string>
+
+    <string name="group.ai_models">Tehisaru mudelid</string>
+    <string name="group.ai_models.why">Kohalikult töötavad mudelid, sageli mitu gigabaiti igaüks. Hiljem saate need uuesti alla laadida.</string>
+    <string name="group.app_building">Rakenduste loomine</string>
+    <string name="group.app_building.why">Xcode'i ja Android Studio failid, näiteks ehitustulemused ja simuleeritud telefonid.</string>
+    <string name="group.caches">Rakenduste ajutised failid</string>
+    <string name="group.caches.why">Nimetatakse ka vahemäluks. Rakendus loob need ise uuesti.</string>
+    <string name="group.containers">Docker ja virtuaalmasinad</string>
+    <string name="group.containers.why">Üks suur fail, milles Docker hoiab kõike: tõmmiseid, konteinereid ja andmebaase.</string>
+    <string name="group.editors">Redaktorid ja tehisaru abilised</string>
+    <string name="group.editors.why">Nende programmide ajutised failid, milles kirjutate koodi.</string>
+    <string name="group.installers">Paigaldusfailid</string>
+    <string name="group.installers.why">Kettatõmmised ja paigaldajad allalaadimiste kaustas (Downloads). Kui rakendus on paigaldatud, pole neid tavaliselt enam vaja.</string>
+    <string name="group.packages">npm-i, pip-i ja teiste allalaadimised</string>
+    <string name="group.packages.why">Varem alla laaditud paketid. Need kiirendavad järgmist paigaldust ega tee midagi muud.</string>
+    <string name="group.projects">Paketid ja ehitustulemused</string>
+    <string name="group.projects.why">Teiste kood ja ehitamisel tekkivad vahetulemused. Teie enda koodi siin pole.</string>
+    <string name="group.quiet">Seisvad projektid</string>
+    <string name="group.quiet.why">Projektid, mida te pole kuid puutunud. Rakendus kontrollib, kas teie töö on ka internetis, näiteks GitHubis.</string>
+    <string name="group.worktrees">Täiendavad giti worktree'd</string>
+    <string name="group.worktrees.why">Projekti koopiad, milles teie või tehisaru abiline töötasite eraldi ülesande kallal.</string>
+
+    <string name="history.app_all">Rakendus koos andmete ja vahemäluga</string>
+    <string name="history.app_gone">Pole enam Macis</string>
+    <string name="history.app_new">Uus Macis</string>
+    <string name="history.comparing">Mõõtmiste võrdlemine</string>
+    <string name="history.elsewhere">Mujal: %1$s</string>
+    <string name="history.first">See on esimene mõõtmine</string>
+    <string name="history.first.why">Edaspidi jätab Spacio iga päev meelde, kui suur miski on. Pärast järgmist skannimist näete siin, mis on lisandunud või kadunud.</string>
+    <string name="history.folders">Kaustad</string>
+    <string name="history.from_to">%1$s → %2$s.</string>
+    <string name="history.gone">Pole enam olemas.</string>
+    <string name="history.in_folder">asukohas %1$s</string>
+    <string name="history.in_home">teie kodukaustas</string>
+    <string name="history.larger">Kasvanud</string>
+    <string name="history.loose">Üksikud failid ja väikesed kaustad</string>
+    <plurals name="history.more">
+        <item quantity="one">Ja %1$s väiksem, kokku %2$s.</item>
+        <item quantity="other">Ja %1$s väiksemat, kokku %2$s.</item>
+    </plurals>
+    <string name="history.new">Uus</string>
+    <string name="history.no_app">Ükski rakendus pole märgatavalt kasvanud ega kahanenud.</string>
+    <string name="history.no_apps_then">Teie rakendusi siis kokku ei arvutatud. Need ilmuvad siia hilisemal võrdlusel.</string>
+    <string name="history.no_folder">Ükski kaust pole märgatavalt kasvanud ega kahanenud.</string>
+    <string name="history.no_sort">Ükski liik pole märgatavalt kasvanud ega kahanenud.</string>
+    <string name="history.no_sorts_then">Selle skannimise kohta pole jaotust liikide kaupa salvestatud.</string>
+    <string name="history.only_top">Selle skannimise kohta on salvestatud ainult põhikaustade suurus. Edaspidi jätab Spacio meelde ka nende sisu.</string>
+    <string name="history.outside">väljaspool skannitud kausta</string>
+    <string name="history.outside.unknown">Eelmisel mõõtmisel vaba ruumi ei salvestatud.</string>
+    <string name="history.outside.why">Spacio ei saa seda täpsemalt jaotada. See võib olla macOS ise, uuendused, Time Machine'i koopiad ja teised kasutajad.</string>
+    <string name="history.same">sama</string>
+    <string name="history.since">Alates %1$s</string>
+    <string name="history.smaller">Kahanenud</string>
+    <string name="history.sorts">Liigid</string>
+    <string name="history.subtitle">Vaadake, millised kaustad, rakendused ja failid on kasvanud või kahanenud.</string>
+    <string name="history.title">Millest kasv tuleb?</string>
+    <string name="history.was">Oli %1$s</string>
+
+    <string name="home_folder">Kodukaust</string>
+
+    <string name="huggingface.what">Pythoni programmi alla laaditud mudel või andmekogum.</string>
+
+    <string name="in_use_by">Üksust %1$s kasutab %2$s. Sulgege kõigepealt see programm.</string>
+
+    <string name="in_use_now">Üksust %1$s kasutab praegu %2$s. Peatage see kõigepealt.</string>
+
+    <string name="installer.effect">Juba paigaldatud rakendus töötab tavapäraselt edasi.</string>
+    <string name="installer.what">Fail rakenduse või süsteemi paigaldamiseks.</string>
+
+    <string name="is_link">%1$s on link teise kohta.</string>
+
+    <string name="item.ask">Kopeeri küsimus tehisaru abilisele</string>
+    <string name="item.caution">Tähelepanu</string>
+    <string name="item.changed">Viimati muudetud</string>
+    <string name="item.come_back">Nii saate selle hiljem tagasi:</string>
+    <string name="item.come_back_project">Nii saate selle tagasi projekti kaustas:</string>
+    <string name="item.comeback_short">Tagasisaamine: %1$s</string>
+    <string name="item.command">Kleepige see käsk rakendusse Terminal ja vajutage sisestusklahvi:</string>
+    <string name="item.copied">Kopeeritud, kleepige see näiteks Claude Code'i</string>
+    <string name="item.effect">Mida te märkate?</string>
+    <string name="item.project_changed">Projekt on muutunud</string>
+    <string name="item.recent">Ohutu, kuid hiljuti kasutatud</string>
+    <string name="item.what">Mis see on?</string>
+    <string name="item.where">Kus see asub?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s üksus</item>
+        <item quantity="other">%1$s üksust</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">%1$s üksus valitud, kokku umbes %2$s.</item>
+        <item quantity="other">%1$s üksust valitud, kokku umbes %2$s.</item>
+    </plurals>
+    <string name="items.safe">%1$s, millest %2$s on ohutu eemaldada</string>
+
+    <string name="jetbrains.effect">Programm loob indeksi uuesti, mis võtab mõne minuti. Kaob ka teie failide kohalik ajalugu.</string>
+    <string name="jetbrains.name">Indeks: %1$s</string>
+    <string name="jetbrains.what">Indeks, mille abil JetBrainsi programm teie koodis kiiresti otsib.</string>
+
+    <string name="keep.duplicate">Duplikaat</string>
+    <string name="keep.mac">Hoia Macis</string>
+    <string name="keep.nas">NASi?</string>
+
+    <string name="keep_item">Hoia alles %1$s</string>
+
+    <string name="kind.archive">Arhiiv</string>
+    <string name="kind.document">Dokument</string>
+    <string name="kind.other">Muu</string>
+    <string name="kind.photo">Foto</string>
+
+    <string name="konan.effect">Laaditakse järgmisel ehitamisel uuesti alla.</string>
+    <string name="konan.what">Kompilaatorid ja teegid iPhone'i ja Maci Kotlini rakendustele.</string>
+
+    <string name="library.leftover">Tõenäoliselt jäägid</string>
+    <string name="library.leftover.why">Need näivad kuuluvat rakendustele, mida Macis enam pole, ja pole vähemalt 180 päeva muutunud. Vaadake need enne eemaldamist üle.</string>
+    <string name="library.shared">Rakenduste ühised</string>
+    <string name="library.shared.why">Seda kausta kasutavad mitu rakendust. Seetõttu ei liideta seda ühelegi neist.</string>
+    <string name="library.system">macOS ja tööriistad</string>
+    <string name="library.system.why">Ärge seda puutuge. See, mida siiski võib eemaldada, on koristuse vaates.</string>
+    <string name="library.unknown">Teadmata</string>
+    <string name="library.unknown.why">Spacio ei tea kindlalt, millisele programmile see kuulub. See võib olla osa pistikprogrammist, taustaprogrammist või Terminali käsust.</string>
+
+    <string name="limit.app_store">App Store'i kaudu</string>
+    <string name="limit.app_store.why">Selle rakenduse paigaldas App Store või haldur. Spacio ei tohi seda teisaldada.</string>
+    <string name="limit.apple">Apple'ilt</string>
+    <string name="limit.apple.why">See rakendus on Apple'ilt ja seotud macOS-iga. Parem on see hiljem App Store'ist uuesti hankida.</string>
+    <string name="limit.finder">Finderi kaudu</string>
+    <string name="limit.finder.why">Selle rakenduse paigaldas App Store või haldur. Eemaldage see Finderis, sest macOS küsib selleks teie parooli.</string>
+    <string name="limit.finder_apple.why">See rakendus on Apple'ilt. Eemaldage see Finderis, kui te seda tõesti ei vaja.</string>
+    <string name="limit.maker">tootja kaudu</string>
+    <string name="limit.maker.why">Sellel rakendusel on osi väljaspool rakendust, nagu VPN-il või viirusetõrjel. Kasutage tootja eemaldusprogrammi, muidu jääb midagi tööle.</string>
+    <string name="limit.place">teine koht</string>
+    <string name="limit.place.why">See rakendus pole tavapärases kohas.</string>
+    <string name="limit.self">see on Spacio</string>
+    <string name="limit.self.why">Spacio ei saa iseennast eemaldada.</string>
+    <string name="limit.service">taustateenus</string>
+    <string name="limit.service.why">Selle rakenduse tootja on paigaldanud väljapoole rakendust taustateenuse. See paketti ei lähe.</string>
+    <string name="limit.shielded">kaitstud</string>
+    <string name="limit.shielded.why">macOS kaitseb selle rakenduse andmeid. Siis pole tagasipanek kindel, seega Spacio seda ei paku.</string>
+    <string name="limit.sync_app">sünkroonib kaustu</string>
+    <string name="limit.sync_app.why">See rakendus sünkroonib kaustu teise kohaga. Lülitage see kõigepealt rakenduses endas välja ja eemaldage rakendus seejärel Finderis.</string>
+    <string name="limit.synced">sünkroonitakse</string>
+    <string name="limit.synced.why">Osa sellest rakendusest on kaustas, mida sünkroonitakse teise kohaga.</string>
+    <string name="limit.system">sügaval macOS-is</string>
+    <string name="limit.system.why">Sellel rakendusel on osa sügaval macOS-is, näiteks VPN, viirusetõrje või kettaühendus. See osa ei lähe kaasa ja seda ei saa lihtsalt tagasi panna.</string>
+    <string name="limit.unknown">ei saanud kontrollida</string>
+    <string name="limit.unknown.why">Spacio ei saanud seda rakendust kontrollida, seega jätab selle rahule.</string>
+
+    <string name="link.address">Teie NASi nimi või IP-aadress</string>
+    <string name="link.connected">Ühendatud. Rakendus loob sinna kausta %1$s.</string>
+    <string name="link.example">näiteks 192.168.1.20</string>
+    <string name="link.lost">Teie NAS pole ühendatud</string>
+    <string name="link.lost.why">%1$s pole praegu leitav. Kas NAS on sisse lülitatud ja kas olete samas võrgus?</string>
+    <string name="link.no_folder">Asukohta %1$s ei saa kausta luua. Kontrollige, kas teil on seal kirjutusõigus.</string>
+    <string name="link.other">Teine kaust</string>
+    <string name="link.password">macOS küsib teie nime ja parooli ning võib need Keychaini salvestada. %1$s neid ei näe. Qsynci kaust ei sobi, sest see jääb ka Maci.</string>
+    <string name="link.share">%1$s serveris %2$s</string>
+    <string name="link.why">See töötab jagatud kausta kaudu. Seejärel on fail ainult NASis, seega saab Mac tõesti ruumi tagasi.</string>
+
+    <string name="lmstudio.what">LM Studios alla laaditud tehisaru mudel.</string>
+
+    <string name="maven.effect">Laaditakse uuesti alla. Teegid, mille tegite ise käsuga „mvn install“, peate uuesti ehitama.</string>
+    <string name="maven.what">Java ja Kotlini projektide teegid.</string>
+
+    <string name="menu.free_of">%1$s vaba, kokku %2$s</string>
+    <string name="menu.full">Teie ketas hakkab täis saama</string>
+    <string name="menu.full.why">Vaba on veel %1$s. Avage %2$s, et näha, mida võib eemaldada.</string>
+    <string name="menu.open">Ava %1$s</string>
+    <string name="menu.quit">Sulge %1$s</string>
+
+    <string name="model.effect">Kui soovite seda uuesti kasutada, laadite selle taas alla. Teie enda treenitud mudel tagasi ei tule.</string>
+
+    <string name="moment.date">%1$s kell %2$s</string>
+    <string name="moment.today">täna kell %1$s</string>
+    <string name="moment.yesterday">eile kell %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s kuu</item>
+        <item quantity="other">%1$s kuud</item>
+    </plurals>
+
+    <string name="move.archives">Zip-failid</string>
+    <string name="move.archives.why">Pakitud faili vajate uuesti alles siis, kui selle lahti pakite.</string>
+    <string name="move.documents">Suured dokumendid</string>
+    <string name="move.documents.why">Saate need avada ka otse NASist.</string>
+    <string name="move.exports">Ekspordid</string>
+    <string name="move.exports.why">See on valmis tulemus. Vajate seda ainult siis, kui soovite seda uuesti vaadata või jagada.</string>
+    <string name="move.installers.why">Juba paigaldatud rakendused töötavad edasi. Sageli saate need failid ka uuesti alla laadida ja siis piisab koristamisest.</string>
+    <string name="move.media">Suured fotod ja heli</string>
+    <string name="move.media.why">Üksikud failid väljaspool teie Photosi ja Musicu teeki.</string>
+    <string name="move.other">Vaadake need ise üle</string>
+    <string name="move.other.why">Rakendus ei tunne seda faililiiki. Teisaldage see ainult siis, kui teate, et ükski programm seda ei vaja.</string>
+    <string name="move.videos">Vanad videod ja salvestised</string>
+    <string name="move.videos.why">Saate neid vaadata otse NASist. Kui kasutate mõnda veel montaažis, jätke see siia.</string>
+
+    <string name="nas.checking">NAS: kontrollimine…</string>
+    <string name="nas.copy">Ka NASis</string>
+    <string name="nas.free">NAS: %1$s vaba</string>
+    <string name="nas.no_copy">Pole NASis</string>
+    <string name="nas.not_connected">NAS: praegu ühendamata</string>
+    <string name="nas.unknown">NAS kontrollimata</string>
+
+    <string name="nas_no_answer">NAS või varukoopiate ketas ei vasta enam. Originaal on endiselt Macis. Kontrollige ühendust ja proovige uuesti.</string>
+
+    <string name="never_clean">%1$s on loendis Ära kunagi korista.</string>
+
+    <string name="no_access">Juurdepääs puudub: %1$s.</string>
+
+    <string name="no_answer">%1$s ei vastanud.</string>
+
+    <string name="node.effect">Seda versiooni kasutavad projektid käivituvad alles pärast uut paigaldust.</string>
+    <string name="node.what">nvm-iga paigaldatud Node.js-i versioon koos oma tööriistadega.</string>
+
+    <string name="node_modules.what">Kõik teiste paketid, millele see projekt tugineb.</string>
+
+    <string name="not_chosen">Veel valimata</string>
+
+    <string name="nothing_chosen">Midagi pole veel valitud.</string>
+
+    <string name="nothing_found">Midagi ei leitud</string>
+
+    <string name="ollama.effect">Hiljem saate selle tagasi käsuga „ollama pull %1$s“.</string>
+    <string name="ollama.what">Ollamaga alla laaditud tehisaru mudel.</string>
+
+    <string name="only_in_cloud">%1$s on ainult iCloudis ja mitte selles Macis.</string>
+
+    <string name="only_in_cloud_download">%1$s on ainult iCloudis. Laadige see kõigepealt Finderis alla.</string>
+
+    <string name="open_files.unknown">macOS ei osanud öelda, millised failid on kasutusel. Proovige hetke pärast uuesti.</string>
+
+    <string name="opening.title">Teie viimase tulemuse avamine</string>
+
+    <string name="overview.can_remake">Kõike seda saab uuesti luua või alla laadida.</string>
+    <string name="overview.cleaned">Tubli, %1$s koristatud</string>
+    <string name="overview.cleaned.why">Kõik, mida oli ohutu eemaldada, on läinud. Allpool on see, mida saate veel ise vaadata.</string>
+    <string name="overview.disk_after">Nii muutub teie ketta täituvus %1$s% pealt %2$s% peale.</string>
+    <string name="overview.found_so_far">seni leitud</string>
+    <string name="overview.full">Teie ketas on %1$s% täis. Millega?</string>
+    <string name="overview.intro">%1$s selgitab välja, mis teie Macis on, ütleb lihtsas keeles, mis see on, ja koristab ära selle, mida on ohutu eemaldada. Sageli pole need teie failid, vaid programmide, projektide ja tehisaru mudelite jäägid.</string>
+    <string name="overview.just_found">Äsja leitud: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Vaatamine ei muuda midagi.</string>
+    <string name="overview.nothing">Koristatavat ei leitud. Valige Kaart, Rõngad või Loend, et näha, kuhu teie ruum läheb.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">See on ruumi umbes %1$s telefonifotole.</item>
+        <item quantity="other">See on ruumi umbes %1$s telefonifotole.</item>
+    </plurals>
+    <string name="overview.places">Siit rakendus otsib</string>
+    <string name="overview.review_first">Kõigepealt näete täpselt, mis eemaldatakse.</string>
+    <string name="overview.safe">on ohutu eemaldada</string>
+    <string name="overview.searching">Rakendus vaatab läbi allpool olevad kohad.</string>
+    <string name="overview.soon">Varsti näete iga üksuse kohta, mis see on ja kas seda on ohutu eemaldada. Midagi pole veel muudetud.</string>
+    <string name="overview.tidy">Siin on teie Mac juba korras</string>
+    <string name="overview.tidy.why">Pole midagi, mida võiks mõtlemata eemaldada. Allpool on see, mida saate ise vaadata.</string>
+    <string name="overview.what">Mis selle ruumi võtab?</string>
+    <string name="overview.where">Kuhu kadus kettaruum?</string>
+
+    <string name="own_files.duplicates">duplikaatfailides</string>
+    <string name="own_files.duplicates.why">Failid, millel on täpselt sama sisu.</string>
+    <string name="own_files.grown">juures: %1$s</string>
+    <string name="own_files.grown.why">Kasvanud kõige rohkem alates %1$s.</string>
+    <string name="own_files.map">kaardil</string>
+    <string name="own_files.map.why">Vaadake oma kaustad läbi ja leidke, mis on suur.</string>
+    <string name="own_files.nas">võib minna teie NASi</string>
+    <string name="own_files.nas.why">Pikka aega kasutamata ja ilmselt te neist puudust ei tunne.</string>
+    <string name="own_files.search">Otsi kohe</string>
+    <string name="own_files.title">Aga teie enda failid?</string>
+    <string name="own_files.why">Leidke duplikaadid ja suured failid, mida te pole ammu muutnud. See võtab kauem aega, sageli mitu minutit.</string>
+
+    <string name="packages.built">%1$s, ehitustulemused</string>
+    <string name="packages.dart">Dart ja Flutter</string>
+    <string name="packages.effect">Järgmine paigaldus laadib selle uuesti alla ja võtab seega veidi kauem aega.</string>
+    <string name="packages.modules">Moodulid: %1$s</string>
+    <string name="packages.shared">Projektid jagavad selle hoidlaga faile, seega vabaneb sageli vähem ruumi, kui siin kirjas.</string>
+    <string name="packages.unpacked">%1$s, lahti pakitud</string>
+    <string name="packages.versions">Versioonid: %1$s</string>
+    <string name="packages.what">Pakettide koopiad, mille on kunagi alla laadinud %1$s.</string>
+
+    <string name="park.already_gone">%1$s on Macist juba eemaldatud.</string>
+    <string name="park.backup_full">Varukoopiate kettal pole teise koopia jaoks piisavalt vaba ruumi.</string>
+    <string name="park.backup_same_name">Varukoopiate kettal on selle nimega pakett juba olemas.</string>
+    <string name="park.changed">%1$s on pärast hoiule panemist muutunud. Pange see uuesti hoiule.</string>
+    <string name="park.changed_while_packing">%1$s muutus pakkimise ajal. Sulgege rakendus ja proovige uuesti.</string>
+    <string name="park.checking">Kontrollimine: %1$s, osa %2$s/%3$s</string>
+    <string name="park.checking_package">Paketi kontrollimine: %1$s</string>
+    <string name="park.differs">Pakett erineb originaalist. Macis ei muudetud midagi.</string>
+    <string name="park.failed">Pakkimine ebaõnnestus. Võib-olla ei tohi Spacio kõike sellest rakendusest lugeda.</string>
+    <string name="park.incomplete">Kõike sellest rakendusest pole paketis. Macis ei muudetud midagi.</string>
+    <string name="park.looking">Kontrollimine: %1$s</string>
+    <string name="park.odd_name">Asukohas %1$s on kaust, mille nime Spacio ei saa ohutult pakkida.</string>
+    <string name="park.other_nas">Rakenduse %1$s paketti pole teie praeguses NASi kaustas. Valige see kaust uuesti või pange rakendus uuesti hoiule.</string>
+    <string name="park.package_changed">Pakett on muutunud. %1$s jääb Maci.</string>
+    <string name="park.packing">Pakkimine: %1$s, osa %2$s/%3$s</string>
+    <string name="park.same_name">Selle nimega pakett on juba olemas. Proovige minuti pärast uuesti.</string>
+    <string name="park.second_copy">Teise koopia tegemine</string>
+    <string name="park.second_copy_of">Teise koopia tegemine: %1$s</string>
+    <string name="park.second_copy_wrong">Teine koopia pole korras.</string>
+    <string name="park.unreadable">Paketti ei saa õigesti tagasi lugeda.</string>
+
+    <string name="part.app">Rakendus ise</string>
+    <string name="part.app.why">Saab uuesti paigaldada.</string>
+    <string name="part.cache">Vahemälu</string>
+    <string name="part.cache.why">Tavaliselt võib eemaldada, sest rakendus loob selle uuesti.</string>
+    <string name="part.data">Andmed</string>
+    <string name="part.data.why">Kontrollige enne. Siin võib olla seadeid, projekte või sõnumeid.</string>
+
+    <string name="partly_in_cloud">Osa sellest on ainult iCloudis. Eemaldamine võib kõigepealt käivitada allalaadimise.</string>
+
+    <string name="place.can_go">võib eemaldada</string>
+    <string name="place.chosen">valitud</string>
+    <string name="place.mac">Teie Mac</string>
+    <string name="place.mac.free">%1$s vaba, varsti %2$s</string>
+    <string name="place.nas">Teie NAS</string>
+    <string name="place.nas.fits">%1$s vaba, seega mahub</string>
+    <string name="place.nas.none">Veel ühendamata</string>
+    <string name="place.nas.offline">Praegu ühendamata</string>
+    <string name="place.nas.too_small">%1$s vaba, korraga ei mahu</string>
+
+    <string name="plan.copy_first">Enne kopeerida ja kontrollida</string>
+    <string name="plan.duplicate">Duplikaat, valite ise, milline jääb</string>
+    <string name="plan.on_nas">Juba NASis</string>
+
+    <string name="pods.what">Teiste paketid iPhone'i rakenduse jaoks.</string>
+
+    <string name="project.active">Aktiivne</string>
+    <string name="project.inactive">Mitteaktiivne</string>
+    <string name="project.pinned">Kinnitatud</string>
+
+    <string name="project_cache">Projekti vahemälu: %1$s</string>
+    <string name="project_cache.what">Ajutised failid: %1$s.</string>
+
+    <string name="promise.local">Kõik jääb teie Maci</string>
+    <string name="promise.local.why">Rakendus loeb kaustu ega saada midagi internetti.</string>
+    <string name="promise.plain">Lihtsas keeles selgitatud</string>
+    <string name="promise.plain.why">Iga üksuse kohta saate lugeda, mis see on ja mida märkate, kui see on läinud.</string>
+    <string name="promise.undo">Alati saab tagasi panna</string>
+    <string name="promise.undo.why">Kõik läheb prügikasti. Kui mõtlete ümber, panete selle ühe klõpsuga tagasi.</string>
+
+    <string name="proposal.backup">Vaja on veel üht asja: teist koopiat</string>
+    <string name="proposal.backup.why">NASi kopeerimine juba töötab. Originaali võib eemaldada alles siis, kui koopia on ka teisel andmekandjal, näiteks välisel kettal. Nii ei kaota te midagi, kui NAS katki läheb.</string>
+    <string name="proposal.can_go">Selle võib ära viia</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">%1$s fail valitud, %2$s. Originaal eemaldatakse alles siis, kui koopia on kontrollitud ja olete iga faili heaks kiitnud.</item>
+        <item quantity="other">%1$s faili valitud, %2$s. Originaal eemaldatakse alles siis, kui koopia on kontrollitud ja olete iga faili heaks kiitnud.</item>
+    </plurals>
+    <string name="proposal.none">Praegu pole midagi pakkuda</string>
+    <string name="proposal.none.why">Kõike on hiljuti kasutatud, see on liiga väike, et tasuks vaeva, või on parem Macis.</string>
+    <string name="proposal.nothing_chosen">Midagi pole veel valitud. Ilma teie nõusolekuta ei teisaldata midagi.</string>
+    <string name="proposal.on_nas">Juba teie NASis</string>
+    <string name="proposal.quiet">Seisvad projektid, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s projekt, mida te pole kuid puutunud. Tervet projekti rakendus veel teisaldada ei oska. Koristuse vaade näitab iga projekti kohta, kas teie töö on ka internetis.</item>
+        <item quantity="other">%1$s projekti, mida te pole kuid puutunud. Tervet projekti rakendus veel teisaldada ei oska. Koristuse vaade näitab iga projekti kohta, kas teie töö on ka internetis.</item>
+    </plurals>
+    <string name="proposal.searching">Rakendus selgitab välja, mida te pole ammu avanud.</string>
+    <string name="proposal.stays">Selle jätame Maci</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Suured, vähemalt %1$s päev kasutamata ja ilmselt te neist puudust ei tunne.</item>
+        <item quantity="other">Suured, vähemalt %1$s päeva kasutamata ja ilmselt te neist puudust ei tunne.</item>
+    </plurals>
+    <string name="proposal.title">Mis võib minna teie NASi?</string>
+
+    <string name="protection.cloud">On ainult pilves</string>
+    <string name="protection.hidden">Programmi nähtamatu fail või kaust</string>
+    <string name="protection.library">Kuulub rakendusele või hallatavale teegile</string>
+    <string name="protection.project">Kuulub projekti sisemiste failide hulka</string>
+    <string name="protection.synced">On sünkroonitavas kaustas</string>
+    <string name="protection.system">Kuulub macOS-ile või teie rakenduste andmete hulka</string>
+
+    <string name="python.title">Pythoni paketid</string>
+    <string name="python.what">Eraldi Python kõigi selle projekti pakettidega.</string>
+
+    <string name="question.ask">Esialgu ainult vaata ja ära eemalda midagi. Selgita lihtsas keeles, mis see on, kas ma seda veel kasutan, mis lakkab töötamast, kui see on läinud, ja kas sina koristaksid selle ära.</string>
+    <string name="question.caution">- Tähelepanu: %1$s</string>
+    <string name="question.come_back">- Tagasisaamine: %1$s</string>
+    <string name="question.command">- Pakutud käsk: %1$s</string>
+    <string name="question.explanation">- Minu koristusrakenduse selgitus: %1$s %2$s</string>
+    <string name="question.intro">Soovin oma Macis ruumi vabastada ega ole kindel, kas selle võib eemaldada:</string>
+    <string name="question.what">- Mis: %1$s (%2$s)</string>
+    <string name="question.where">- Kus: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="other">%1$s commit'i</item>
+    </plurals>
+    <string name="quiet.effect.online">Projekti saate hiljem uuesti alla laadida. See põhineb giti viimasel ühendusel internetiga, seega kontrollige ise, kas see on seal veel olemas.</string>
+    <string name="quiet.effect.only_here">Ärge visake seda ilma koopiata ära. Tehisaru abiline saab aidata selle enne internetti panna.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s uus või muudetud fail</item>
+        <item quantity="other">%1$s uut või muudetud faili</item>
+    </plurals>
+    <string name="quiet.here">Ainult selles Macis: %1$s.</string>
+    <string name="quiet.ignored">Git neid faile ei salvesta, seega hoidke need ise alles: %1$s.</string>
+    <string name="quiet.not_all_online">Siin on tööd, mida pole veel siin: %1$s.</string>
+    <string name="quiet.online">Teie commit'itud töö on ka siin: %1$s.</string>
+    <string name="quiet.only_here">See projekt on ainult selles Macis.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s kõrvale pandud muudatus (stash)</item>
+        <item quantity="other">%1$s kõrvale pandud muudatust (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">See projekt sisaldab teisi projekte (alammooduleid). Kontrollige ise, kas ka need on internetis.</string>
+    <string name="quiet.unknown">Git ei osanud öelda, kas teie töö on ka internetis.</string>
+
+    <string name="quit_first">Sulgege kõigepealt %1$s.</string>
+
+    <string name="readme.name">Loe mind</string>
+    <string name="readme.part">%1$s\n  koht: %2$s\n  lahtipakkimine: aa extract -i "%1$s" -d "tühi kaust"</string>
+    <string name="readme.text">%1$s, hoiule pandud Spacioga.\nPange see pakett tagasi Spacios, vaates Rakendused. Ilma Spaciota saab seda teha Terminalis:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Uuendamine…</string>
+    <string name="refresh.last">Viimati uuendatud</string>
+    <string name="refresh.now">Uuenda kohe</string>
+
+    <string name="restore.no_space">Tagasitoomiseks pole piisavalt vaba ruumi: %1$s. Vabastage kõigepealt %2$s.</string>
+
+    <string name="restoring.archived_on">Arhiveeritud: %1$s</string>
+    <string name="restoring.choose">Valige vasakult fail.</string>
+    <string name="restoring.choose_folder">Valige ise kaust</string>
+    <string name="restoring.choose_target">Valige kaust, kuhu see tagasi tuuakse</string>
+    <string name="restoring.nas_copy">Koopia NASis</string>
+    <string name="restoring.none">Midagi pole veel arhiveeritud</string>
+    <string name="restoring.none.why">Siin saate tagasi tuua faile, mille koristasite Arhiivi kaudu.</string>
+    <string name="restoring.not_found">Midagi ei leitud.</string>
+    <string name="restoring.original">Algne kaust</string>
+    <string name="restoring.other">Teine kaust</string>
+    <string name="restoring.search">Otsi arhiivist</string>
+    <string name="restoring.steps">1. Rakendus leiab koopia NASist.\n2. Koopia saab Macis ajutise nime ja seda kontrollitakse.\n3. Alles siis saab fail oma nime. Olemasolevat faili ei kirjutata üle.</string>
+    <string name="restoring.subtitle">Tooge arhiveeritud fail Maci tagasi. NASi koopia jääb alles.</string>
+    <string name="restoring.was_in">Asus kohas %1$s</string>
+    <string name="restoring.where">Kuhu see läheb?</string>
+
+    <string name="review.no_picture">Pilti pole saadaval</string>
+    <string name="review.no_suggestion">Rakendus ei paku midagi enne, kui fail on täielikult võrreldud.</string>
+    <string name="review.none">Pole midagi hinnata</string>
+    <string name="review.none.why">Sarnaseid fotosid ega videoid ei leitud ja kõiki faile sai võrrelda.</string>
+    <string name="review.none_yet">Seni pole midagi leitud.</string>
+    <string name="review.not_comparable">Ei saa võrrelda</string>
+    <string name="review.photos">Need fotod sarnanevad</string>
+    <string name="review.photos.why">Sisu pole täpselt sama. Vaadake need enne valimist ise üle.</string>
+    <string name="review.resembles">Sarnaneb: %1$s</string>
+    <string name="review.videos">Need videod sarnanevad</string>
+    <string name="review.videos.why">Need on sama pikad ja näitavad viiel hetkel sama pilti. Heli pole võrreldud. Vaadake need enne valimist ise üle.</string>
+    <string name="review.why">Miks on see ebakindel?</string>
+
+    <string name="rule.active_project">Kuulub projekti, millega hiljuti töötasite.</string>
+    <string name="rule.hard_link">Kõva link teisele failile.</string>
+    <string name="rule.pinned">Kinnitatud võrguta kasutamiseks.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Muutmata alla %1$s päeva.</item>
+        <item quantity="other">Muutmata alla %1$s päeva.</item>
+    </plurals>
+    <string name="rule.too_small">Väiksem kui algfilter %1$s.</string>
+
+    <string name="rust.title">Rusti ehitustulemus</string>
+    <string name="rust.what">Kõik, mille Rust on ehitanud, ka vanad versioonid.</string>
+
+    <string name="safety.check">Kontrollige enne</string>
+    <string name="safety.safe">Võib eemaldada</string>
+    <string name="safety.tool">Programmi enda kaudu</string>
+
+    <string name="scan.busy">Üks hetk</string>
+    <string name="scan.busy.why">Üleval näete, kui kaugel rakendus on. Seni saate vaadata teisi vaateid.</string>
+    <string name="scan.choose_folder">Valige kõigepealt kaust</string>
+    <string name="scan.choose_folder.why">Seejärel loeb rakendus, millised failid seal ruumi võtavad. Skannimine ei muuda midagi.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">%1$s fail loetud</item>
+        <item quantity="other">%1$s faili loetud</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Maci kaust pole kättesaadav.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Kaardi loomine: %1$s fail loetud</item>
+        <item quantity="other">Kaardi loomine: %1$s faili loetud</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: %1$s fail loetud</item>
+        <item quantity="other">NAS: %1$s faili loetud</item>
+    </plurals>
+    <string name="scan.nas_unreachable">Teie NAS polnud kättesaadav ja seda ei võrreldud. Ülejäänu on valmis.</string>
+    <string name="scan.need_mac">Valige kõigepealt Maci kaust.</string>
+    <string name="scan.none">Veel skannimata</string>
+    <string name="scan.none.why">Skannimine ainult loeb ega muuda teie failides midagi.</string>
+    <string name="scan.progress">Skannimine</string>
+
+    <string name="screen.advice">Tehisaru nõu</string>
+    <string name="screen.apps">Rakendused</string>
+    <string name="screen.archive">Arhiiv</string>
+    <string name="screen.cleanup">Koristus</string>
+    <string name="screen.duplicates">Duplikaadid</string>
+    <string name="screen.goal">Mis jääb</string>
+    <string name="screen.history">Ajalugu</string>
+    <string name="screen.overview">Ülevaade</string>
+    <string name="screen.proposal">Ettepanek</string>
+    <string name="screen.restore">Tagasitoomine</string>
+    <string name="screen.settings">Seaded</string>
+    <string name="screen.space">Kettaruum</string>
+
+    <string name="section.free">Vabastage ruumi</string>
+    <string name="section.look">Avastage</string>
+    <string name="section.nas">Teie NASi</string>
+
+    <string name="select_item">Märgi %1$s</string>
+
+    <string name="selection.check">Kontrollige valikut</string>
+    <string name="selection.check.why">Eemaldage märge, et fail valikust välja jätta. Midagi pole veel teisaldatud.</string>
+    <string name="selection.copy_found">Koopia leitud</string>
+    <string name="selection.from">Macist</string>
+    <string name="selection.keep">Hoia valikus %1$s</string>
+    <string name="selection.no_nas">Valige kõigepealt NASi kaust</string>
+    <string name="selection.to">NASi</string>
+    <string name="selection.to_copy">Veel kopeerida</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Juurdepääs teie kettale</string>
+    <string name="settings.access.full">%1$s tohib vaadata igale poole. Selle lülitate välja süsteemiseadetes (System Settings), jaotises Privacy &amp; Security ja seejärel Full Disk Access.</string>
+    <string name="settings.access.per_folder">Praegu küsib macOS iga kausta kohta, kas %1$s tohib sinna vaadata. Ilma juurdepääsuta kausta ei arvestata.</string>
+    <string name="settings.always_skip">Alati vahele jäetud</string>
+    <string name="settings.always_skip.why">Arhiveerimisel ja duplikaatide puhul jäävad süsteemifailid, rakendused, rakenduste andmed, fototeegid ja nähtamatud kaustad alati alles. Seda ei saa välja lülitada. Koristus vaatab ainult kohtadesse, mille sisu on teada.</string>
+    <string name="settings.backup.why">NASi teine koopia teisel andmekandjal. Ilma selle kaustata ei koristata pärast arhiveerimist midagi.</string>
+    <string name="settings.days">päeva muutmata</string>
+    <string name="settings.filter">Arhiveerimise algfilter</string>
+    <string name="settings.filter.why">Vaates Mis jääb pakub rakendus vähemalt nii suuri ja nii vanu faile. NASi ettepanek kasutab sama vanust, kuid algab 100 MB-st.</string>
+    <string name="settings.full_disk">Täis ketas</string>
+    <string name="settings.gb_and">GB ja</string>
+    <string name="settings.language">Keel</string>
+    <string name="settings.language.system">Selle Maci keel (%1$s)</string>
+    <string name="settings.language.why">Emakeelne kõneleja pole veel kõiki tõlkeid lugenud. Kui tekst puudub, näete ingliskeelset.</string>
+    <string name="settings.local_model">Kohalik mudel Ollama kaudu</string>
+    <string name="settings.local_model.why">Failinimed ja sisu ei jõua kunagi mudelini. Kui mudelit pole, kehtivad kindlad reeglid.</string>
+    <string name="settings.locations">Asukohad</string>
+    <string name="settings.mac.why">Kaust, mida rakendus skannib, näiteks teie kodukaust.</string>
+    <string name="settings.min_days">Vähim muutmata päevade arv</string>
+    <string name="settings.min_size">Vähim suurus gigabaitides</string>
+    <string name="settings.nas.why">Jagatud kaust NASis. Koopiad lähevad siia. Qsynci ega muu sünkroonimisrakenduse kausta kasutada ei saa.</string>
+    <string name="settings.no_ai">Tehisaruta</string>
+    <string name="settings.no_ai.why">Ainult rakenduse kindlad reeglid.</string>
+    <string name="settings.no_pins">Midagi pole kinnitatud. Kettaruumi vaates saate faile ja kaustu kinnitada.</string>
+    <string name="settings.small_files.why">Failid alla %1$s arvestatakse kausta suuruse sisse, kuid neid ei näidata ega võrrelda eraldi. Fotode puhul on piir madalam.</string>
+    <string name="settings.subtitle">%1$s %2$s. Kõik jääb sellesse Maci.</string>
+    <string name="settings.trash_only">Rakendus ainult teisaldab asju prügikasti ega tühjenda seda kunagi. Ruum vabaneb alles siis, kui teie prügikasti tühjendate.</string>
+    <string name="settings.watch">Jälgi minu vaba ruumi</string>
+    <string name="settings.watch.why">%1$s jääb menüüribale ja hoiatab, kui vaba on alla 10%, ka siis, kui aken on suletud.</string>
+
+    <string name="share.cleaned">Koristasin oma Macis %1$s rakendusega %2$s.</string>
+    <string name="share.copied">Kopeeritud, kleepige see sõnumisse</string>
+    <string name="share.found">Minu Macist on ohutu eemaldada %1$s, ütleb %2$s.</string>
+    <string name="share.largest">Suurimad kohad: %1$s.</string>
+
+    <string name="side.different">Erinev sisu</string>
+    <string name="side.only_mac">Ainult Macis</string>
+    <string name="side.only_nas">Ainult NASis</string>
+
+    <string name="simulator_cache.effect">Simulaator käivitub esimesel korral aeglasemalt.</string>
+    <string name="simulator_cache.title">Simulaatori vahemälu</string>
+    <string name="simulator_cache.what">Simuleeritud iPhone'ide ja iPadide ajutised failid.</string>
+
+    <string name="simulators.effect">Käsk eemaldab ainult simulaatorid, mille iOS-i versiooni Macis enam pole.</string>
+    <string name="simulators.title">iPhone'i simulaatorid</string>
+    <string name="simulators.what">Simuleeritud iPhone'id ja iPadid koos sinna pandud rakenduste ja andmetega.</string>
+
+    <string name="small_files">Väikesed failid</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s fail, eraldi näitamiseks liiga väike</item>
+        <item quantity="other">%1$s faili, igaüks eraldi näitamiseks liiga väike</item>
+    </plurals>
+    <string name="small_files.locked">Eraldi näitamiseks liiga väike.</string>
+
+    <string name="sort.app_data">Rakenduste ja macOS-i andmed</string>
+    <string name="sort.archive">Arhiivid ja paigaldusfailid</string>
+    <string name="sort.audio">Heli</string>
+    <string name="sort.by_name">Nime järgi</string>
+    <string name="sort.by_size">Suuruse järgi</string>
+    <string name="sort.document">Dokumendid</string>
+    <string name="sort.other">Muud failid</string>
+    <string name="sort.photo">Fotod</string>
+    <string name="sort.project">Projektide osad</string>
+    <string name="sort.video">Video</string>
+
+    <string name="space.click">Klõpsake kaustal, et sinna vaadata, või failil, et see valida.</string>
+    <string name="space.drawing">Teie kaardi joonistamine</string>
+    <string name="space.free">%1$s vaba</string>
+    <string name="space.in_trash">%1$s prügikastis</string>
+    <string name="space.of">/ %1$s</string>
+    <string name="space.purgeable">Vabast ruumist kasutab macOS praegu ise %1$s. Vajadusel vabaneb see iseenesest.</string>
+    <plurals name="space.selected">
+        <item quantity="one">%1$s fail märgitud, %2$s. See on hinnang.</item>
+        <item quantity="other">%1$s faili märgitud, %2$s. See on hinnang.</item>
+    </plurals>
+    <string name="space.stays">Jääb</string>
+    <string name="space.stays_mixed">Jääb eri põhjustel</string>
+    <string name="space.subtitle">Vaadake, mis võtab kõige rohkem ruumi.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s fail. Sellel kettal vaba: %3$s.</item>
+        <item quantity="other">%1$s, %2$s faili. Sellel kettal vaba: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Sellel kettal vaba: %1$s, eelmisest mõõtmisest %2$s vähem.</string>
+    <string name="space.subtitle.more">Sellel kettal vaba: %1$s, eelmisest mõõtmisest %2$s rohkem.</string>
+    <string name="space.trash_not_free">Prügikastis olev %1$s pole veel vabanenud.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">%1$s kausta või faili ei saanud lugeda ja seda pole arvestatud.</item>
+        <item quantity="other">%1$s kausta või faili ei saanud lugeda ja neid pole arvestatud.</item>
+    </plurals>
+    <string name="space.visible">%1$s nähtaval</string>
+
+    <string name="stay.databases">Andmebaasid, virtuaalmasinad ja tehisaru mudelid</string>
+    <string name="stay.databases.why">Programmid eeldavad, et need on kindlas ja kiires kohas.</string>
+    <string name="stay.libraries">Rakendused ja nende teegid, näiteks Photos ja Music</string>
+    <string name="stay.libraries.why">Need ei tööta enam korralikult, kui sealt faile kaob.</string>
+    <string name="stay.projects">Projektide failid</string>
+    <string name="stay.projects.why">Projekt läheb katki, kui sealt kaob kas või üks fail. Pakette, näiteks node_modules, ja vahemälusid on parem uuesti luua.</string>
+    <string name="stay.synced">Teie NASi või pilvega sünkroonitavad kaustad</string>
+    <string name="stay.synced.why">Mida siit eemaldate, võib kaduda ka teiselt poolelt. Vabastage ruumi rakenduses endas, näiteks Qsyncis või iCloudis.</string>
+
+    <string name="stays">%1$s jääb paigale. %2$s</string>
+    <string name="stays.sure">%1$s jääb paigale. %2$s Eemaldage see ise, kui olete kindel.</string>
+
+    <string name="step.backup">Varukoopia</string>
+    <string name="step.backup.why">Teine koopia on teisel andmekandjal.</string>
+    <string name="step.confirm">Kinnitus</string>
+    <string name="step.confirm.why">Annate selle faili jaoks nõusoleku.</string>
+    <string name="step.copy">Koopia</string>
+    <string name="step.copy.why">NASis on täielik koopia.</string>
+    <string name="step.destination">Sihtkoht</string>
+    <string name="step.destination.why">NAS on kättesaadav ja seal on piisavalt ruumi.</string>
+    <string name="step.not_yet">Veel mitte</string>
+    <string name="step.ok">Korras</string>
+    <string name="step.verify">Kontroll</string>
+    <string name="step.verify.why">Koopia sisu on täpselt sama.</string>
+
+    <string name="still_in_use">Üksust %1$s kasutab veel %2$s. Sulgege kõigepealt see programm.</string>
+
+    <string name="store.failed">%1$s ei saa oma andmeid salvestada. Tavaliselt on ketas siis täiesti täis.\nTühjendage prügikast või kustutage mõni suur fail ja proovige uuesti.</string>
+
+    <string name="suggest.active_project">See koopia kuulub aktiivsesse projekti. Muidu võib mõni viide katki minna.</string>
+    <string name="suggest.download">Teine koopia on allalaadimiste kaustas (Downloads).</string>
+    <string name="suggest.pinned">See kaust on kinnitatud. Muidu võib projekti viide katki minna.</string>
+    <string name="suggest.shortest">Sellel koopial on lühim tee. Muud erinevust ei leitud.</string>
+
+    <string name="sync.devices">%1$s sünkroonib seda kausta teie teiste seadmetega. Kui selle Macist eemaldate, võib see ka sealt kaduda.</string>
+    <string name="sync.nas">%1$s sünkroonib seda kausta teie NASiga. Kui selle Macist eemaldate, võib see ka sealt kaduda.</string>
+    <string name="sync.not_a_copy">Seda kausta sünkroonitakse teie NASi või pilvega. Selline kaust ei lähe arvesse turvalise koopiana, sest ühelt poolelt eemaldatu võib kaduda ka teiselt.</string>
+    <string name="sync.other">Teine programm sünkroonib seda kausta teise kohaga. Kui selle Macist eemaldate, võib see ka sealt kaduda.</string>
+    <string name="sync.qsync_target">Qsync sünkroonib seda NASi kausta Maciga, seega tuleksid failid Maci tagasi. Valige teine jagatud kaust.</string>
+    <string name="sync.server">%1$s sünkroonib seda kausta teie serveriga. Kui selle Macist eemaldate, võib see ka sealt kaduda.</string>
+
+    <string name="system_images.effect">Simuleeritud telefonid käivituvad alles siis, kui olete versiooni uuesti alla laadinud.</string>
+    <string name="system_images.title">Androidi süsteemitõmmised</string>
+    <string name="system_images.what">Androidi versioonid, millel simuleeritud telefonid töötavad.</string>
+
+    <string name="task.back_in_place">%1$s on tagasi oma kohal.</string>
+    <string name="task.bring_back">Tagasitoomine: %1$s</string>
+    <string name="task.brought_back">Tagasi toodud ja kontrollitud: %1$s</string>
+    <string name="task.check">Kontrollimine: %1$s</string>
+    <string name="task.compare_again">Uuesti võrdlemine: %1$s</string>
+    <string name="task.compare_copies">Koopiate uuesti võrdlemine</string>
+    <string name="task.done">Prügikastis</string>
+    <string name="task.duplicates_done">Valmis. Valitud koopiad on prügikastis. Saate need veel tagasi panna.</string>
+    <string name="task.failed">Peatatud</string>
+    <string name="task.failed_with">Ebaõnnestus: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s rakendus on prügikastis. Ruum vabaneb, kui selle tühjendate.</item>
+        <item quantity="other">%1$s rakendust on prügikastis. Ruum vabaneb, kui selle tühjendate.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s on prügikastis. Ruum vabaneb, kui selle tühjendate.</string>
+    <string name="task.last_check">Viimane kontroll: %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">Ja veel %1$s.</item>
+        <item quantity="other">Ja veel %1$s.</item>
+    </plurals>
+    <string name="task.nas_lost">Ühendus teie NASiga katkes. Kõik originaalid on endiselt Macis. Ühendage uuesti ja valige Kontrolli kõike uuesti.</string>
+    <string name="task.one_failed">Üks üksus ebaõnnestus: %1$s.</string>
+    <string name="task.other_gone">%1$s jääb alles, sest teist versiooni pole enam olemas.</string>
+    <string name="task.park">Hoiule panemine: %1$s</string>
+    <string name="task.parked">%1$s on teie NASis kontrollitud paketina. See on endiselt ka Macis.</string>
+    <string name="task.parked_twice">%1$s on teie NASis kontrollitud paketina koos teise koopiaga. Nüüd võite selle Macist eemaldada.</string>
+    <string name="task.put_back">Tagasipanek: %1$s</string>
+    <string name="task.ready">Kinnitamiseks valmis</string>
+    <string name="task.recheck">Uuesti kontrollimine</string>
+    <string name="task.running">Käimas</string>
+    <string name="task.second_copy">Teise koopia tegemine: %1$s</string>
+    <string name="task.share_one">Kontrollimine ja jagamine: %1$s</string>
+    <string name="task.shared">Valmis. Kõik failid on endiselt omal kohal ja jagavad nüüd ruumi. Vanad koopiad on prügikastis.</string>
+    <string name="task.sharing">Ruumi jagamine</string>
+    <string name="task.stopped">Peatatud. Juba prügikastis oleva saab tagasi panna. Ülejäänu on endiselt omal kohal.</string>
+    <string name="task.take_off">Macist eemaldamine: %1$s</string>
+    <string name="task.taken_off">%1$s on hoiule pandud. Rakendus ja selle andmed on prügikastis, ruum vabaneb, kui selle tühjendate.</string>
+    <string name="task.unparked">%1$s on koos andmetega tagasi oma kohal. Pakett jääb teie NASi.</string>
+    <string name="task.waiting">Ootab kontrollimist</string>
+    <string name="task.waiting_for_backup">Ootab varukoopiat</string>
+
+    <string name="to_trash">%1$s prügikasti</string>
+
+    <string name="to_trash_label">Prügikasti</string>
+
+    <string name="today">Täna</string>
+
+    <string name="together">kokku %1$s</string>
+
+    <string name="torch.effect">Programm, mis neid vajab, laadib need uuesti alla. Teie enda mudelid tagasi ei tule.</string>
+    <string name="torch.what">PyTorchi alla laaditud mudelid.</string>
+
+    <string name="trash.disk_full">%1$s jääb paigale. Teie ketas on nii täis, et macOS ei saa midagi prügikasti teisaldada. Tühjendage kõigepealt Finderis prügikast.</string>
+    <string name="trash.no_register">%1$s jääb paigale. Pole piisavalt vaba ruumi, et üles märkida, mis on koristatud.</string>
+    <string name="trash.put_back_yourself">%1$s on prügikastis, kuid rakendus ei saa seda ise tagasi panna. Tehke sellel prügikastis paremklõps ja valige „Put Back“ (Pane tagasi).</string>
+    <string name="trash.refused">macOS ei saanud prügikasti teisaldada: %1$s. Võib-olla pole rakendusel sellele kaustale juurdepääsu või on üksus lukustatud.</string>
+    <string name="trash.waiting">%1$s ootab prügikastis</string>
+    <string name="trash.waiting.why">Ruum vabaneb alles siis, kui tühjendate prügikasti. Seni saate kõik tagasi panna.</string>
+
+    <string name="uncertain.changed">Skannimise ajal muudetud</string>
+    <string name="uncertain.no_answer">Vahele jäetud, sest fail ei vastanud liiga kaua</string>
+    <string name="uncertain.unreadable">Skannimise ajal ei saanud lugeda</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">%1$s päev muutmata</item>
+        <item quantity="other">%1$s päeva muutmata</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">%1$s kuu muutmata</item>
+        <item quantity="other">%1$s kuud muutmata</item>
+    </plurals>
+    <string name="unchanged.today">Täna muudetud</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">%1$s aasta muutmata</item>
+        <item quantity="other">%1$s aastat muutmata</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Osa üksusest %1$s pole enam prügikastis. Pange ülejäänu tagasi Finderist.</string>
+    <string name="undelete.occupied">Asukohas %1$s on jälle midagi. %2$s jääb prügikasti.</string>
+    <string name="undelete.refused">macOS ei lubanud tagasi panna: %1$s. Avage prügikast ja valige seal „Put Back“ (Pane tagasi).</string>
+
+    <string name="undo.done">Vanasse kohta tagasi pandud.</string>
+    <string name="undo.gone">%1$s pole enam prügikastis.</string>
+    <string name="undo.occupied">Vanas kohas on jälle midagi. %1$s jääb prügikasti.</string>
+    <string name="undo.progress">Tagasipanek</string>
+    <string name="undo.refused">macOS ei lubanud seda tagasi panna. Avage prügikast, tehke paremklõps üksusel %1$s ja valige „Put Back“ (Pane tagasi).</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s bait</item>
+        <item quantity="other">%1$s baiti</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Teadmata</string>
+
+    <string name="unpark.damaged">Rakenduse %1$s pakett on kahjustatud. Midagi ei pandud tagasi.</string>
+    <string name="unpark.mismatch">Tagasi pandud failid ei vasta paketile. Midagi ei pandud tagasi.</string>
+    <string name="unpark.no_space">Tagasipanekuks pole piisavalt vaba ruumi: %1$s. Vabastage kõigepealt %2$s.</string>
+    <string name="unpark.occupied">Asukohas %1$s on juba midagi. Spacio ei kirjuta seda üle. Teisaldage see kõigepealt ise ja proovige uuesti.</string>
+    <string name="unpark.occupied_now">Asukohas %1$s on nüüd midagi. Midagi ei pandud tagasi.</string>
+    <string name="unpark.progress">Tagasipanek: %1$s, osa %2$s/%3$s</string>
+    <string name="unpark.signature">Rakenduse %1$s allkiri ei kehti enam. Midagi ei pandud tagasi.</string>
+    <string name="unpark.unreachable">Teie NAS pole praegu kättesaadav. Ühendage see ja proovige uuesti.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">%1$s päev kasutamata</item>
+        <item quantity="other">%1$s päeva kasutamata</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">%1$s kuu kasutamata</item>
+        <item quantity="other">%1$s kuud kasutamata</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">%1$s aasta kasutamata</item>
+        <item quantity="other">%1$s aastat kasutamata</item>
+    </plurals>
+
+    <string name="use.rare">Harva kasutatud</string>
+    <string name="use.regular">Hiljuti kasutatud</string>
+    <string name="use.unknown">Viimane kasutus teadmata</string>
+
+    <string name="verification.identical">Identne</string>
+    <string name="verification.missing">Puudub</string>
+    <string name="verification.unknown">Kontrollimata</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">%1$s fail valitud, vaadake kettaruumi vaates</item>
+        <item quantity="other">%1$s faili valitud, vaadake kettaruumi vaates</item>
+    </plurals>
+    <string name="view.count_first">Selleks peab rakendus kõigepealt teie failid kokku arvutama. See ei muuda midagi.</string>
+    <string name="view.folder">Kaust %1$s, %2$s</string>
+    <string name="view.items">Üksused</string>
+    <string name="view.list">Loend</string>
+    <string name="view.map">Kaart</string>
+    <string name="view.map.hint">Mida suurem pind, seda rohkem ruumi. Klõpsake, et sisse vaadata.</string>
+    <string name="view.map.label">Teie ketta kaart</string>
+    <string name="view.no_match">Miski ei vasta nendele filtritele.</string>
+    <string name="view.other">Ülejäänu</string>
+    <string name="view.other_folders">Muud kaustad, %1$s</string>
+    <string name="view.own_folders">%1$s teie enda ja teie rakenduste kaustades</string>
+    <string name="view.rings">Rõngad</string>
+    <string name="view.rings.hint">Seestpoolt väljapoole on iga rõngas ühe kausta võrra sügavamal. Klõpsake, et sisse vaadata.</string>
+    <string name="view.rings.label">Rõngad: %1$s, %2$s</string>
+    <string name="view.up">↑ kaust ülespoole</string>
+    <string name="view.wait">See ilmub siia, kui teie failid on kokku arvutatud.</string>
+
+    <string name="waiting.why">Võite rahulikult edasi klõpsata.</string>
+
+    <string name="whisper.effect">Whisper laadib mudeli uuesti alla, kui seda kasutate.</string>
+    <string name="whisper.what">Mudelid, mis muudavad kõne tekstiks.</string>
+
+    <string name="worktree.effect">Git eemaldab kausta kohe, prügikastist mööda. Kui selles on veel commit'imata tööd, siis git keeldub.</string>
+    <string name="worktree.ignored">Failid, mida git eirab, näiteks .env, kaovad hoiatuseta.</string>
+    <string name="worktree.no_branch">See worktree ei kuulu ühelegi harule. Kaotate commit'id, mis on ainult siin.</string>
+    <string name="worktree.what">Täiendav worktree projektile %1$s. Tehisaru abilised loovad sageli iga ülesande jaoks ühe.</string>
+
+    <string name="xcode.effect">Järgmine ehitamine võtab kauem aega.</string>
+    <string name="xcode.title">Xcode'i ehitusfailid</string>
+    <string name="xcode.what">Vahetulemused, mida Xcode loob rakendust ehitades.</string>
+
+    <string name="xcode_archives.effect">Nende versioonide krahhiaruandeid ei saa te enam lugeda. Seda ei saa uuesti luua.</string>
+    <string name="xcode_archives.title">Xcode'i arhiivid</string>
+    <string name="xcode_archives.what">Teie rakenduste versioonid, mille olete avaldanud või avaldamiseks ette valmistanud.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s aasta</item>
+        <item quantity="other">%1$s aastat</item>
+    </plurals>
+</resources>

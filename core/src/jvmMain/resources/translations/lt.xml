@@ -1,0 +1,1443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Iš naujo suteikite prieigą: %1$s</string>
+    <string name="access.already">Jei %1$s jau yra sąraše, praleiskite šį veiksmą.</string>
+    <string name="access.done">Atlikta. %1$s tai pastebi pati ir prireikus atsidaro iš naujo.</string>
+    <string name="access.drag">Nuvilkite piktogramą iš mažo lango į sąrašą.</string>
+    <string name="access.drag_this">Nuvilkite šią piktogramą į sąrašą</string>
+    <string name="access.icon">%1$s, nuvilkite tai į sąrašą</string>
+    <string name="access.lost">Dėl naujos versijos prieiga prie disko nebegalioja. Ją atkursite akimirksniu.</string>
+    <string name="access.no_drag">Nepavyksta nuvilkti? Rodyti programoje „Finder“</string>
+    <string name="access.once">Suteikite prieigą vieną kartą ir klausimų nebebus</string>
+    <string name="access.promise">Net ir turėdama prieigą %1$s nieko nevalo be jūsų sutikimo ir nieko nesiunčia į internetą. Jei tai praleisite, viskas veiks, tačiau „macOS“ klaus dėl kiekvieno aplanko atskirai. Tai galite padaryti ir vėliau Nustatymuose.</string>
+    <string name="access.remove_old">Sąraše spustelėkite seną įrašą %1$s ir pašalinkite jį minuso mygtuku.</string>
+    <string name="access.stuck">Jungiklis įjungtas, bet nieko nevyksta?</string>
+    <string name="access.switch">Įjunkite jungiklį prie įrašo %1$s. „macOS“ paprašys slaptažodžio arba piršto atspaudo.</string>
+    <string name="access.then_switch">Tada įjunkite jungiklį prie įrašo %1$s.</string>
+    <string name="access.turn_on">Sąraše įjunkite %1$s</string>
+    <string name="access.usage">%1$s čia žiūri, kiek vietos užima jūsų failai. Be jūsų sutikimo niekas nesikeičia.</string>
+    <string name="access.why">Kitaip „macOS“ dėl kiekvieno aplanko klausia, ar %1$s gali į jį pažiūrėti. Tai įjungti galite tik jūs, jokia programa to negali padaryti pati.</string>
+    <string name="access.window">Suteikite prieigą: %1$s</string>
+
+    <string name="advice.app_fills">Tikruosius pavadinimus įrašo pati programa. Modelis jų nemato.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Jau yra identiškas NAS ir nekeistas %1$s dieną.</item>
+        <item quantity="few">Jau yra identiškas NAS ir nekeistas %1$s dienas.</item>
+        <item quantity="other">Jau yra identiškas NAS ir nekeistas %1$s dienų.</item>
+    </plurals>
+    <string name="advice.ask">Paklauskite apie savo failus, pavyzdžiui:</string>
+    <string name="advice.collecting">Renkami duomenys</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Nekeistas %1$s dieną, bet kopija NAS nepatvirtinta.</item>
+        <item quantity="few">Nekeistas %1$s dienas, bet kopija NAS nepatvirtinta.</item>
+        <item quantity="other">Nekeistas %1$s dienų, bet kopija NAS nepatvirtinta.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Kopija NAS dar nepatvirtinta.</string>
+    <string name="advice.copy_first_title">Pirma reikia nukopijuoti</string>
+    <string name="advice.example">Noriu atlaisvinti 30 GB. Kuriuos vaizdo įrašus galima perkelti į NAS?</string>
+    <string name="advice.example_installers">Kuriuos diegimo failus galima pašalinti iš mano „Mac“?</string>
+    <string name="advice.facts">Naudoti duomenys</string>
+    <string name="advice.ignored">Ignoruojama</string>
+    <string name="advice.keep">Neatitinka archyvavimo taisyklių.</string>
+    <string name="advice.local">Vietinis modelis</string>
+    <string name="advice.model_failed">Vietinis modelis pranešė apie klaidą (%1$s).</string>
+    <string name="advice.model_sees">Modelis gauna tik laikiną kodą. Failų jis keisti negali.</string>
+    <string name="advice.on_nas">Jau yra NAS</string>
+    <string name="advice.on_nas.why">Turinys identiškas. Patikrinus atsarginę kopiją, vietinę kopiją galima pašalinti.</string>
+    <string name="advice.placeholder">Paklauskite apie savo failus</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s siūlymas jų neatitiko ir buvo praleistas.</item>
+        <item quantity="few">%1$s siūlymai jų neatitiko ir buvo praleisti.</item>
+        <item quantity="other">%1$s siūlymų jų neatitiko ir buvo praleista.</item>
+    </plurals>
+    <string name="advice.scan_first">Pirma nuskaitykite aplanką.</string>
+    <string name="advice.show_model">Rodyti, ką mato modelis</string>
+    <string name="advice.show_names">Rodyti tikruosius pavadinimus</string>
+    <string name="advice.source">Šaltinis: %1$s. Programa kiekvieną siūlymą tikrina pagal griežtas taisykles.</string>
+    <string name="advice.source.model">vietinis modelis %1$s</string>
+    <string name="advice.source.rules">griežtos taisyklės</string>
+    <string name="advice.stays">Lieka „Mac“</string>
+    <string name="advice.stays.why">Prisegtas, naudojamas arba neatitinka pradinio filtro.</string>
+    <string name="advice.subtitle">Programa surenka duomenis, DI rūšiuoja ir paaiškina.</string>
+    <string name="advice.summary.none">Nė vienas iš šių failų dabar netinka perkelti į NAS.</string>
+    <string name="advice.summary.not_on_nas">Tinka %1$s. Kopija NAS dar nepatvirtinta.</string>
+    <string name="advice.summary.on_nas">Iš tinkamų %1$s NAS taip pat yra %2$s.</string>
+    <string name="advice.summary.short">Prašėte %1$s. Tinka %2$s, tad to nepakanka.</string>
+    <string name="advice.title">Klausti DI patarimo</string>
+    <string name="advice.uncertain">Neaišku.</string>
+    <string name="advice.unusable">Vietinis modelis nepateikė tinkamo atsakymo. Šis patarimas gautas pagal griežtas taisykles.</string>
+    <string name="advice.waiting">Laukiama: %1$s</string>
+    <string name="advice.words.archive">diegimas, diegimo programa, zip, dmg</string>
+    <string name="advice.words.audio">garsas, muzika, audio</string>
+    <string name="advice.words.document">dokumentas</string>
+    <string name="advice.words.photo">nuotrauka, foto, paveikslas</string>
+    <string name="advice.words.video">vaizdo įrašas, filmas, eksportas</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">prieš %1$s dieną</item>
+        <item quantity="few">prieš %1$s dienas</item>
+        <item quantity="other">prieš %1$s dienų</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">prieš %1$s mėnesį</item>
+        <item quantity="few">prieš %1$s mėnesius</item>
+        <item quantity="other">prieš %1$s mėnesių</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">prieš %1$s metus</item>
+        <item quantity="few">prieš %1$s metus</item>
+        <item quantity="other">prieš %1$s metų</item>
+    </plurals>
+
+    <string name="already_there">Vietoje %1$s jau yra failas.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s ir dar %2$s</item>
+        <item quantity="few">%1$s ir dar %2$s</item>
+        <item quantity="other">%1$s ir dar %2$s</item>
+    </plurals>
+
+    <string name="android_studio.effect">„Android Studio“ rodyklę sukuria iš naujo.</string>
+    <string name="android_studio.what">„Android Studio“ rodyklė.</string>
+
+    <string name="apps.cache_of">Jūsų programų podėlis</string>
+    <string name="apps.can_take_off">Dabar galite pašalinti programą ir jos duomenis iš „Mac“.</string>
+    <string name="apps.cannot_park">Negalima padėti saugoti: %1$s</string>
+    <string name="apps.changes_nothing">Tai nieko nekeičia.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">Pasirinkta %1$s programa, iš viso %2$s.</item>
+        <item quantity="few">Pasirinktos %1$s programos, iš viso %2$s.</item>
+        <item quantity="other">Pasirinkta %1$s programų, iš viso %2$s.</item>
+    </plurals>
+    <string name="apps.counting">Skaičiuojamos jūsų programos</string>
+    <string name="apps.counting_button">Skaičiuojama…</string>
+    <string name="apps.data_of">Programų duomenys</string>
+    <string name="apps.data_of_yours">Jūsų programų duomenys</string>
+    <string name="apps.delete.again">Galima įdiegti iš naujo.</string>
+    <string name="apps.delete.data">Duomenys ir nustatymai</string>
+    <string name="apps.delete.data.why">Čia gali būti projektų, žinučių ar licencijų. Jei to nepažymėsite, iš naujo įdiegta programa viską ras.</string>
+    <string name="apps.delete.footer">Iš viso %1$s. Vieta atsilaisvina, kai išvalote šiukšlinę.</string>
+    <string name="apps.delete.open">Pirma užverkite programą, kitaip ji liks.</string>
+    <string name="apps.delete.why">Viskas, kas pažymėta, perkeliama į šiukšlinę. Kol jos neišvalėte, čia viską galite grąžinti vienu spustelėjimu. Aplankai, kuriuos programa naudoja kartu su kitomis programomis, lieka.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Pašalinti %1$s programą?</item>
+        <item quantity="few">Pašalinti %1$s programas?</item>
+        <item quantity="other">Pašalinti %1$s programų?</item>
+    </plurals>
+    <string name="apps.delete_one">Pašalinti %1$s?</string>
+    <string name="apps.failed">Suskaičiuoti nepavyko</string>
+    <string name="apps.failed.why">Niekas nepakeista. Bandykite dar kartą.</string>
+    <string name="apps.in_trash">Šiukšlinėje, %1$s</string>
+    <string name="apps.in_trash.why">Vieta atsilaisvina, kai išvalote šiukšlinę. Iki tol viską galima grąžinti.</string>
+    <string name="apps.largest">Didžiausios</string>
+    <string name="apps.last_changed">Paskutinis pakeitimas: %1$s</string>
+    <string name="apps.least_used">Rečiausiai naudotos</string>
+    <string name="apps.library">Peržiūrimas jūsų bibliotekos aplankas (Library)</string>
+    <string name="apps.library_folder">Jūsų bibliotekos aplankas (Library)</string>
+    <string name="apps.name_open">%1$s, dabar atverta</string>
+    <string name="apps.no_date">„macOS“ neišsaugojo jų datos. Tai nereiškia, kad jų niekada nenaudojate.</string>
+    <string name="apps.no_delete">Čia pašalinti negalima</string>
+    <string name="apps.no_park">Šios programos negalima padėti saugoti</string>
+    <string name="apps.open_now">Dabar atverta</string>
+    <string name="apps.package_checked">Patikrintas paketas jūsų NAS</string>
+    <string name="apps.package_checked_twice">Patikrintas paketas jūsų NAS su antra kopija</string>
+    <string name="apps.package_on_nas">Paketas jūsų NAS</string>
+    <string name="apps.park.goes">Bus paimta: programa, jos duomenys ir nustatymai</string>
+    <string name="apps.park.not">Nebus paimta: podėlis, slaptažodžiai iš „Keychain“ ir aplankai, kuriuos ji naudoja kartu su kitomis programomis. Grąžinus gali tekti iš naujo prisijungti arba įvesti licenciją. Kol kas iš „Mac“ niekas nešalinama.</string>
+    <string name="apps.park.offer">Kurį laiką nereikės? Padėkite saugoti į NAS</string>
+    <string name="apps.park.offer.why">Programa ir jos duomenys sudedami į vieną paketą. Vėliau viską grąžinsite vienu spustelėjimu.</string>
+    <string name="apps.park_needs_nas">Programas galėsite padėti saugoti, kai pasirinksite NAS aplanką. Pašalinti jau galima.</string>
+    <string name="apps.parked">Saugoma jūsų NAS, %1$s</string>
+    <string name="apps.parked_at">%1$s, vieta: %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">%1$s programose, kurias naudojate retai</item>
+        <item quantity="few">%1$s programose, kurias naudojate retai</item>
+        <item quantity="other">%1$s programose, kurias naudojate retai</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Bent %1$s dieną nėra naudojimo ženklų.</item>
+        <item quantity="few">Bent %1$s dienas nėra naudojimo ženklų.</item>
+        <item quantity="other">Bent %1$s dienų nėra naudojimo ženklų.</item>
+    </plurals>
+    <string name="apps.removed">Pašalinta: %1$s</string>
+    <string name="apps.searching">Ieškoma jūsų programų</string>
+    <string name="apps.second_copy_first">Jei ten yra duomenų, kurių negalite prarasti, pirma sukurkite antrą kopiją kitoje laikmenoje.</string>
+    <string name="apps.subtitle">Kiek vietos užima jūsų programos su viskuo, ką jos laiko fone.</string>
+    <string name="apps.tab">Programos, %1$s</string>
+    <string name="apps.tab_library">Biblioteka</string>
+    <string name="apps.take_off">Pašalinti %1$s iš „Mac“?</string>
+    <string name="apps.take_off.only_nas">Jei ją išvalysite, NAS bus vienintelė vieta, kur tai dar yra.</string>
+    <string name="apps.take_off.second">Antra kopija yra ir jūsų atsarginių kopijų diske.</string>
+    <string name="apps.take_off.why">„Spacio“ pirma dar kartą perskaito paketą. Tada programa, jos duomenys ir podėlis perkeliami į šiukšlinę.</string>
+    <string name="apps.title">Programos ir biblioteka</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">„macOS“ neleido „Spacio“ pažiūrėti į %1$s aplanką. Jo turinys neįskaičiuotas.</item>
+        <item quantity="few">„macOS“ neleido „Spacio“ pažiūrėti į %1$s aplankus. Jų turinys neįskaičiuotas.</item>
+        <item quantity="other">„macOS“ neleido „Spacio“ pažiūrėti į %1$s aplankų. Jų turinys neįskaičiuotas.</item>
+    </plurals>
+    <string name="apps.users">Iš %1$s</string>
+
+    <string name="archive.attribute_missing">Kopijai NAS trūksta „Finder“ atributo (%1$s).</string>
+    <string name="archive.checking_backup">Tikrinama atsarginė kopija</string>
+    <string name="archive.checking_copy">Tikrinama NAS kopija</string>
+    <string name="archive.checking_destination">Tikrinama paskirties vieta</string>
+    <string name="archive.choose_nas">Pirma pasirinkite NAS aplanką.</string>
+    <string name="archive.connection_lost">Ryšys arba skaitymas nutrūko. Originalas tebėra „Mac“.</string>
+    <string name="archive.copy_changed">NAS kopija pasikeitė.</string>
+    <string name="archive.copy_unreachable">NAS kopija dabar nepasiekiama.</string>
+    <string name="archive.copying">Kopijuojama į NAS</string>
+    <string name="archive.date_differs">NAS kopijos pakeitimo data skiriasi nuo originalo.</string>
+    <string name="archive.hash_mismatch">NAS kopija neatitinka išsaugoto turinio atspaudo.</string>
+    <string name="archive.interrupted">Nutraukta. Originalas tebėra „Mac“.</string>
+    <string name="archive.nas_full">NAS nepakanka laisvos vietos.</string>
+    <string name="archive.nas_unreachable">NAS aplankas nepasiekiamas.</string>
+    <string name="archive.no_copy">Nežinoma jokia šio failo kopija NAS.</string>
+    <string name="archive.not_checked">Patikros dar nebaigtos.</string>
+    <string name="archive.other_file">NAS šiuo keliu jau yra kitas failas. Programa jo neperrašo.</string>
+    <string name="archive.other_nas">Tai ne tas NAS aplankas, kurį prijungėte anksčiau.</string>
+    <string name="archive.overlap">NAS aplankas ir „Mac“ aplankas persidengia.</string>
+    <string name="archive.pinned">Šis aplankas tuo metu buvo prisegtas.</string>
+    <string name="archive.read_back_differs">Iš naujo perskaityta kopija skiriasi nuo originalo.</string>
+    <string name="archive.same_disk">NAS aplankas yra tame pačiame diske kaip ir „Mac“ aplankas.</string>
+    <string name="archive.source_changed">Originalas pasikeitė.</string>
+    <string name="archive.source_changed_rescan">Originalas pasikeitė. Nuskaitykite iš naujo.</string>
+    <string name="archive.source_gone">Originalo šiuo keliu nebėra.</string>
+    <string name="archive.trash_failed">„macOS“ negalėjo perkelti failo į šiukšlinę.</string>
+
+    <string name="archiving.agree">Šio failo kelyje man nereikia</string>
+    <string name="archiving.choose_nas">Pirma pasirinkite aplanką savo NAS.</string>
+    <string name="archiving.compared_again">Prieš pat perkeliant visos kopijos palyginamos dar kartą.</string>
+    <string name="archiving.different">Jei turinys skiriasi, kopija gauna atskirą pavadinimą. Niekas neperrašoma.</string>
+    <string name="archiving.footer">Pasirinkta %1$s, dar reikia kopijuoti %2$s. Failai „Mac“ lieka, kol patvirtinate juos po vieną.</string>
+    <string name="archiving.goes_to_trash">Perkeliama į šiukšlinę</string>
+    <string name="archiving.no_copy">Kopijos dar nėra</string>
+    <string name="archiving.no_tasks">Nebaigtų užduočių nėra</string>
+    <string name="archiving.no_tasks.why">Failai, kuriuos kopijuojate į NAS, atsiranda čia, kad juos patikrintumėte ir patvirtintumėte.</string>
+    <string name="archiving.none">Dar nieko nepasirinkta</string>
+    <string name="archiving.none.why">Siūlymas rodo, ko „Mac“ greičiausiai nepasigesite. Galite pasirinkti ir patys rodinyje Disko vieta.</string>
+    <string name="archiving.not_found">Dar nerasta</string>
+    <string name="archiving.second_copy">Antra kopija</string>
+    <string name="archiving.stays_on_nas">Lieka NAS</string>
+    <string name="archiving.subtitle">Nukopijuokite, patikrinkite, peržiūrėkite atsarginę kopiją ir tik tada valykite.</string>
+    <string name="archiving.tab_confirm">2. Tikrinti ir patvirtinti, %1$s</string>
+    <string name="archiving.tab_copy">1. Kopijuoti į NAS</string>
+    <string name="archiving.unreachable">%1$s, nuskaitymo metu nepasiekiama</string>
+
+    <string name="backup.choose">Pasirinkite atsarginių kopijų aplanką, kad šią versiją būtų galima patvirtinti.</string>
+    <string name="backup.none_yet">Atsarginė kopija su būtent šia versija dar nerasta.</string>
+    <string name="backup.overlap">Atsarginių kopijų aplankas persidengia su „Mac“ arba NAS aplanku, todėl nelaikomas atsargine kopija.</string>
+    <string name="backup.same_storage">Atsarginė kopija yra toje pačioje laikmenoje kaip ir NAS aplankas, todėl nėra nepriklausoma.</string>
+    <string name="backup.unreachable">Atsarginių kopijų aplankas nepasiekiamas.</string>
+
+    <string name="build_result">Kompiliavimo rezultatas: %1$s</string>
+    <string name="build_result.what">Viskas, ką sukompiliavo %1$s.</string>
+
+    <string name="built.title">kompiliavimo rezultatas (%1$s)</string>
+    <string name="built.what">Tarpiniai rezultatai, kurie savaime atsiranda paleidžiant arba kompiliuojant.</string>
+
+    <string name="busy">Užimta</string>
+
+    <string name="button.arrange_access">Sutvarkyti vienu kartu</string>
+    <string name="button.ask">Klausti</string>
+    <string name="button.back">Atgal</string>
+    <string name="button.bring_back">Grąžinti į „Mac“</string>
+    <string name="button.cancel">Atšaukti</string>
+    <string name="button.change">Keisti</string>
+    <string name="button.check_proposal">Patikrinti šį siūlymą</string>
+    <string name="button.choose_all">Žymėti viską, %1$s</string>
+    <string name="button.choose_backup">Pasirinkti kopijų aplanką</string>
+    <string name="button.choose_duplicates">Rinktis iš dublikatų</string>
+    <string name="button.choose_folder">Pasirinkti aplanką</string>
+    <string name="button.choose_suggested">Visur rinktis siūlomą</string>
+    <string name="button.clear_choice">Išvalyti pasirinkimą</string>
+    <string name="button.clear_choices">Išvalyti pasirinkimus</string>
+    <string name="button.clear_filters">Išvalyti filtrus</string>
+    <string name="button.clear_selection">Nuimti visus žymėjimus</string>
+    <string name="button.close">Užverti</string>
+    <string name="button.connect">Prijungti</string>
+    <string name="button.connect_nas">Prijunkite savo NAS</string>
+    <string name="button.continue">Tęsti</string>
+    <string name="button.continue_with">Tęsti: %1$s</string>
+    <string name="button.copy">Kopijuoti</string>
+    <string name="button.copy_to_nas">Kopijuoti į NAS</string>
+    <string name="button.count_apps">Skaičiuoti programas</string>
+    <string name="button.count_files">Skaičiuoti mano failus</string>
+    <string name="button.delete">Pašalinti</string>
+    <string name="button.delete_dots">Pašalinti…</string>
+    <string name="button.find">Rodyti, ką galima pašalinti</string>
+    <string name="button.find_duplicates">Ieškoti dublikatų</string>
+    <string name="button.find_first">Pirma rodyti, ką galima pašalinti</string>
+    <string name="button.give_access">Suteikti prieigą</string>
+    <string name="button.ignore">Ignoruoti</string>
+    <string name="button.in_finder">Rodyti „Finder“</string>
+    <string name="button.make_package">Sukurti paketą</string>
+    <string name="button.move_to_trash">Perkelti į šiukšlinę</string>
+    <string name="button.never">Niekada nevalyti</string>
+    <string name="button.not_now">Ne dabar</string>
+    <string name="button.open_in_space">Atverti rodinyje Disko vieta</string>
+    <string name="button.open_page">Atverti reikiamą puslapį</string>
+    <string name="button.open_terminal">Atverti „Terminal“</string>
+    <string name="button.open_trash">Atverti šiukšlinę</string>
+    <string name="button.park">Padėti saugoti į NAS</string>
+    <string name="button.pin">Prisegti</string>
+    <string name="button.prepare_archive">Ruošti archyvavimą</string>
+    <string name="button.prepare_clean">Ruošti valymą</string>
+    <string name="button.prepare_copy">Ruošti kopijavimą</string>
+    <string name="button.preview">Peržiūra</string>
+    <string name="button.put_all_back">Grąžinti viską</string>
+    <string name="button.put_back">Grąžinti</string>
+    <string name="button.recheck">Patikrinti viską iš naujo</string>
+    <string name="button.reconnect">Prijungti iš naujo</string>
+    <string name="button.recount">Skaičiuoti iš naujo</string>
+    <string name="button.remove_task">Pašalinti iš sąrašo</string>
+    <string name="button.reopen">Atverti %1$s iš naujo</string>
+    <string name="button.rescan">Nuskaityti iš naujo</string>
+    <string name="button.review_clean">Peržiūrėti ir išvalyti</string>
+    <string name="button.scan">Nuskaityti</string>
+    <string name="button.scan_files">Nuskaityti mano failus</string>
+    <string name="button.search_again">Ieškoti iš naujo</string>
+    <string name="button.second_copy">Sukurti antrą kopiją</string>
+    <string name="button.share">Bendrinti šį rezultatą</string>
+    <string name="button.share_space">Palikti viską, dalytis vieta</string>
+    <string name="button.show">Rodyti</string>
+    <string name="button.show_in_finder">Rodyti programoje „Finder“</string>
+    <string name="button.show_on_map">Rodyti žemėlapyje</string>
+    <string name="button.stays_on_mac">Lieka „Mac“</string>
+    <string name="button.stop">Stabdyti</string>
+    <string name="button.take_off">Pašalinti iš „Mac“</string>
+    <string name="button.to_overview">Atgal į apžvalgą</string>
+    <string name="button.to_settings">Atverti nustatymus</string>
+    <string name="button.to_space">Atverti Disko vietą</string>
+    <string name="button.trash_this">Perkelti tai į šiukšlinę</string>
+    <string name="button.unpin">Atsegti</string>
+    <string name="button.use_this">Naudoti šį</string>
+    <string name="button.verify_copies">Patikrinti kopijas</string>
+    <string name="button.view">Žiūrėti</string>
+    <string name="button.view_app">Žiūrėti programą</string>
+    <string name="button.view_in_cleanup">Žiūrėti rodinyje Valymas</string>
+    <string name="button.view_per_app">Žiūrėti pagal programas</string>
+    <string name="button.view_proposal">Žiūrėti siūlymą</string>
+    <string name="button.view_selection">Žiūrėti pasirinkimą</string>
+
+    <string name="cache.effect">Programa viską atsisiunčia iš naujo. Prieš valydami ją užverkite.</string>
+    <string name="cache.title">Podėlis: %1$s</string>
+    <string name="cache.what">Laikini šios programos failai, pavyzdžiui, jau įkelti paveikslai ir puslapiai.</string>
+
+    <string name="changed_during_check">Tikrinant pasikeitė: %1$s.</string>
+
+    <string name="changed_since_scan">Po nuskaitymo pasikeitė: %1$s.</string>
+
+    <string name="changed_since_scan_rescan">Po nuskaitymo pasikeitė: %1$s. Nuskaitykite iš naujo.</string>
+
+    <string name="checking">Tikrinama…</string>
+
+    <string name="choose_item">Pasirinkti %1$s</string>
+
+    <string name="clean.changed">Po paieškos pasikeitė: %1$s. Ieškokite iš naujo.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s elementas nuo praėjusio karto pasikeitė ir lieka. Pirma peržiūrėkite jį iš naujo.</item>
+        <item quantity="few">%1$s elementai nuo praėjusio karto pasikeitė ir lieka. Pirma peržiūrėkite juos iš naujo.</item>
+        <item quantity="other">%1$s elementų nuo praėjusio karto pasikeitė ir lieka. Pirma peržiūrėkite juos iš naujo.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Tai atsiras savaime, kai projektą vėl paleisite arba kompiliuosite. Vieną kartą tai užtruks ilgiau.</string>
+    <string name="clean.effect.packages">Projektas vėl pasileis tik iš naujo atsisiuntus paketus.</string>
+    <string name="clean.effect.rebuild">Tai turėsite iš naujo sukompiliuoti patys.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">Patikrintas %1$s aplankas</item>
+        <item quantity="few">Patikrinti %1$s aplankai</item>
+        <item quantity="other">Patikrinta %1$s aplankų</item>
+    </plurals>
+    <string name="clean.linked">Per nuorodą šį aplanką naudoja ir projektas %1$s.</string>
+    <string name="clean.no_longer_safe">Nebeaišku, ar %1$s galima saugiai pašalinti. Ieškokite iš naujo.</string>
+    <string name="clean.no_package_list">Paketų sąrašas nerastas, todėl vėliau galite nežinoti, kas čia buvo.</string>
+    <string name="clean.no_versions">Niekur nenurodyta, kokios tiksliai versijos čia yra. Vėliau galite gauti naujesnes, su kuriomis senas projektas gali neveikti.</string>
+    <string name="clean.now_synced">%1$s yra aplanke, kuris po paieškos sinchronizuojamas su kita vieta. Ieškokite iš naujo.</string>
+    <string name="clean.outside_home">%1$s yra už jūsų namų aplanko ribų.</string>
+    <string name="clean.partly_unreadable">Dalies to programa negalėjo perskaityti, todėl patikrinta ne viskas.</string>
+    <string name="clean.pinned">Prisegta: %1$s.</string>
+    <string name="clean.quit_first">Pirma užverkite %1$s. Tada galima pašalinti %2$s.</string>
+    <string name="clean.rechecking">Tikrinama, ar viskas tebegalioja</string>
+    <string name="clean.release">Čia yra išleisti paruošta jūsų programos versija. Palikite ją, jei dar reikia.</string>
+    <string name="clean.searching">Ieškoma, ką galima pašalinti</string>
+    <string name="clean.tracked">Šis aplankas išsaugotas „git“, todėl gali būti daugiau nei kompiliavimo rezultatas.</string>
+    <string name="clean.use_tool">Išvalykite %1$s naudodami pačią programą.</string>
+
+    <string name="cleanup.choose_safe">Žymėti viską, kas saugu</string>
+    <string name="cleanup.choose_safe_in">Žymėti viską, kas saugu: %1$s</string>
+    <string name="cleanup.confirm">Viskas perkeliama į šiukšlinę. Jei persigalvosite, grąžinsite vienu spustelėjimu.</string>
+    <string name="cleanup.denied">Patikrinta ne viskas</string>
+    <string name="cleanup.denied.one">„macOS“ neleido programai pažiūrėti visur, pavyzdžiui, %1$s. Ten dar gali kas nors būti.</string>
+    <string name="cleanup.goes">Tai perkeliama į šiukšlinę</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s elementas, iš viso apie %2$s. Nuimkite žymėjimą, jei norite jį palikti.</item>
+        <item quantity="few">%1$s elementai, iš viso apie %2$s. Nuimkite žymėjimą nuo to, ką norite palikti.</item>
+        <item quantity="other">%1$s elementų, iš viso apie %2$s. Nuimkite žymėjimą nuo to, ką norite palikti.</item>
+    </plurals>
+    <string name="cleanup.move">Perkelti %1$s į šiukšlinę</string>
+    <string name="cleanup.not_yet">Dar neieškota</string>
+    <string name="cleanup.not_yet.why">Programa žiūri žinomose vietose ir jūsų projektuose. Žiūrint niekas nesikeičia.</string>
+    <string name="cleanup.nothing.why">Žinomose vietose nieko didelio nėra. Čia jūsų „Mac“ jau švarus.</string>
+    <string name="cleanup.subtitle">Ką išsaugojo programos ir projektai, prie kurių nebedirbate.</string>
+
+    <string name="column.file">Failas</string>
+    <string name="column.freed">Atsilaisvins</string>
+    <string name="column.name">Pavadinimas</string>
+    <string name="column.nas_copy">NAS kopija</string>
+    <string name="column.project">Projektas</string>
+    <string name="column.share">Dalis</string>
+    <string name="column.size">Dydis</string>
+    <string name="column.type">Rūšis</string>
+    <string name="column.unchanged">Nekeistas</string>
+    <string name="column.which_stays">Kuri kopija lieka?</string>
+
+    <string name="compare.photos">Ieškoma panašių nuotraukų: %1$s iš %2$s, ties %3$s</string>
+    <string name="compare.progress">%1$s, %2$s iš %3$s failų, ties %4$s</string>
+    <string name="compare.quick">Greitas palyginimas</string>
+    <string name="compare.quick_nas">Greitas palyginimas su NAS</string>
+    <string name="compare.read">Palyginta %1$s iš %2$s</string>
+    <string name="compare.videos">Ieškoma panašių vaizdo įrašų: %1$s iš %2$s, ties %3$s</string>
+
+    <string name="connection_lost">Ryšys arba skaitymas nutrūko. Bandykite dar kartą.</string>
+
+    <string name="copied">Nukopijuota</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s diena</item>
+        <item quantity="few">%1$s dienos</item>
+        <item quantity="other">%1$s dienų</item>
+    </plurals>
+
+    <string name="derived_data.what">Tarpiniai „Xcode“ rezultatai.</string>
+
+    <string name="device_support.effect">„Xcode“ tai atsisiunčia iš naujo, kai prijungiate įrenginį su šia versija.</string>
+    <string name="device_support.title">Palaikymas: %1$s</string>
+    <string name="device_support.version">Palaikymas: %1$s %2$s</string>
+    <string name="device_support.what">Pagalbiniai failai klaidoms ieškoti prijungtame įrenginyje, kiekvienai sistemos versijai.</string>
+
+    <string name="disk.free">Laisva</string>
+    <string name="disk.label">Diskas: %1$s</string>
+    <string name="disk.other">Kita užimta</string>
+    <string name="disk.safe">Galima pašalinti</string>
+    <string name="disk.used">Užimta</string>
+
+    <string name="docker.effect">Neišmeskite šio failo patys, nes prarasite ir duomenų bazes. Komanda pašalina sustabdytus konteinerius ir nenaudojamus atvaizdus, o prieš tai jūsų paklausia.</string>
+    <string name="docker.what">Viskas, ką saugo „Docker“: atvaizdai, konteineriai ir duomenys, pavyzdžiui, duomenų bazės.</string>
+
+    <string name="duplicate.not_equal">Failai nebėra identiški.</string>
+    <string name="duplicate.one_gone">Vieno iš dviejų failų nebėra.</string>
+    <string name="duplicate.only_apfs">Dalijimasis vieta veikia tik tame pačiame „Mac“ diske (APFS).</string>
+    <string name="duplicate.same_file">Abu keliai veda į tą patį failą.</string>
+
+    <string name="duplicates.all_stay">Visi failai lieka</string>
+    <string name="duplicates.always_stays">Visada lieka: %1$s</string>
+    <string name="duplicates.busy.why">Viršuje matote, kiek programa pažengė. Disko vietos žemėlapis paruoštas.</string>
+    <string name="duplicates.can_free">Gali atsilaisvinti apie %1$s, jei iš kiekvienos grupės paliksite po vieną kopiją.</string>
+    <string name="duplicates.choose">Kiekvienai grupei pasirinkite, kuri kopija lieka.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">Valyti pasirinktas %1$s failas, iš viso %2$s.</item>
+        <item quantity="few">Valyti pasirinkti %1$s failai, iš viso %2$s.</item>
+        <item quantity="other">Valyti pasirinkta %1$s failų, iš viso %2$s.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Kiekviena pora pirma palyginama dar kartą. Senoji kopija perkeliama į šiukšlinę.</string>
+    <string name="duplicates.confirm_trash">Kiekviena pora prieš pat perkeliant palyginama iš naujo. Šiukšlinės programa nevalo.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s kopija, %2$s</item>
+        <item quantity="few">%1$s kopijos po %2$s</item>
+        <item quantity="other">%1$s kopijų po %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Ar taip gerai?</string>
+    <string name="duplicates.none">Failų dublikatų nėra</string>
+    <string name="duplicates.none.why">Failų su visiškai vienodu turiniu nerasta.</string>
+    <string name="duplicates.none_cost">Nėra vietą užimančių dublikatų.</string>
+    <string name="duplicates.not_all">Dar ne viskas palyginta</string>
+    <string name="duplicates.not_all.why">Programa ieško kopijų su visiškai vienodu turiniu. Tai, kas jau palyginta, lieka išsaugota.</string>
+    <string name="duplicates.review">Įvertinkite patys, %1$s</string>
+    <string name="duplicates.share.why">„macOS“ identiškų failų turinį gali saugoti tik vieną kartą. Jūs nieko nepastebėsite: jei vėliau pakeisite vieną failą, kitas nepasikeis.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Dalytis vieta: %1$s failas</item>
+        <item quantity="few">Dalytis vieta: %1$s failai</item>
+        <item quantity="other">Dalytis vieta: %1$s failų</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">%1$s grupės turinys vienodas, bet ji jau dalijasi vieta diske. Valyti neverta.</item>
+        <item quantity="few">%1$s grupių turinys vienodas, bet jos jau dalijasi vieta diske. Valyti neverta.</item>
+        <item quantity="other">%1$s grupių turinys vienodas, bet jos jau dalijasi vieta diske. Valyti neverta.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Dar %1$s grupė jau dalijasi vieta ir čia nerodoma.</item>
+        <item quantity="few">Dar %1$s grupės jau dalijasi vieta ir čia nerodomos.</item>
+        <item quantity="other">Dar %1$s grupių jau dalijasi vieta ir čia nerodomos.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Dalijasi vieta su</string>
+    <string name="duplicates.similar_stopped">Tai visos tikslios kopijos. Panašių nuotraukų ir vaizdo įrašų paieška sustabdyta.</string>
+    <string name="duplicates.still_similar">Tai visos tikslios kopijos. Programa dar ieško panašių nuotraukų ir vaizdo įrašų. Nereikia? Viršuje spustelėkite Stabdyti ir galėsite iškart tęsti čia.</string>
+    <string name="duplicates.subtitle">Raskite kopijas su visiškai vienodu turiniu.</string>
+    <string name="duplicates.suggestion">Siūloma: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Visiškai vienodi, %1$s grupė</item>
+        <item quantity="few">Visiškai vienodi, %1$s grupės</item>
+        <item quantity="other">Visiškai vienodi, %1$s grupių</item>
+    </plurals>
+    <string name="duplicates.title">Failų dublikatai</string>
+    <string name="duplicates.trash.why">Kairėje yra tai, kas perkeliama į šiukšlinę, dešinėje tai, kas lieka.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Perkelti %1$s failą į šiukšlinę</item>
+        <item quantity="few">Perkelti %1$s failus į šiukšlinę</item>
+        <item quantity="other">Perkelti %1$s failų į šiukšlinę</item>
+    </plurals>
+    <string name="duplicates.unfinished">Programa dar lygina arba tai sustabdė.</string>
+    <string name="duplicates.up_to">iki %1$s</string>
+
+    <string name="editor.cache">%1$s, podėlis</string>
+    <string name="editor.code">%1$s, išsaugotas kodas</string>
+    <string name="editor.code_cache">%1$s, kodo podėlis</string>
+    <string name="editor.effect">%1$s tai sukuria iš naujo ir vieną kartą pasileidžia lėčiau.</string>
+    <string name="editor.extensions">%1$s, plėtiniai</string>
+    <string name="editor.what">Laikini failai: %1$s. Jūsų nustatymai ir pokalbiai yra kitur.</string>
+
+    <string name="emulator.effect">Telefonas ir viskas jame dingsta. Programoje „Android Studio“ galite sukurti naują.</string>
+    <string name="emulator.name">„Android“ telefonas %1$s</string>
+    <string name="emulator.title">„Android“ emuliatorius</string>
+    <string name="emulator.what">Imituojamas „Android“ telefonas su programomis ir duomenimis, kuriuos į jį įdėjote.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s failas</item>
+        <item quantity="few">%1$s failai</item>
+        <item quantity="other">%1$s failų</item>
+    </plurals>
+
+    <string name="filter.any_age">Bet koks amžius</string>
+    <string name="filter.any_nas">Bet kokia NAS būsena</string>
+    <string name="filter.any_size">Bet koks dydis</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Nuo %1$s dienos</item>
+        <item quantity="few">Nuo %1$s dienų</item>
+        <item quantity="other">Nuo %1$s dienų</item>
+    </plurals>
+    <string name="filter.from_size">Nuo %1$s</string>
+    <string name="filter.name">Ieškoti pagal vardą</string>
+    <string name="filter.one_year">Nuo 1 metų</string>
+    <string name="filter.sort">Rūšis: %1$s</string>
+
+    <string name="folder.build">Dažnai programos kompiliavimo rezultatas.</string>
+    <string name="folder.cache">Laikini terminalo programų failai, pavyzdžiui, DI modeliai iš „Hugging Face“.</string>
+    <string name="folder.cargo">„Rust“ paketai ir įrankiai.</string>
+    <string name="folder.claude">„Claude Code“ pokalbiai ir nustatymai.</string>
+    <string name="folder.codex">„Codex“ pokalbiai ir nustatymai.</string>
+    <string name="folder.cursor">„Cursor“ plėtiniai ir nustatymai.</string>
+    <string name="folder.deriveddata">Tarpiniai „Xcode“ rezultatai. „Xcode“ juos sukuria iš naujo.</string>
+    <string name="folder.dist">Dažnai sukompiliuota programos ar svetainės versija.</string>
+    <string name="folder.docker">„Docker“ nustatymai. Atvaizdai yra kitur.</string>
+    <string name="folder.downloads">Viskas, ką kada nors atsisiuntėte. Čia dažnai yra daug to, ko prireikė tik vieną kartą.</string>
+    <string name="folder.ds_store">Taip „Finder“ įsimena, kaip atrodo aplankas.</string>
+    <string name="folder.git">Projekto istorija. Jei pašalinsite šį aplanką, prarasite visas senas versijas.</string>
+    <string name="folder.gradle">„Gradle“ atsisiuntimai ir tarpiniai rezultatai. „Gradle“ kompiliuoja „Android“ ir „Kotlin“ programas.</string>
+    <string name="folder.library">Čia jūsų programos laiko duomenis, nustatymus ir podėlį. Geriau rinkitės rodinyje Valymas, o ne patys tvarkykite šį aplanką.</string>
+    <string name="folder.library_android">„Android“ SDK, reikalingas „Android“ programoms kompiliuoti.</string>
+    <string name="folder.library_application_support">Jūsų programų duomenys, pavyzdžiui, duomenų bazės, pokalbiai ir projektai. Nelieskite jų.</string>
+    <string name="folder.library_caches">Laikini programų failai. Rodinys Valymas parodo, ką galima pašalinti.</string>
+    <string name="folder.library_cloudstorage">Jūsų failai, pavyzdžiui, iš „Google Drive“, „Dropbox“ ar „OneDrive“.</string>
+    <string name="folder.library_containers">Apsaugoti atskirų programų duomenys. Nelieskite jų.</string>
+    <string name="folder.library_developer">Viskas iš „Xcode“: simuliatoriai, kompiliavimo rezultatai ir pagalbiniai failai.</string>
+    <string name="folder.library_group_containers">Duomenys, kuriuos tarpusavyje naudoja to paties gamintojo programos. Nelieskite jų.</string>
+    <string name="folder.library_mail">Jūsų el. laiškai su visais priedais.</string>
+    <string name="folder.library_messages">Jūsų žinutės su visomis gautomis nuotraukomis ir vaizdo įrašais.</string>
+    <string name="folder.library_mobile_documents">Jūsų failai saugykloje „iCloud Drive“. Tai, ką čia išmesite, dings ir iš kitų jūsų įrenginių.</string>
+    <string name="folder.library_photos">Pagalbiniai programos „Photos“ failai.</string>
+    <string name="folder.lmstudio">„LM Studio“ DI modeliai ir pokalbiai.</string>
+    <string name="folder.m2">„Java“ ir „Kotlin“ projektų bibliotekos.</string>
+    <string name="folder.next">Tarpiniai „Next.js“ svetainės rezultatai.</string>
+    <string name="folder.node_modules">Kitų autorių paketai, kuriais remiasi „JavaScript“ projektas. Juos iš naujo atsisiųsite komanda npm install.</string>
+    <string name="folder.npm">Atsisiuntimai, kuriuos saugo „npm“.</string>
+    <string name="folder.nvm">Įdiegtos „Node.js“ versijos.</string>
+    <string name="folder.ollama">DI modeliai, kuriuos atsisiuntėte su „Ollama“.</string>
+    <string name="folder.pods">Kitų autorių paketai „iPhone“ programai.</string>
+    <string name="folder.rustup">Įdiegtos „Rust“ versijos.</string>
+    <string name="folder.ssh">Jūsų raktai prisijungti prie serverių ir „GitHub“. Niekada jų nelieskite.</string>
+    <string name="folder.target">Dažnai „Rust“ ar „Java“ projekto kompiliavimo rezultatas.</string>
+    <string name="folder.trash">Šiukšlinė. Vieta atsilaisvina, kai ją išvalote.</string>
+    <string name="folder.venv">Atskiras „Python“ su paketais vienam projektui.</string>
+    <string name="folder.vscode">„Visual Studio Code“ plėtiniai.</string>
+
+    <string name="folder_name.backup">Atsarginių kopijų aplankas</string>
+    <string name="folder_name.choose.backup">Pasirinkite atsarginių kopijų aplanką</string>
+    <string name="folder_name.choose.mac">Pasirinkite „Mac“ aplanką</string>
+    <string name="folder_name.choose.nas">Pasirinkite NAS aplanką</string>
+    <string name="folder_name.mac">„Mac“ aplankas</string>
+    <string name="folder_name.nas">NAS aplankas</string>
+
+    <string name="goal.clean">Išvalyti tai, ką galima saugiai pašalinti</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Išvalykite, o tada %1$s failas, iš viso %2$s</item>
+        <item quantity="few">Išvalykite, o tada %1$s failai, iš viso %2$s</item>
+        <item quantity="other">Išvalykite, o tada %1$s failų, iš viso %2$s</item>
+    </plurals>
+    <string name="goal.easy">Pasieksite tikslą neliesdami savo failų</string>
+    <plurals name="goal.enough">
+        <item quantity="one">Pakanka %1$s failo, iš viso %2$s</item>
+        <item quantity="few">Pakanka %1$s failų, iš viso %2$s</item>
+        <item quantity="other">Pakanka %1$s failų, iš viso %2$s</item>
+    </plurals>
+    <string name="goal.footer">Tai siūlymas. Niekas nepažymėta ir neperkelta. Tikroji nauda gali būti mažesnė.</string>
+    <string name="goal.label">Tikslas</string>
+    <string name="goal.max">%1$s yra šio nuskaitymo didžiausia riba</string>
+    <string name="goal.maybe">Galbūt savo failų liesti nereikės.</string>
+    <string name="goal.none">Siūlymų nėra</string>
+    <string name="goal.none.why">Nėra dublikatų ir nėra failų, atitinkančių pradinį filtrą. Filtrą galite praplėsti Nustatymuose.</string>
+    <string name="goal.not_needed">nereikia</string>
+    <string name="goal.order">Eilės tvarka: pirma tai, ką programos sukuria pačios, tada tai, kas jau yra NAS, tada tai, ką reikia nukopijuoti, ir galiausiai dublikatai.</string>
+    <string name="goal.subtitle">Programa surūšiuoja failus. Sprendžiate jūs.</string>
+    <string name="goal.title">Kiek vietos norite atlaisvinti?</string>
+
+    <string name="gone">%1$s nebėra.</string>
+
+    <string name="group.ai_models">DI modeliai</string>
+    <string name="group.ai_models.why">Vietoje veikiantys modeliai, dažnai po kelis gigabaitus. Vėliau juos galėsite atsisiųsti iš naujo.</string>
+    <string name="group.app_building">Programų kūrimas</string>
+    <string name="group.app_building.why">„Xcode“ ir „Android Studio“ failai, pavyzdžiui, kompiliavimo rezultatai ir imituojami telefonai.</string>
+    <string name="group.caches">Laikini programų failai</string>
+    <string name="group.caches.why">Dar vadinami podėliu. Programa juos pati sukuria iš naujo.</string>
+    <string name="group.containers">„Docker“ ir virtualiosios mašinos</string>
+    <string name="group.containers.why">Vienas didelis failas, kuriame „Docker“ laiko viską: atvaizdus, konteinerius ir duomenų bazes.</string>
+    <string name="group.editors">Redaktoriai ir DI padėjėjai</string>
+    <string name="group.editors.why">Laikini programų, kuriose rašote kodą, failai.</string>
+    <string name="group.installers">Diegimo failai</string>
+    <string name="group.installers.why">Disko atvaizdai ir diegimo programos atsisiuntimų aplanke (Downloads). Kai programa įdiegta, jų paprastai nebereikia.</string>
+    <string name="group.packages">„npm“, „pip“ ir kitų atsisiuntimai</string>
+    <string name="group.packages.why">Anksčiau atsisiųsti paketai. Jie pagreitina kitą diegimą ir nieko daugiau nedaro.</string>
+    <string name="group.projects">Paketai ir kompiliavimo rezultatai</string>
+    <string name="group.projects.why">Kitų autorių kodas ir tarpiniai kompiliavimo rezultatai. Jūsų kodo čia nėra.</string>
+    <string name="group.quiet">Nejudinami projektai</string>
+    <string name="group.quiet.why">Projektai, kurių nelietėte kelis mėnesius. Programa tikrina, ar jūsų darbas yra ir internete, pavyzdžiui, „GitHub“.</string>
+    <string name="group.worktrees">Papildomi „git worktree“</string>
+    <string name="group.worktrees.why">Projekto kopijos, kuriose jūs arba DI padėjėjas dirbo prie atskiros užduoties.</string>
+
+    <string name="history.app_all">Programa su duomenimis ir podėliu</string>
+    <string name="history.app_gone">Nebėra „Mac“</string>
+    <string name="history.app_new">Nauja „Mac“</string>
+    <string name="history.comparing">Lyginami matavimai</string>
+    <string name="history.elsewhere">Kitur: %1$s</string>
+    <string name="history.first">Tai pirmasis matavimas</string>
+    <string name="history.first.why">Nuo šiol „Spacio“ kasdien įsimena, kas kokio dydžio. Po kito nuskaitymo čia matysite, kas atsirado ar dingo.</string>
+    <string name="history.folders">Aplankai</string>
+    <string name="history.from_to">Nuo %1$s iki %2$s.</string>
+    <string name="history.gone">Nebėra.</string>
+    <string name="history.in_folder">vietoje %1$s</string>
+    <string name="history.in_home">jūsų namų aplanke</string>
+    <string name="history.larger">Padidėjo</string>
+    <string name="history.loose">Pavieniai failai ir maži aplankai</string>
+    <plurals name="history.more">
+        <item quantity="one">Ir %1$s mažesnis, iš viso %2$s.</item>
+        <item quantity="few">Ir %1$s mažesni, iš viso %2$s.</item>
+        <item quantity="other">Ir %1$s mažesnių, iš viso %2$s.</item>
+    </plurals>
+    <string name="history.new">Nauja</string>
+    <string name="history.no_app">Nė viena programa pastebimai nepadidėjo ir nesumažėjo.</string>
+    <string name="history.no_apps_then">Jūsų programos tada nebuvo suskaičiuotos. Jos atsiras čia vėlesniame palyginime.</string>
+    <string name="history.no_folder">Nė vienas aplankas pastebimai nepadidėjo ir nesumažėjo.</string>
+    <string name="history.no_sort">Nė viena rūšis pastebimai nepadidėjo ir nesumažėjo.</string>
+    <string name="history.no_sorts_then">Šiam nuskaitymui neišsaugotas suskirstymas pagal rūšis.</string>
+    <string name="history.only_top">Šiam nuskaitymui išsaugotas tik pagrindinių aplankų dydis. Nuo šiol „Spacio“ įsimena ir jų turinį.</string>
+    <string name="history.outside">už nuskaityto aplanko ribų</string>
+    <string name="history.outside.unknown">Per ankstesnį matavimą laisva vieta nebuvo išsaugota.</string>
+    <string name="history.outside.why">„Spacio“ negali to suskirstyti smulkiau. Tai gali būti pati „macOS“, naujiniai, „Time Machine“ kopijos ir kiti naudotojai.</string>
+    <string name="history.same">taip pat</string>
+    <string name="history.since">Nuo %1$s</string>
+    <string name="history.smaller">Sumažėjo</string>
+    <string name="history.sorts">Rūšys</string>
+    <string name="history.subtitle">Pažiūrėkite, kurie aplankai, programos ir failai padidėjo arba sumažėjo.</string>
+    <string name="history.title">Iš kur padidėjimas?</string>
+    <string name="history.was">Buvo %1$s</string>
+
+    <string name="home_folder">Namų aplankas</string>
+
+    <string name="huggingface.what">„Python“ programos atsisiųstas modelis arba duomenų rinkinys.</string>
+
+    <string name="in_use_by">%1$s naudoja %2$s. Pirma užverkite tą programą.</string>
+
+    <string name="in_use_now">%1$s dabar naudoja %2$s. Pirma ją sustabdykite.</string>
+
+    <string name="installer.effect">Jau įdiegta programa toliau veiks kaip įprasta.</string>
+    <string name="installer.what">Failas programai arba sistemai įdiegti.</string>
+
+    <string name="is_link">%1$s yra nuoroda į kitą vietą.</string>
+
+    <string name="item.ask">Kopijuoti klausimą DI padėjėjui</string>
+    <string name="item.caution">Dėmesio</string>
+    <string name="item.changed">Paskutinis pakeitimas</string>
+    <string name="item.come_back">Taip tai vėliau susigrąžinsite:</string>
+    <string name="item.come_back_project">Taip tai susigrąžinsite projekto aplanke:</string>
+    <string name="item.comeback_short">Kaip susigrąžinti: %1$s</string>
+    <string name="item.command">Įklijuokite šią komandą programoje „Terminal“ ir paspauskite „Return“:</string>
+    <string name="item.copied">Nukopijuota, įklijuokite, pavyzdžiui, į „Claude Code“</string>
+    <string name="item.effect">Ką pastebėsite?</string>
+    <string name="item.project_changed">Projektas pasikeitė</string>
+    <string name="item.recent">Saugu, bet neseniai naudota</string>
+    <string name="item.what">Kas tai?</string>
+    <string name="item.where">Kur tai yra?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s elementas</item>
+        <item quantity="few">%1$s elementai</item>
+        <item quantity="other">%1$s elementų</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">Pasirinktas %1$s elementas, iš viso apie %2$s.</item>
+        <item quantity="few">Pasirinkti %1$s elementai, iš viso apie %2$s.</item>
+        <item quantity="other">Pasirinkta %1$s elementų, iš viso apie %2$s.</item>
+    </plurals>
+    <string name="items.safe">%1$s, iš jų %2$s galima saugiai pašalinti</string>
+
+    <string name="jetbrains.effect">Programa rodyklę sukuria iš naujo, tai trunka kelias minutes. Dingsta ir vietinė jūsų failų istorija.</string>
+    <string name="jetbrains.name">Rodyklė: %1$s</string>
+    <string name="jetbrains.what">Rodyklė, su kuria „JetBrains“ programa greitai ieško jūsų kode.</string>
+
+    <string name="keep.duplicate">Dublikatas</string>
+    <string name="keep.mac">Palikti „Mac“</string>
+    <string name="keep.nas">Į NAS?</string>
+
+    <string name="keep_item">Palikti %1$s</string>
+
+    <string name="kind.archive">Archyvas</string>
+    <string name="kind.document">Dokumentas</string>
+    <string name="kind.other">Kita</string>
+    <string name="kind.photo">Nuotrauka</string>
+
+    <string name="konan.effect">Atsisiunčiama iš naujo per kitą kompiliavimą.</string>
+    <string name="konan.what">Kompiliatoriai ir bibliotekos „Kotlin“ programoms „iPhone“ ir „Mac“ įrenginiuose.</string>
+
+    <string name="library.leftover">Galimi likučiai</string>
+    <string name="library.leftover.why">Atrodo, kad tai priklauso programoms, kurių „Mac“ nebėra, ir nekeista bent 180 dienų. Prieš šalindami peržiūrėkite.</string>
+    <string name="library.shared">Naudoja kelios programos</string>
+    <string name="library.shared.why">Šį aplanką naudoja kelios programos. Todėl jis nepriskiriamas nė vienai iš jų.</string>
+    <string name="library.system">„macOS“ ir įrankiai</string>
+    <string name="library.system.why">Nelieskite to. Tai, ką vis dėlto galima pašalinti, yra rodinyje Valymas.</string>
+    <string name="library.unknown">Nežinoma</string>
+    <string name="library.unknown.why">„Spacio“ tiksliai nežino, kuriai programai tai priklauso. Tai gali būti papildinio, foninės programos ar terminalo komandos dalis.</string>
+
+    <string name="limit.app_store">per „App Store“</string>
+    <string name="limit.app_store.why">Šią programą įdiegė „App Store“ arba administratorius. „Spacio“ negali jos perkelti.</string>
+    <string name="limit.apple">iš „Apple“</string>
+    <string name="limit.apple.why">Ši programa yra „Apple“ ir susieta su „macOS“. Geriau vėliau ją iš naujo parsisiųskite iš „App Store“.</string>
+    <string name="limit.finder">per „Finder“</string>
+    <string name="limit.finder.why">Šią programą įdiegė „App Store“ arba administratorius. Pašalinkite ją programoje „Finder“, nes „macOS“ tam prašo jūsų slaptažodžio.</string>
+    <string name="limit.finder_apple.why">Ši programa yra „Apple“. Pašalinkite ją programoje „Finder“, jei jos tikrai nereikia.</string>
+    <string name="limit.maker">per gamintoją</string>
+    <string name="limit.maker.why">Ši programa turi dalių už savo ribų, kaip VPN ar antivirusinė. Naudokite gamintojo šalinimo programą, kitaip kas nors toliau veiks.</string>
+    <string name="limit.place">kita vieta</string>
+    <string name="limit.place.why">Ši programa yra ne įprastoje vietoje.</string>
+    <string name="limit.self">tai „Spacio“</string>
+    <string name="limit.self.why">„Spacio“ negali pašalinti pati savęs.</string>
+    <string name="limit.service">foninė paslauga</string>
+    <string name="limit.service.why">Šios programos gamintojas už programos ribų įdiegė foninę paslaugą. Ji į paketą neįtraukiama.</string>
+    <string name="limit.shielded">apsaugota</string>
+    <string name="limit.shielded.why">Šios programos duomenis saugo „macOS“. Tada grąžinti nepatikima, todėl „Spacio“ to nesiūlo.</string>
+    <string name="limit.sync_app">sinchronizuoja aplankus</string>
+    <string name="limit.sync_app.why">Ši programa sinchronizuoja aplankus su kita vieta. Pirma išjunkite tai pačioje programoje, o tada pašalinkite programą naudodami „Finder“.</string>
+    <string name="limit.synced">sinchronizuojama</string>
+    <string name="limit.synced.why">Dalis šios programos yra aplanke, kuris sinchronizuojamas su kita vieta.</string>
+    <string name="limit.system">giliai „macOS“</string>
+    <string name="limit.system.why">Ši programa turi dalį giliai „macOS“ sistemoje, pavyzdžiui, VPN, antivirusinę ar disko ryšį. Ta dalis neįtraukiama ir jos negalima tiesiog grąžinti.</string>
+    <string name="limit.unknown">nepavyko patikrinti</string>
+    <string name="limit.unknown.why">„Spacio“ negalėjo patikrinti šios programos, todėl jos neliečia.</string>
+
+    <string name="link.address">Jūsų NAS pavadinimas arba IP adresas</string>
+    <string name="link.connected">Prijungta. Programa ten sukuria aplanką %1$s.</string>
+    <string name="link.example">pavyzdžiui, 192.168.1.20</string>
+    <string name="link.lost">Jūsų NAS neprijungtas</string>
+    <string name="link.lost.why">%1$s dabar nerandamas. Ar NAS įjungtas ir ar esate tame pačiame tinkle?</string>
+    <string name="link.no_folder">Vietoje %1$s negalima sukurti aplanko. Patikrinkite, ar turite teisę ten rašyti.</string>
+    <string name="link.other">Kitas aplankas</string>
+    <string name="link.password">„macOS“ prašo jūsų vardo ir slaptažodžio ir gali juos išsaugoti „Keychain“. %1$s jų nemato. „Qsync“ aplankas netinka, nes jis lieka ir „Mac“.</string>
+    <string name="link.share">%1$s serveryje %2$s</string>
+    <string name="link.why">Tai veikia per bendrinamą aplanką. Po to failas yra tik NAS, todėl „Mac“ tikrai atgauna vietą.</string>
+
+    <string name="lmstudio.what">DI modelis, kurį atsisiuntėte programoje „LM Studio“.</string>
+
+    <string name="maven.effect">Atsisiunčiama iš naujo. Bibliotekas, kurias sukūrėte patys su „mvn install“, reikia sukompiliuoti iš naujo.</string>
+    <string name="maven.what">„Java“ ir „Kotlin“ projektų bibliotekos.</string>
+
+    <string name="menu.free_of">Laisva %1$s iš %2$s</string>
+    <string name="menu.full">Jūsų diskas pilnėja</string>
+    <string name="menu.full.why">Dar laisva %1$s. Atverkite %2$s, kad pamatytumėte, ką galima pašalinti.</string>
+    <string name="menu.open">Atverti %1$s</string>
+    <string name="menu.quit">Užverti %1$s</string>
+
+    <string name="model.effect">Jei norėsite vėl naudoti, atsisiųsite iš naujo. Jūsų pačių išmokytas modelis nebegrįš.</string>
+
+    <string name="moment.date">%1$s, %2$s</string>
+    <string name="moment.today">šiandien, %1$s</string>
+    <string name="moment.yesterday">vakar, %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s mėnuo</item>
+        <item quantity="few">%1$s mėnesiai</item>
+        <item quantity="other">%1$s mėnesių</item>
+    </plurals>
+
+    <string name="move.archives">Zip failai</string>
+    <string name="move.archives.why">Suspausto failo vėl prireiks tik tada, kai jį išskleisite.</string>
+    <string name="move.documents">Dideli dokumentai</string>
+    <string name="move.documents.why">Juos galite atverti ir tiesiai iš NAS.</string>
+    <string name="move.exports">Eksportuoti failai</string>
+    <string name="move.exports.why">Tai baigtas rezultatas. Jo reikia tik tada, kai norite dar kartą pažiūrėti arba pasidalyti.</string>
+    <string name="move.installers.why">Jau įdiegtos programos toliau veiks. Dažnai šiuos failus galima ir atsisiųsti iš naujo, tada pakanka išvalyti.</string>
+    <string name="move.media">Didelės nuotraukos ir garso failai</string>
+    <string name="move.media.why">Pavieniai failai už jūsų „Photos“ ir „Music“ bibliotekų ribų.</string>
+    <string name="move.other">Peržiūrėkite juos patys</string>
+    <string name="move.other.why">Programa neatpažįsta šios failo rūšies. Perkelkite jį tik tada, jei žinote, kad jo nereikia jokiai programai.</string>
+    <string name="move.videos">Seni vaizdo įrašai ir filmuota medžiaga</string>
+    <string name="move.videos.why">Juos galite žiūrėti tiesiai iš NAS. Jei kurį nors dar naudojate montuodami, palikite jį čia.</string>
+
+    <string name="nas.checking">NAS: tikrinama…</string>
+    <string name="nas.copy">Yra ir NAS</string>
+    <string name="nas.free">NAS: laisva %1$s</string>
+    <string name="nas.no_copy">Nėra NAS</string>
+    <string name="nas.not_connected">NAS: dabar neprijungtas</string>
+    <string name="nas.unknown">NAS nepatikrintas</string>
+
+    <string name="nas_no_answer">NAS arba atsarginių kopijų diskas nebeatsako. Originalas tebėra „Mac“. Patikrinkite ryšį ir bandykite dar kartą.</string>
+
+    <string name="never_clean">%1$s yra sąraše Niekada nevalyti.</string>
+
+    <string name="no_access">Nėra prieigos: %1$s.</string>
+
+    <string name="no_answer">%1$s neatsakė.</string>
+
+    <string name="node.effect">Projektai, naudojantys šią versiją, pasileis tik ją įdiegus iš naujo.</string>
+    <string name="node.what">„Node.js“ versija, kurią įdiegėte su „nvm“, kartu su jos įrankiais.</string>
+
+    <string name="node_modules.what">Visi kitų autorių paketai, kuriais remiasi šis projektas.</string>
+
+    <string name="not_chosen">Dar nepasirinkta</string>
+
+    <string name="nothing_chosen">Dar nieko nepasirinkta.</string>
+
+    <string name="nothing_found">Nieko nerasta</string>
+
+    <string name="ollama.effect">Vėliau tai susigrąžinsite su „ollama pull %1$s“.</string>
+    <string name="ollama.what">DI modelis, kurį atsisiuntėte su „Ollama“.</string>
+
+    <string name="only_in_cloud">%1$s yra tik „iCloud“, o ne šiame „Mac“.</string>
+
+    <string name="only_in_cloud_download">%1$s yra tik „iCloud“. Pirma atsisiųskite programoje „Finder“.</string>
+
+    <string name="open_files.unknown">„macOS“ negalėjo pasakyti, kurie failai naudojami. Netrukus bandykite dar kartą.</string>
+
+    <string name="opening.title">Atveriamas paskutinis rezultatas</string>
+
+    <string name="overview.can_remake">Visa tai galima sukurti arba atsisiųsti iš naujo.</string>
+    <string name="overview.cleaned">Puiku, išvalyta %1$s</string>
+    <string name="overview.cleaned.why">Viskas, ką buvo galima saugiai pašalinti, pašalinta. Žemiau yra tai, ką dar galite peržiūrėti patys.</string>
+    <string name="overview.disk_after">Taip jūsų disko užpildymas pasikeis iš %1$s % į %2$s %.</string>
+    <string name="overview.found_so_far">rasta iki šiol</string>
+    <string name="overview.full">Jūsų diskas užpildytas %1$s %. Kuo?</string>
+    <string name="overview.intro">%1$s išsiaiškina, kas yra jūsų „Mac“, paprastai paaiškina, kas tai, ir išvalo tai, ką galima saugiai pašalinti. Dažnai tai ne jūsų failai, o programų, projektų ir DI modelių likučiai.</string>
+    <string name="overview.just_found">Ką tik rasta: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Žiūrint niekas nesikeičia.</string>
+    <string name="overview.nothing">Nerasta, ką valyti. Pasirinkite Žemėlapis, Žiedai arba Sąrašas, kad pamatytumėte, kur dingsta vieta.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">Tiek vietos užima apie %1$s telefono nuotrauka.</item>
+        <item quantity="few">Tiek vietos užima apie %1$s telefono nuotraukos.</item>
+        <item quantity="other">Tiek vietos užima apie %1$s telefono nuotraukų.</item>
+    </plurals>
+    <string name="overview.places">Čia programa ieško</string>
+    <string name="overview.review_first">Pirma tiksliai matote, kas bus pašalinta.</string>
+    <string name="overview.safe">galima saugiai pašalinti</string>
+    <string name="overview.searching">Programa peržiūri žemiau nurodytas vietas.</string>
+    <string name="overview.soon">Netrukus apie kiekvieną elementą matysite, kas tai ir ar galima saugiai pašalinti. Dar niekas nepakeista.</string>
+    <string name="overview.tidy">Čia jūsų „Mac“ jau tvarkingas</string>
+    <string name="overview.tidy.why">Nėra nieko, ką būtų galima pašalinti nesusimąstant. Žemiau yra tai, ką galite peržiūrėti patys.</string>
+    <string name="overview.what">Kas užima šią vietą?</string>
+    <string name="overview.where">Kur dingo disko vieta?</string>
+
+    <string name="own_files.duplicates">failų dublikatuose</string>
+    <string name="own_files.duplicates.why">Failai su visiškai vienodu turiniu.</string>
+    <string name="own_files.grown">daugiau: %1$s</string>
+    <string name="own_files.grown.why">Labiausiai padidėjo nuo %1$s.</string>
+    <string name="own_files.map">žemėlapyje</string>
+    <string name="own_files.map.why">Naršykite savo aplankus ir pamatykite, kas didelis.</string>
+    <string name="own_files.nas">galima perkelti į jūsų NAS</string>
+    <string name="own_files.nas.why">Ilgai nenaudota, ir greičiausiai to nepasigesite.</string>
+    <string name="own_files.search">Ieškoti dabar</string>
+    <string name="own_files.title">O jūsų pačių failai?</string>
+    <string name="own_files.why">Raskite dublikatus ir didelius failus, kurių seniai nekeitėte. Tai trunka ilgiau, dažnai kelias minutes.</string>
+
+    <string name="packages.built">%1$s, kompiliavimo rezultatai</string>
+    <string name="packages.dart">„Dart“ ir „Flutter“</string>
+    <string name="packages.effect">Kitas diegimas tai atsisiunčia iš naujo, todėl truks šiek tiek ilgiau.</string>
+    <string name="packages.modules">Moduliai: %1$s</string>
+    <string name="packages.shared">Projektai dalijasi failais su šia saugykla, todėl dažnai atsilaisvina mažiau vietos, nei čia nurodyta.</string>
+    <string name="packages.unpacked">%1$s, išskleista</string>
+    <string name="packages.versions">Versijos: %1$s</string>
+    <string name="packages.what">Paketų kopijos, kurias kada nors atsisiuntė %1$s.</string>
+
+    <string name="park.already_gone">%1$s iš „Mac“ jau pašalinta.</string>
+    <string name="park.backup_full">Atsarginių kopijų diske nepakanka laisvos vietos antrai kopijai.</string>
+    <string name="park.backup_same_name">Atsarginių kopijų diske jau yra paketas tokiu pavadinimu.</string>
+    <string name="park.changed">Nuo padėjimo saugoti pasikeitė: %1$s. Padėkite programą saugoti iš naujo.</string>
+    <string name="park.changed_while_packing">Pakuojant pasikeitė: %1$s. Užverkite programą ir bandykite dar kartą.</string>
+    <string name="park.checking">Tikrinama: %1$s, %2$s dalis iš %3$s</string>
+    <string name="park.checking_package">Tikrinamas paketas: %1$s</string>
+    <string name="park.differs">Paketas skiriasi nuo originalo. „Mac“ niekas nepakeista.</string>
+    <string name="park.failed">Supakuoti nepavyko. Galbūt „Spacio“ negali perskaityti visos šios programos.</string>
+    <string name="park.incomplete">Ne visa ši programa yra pakete. „Mac“ niekas nepakeista.</string>
+    <string name="park.looking">Tikrinama: %1$s</string>
+    <string name="park.odd_name">Vietoje %1$s yra aplankas, kurio pavadinimo „Spacio“ negali saugiai supakuoti.</string>
+    <string name="park.other_nas">%1$s paketo nėra dabartiniame jūsų NAS aplanke. Pasirinkite tą aplanką iš naujo arba dar kartą padėkite programą saugoti.</string>
+    <string name="park.package_changed">Paketas pasikeitė. %1$s lieka „Mac“.</string>
+    <string name="park.packing">Pakuojama: %1$s, %2$s dalis iš %3$s</string>
+    <string name="park.same_name">Paketas tokiu pavadinimu jau yra. Bandykite dar kartą po minutės.</string>
+    <string name="park.second_copy">Kuriama antra kopija</string>
+    <string name="park.second_copy_of">Kuriama antra kopija: %1$s</string>
+    <string name="park.second_copy_wrong">Antra kopija netinkama.</string>
+    <string name="park.unreadable">Paketo nepavyksta teisingai perskaityti.</string>
+
+    <string name="part.app">Pati programa</string>
+    <string name="part.app.why">Galima įdiegti iš naujo.</string>
+    <string name="part.cache">Podėlis</string>
+    <string name="part.cache.why">Paprastai galima pašalinti, nes programa jį sukuria iš naujo.</string>
+    <string name="part.data">Duomenys</string>
+    <string name="part.data.why">Pirma patikrinkite. Čia gali būti nustatymų, projektų ar žinučių.</string>
+
+    <string name="partly_in_cloud">Dalis to yra tik „iCloud“. Šalinant pirma gali prasidėti atsisiuntimas.</string>
+
+    <string name="place.can_go">galima pašalinti</string>
+    <string name="place.chosen">pasirinkta</string>
+    <string name="place.mac">Jūsų „Mac“</string>
+    <string name="place.mac.free">Laisva %1$s, netrukus %2$s</string>
+    <string name="place.nas">Jūsų NAS</string>
+    <string name="place.nas.fits">Laisva %1$s, tad telpa</string>
+    <string name="place.nas.none">Dar neprijungtas</string>
+    <string name="place.nas.offline">Dabar neprijungtas</string>
+    <string name="place.nas.too_small">Laisva %1$s, vienu kartu netelpa</string>
+
+    <string name="plan.copy_first">Pirma nukopijuoti ir patikrinti</string>
+    <string name="plan.duplicate">Dublikatas, patys renkatės, kuris lieka</string>
+    <string name="plan.on_nas">Jau yra NAS</string>
+
+    <string name="pods.what">Kitų autorių paketai „iPhone“ programai.</string>
+
+    <string name="project.active">Aktyvi</string>
+    <string name="project.inactive">Neaktyvi</string>
+    <string name="project.pinned">Prisegta</string>
+
+    <string name="project_cache">Projekto podėlis: %1$s</string>
+    <string name="project_cache.what">Laikini failai: %1$s.</string>
+
+    <string name="promise.local">Viskas lieka jūsų „Mac“</string>
+    <string name="promise.local.why">Programa skaito aplankus ir nieko nesiunčia į internetą.</string>
+    <string name="promise.plain">Paaiškinta paprastai</string>
+    <string name="promise.plain.why">Apie kiekvieną elementą galite perskaityti, kas tai ir ką pastebėsite, kai jo nebeliks.</string>
+    <string name="promise.undo">Visada galima grąžinti</string>
+    <string name="promise.undo.why">Viskas perkeliama į šiukšlinę. Jei persigalvosite, grąžinsite vienu spustelėjimu.</string>
+
+    <string name="proposal.backup">Reikia dar vieno dalyko: antros kopijos</string>
+    <string name="proposal.backup.why">Kopijuoti į NAS jau galima. Originalą galima pašalinti tik tada, kai kopija yra ir kitoje laikmenoje, pavyzdžiui, išoriniame diske. Taip nieko neprarasite, jei NAS suges.</string>
+    <string name="proposal.can_go">Tai galima perkelti</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">Pasirinktas %1$s failas, %2$s. Originalas šalinamas tik tada, kai kopija patikrinta ir patvirtinote kiekvieną failą.</item>
+        <item quantity="few">Pasirinkti %1$s failai, %2$s. Originalas šalinamas tik tada, kai kopija patikrinta ir patvirtinote kiekvieną failą.</item>
+        <item quantity="other">Pasirinkta %1$s failų, %2$s. Originalas šalinamas tik tada, kai kopija patikrinta ir patvirtinote kiekvieną failą.</item>
+    </plurals>
+    <string name="proposal.none">Dabar nėra ką siūlyti</string>
+    <string name="proposal.none.why">Viskas neseniai naudota, per maža, kad būtų verta, arba geriau lieka „Mac“.</string>
+    <string name="proposal.nothing_chosen">Dar nieko nepasirinkta. Be jūsų sutikimo niekas neperkeliama.</string>
+    <string name="proposal.on_nas">Jau yra jūsų NAS</string>
+    <string name="proposal.quiet">Nejudinami projektai, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s projektas, kurio nelietėte kelis mėnesius. Viso projekto programa dar nemoka perkelti. Valymas parodo, ar kiekvieno projekto darbas yra ir internete.</item>
+        <item quantity="few">%1$s projektai, kurių nelietėte kelis mėnesius. Viso projekto programa dar nemoka perkelti. Valymas parodo, ar kiekvieno projekto darbas yra ir internete.</item>
+        <item quantity="other">%1$s projektų, kurių nelietėte kelis mėnesius. Viso projekto programa dar nemoka perkelti. Valymas parodo, ar kiekvieno projekto darbas yra ir internete.</item>
+    </plurals>
+    <string name="proposal.searching">Programa aiškinasi, ko seniai neatvėrėte.</string>
+    <string name="proposal.stays">Tai paliekame „Mac“</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Dideli, bent %1$s dieną nenaudoti, ir greičiausiai jų nepasigesite.</item>
+        <item quantity="few">Dideli, bent %1$s dienas nenaudoti, ir greičiausiai jų nepasigesite.</item>
+        <item quantity="other">Dideli, bent %1$s dienų nenaudoti, ir greičiausiai jų nepasigesite.</item>
+    </plurals>
+    <string name="proposal.title">Ką galima perkelti į jūsų NAS?</string>
+
+    <string name="protection.cloud">Yra tik debesyje</string>
+    <string name="protection.hidden">Nematomas programos failas arba aplankas</string>
+    <string name="protection.library">Priklauso programai arba tvarkomai bibliotekai</string>
+    <string name="protection.project">Priklauso vidiniams projekto failams</string>
+    <string name="protection.synced">Yra sinchronizuojamame aplanke</string>
+    <string name="protection.system">Priklauso „macOS“ arba jūsų programų duomenims</string>
+
+    <string name="python.title">„Python“ paketai</string>
+    <string name="python.what">Atskiras „Python“ su visais šio projekto paketais.</string>
+
+    <string name="question.ask">Kol kas tik pažiūrėk ir nieko nešalink. Paprastai paaiškink, kas tai yra, ar aš tai dar naudoju, kas nustos veikti, kai to nebeliks, ir ar tu tai išvalytum.</string>
+    <string name="question.caution">- Dėmesio: %1$s</string>
+    <string name="question.come_back">- Kaip susigrąžinti: %1$s</string>
+    <string name="question.command">- Siūloma komanda: %1$s</string>
+    <string name="question.explanation">- Mano valymo programos paaiškinimas: %1$s %2$s</string>
+    <string name="question.intro">Noriu atlaisvinti vietos savo „Mac“ ir abejoju, ar tai galima pašalinti:</string>
+    <string name="question.what">- Kas: %1$s (%2$s)</string>
+    <string name="question.where">- Kur: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s pakeitimas (commit)</item>
+        <item quantity="few">%1$s pakeitimai (commit)</item>
+        <item quantity="other">%1$s pakeitimų (commit)</item>
+    </plurals>
+    <string name="quiet.effect.online">Projektą vėliau galite atsisiųsti iš naujo. Tai pagrįsta paskutiniu „git“ ryšiu su internetu, todėl patys patikrinkite, ar jis ten tebėra.</string>
+    <string name="quiet.effect.only_here">Neišmeskite to be kopijos. Jūsų DI padėjėjas gali padėti pirma įkelti tai į internetą.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s naujas arba pakeistas failas</item>
+        <item quantity="few">%1$s nauji arba pakeisti failai</item>
+        <item quantity="other">%1$s naujų arba pakeistų failų</item>
+    </plurals>
+    <string name="quiet.here">Tik šiame „Mac“: %1$s.</string>
+    <string name="quiet.ignored">„Git“ šių failų nesaugo, todėl išsaugokite juos patys: %1$s.</string>
+    <string name="quiet.not_all_online">Čia yra darbo, kurio dar nėra čia: %1$s.</string>
+    <string name="quiet.online">Jūsų darbas (commit) taip pat yra čia: %1$s.</string>
+    <string name="quiet.only_here">Šis projektas yra tik šiame „Mac“.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s atidėtas pakeitimas (stash)</item>
+        <item quantity="few">%1$s atidėti pakeitimai (stash)</item>
+        <item quantity="other">%1$s atidėtų pakeitimų (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Šiame projekte yra kitų projektų (submodulių). Patys patikrinkite, ar ir jie yra internete.</string>
+    <string name="quiet.unknown">„Git“ negalėjo pasakyti, ar jūsų darbas yra ir internete.</string>
+
+    <string name="quit_first">Pirma užverkite %1$s.</string>
+
+    <string name="readme.name">Perskaityk mane</string>
+    <string name="readme.part">%1$s\n  vieta: %2$s\n  išskleidimas: aa extract -i "%1$s" -d "tuščias aplankas"</string>
+    <string name="readme.text">%1$s, padėta saugoti su „Spacio“.\nŠį paketą grąžinkite programoje „Spacio“, rodinyje Programos. Be „Spacio“ tai galima padaryti terminale:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Atnaujinama…</string>
+    <string name="refresh.last">Paskutinį kartą atnaujinta</string>
+    <string name="refresh.now">Atnaujinti dabar</string>
+
+    <string name="restore.no_space">Nepakanka laisvos vietos susigrąžinti %1$s. Pirma atlaisvinkite %2$s.</string>
+
+    <string name="restoring.archived_on">Archyvuota: %1$s</string>
+    <string name="restoring.choose">Kairėje pasirinkite failą.</string>
+    <string name="restoring.choose_folder">Pasirinkti aplanką patiems</string>
+    <string name="restoring.choose_target">Pasirinkite aplanką, į kurį grąžinti</string>
+    <string name="restoring.nas_copy">Kopija NAS</string>
+    <string name="restoring.none">Dar nieko nesuarchyvuota</string>
+    <string name="restoring.none.why">Čia galite susigrąžinti failus, kuriuos išvalėte per Archyvą.</string>
+    <string name="restoring.not_found">Nieko nerasta.</string>
+    <string name="restoring.original">Pradinis aplankas</string>
+    <string name="restoring.other">Kitas aplankas</string>
+    <string name="restoring.search">Ieškoti archyve</string>
+    <string name="restoring.steps">1. Programa randa kopiją NAS.\n2. Kopija „Mac“ gauna laikiną pavadinimą ir patikrinama.\n3. Tik tada failas gauna savo pavadinimą. Esamas failas neperrašomas.</string>
+    <string name="restoring.subtitle">Susigrąžinkite archyvuotą failą į „Mac“. Kopija NAS lieka.</string>
+    <string name="restoring.was_in">Buvo vietoje %1$s</string>
+    <string name="restoring.where">Kur jį padėti?</string>
+
+    <string name="review.no_picture">Paveikslas nepasiekiamas</string>
+    <string name="review.no_suggestion">Programa nieko nesiūlo, kol failas nėra visiškai palygintas.</string>
+    <string name="review.none">Nėra ką vertinti</string>
+    <string name="review.none.why">Panašių nuotraukų ar vaizdo įrašų nerasta, ir visus failus pavyko palyginti.</string>
+    <string name="review.none_yet">Kol kas nieko nerasta.</string>
+    <string name="review.not_comparable">Palyginti nepavyko</string>
+    <string name="review.photos">Šios nuotraukos panašios</string>
+    <string name="review.photos.why">Turinys nėra visiškai vienodas. Prieš rinkdamiesi peržiūrėkite jas patys.</string>
+    <string name="review.resembles">Panašu į %1$s</string>
+    <string name="review.videos">Šie vaizdo įrašai panašūs</string>
+    <string name="review.videos.why">Jie vienodos trukmės ir penkiomis akimirkomis rodo tą patį vaizdą. Garsas nepalygintas. Prieš rinkdamiesi peržiūrėkite juos patys.</string>
+    <string name="review.why">Kodėl tai neaišku?</string>
+
+    <string name="rule.active_project">Priklauso projektui, prie kurio neseniai dirbote.</string>
+    <string name="rule.hard_link">Standžioji nuoroda į kitą failą.</string>
+    <string name="rule.pinned">Prisegta naudoti neprisijungus.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Nekeista mažiau nei %1$s dieną.</item>
+        <item quantity="few">Nekeista mažiau nei %1$s dienas.</item>
+        <item quantity="other">Nekeista mažiau nei %1$s dienų.</item>
+    </plurals>
+    <string name="rule.too_small">Mažiau nei pradinis filtras %1$s.</string>
+
+    <string name="rust.title">„Rust“ kompiliavimo rezultatas</string>
+    <string name="rust.what">Viskas, ką „Rust“ sukompiliavo, taip pat ir senos versijos.</string>
+
+    <string name="safety.check">Pirma patikrinkite</string>
+    <string name="safety.safe">Galima pašalinti</string>
+    <string name="safety.tool">Per pačią programą</string>
+
+    <string name="scan.busy">Akimirką</string>
+    <string name="scan.busy.why">Viršuje matote, kiek programa pažengė. Kol kas galite žiūrėti kitus rodinius.</string>
+    <string name="scan.choose_folder">Pirma pasirinkite aplanką</string>
+    <string name="scan.choose_folder.why">Tada programa perskaito, kurie failai ten užima vietą. Nuskaitant niekas nesikeičia.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">Perskaitytas %1$s failas</item>
+        <item quantity="few">Perskaityti %1$s failai</item>
+        <item quantity="other">Perskaityta %1$s failų</item>
+    </plurals>
+    <string name="scan.mac_unreachable">„Mac“ aplankas nepasiekiamas.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Kuriamas žemėlapis: perskaitytas %1$s failas</item>
+        <item quantity="few">Kuriamas žemėlapis: perskaityti %1$s failai</item>
+        <item quantity="other">Kuriamas žemėlapis: perskaityta %1$s failų</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: perskaitytas %1$s failas</item>
+        <item quantity="few">NAS: perskaityti %1$s failai</item>
+        <item quantity="other">NAS: perskaityta %1$s failų</item>
+    </plurals>
+    <string name="scan.nas_unreachable">Jūsų NAS nebuvo pasiekiamas ir nepalygintas. Visa kita baigta.</string>
+    <string name="scan.need_mac">Pirma pasirinkite „Mac“ aplanką.</string>
+    <string name="scan.none">Dar nenuskaityta</string>
+    <string name="scan.none.why">Nuskaitant tik skaitoma ir jūsų failuose niekas nesikeičia.</string>
+    <string name="scan.progress">Nuskaitoma</string>
+
+    <string name="screen.advice">DI patarimas</string>
+    <string name="screen.apps">Programos</string>
+    <string name="screen.archive">Archyvas</string>
+    <string name="screen.cleanup">Valymas</string>
+    <string name="screen.duplicates">Dublikatai</string>
+    <string name="screen.goal">Kas lieka</string>
+    <string name="screen.history">Istorija</string>
+    <string name="screen.overview">Apžvalga</string>
+    <string name="screen.proposal">Siūlymas</string>
+    <string name="screen.restore">Grąžinimas</string>
+    <string name="screen.settings">Nustatymai</string>
+    <string name="screen.space">Disko vieta</string>
+
+    <string name="section.free">Atlaisvinkite vietos</string>
+    <string name="section.look">Atraskite</string>
+    <string name="section.nas">Į jūsų NAS</string>
+
+    <string name="select_item">Žymėti %1$s</string>
+
+    <string name="selection.check">Patikrinkite savo pasirinkimą</string>
+    <string name="selection.check.why">Nuimkite žymėjimą, kad failas nebūtų įtrauktas. Dar niekas neperkelta.</string>
+    <string name="selection.copy_found">Kopija rasta</string>
+    <string name="selection.from">Iš „Mac“</string>
+    <string name="selection.keep">Palikti pasirinkime %1$s</string>
+    <string name="selection.no_nas">Pirma pasirinkite NAS aplanką</string>
+    <string name="selection.to">Į NAS</string>
+    <string name="selection.to_copy">Dar kopijuoti</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Prieiga prie jūsų disko</string>
+    <string name="settings.access.full">%1$s gali žiūrėti visur. Tai išjungsite sistemos nustatymuose (System Settings), skiltyje „Privacy &amp; Security“, o tada „Full Disk Access“.</string>
+    <string name="settings.access.per_folder">Dabar „macOS“ dėl kiekvieno aplanko klausia, ar %1$s gali į jį pažiūrėti. Be prieigos aplankas neįskaičiuojamas.</string>
+    <string name="settings.always_skip">Visada praleidžiama</string>
+    <string name="settings.always_skip.why">Archyvuojant ir ieškant dublikatų visada lieka sistemos failai, programos, programų duomenys, nuotraukų bibliotekos ir nematomi aplankai. To išjungti negalima. Valymas žiūri tik tose vietose, apie kurias žinoma, kas jose yra.</string>
+    <string name="settings.backup.why">Antra NAS kopija kitoje laikmenoje. Be šio aplanko po archyvavimo niekas nevaloma.</string>
+    <string name="settings.days">dienų be pakeitimų</string>
+    <string name="settings.filter">Pradinis archyvavimo filtras</string>
+    <string name="settings.filter.why">Rodinyje Kas lieka programa siūlo bent tokio dydžio ir tokio senumo failus. NAS siūlymas naudoja tą patį senumą, bet prasideda nuo 100 MB.</string>
+    <string name="settings.full_disk">Pilnas diskas</string>
+    <string name="settings.gb_and">GB ir</string>
+    <string name="settings.language">Kalba</string>
+    <string name="settings.language.system">Šio „Mac“ kalba (%1$s)</string>
+    <string name="settings.language.why">Gimtakalbis dar neperskaitė visų vertimų. Jei kurio nors teksto trūksta, matysite jį angliškai.</string>
+    <string name="settings.local_model">Vietinis modelis per „Ollama“</string>
+    <string name="settings.local_model.why">Failų pavadinimai ir turinys niekada nepatenka modeliui. Jei modelio nėra, galioja griežtos taisyklės.</string>
+    <string name="settings.locations">Vietos</string>
+    <string name="settings.mac.why">Aplankas, kurį programa nuskaito, pavyzdžiui, jūsų namų aplankas.</string>
+    <string name="settings.min_days">Mažiausias dienų be pakeitimų skaičius</string>
+    <string name="settings.min_size">Mažiausias dydis gigabaitais</string>
+    <string name="settings.nas.why">Bendrinamas aplankas NAS. Kopijos dedamos čia. „Qsync“ ar kitos sinchronizavimo programos aplankas netinka.</string>
+    <string name="settings.no_ai">Be DI</string>
+    <string name="settings.no_ai.why">Tik griežtos programos taisyklės.</string>
+    <string name="settings.no_pins">Nieko neprisegta. Rodinyje Disko vieta galite prisegti failus ir aplankus.</string>
+    <string name="settings.small_files.why">Mažesni nei %1$s failai įskaičiuojami į savo aplanko dydį, bet atskirai nerodomi ir nelyginami. Nuotraukoms ši riba mažesnė.</string>
+    <string name="settings.subtitle">%1$s %2$s. Viskas lieka šiame „Mac“.</string>
+    <string name="settings.trash_only">Programa tik perkelia į šiukšlinę ir niekada jos neišvalo. Vieta atsilaisvina tik tada, kai šiukšlinę išvalote jūs.</string>
+    <string name="settings.watch">Stebėti laisvą vietą</string>
+    <string name="settings.watch.why">%1$s lieka meniu juostoje ir įspėja, kai laisva mažiau nei 10 %, net jei langas užvertas.</string>
+
+    <string name="share.cleaned">Savo „Mac“ išvaliau %1$s su %2$s.</string>
+    <string name="share.copied">Nukopijuota, įklijuokite į žinutę</string>
+    <string name="share.found">Iš mano „Mac“ galima saugiai pašalinti %1$s, sako %2$s.</string>
+    <string name="share.largest">Didžiausios vietos: %1$s.</string>
+
+    <string name="side.different">Turinys skiriasi</string>
+    <string name="side.only_mac">Tik „Mac“</string>
+    <string name="side.only_nas">Tik NAS</string>
+
+    <string name="simulator_cache.effect">Pirmą kartą simuliatorius pasileis lėčiau.</string>
+    <string name="simulator_cache.title">Simuliatoriaus podėlis</string>
+    <string name="simulator_cache.what">Laikini imituojamų „iPhone“ ir „iPad“ failai.</string>
+
+    <string name="simulators.effect">Komanda pašalina tik simuliatorius, kurių „iOS“ versijos „Mac“ nebėra.</string>
+    <string name="simulators.title">„iPhone“ simuliatoriai</string>
+    <string name="simulators.what">Imituojami „iPhone“ ir „iPad“ su programomis ir duomenimis, kuriuos į juos įdėjote.</string>
+
+    <string name="small_files">Maži failai</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s failas, per mažas rodyti atskirai</item>
+        <item quantity="few">%1$s failai, kiekvienas per mažas rodyti atskirai</item>
+        <item quantity="other">%1$s failų, kiekvienas per mažas rodyti atskirai</item>
+    </plurals>
+    <string name="small_files.locked">Per maža rodyti atskirai.</string>
+
+    <string name="sort.app_data">Programų ir „macOS“ duomenys</string>
+    <string name="sort.archive">Archyvai ir diegimo failai</string>
+    <string name="sort.audio">Garsas</string>
+    <string name="sort.by_name">Pagal pavadinimą</string>
+    <string name="sort.by_size">Pagal dydį</string>
+    <string name="sort.document">Dokumentai</string>
+    <string name="sort.other">Kiti failai</string>
+    <string name="sort.photo">Nuotraukos</string>
+    <string name="sort.project">Projektų dalys</string>
+    <string name="sort.video">Vaizdo įrašai</string>
+
+    <string name="space.click">Spustelėkite aplanką, kad į jį pažiūrėtumėte, arba failą, kad jį pasirinktumėte.</string>
+    <string name="space.drawing">Braižomas jūsų žemėlapis</string>
+    <string name="space.free">Laisva %1$s</string>
+    <string name="space.in_trash">%1$s šiukšlinėje</string>
+    <string name="space.of">/ %1$s</string>
+    <string name="space.purgeable">Iš laisvos vietos „macOS“ dabar pati naudoja %1$s. Prireikus ji atsilaisvina savaime.</string>
+    <plurals name="space.selected">
+        <item quantity="one">Pažymėtas %1$s failas, %2$s. Tai apytikslis dydis.</item>
+        <item quantity="few">Pažymėti %1$s failai, %2$s. Tai apytikslis dydis.</item>
+        <item quantity="other">Pažymėta %1$s failų, %2$s. Tai apytikslis dydis.</item>
+    </plurals>
+    <string name="space.stays">Lieka</string>
+    <string name="space.stays_mixed">Lieka dėl įvairių priežasčių</string>
+    <string name="space.subtitle">Pažiūrėkite, kas užima daugiausia vietos.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s failas. Šiame diske laisva: %3$s.</item>
+        <item quantity="few">%1$s, %2$s failai. Šiame diske laisva: %3$s.</item>
+        <item quantity="other">%1$s, %2$s failų. Šiame diske laisva: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Šiame diske laisva: %1$s, %2$s mažiau nei per ankstesnį matavimą.</string>
+    <string name="space.subtitle.more">Šiame diske laisva: %1$s, %2$s daugiau nei per ankstesnį matavimą.</string>
+    <string name="space.trash_not_free">%1$s šiukšlinėje dar neatlaisvinta.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">%1$s aplanko arba failo nepavyko perskaityti, jis neįskaičiuotas.</item>
+        <item quantity="few">%1$s aplankų arba failų nepavyko perskaityti, jie neįskaičiuoti.</item>
+        <item quantity="other">%1$s aplankų arba failų nepavyko perskaityti, jie neįskaičiuoti.</item>
+    </plurals>
+    <string name="space.visible">Matoma %1$s</string>
+
+    <string name="stay.databases">Duomenų bazės, virtualiosios mašinos ir DI modeliai</string>
+    <string name="stay.databases.why">Programos tikisi, kad jie yra pastovioje ir greitoje vietoje.</string>
+    <string name="stay.libraries">Programos ir jų bibliotekos, pavyzdžiui, „Photos“ ir „Music“</string>
+    <string name="stay.libraries.why">Jos nebeveiks tinkamai, jei iš jų dings failų.</string>
+    <string name="stay.projects">Projektuose esantys failai</string>
+    <string name="stay.projects.why">Projektas sugenda, jei iš jo dingsta bent vienas failas. Paketus, pavyzdžiui, node_modules, ir podėlius geriau sukurti iš naujo.</string>
+    <string name="stay.synced">Aplankai, sinchronizuojami su jūsų NAS arba debesimi</string>
+    <string name="stay.synced.why">Tai, ką čia pašalinsite, gali dingti ir kitoje pusėje. Vietą atlaisvinkite pačioje programoje, pavyzdžiui, „Qsync“ ar „iCloud“.</string>
+
+    <string name="stays">%1$s lieka savo vietoje. %2$s</string>
+    <string name="stays.sure">%1$s lieka savo vietoje. %2$s Pašalinkite patys, jei esate tikri.</string>
+
+    <string name="step.backup">Atsarginė kopija</string>
+    <string name="step.backup.why">Antra kopija yra kitoje laikmenoje.</string>
+    <string name="step.confirm">Patvirtinimas</string>
+    <string name="step.confirm.why">Jūs duodate sutikimą dėl šio failo.</string>
+    <string name="step.copy">Kopija</string>
+    <string name="step.copy.why">NAS yra visa kopija.</string>
+    <string name="step.destination">Paskirties vieta</string>
+    <string name="step.destination.why">NAS pasiekiamas ir jame pakanka vietos.</string>
+    <string name="step.not_yet">Dar ne</string>
+    <string name="step.ok">Gerai</string>
+    <string name="step.verify">Patikra</string>
+    <string name="step.verify.why">Kopijos turinys visiškai toks pat.</string>
+
+    <string name="still_in_use">%1$s dar naudoja %2$s. Pirma užverkite tą programą.</string>
+
+    <string name="store.failed">%1$s negali išsaugoti savo duomenų. Paprastai tada diskas būna visiškai pilnas.\nIšvalykite šiukšlinę arba ištrinkite didelį failą ir bandykite dar kartą.</string>
+
+    <string name="suggest.active_project">Ši kopija priklauso aktyviam projektui. Kitaip kuri nors nuoroda gali nustoti veikti.</string>
+    <string name="suggest.download">Kita kopija yra atsisiuntimų aplanke (Downloads).</string>
+    <string name="suggest.pinned">Šis aplankas prisegtas. Kitaip projekto nuoroda gali nustoti veikti.</string>
+    <string name="suggest.shortest">Šios kopijos kelias trumpiausias. Kito skirtumo nerasta.</string>
+
+    <string name="sync.devices">%1$s sinchronizuoja šį aplanką su kitais jūsų įrenginiais. Jei pašalinsite jį iš „Mac“, jis gali dingti ir ten.</string>
+    <string name="sync.nas">%1$s sinchronizuoja šį aplanką su jūsų NAS. Jei pašalinsite jį iš „Mac“, jis gali dingti ir ten.</string>
+    <string name="sync.not_a_copy">Šis aplankas sinchronizuojamas su jūsų NAS arba debesimi. Toks aplankas nelaikomas saugia kopija, nes tai, kas pašalinta vienoje pusėje, gali dingti ir kitoje.</string>
+    <string name="sync.other">Kita programa sinchronizuoja šį aplanką su kita vieta. Jei pašalinsite jį iš „Mac“, jis gali dingti ir ten.</string>
+    <string name="sync.qsync_target">„Qsync“ sinchronizuoja šį NAS aplanką su „Mac“, todėl failai sugrįžtų į „Mac“. Pasirinkite kitą bendrinamą aplanką.</string>
+    <string name="sync.server">%1$s sinchronizuoja šį aplanką su jūsų serveriu. Jei pašalinsite jį iš „Mac“, jis gali dingti ir ten.</string>
+
+    <string name="system_images.effect">Imituojami telefonai pasileis tik iš naujo atsisiuntus versiją.</string>
+    <string name="system_images.title">„Android“ sistemos atvaizdai</string>
+    <string name="system_images.what">„Android“ versijos, su kuriomis veikia imituojami telefonai.</string>
+
+    <string name="task.back_in_place">%1$s vėl yra savo vietoje.</string>
+    <string name="task.bring_back">Grąžinama: %1$s</string>
+    <string name="task.brought_back">Grąžinta ir patikrinta: %1$s</string>
+    <string name="task.check">Tikrinama: %1$s</string>
+    <string name="task.compare_again">Lyginama iš naujo: %1$s</string>
+    <string name="task.compare_copies">Kopijos lyginamos iš naujo</string>
+    <string name="task.done">Šiukšlinėje</string>
+    <string name="task.duplicates_done">Atlikta. Pasirinktos kopijos yra šiukšlinėje. Jas dar galite grąžinti.</string>
+    <string name="task.failed">Sustabdyta</string>
+    <string name="task.failed_with">Nepavyko: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s programa yra šiukšlinėje. Vieta atsilaisvina, kai ją išvalote.</item>
+        <item quantity="few">%1$s programos yra šiukšlinėje. Vieta atsilaisvina, kai ją išvalote.</item>
+        <item quantity="other">%1$s programų yra šiukšlinėje. Vieta atsilaisvina, kai ją išvalote.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s yra šiukšlinėje. Vieta atsilaisvina, kai ją išvalote.</string>
+    <string name="task.last_check">Paskutinis patikrinimas: %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">Ir dar %1$s.</item>
+        <item quantity="few">Ir dar %1$s.</item>
+        <item quantity="other">Ir dar %1$s.</item>
+    </plurals>
+    <string name="task.nas_lost">Ryšys su jūsų NAS nutrūko. Visi originalai tebėra „Mac“. Prijunkite iš naujo ir pasirinkite Patikrinti viską iš naujo.</string>
+    <string name="task.one_failed">Vienas elementas nepavyko: %1$s.</string>
+    <string name="task.other_gone">%1$s lieka, nes kitos versijos nebėra.</string>
+    <string name="task.park">Dedama saugoti: %1$s</string>
+    <string name="task.parked">%1$s yra jūsų NAS kaip patikrintas paketas. „Mac“ ji taip pat tebėra.</string>
+    <string name="task.parked_twice">%1$s yra jūsų NAS kaip patikrintas paketas su antra kopija. Dabar galite pašalinti programą iš „Mac“.</string>
+    <string name="task.put_back">Grąžinama: %1$s</string>
+    <string name="task.ready">Paruošta patvirtinti</string>
+    <string name="task.recheck">Tikrinama iš naujo</string>
+    <string name="task.running">Vykdoma</string>
+    <string name="task.second_copy">Kuriama antra kopija: %1$s</string>
+    <string name="task.share_one">Tikrinama ir dalijamasi: %1$s</string>
+    <string name="task.shared">Atlikta. Visi failai tebėra savo vietoje ir dabar dalijasi vieta. Senosios kopijos yra šiukšlinėje.</string>
+    <string name="task.sharing">Dalijamasi vieta</string>
+    <string name="task.stopped">Sustabdyta. Tai, kas jau šiukšlinėje, galima grąžinti. Visa kita tebėra savo vietoje.</string>
+    <string name="task.take_off">Šalinama iš „Mac“: %1$s</string>
+    <string name="task.taken_off">%1$s padėta saugoti. Programa ir jos duomenys yra šiukšlinėje, vieta atsilaisvina, kai ją išvalote.</string>
+    <string name="task.unparked">%1$s su savo duomenimis vėl yra savo vietoje. Paketas lieka jūsų NAS.</string>
+    <string name="task.waiting">Laukia patikros</string>
+    <string name="task.waiting_for_backup">Laukia atsarginės kopijos</string>
+
+    <string name="to_trash">%1$s į šiukšlinę</string>
+
+    <string name="to_trash_label">Į šiukšlinę</string>
+
+    <string name="today">Šiandien</string>
+
+    <string name="together">iš viso %1$s</string>
+
+    <string name="torch.effect">Programa, kuriai jų reikia, atsisiunčia juos iš naujo. Jūsų pačių modeliai nebegrįš.</string>
+    <string name="torch.what">„PyTorch“ atsisiųsti modeliai.</string>
+
+    <string name="trash.disk_full">%1$s lieka savo vietoje. Jūsų diskas toks pilnas, kad „macOS“ nieko negali perkelti į šiukšlinę. Pirma išvalykite šiukšlinę programoje „Finder“.</string>
+    <string name="trash.no_register">%1$s lieka savo vietoje. Nepakanka laisvos vietos užrašyti, kas išvalyta.</string>
+    <string name="trash.put_back_yourself">%1$s yra šiukšlinėje, bet pati programa negali to grąžinti. Šiukšlinėje spustelėkite dešiniuoju mygtuku ir pasirinkite „Put Back“ (Grąžinti).</string>
+    <string name="trash.refused">„macOS“ negalėjo perkelti į šiukšlinę: %1$s. Galbūt programa neturi prieigos prie šio aplanko arba elementas užrakintas.</string>
+    <string name="trash.waiting">%1$s laukia šiukšlinėje</string>
+    <string name="trash.waiting.why">Vieta atsilaisvina tik tada, kai išvalote šiukšlinę. Iki tol viską galite grąžinti.</string>
+
+    <string name="uncertain.changed">Pakeista nuskaitymo metu</string>
+    <string name="uncertain.no_answer">Praleista, nes failas per ilgai neatsakė</string>
+    <string name="uncertain.unreadable">Nuskaitymo metu nepavyko perskaityti</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Nekeista %1$s dieną</item>
+        <item quantity="few">Nekeista %1$s dienas</item>
+        <item quantity="other">Nekeista %1$s dienų</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Nekeista %1$s mėnesį</item>
+        <item quantity="few">Nekeista %1$s mėnesius</item>
+        <item quantity="other">Nekeista %1$s mėnesių</item>
+    </plurals>
+    <string name="unchanged.today">Pakeista šiandien</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Nekeista %1$s metus</item>
+        <item quantity="few">Nekeista %1$s metus</item>
+        <item quantity="other">Nekeista %1$s metų</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Dalies %1$s šiukšlinėje nebėra. Likusią dalį grąžinkite programoje „Finder“.</string>
+    <string name="undelete.occupied">Vietoje %1$s vėl kažkas yra. %2$s lieka šiukšlinėje.</string>
+    <string name="undelete.refused">„macOS“ neleido grąžinti: %1$s. Atverkite šiukšlinę ir ten pasirinkite „Put Back“ (Grąžinti).</string>
+
+    <string name="undo.done">Grąžinta į seną vietą.</string>
+    <string name="undo.gone">%1$s šiukšlinėje nebėra.</string>
+    <string name="undo.occupied">Senoje vietoje vėl kažkas yra. %1$s lieka šiukšlinėje.</string>
+    <string name="undo.progress">Grąžinama</string>
+    <string name="undo.refused">„macOS“ neleido to grąžinti. Atverkite šiukšlinę, dešiniuoju mygtuku spustelėkite %1$s ir pasirinkite „Put Back“ (Grąžinti).</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s baitas</item>
+        <item quantity="few">%1$s baitai</item>
+        <item quantity="other">%1$s baitų</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Nežinoma</string>
+
+    <string name="unpark.damaged">%1$s paketas sugadintas. Niekas negrąžinta.</string>
+    <string name="unpark.mismatch">Grąžinti failai neatitinka paketo. Niekas negrąžinta.</string>
+    <string name="unpark.no_space">Nepakanka laisvos vietos grąžinti %1$s. Pirma atlaisvinkite %2$s.</string>
+    <string name="unpark.occupied">Vietoje %1$s jau kažkas yra. „Spacio“ to neperrašo. Pirma patys perkelkite ir bandykite dar kartą.</string>
+    <string name="unpark.occupied_now">Vietoje %1$s dabar kažkas yra. Niekas negrąžinta.</string>
+    <string name="unpark.progress">Grąžinama: %1$s, %2$s dalis iš %3$s</string>
+    <string name="unpark.signature">%1$s parašas nebegalioja. Niekas negrąžinta.</string>
+    <string name="unpark.unreachable">Jūsų NAS dabar nepasiekiamas. Prijunkite jį ir bandykite dar kartą.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Nenaudota %1$s dieną</item>
+        <item quantity="few">Nenaudota %1$s dienas</item>
+        <item quantity="other">Nenaudota %1$s dienų</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Nenaudota %1$s mėnesį</item>
+        <item quantity="few">Nenaudota %1$s mėnesius</item>
+        <item quantity="other">Nenaudota %1$s mėnesių</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Nenaudota %1$s metus</item>
+        <item quantity="few">Nenaudota %1$s metus</item>
+        <item quantity="other">Nenaudota %1$s metų</item>
+    </plurals>
+
+    <string name="use.rare">Retai naudojamos</string>
+    <string name="use.regular">Neseniai naudotos</string>
+    <string name="use.unknown">Paskutinis naudojimas nežinomas</string>
+
+    <string name="verification.identical">Identiška</string>
+    <string name="verification.missing">Trūksta</string>
+    <string name="verification.unknown">Nepatikrinta</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">Pasirinktas %1$s failas, žiūrėkite rodinyje Disko vieta</item>
+        <item quantity="few">Pasirinkti %1$s failai, žiūrėkite rodinyje Disko vieta</item>
+        <item quantity="other">Pasirinkta %1$s failų, žiūrėkite rodinyje Disko vieta</item>
+    </plurals>
+    <string name="view.count_first">Tam programa pirma turi suskaičiuoti jūsų failus. Tai nieko nekeičia.</string>
+    <string name="view.folder">Aplankas %1$s, %2$s</string>
+    <string name="view.items">Elementai</string>
+    <string name="view.list">Sąrašas</string>
+    <string name="view.map">Žemėlapis</string>
+    <string name="view.map.hint">Kuo didesnis plotas, tuo daugiau vietos. Spustelėkite, kad pažiūrėtumėte.</string>
+    <string name="view.map.label">Jūsų disko žemėlapis</string>
+    <string name="view.no_match">Niekas neatitinka šių filtrų.</string>
+    <string name="view.other">Kita</string>
+    <string name="view.other_folders">Kiti aplankai, %1$s</string>
+    <string name="view.own_folders">%1$s jūsų ir jūsų programų aplankuose</string>
+    <string name="view.rings">Žiedai</string>
+    <string name="view.rings.hint">Iš vidaus į išorę kiekvienas žiedas yra vienu aplanku gilyn. Spustelėkite, kad pažiūrėtumėte.</string>
+    <string name="view.rings.label">Žiedai: %1$s, %2$s</string>
+    <string name="view.up">↑ aplanku aukštyn</string>
+    <string name="view.wait">Tai atsiras čia, kai bus suskaičiuoti jūsų failai.</string>
+
+    <string name="waiting.why">Galite ramiai naršyti toliau.</string>
+
+    <string name="whisper.effect">„Whisper“ iš naujo atsisiunčia modelį, kai jį naudojate.</string>
+    <string name="whisper.what">Modeliai, kurie kalbą paverčia tekstu.</string>
+
+    <string name="worktree.effect">„Git“ aplanką pašalina iškart, aplenkdamas šiukšlinę. Jei jame dar yra darbo be „commit“, „git“ atsisako.</string>
+    <string name="worktree.ignored">Failai, kuriuos „git“ ignoruoja, pavyzdžiui, .env, dingsta be įspėjimo.</string>
+    <string name="worktree.no_branch">Šis „worktree“ nepriklauso jokiai šakai. Prarasite „commit“, kurie yra tik čia.</string>
+    <string name="worktree.what">Papildomas „worktree“ projektui %1$s. DI padėjėjai dažnai sukuria po vieną kiekvienai užduočiai.</string>
+
+    <string name="xcode.effect">Kitas kompiliavimas truks ilgiau.</string>
+    <string name="xcode.title">„Xcode“ kompiliavimo failai</string>
+    <string name="xcode.what">Tarpiniai rezultatai, kuriuos „Xcode“ sukuria kompiliuodama programą.</string>
+
+    <string name="xcode_archives.effect">Šių versijų strigčių ataskaitų nebegalėsite perskaityti. Iš naujo to sukurti negalima.</string>
+    <string name="xcode_archives.title">„Xcode“ archyvai</string>
+    <string name="xcode_archives.what">Jūsų programų versijos, kurias išleidote arba paruošėte išleisti.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s metai</item>
+        <item quantity="few">%1$s metai</item>
+        <item quantity="other">%1$s metų</item>
+    </plurals>
+</resources>

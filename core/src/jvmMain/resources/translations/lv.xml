@@ -1,0 +1,1443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Atkārtoti piešķiriet piekļuvi: %1$s</string>
+    <string name="access.already">Ja %1$s jau ir sarakstā, izlaidiet šo soli.</string>
+    <string name="access.done">Gatavs. %1$s to pamana pati un vajadzības gadījumā atveras no jauna.</string>
+    <string name="access.drag">Velciet ikonu no mazā loga uz sarakstu.</string>
+    <string name="access.drag_this">Velciet šo ikonu uz sarakstu</string>
+    <string name="access.icon">%1$s, velciet šo uz sarakstu</string>
+    <string name="access.lost">Jaunās versijas dēļ piekļuve diskam ir beigusies. To var atjaunot vienā mirklī.</string>
+    <string name="access.no_drag">Vilkšana nedarbojas? Rādīt programmā Finder</string>
+    <string name="access.once">Piešķiriet piekļuvi vienreiz, un jautājumu vairs nebūs</string>
+    <string name="access.promise">Arī ar piekļuvi %1$s neko neiztīra bez jūsu piekrišanas un nekas netiek sūtīts internetā. Ja to izlaidīsiet, viss darbosies, taču macOS jautās par katru mapi. To varat izdarīt arī vēlāk sadaļā Iestatījumi.</string>
+    <string name="access.remove_old">Sarakstā noklikšķiniet uz vecā ieraksta %1$s un noņemiet to ar mīnusa pogu.</string>
+    <string name="access.stuck">Slēdzis ir ieslēgts, bet nekas nenotiek?</string>
+    <string name="access.switch">Ieslēdziet slēdzi blakus ierakstam %1$s. macOS pieprasa paroli vai pirkstu nospiedumu.</string>
+    <string name="access.then_switch">Pēc tam ieslēdziet slēdzi blakus ierakstam %1$s.</string>
+    <string name="access.turn_on">Sarakstā ieslēdziet %1$s</string>
+    <string name="access.usage">%1$s šeit apskata, cik daudz vietas aizņem jūsu faili. Nekas nemainās bez jūsu piekrišanas.</string>
+    <string name="access.why">Citādi macOS par katru mapi jautā, vai %1$s drīkst tajā ieskatīties. To varat ieslēgt tikai jūs, neviena lietotne to nevar izdarīt pati.</string>
+    <string name="access.window">Piešķiriet piekļuvi: %1$s</string>
+
+    <string name="advice.app_fills">Lietotne pati ievieto īstos nosaukumus. Modelis tos neredz.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="zero">Jau ir identisks NAS un nav mainīts %1$s dienu.</item>
+        <item quantity="one">Jau ir identisks NAS un nav mainīts %1$s dienu.</item>
+        <item quantity="other">Jau ir identisks NAS un nav mainīts %1$s dienas.</item>
+    </plurals>
+    <string name="advice.ask">Uzdodiet jautājumu par saviem failiem, piemēram:</string>
+    <string name="advice.collecting">Datu vākšana</string>
+    <plurals name="advice.copy_first">
+        <item quantity="zero">Nav mainīts %1$s dienu, bet kopija NAS nav apstiprināta.</item>
+        <item quantity="one">Nav mainīts %1$s dienu, bet kopija NAS nav apstiprināta.</item>
+        <item quantity="other">Nav mainīts %1$s dienas, bet kopija NAS nav apstiprināta.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Kopija NAS vēl nav apstiprināta.</string>
+    <string name="advice.copy_first_title">Vispirms jākopē</string>
+    <string name="advice.example">Vēlos atbrīvot 30 GB. Kurus videoklipus var pārvietot uz NAS?</string>
+    <string name="advice.example_installers">Kurus instalācijas failus var izņemt no mana Mac?</string>
+    <string name="advice.facts">Izmantotie dati</string>
+    <string name="advice.ignored">Ignorēts</string>
+    <string name="advice.keep">Neatbilst arhivēšanas noteikumiem.</string>
+    <string name="advice.local">Lokālais modelis</string>
+    <string name="advice.model_failed">Lokālais modelis ziņoja par kļūdu (%1$s).</string>
+    <string name="advice.model_sees">Modelis saņem tikai pagaidu kodu. Tas nevar mainīt failus.</string>
+    <string name="advice.on_nas">Jau ir NAS</string>
+    <string name="advice.on_nas.why">Saturs ir identisks. Pēc rezerves kopijas pārbaudes lokālo kopiju var noņemt.</string>
+    <string name="advice.placeholder">Uzdodiet jautājumu par saviem failiem</string>
+    <plurals name="advice.rejected">
+        <item quantity="zero">%1$s priekšlikumu tiem neatbilda un tika izlaisti.</item>
+        <item quantity="one">%1$s priekšlikums tiem neatbilda un tika izlaists.</item>
+        <item quantity="other">%1$s priekšlikumi tiem neatbilda un tika izlaisti.</item>
+    </plurals>
+    <string name="advice.scan_first">Vispirms skenējiet mapi.</string>
+    <string name="advice.show_model">Rādīt, ko redz modelis</string>
+    <string name="advice.show_names">Rādīt īstos nosaukumus</string>
+    <string name="advice.source">Avots: %1$s. Lietotne katru priekšlikumu pārbauda pēc stingriem noteikumiem.</string>
+    <string name="advice.source.model">lokālais modelis %1$s</string>
+    <string name="advice.source.rules">stingri noteikumi</string>
+    <string name="advice.stays">Paliek Mac datorā</string>
+    <string name="advice.stays.why">Piesprausts, tiek lietots vai neatbilst sākuma filtram.</string>
+    <string name="advice.subtitle">Lietotne savāc datus, MI šķiro un paskaidro.</string>
+    <string name="advice.summary.none">Neviens no šiem failiem pašlaik nav piemērots NAS.</string>
+    <string name="advice.summary.not_on_nas">Piemēroti ir %1$s. Kopija NAS vēl nav apstiprināta.</string>
+    <string name="advice.summary.on_nas">No piemērotajiem %1$s arī NAS ir %2$s.</string>
+    <string name="advice.summary.short">Jūs lūdzāt %1$s. Piemēroti ir %2$s, tātad ar to nepietiek.</string>
+    <string name="advice.title">Prasīt padomu MI</string>
+    <string name="advice.uncertain">Nav droši.</string>
+    <string name="advice.unusable">Lokālais modelis nesniedza derīgu atbildi. Šis padoms izriet no stingrajiem noteikumiem.</string>
+    <string name="advice.waiting">Gaida: %1$s</string>
+    <string name="advice.words.archive">instalācija, instalētājs, zip, dmg</string>
+    <string name="advice.words.audio">skaņa, mūzika, audio</string>
+    <string name="advice.words.document">dokuments</string>
+    <string name="advice.words.photo">fotoattēls, foto, attēls</string>
+    <string name="advice.words.video">video, filma, eksports</string>
+
+    <plurals name="ago.days">
+        <item quantity="zero">pirms %1$s dienām</item>
+        <item quantity="one">pirms %1$s dienas</item>
+        <item quantity="other">pirms %1$s dienām</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="zero">pirms %1$s mēnešiem</item>
+        <item quantity="one">pirms %1$s mēneša</item>
+        <item quantity="other">pirms %1$s mēnešiem</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="zero">pirms %1$s gadiem</item>
+        <item quantity="one">pirms %1$s gada</item>
+        <item quantity="other">pirms %1$s gadiem</item>
+    </plurals>
+
+    <string name="already_there">Vietā %1$s jau ir fails.</string>
+
+    <plurals name="and_more">
+        <item quantity="zero">%1$s un vēl %2$s</item>
+        <item quantity="one">%1$s un vēl %2$s</item>
+        <item quantity="other">%1$s un vēl %2$s</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio indeksu izveido no jauna.</string>
+    <string name="android_studio.what">Android Studio indekss.</string>
+
+    <string name="apps.cache_of">Jūsu lietotņu kešatmiņa</string>
+    <string name="apps.can_take_off">Tagad varat noņemt lietotni un tās datus no Mac datora.</string>
+    <string name="apps.cannot_park">Nevar nolikt glabāšanā: %1$s</string>
+    <string name="apps.changes_nothing">Tas neko nemaina.</string>
+    <plurals name="apps.chosen">
+        <item quantity="zero">Atlasītas %1$s lietotņu, kopā %2$s.</item>
+        <item quantity="one">Atlasīta %1$s lietotne, kopā %2$s.</item>
+        <item quantity="other">Atlasītas %1$s lietotnes, kopā %2$s.</item>
+    </plurals>
+    <string name="apps.counting">Jūsu lietotņu saskaitīšana</string>
+    <string name="apps.counting_button">Notiek skaitīšana…</string>
+    <string name="apps.data_of">Lietotņu dati</string>
+    <string name="apps.data_of_yours">Jūsu lietotņu dati</string>
+    <string name="apps.delete.again">Var instalēt no jauna.</string>
+    <string name="apps.delete.data">Dati un iestatījumi</string>
+    <string name="apps.delete.data.why">Šeit var būt projekti, ziņojumi vai licences. Ja to neatzīmēsiet, jauna instalācija visu atradīs no jauna.</string>
+    <string name="apps.delete.footer">Kopā %1$s. Vieta atbrīvojas, kad iztukšojat atkritni.</string>
+    <string name="apps.delete.open">Vispirms aizveriet lietotni, citādi tā paliks savā vietā.</string>
+    <string name="apps.delete.why">Viss atzīmētais tiek pārvietots uz atkritni. Kamēr to neiztukšojat, varat to šeit atlikt atpakaļ ar vienu klikšķi. Mapes, ko lietotne lieto kopā ar citām lietotnēm, paliek.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="zero">Vai noņemt %1$s lietotņu?</item>
+        <item quantity="one">Vai noņemt %1$s lietotni?</item>
+        <item quantity="other">Vai noņemt %1$s lietotnes?</item>
+    </plurals>
+    <string name="apps.delete_one">Vai noņemt %1$s?</string>
+    <string name="apps.failed">Skaitīšana neizdevās</string>
+    <string name="apps.failed.why">Nekas nav mainīts. Mēģiniet vēlreiz.</string>
+    <string name="apps.in_trash">Atkritnē, %1$s</string>
+    <string name="apps.in_trash.why">Vieta atbrīvojas, kad iztukšojat atkritni. Līdz tam visu var atlikt atpakaļ.</string>
+    <string name="apps.largest">Lielākās</string>
+    <string name="apps.last_changed">Pēdējās izmaiņas: %1$s</string>
+    <string name="apps.least_used">Vismazāk lietotās</string>
+    <string name="apps.library">Bibliotēkas mapes (Library) pārlūkošana</string>
+    <string name="apps.library_folder">Jūsu bibliotēkas mape (Library)</string>
+    <string name="apps.name_open">%1$s, pašlaik atvērta</string>
+    <string name="apps.no_date">macOS par tām nav saglabājis datumu. Tas nenozīmē, ka nekad tās nelietojat.</string>
+    <string name="apps.no_delete">Šeit nevar noņemt</string>
+    <string name="apps.no_park">Šo lietotni nevar nolikt glabāšanā</string>
+    <string name="apps.open_now">Pašlaik atvērta</string>
+    <string name="apps.package_checked">Pārbaudīta pakotne jūsu NAS</string>
+    <string name="apps.package_checked_twice">Pārbaudīta pakotne jūsu NAS ar otru kopiju</string>
+    <string name="apps.package_on_nas">Pakotne jūsu NAS</string>
+    <string name="apps.park.goes">Tiek ņemts līdzi: lietotne, tās dati un iestatījumi</string>
+    <string name="apps.park.not">Netiek ņemts līdzi: kešatmiņa, paroles Keychain krātuvē un mapes, ko tā lieto kopā ar citām lietotnēm. Pēc atlikšanas atpakaļ, iespējams, būs jāpierakstās no jauna vai jāievada licence. Pagaidām no Mac nekas netiek noņemts.</string>
+    <string name="apps.park.offer">Kādu laiku nav vajadzīga? Nolieciet to glabāšanā NAS</string>
+    <string name="apps.park.offer.why">Lietotne un tās dati nonāk vienā pakotnē. Vēlāk visu atliekat atpakaļ ar vienu klikšķi.</string>
+    <string name="apps.park_needs_nas">Lietotnes varēsiet nolikt glabāšanā, tiklīdz izvēlēsieties NAS mapi. Noņemšana jau darbojas.</string>
+    <string name="apps.parked">Glabājas jūsu NAS, %1$s</string>
+    <string name="apps.parked_at">%1$s, vietā %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="zero">%1$s lietotnēs, ko lietojat reti</item>
+        <item quantity="one">%1$s lietotnē, ko lietojat reti</item>
+        <item quantity="other">%1$s lietotnēs, ko lietojat reti</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="zero">Nav lietošanas pazīmju vismaz %1$s dienu.</item>
+        <item quantity="one">Nav lietošanas pazīmju vismaz %1$s dienu.</item>
+        <item quantity="other">Nav lietošanas pazīmju vismaz %1$s dienas.</item>
+    </plurals>
+    <string name="apps.removed">Noņemts: %1$s</string>
+    <string name="apps.searching">Jūsu lietotņu meklēšana</string>
+    <string name="apps.second_copy_first">Ja tajā ir dati, ko nedrīkstat pazaudēt, vispirms izveidojiet otru kopiju citā datu nesējā.</string>
+    <string name="apps.subtitle">Cik daudz vietas aizņem jūsu lietotnes ar visu, ko tās glabā fonā.</string>
+    <string name="apps.tab">Lietotnes, %1$s</string>
+    <string name="apps.tab_library">Bibliotēka</string>
+    <string name="apps.take_off">Vai noņemt %1$s no Mac?</string>
+    <string name="apps.take_off.only_nas">Ja to iztukšosiet, NAS būs vienīgā vieta, kur tas vēl ir.</string>
+    <string name="apps.take_off.second">Otra kopija ir arī jūsu rezerves kopiju diskā.</string>
+    <string name="apps.take_off.why">Spacio vispirms vēlreiz nolasa pakotni. Pēc tam lietotne, tās dati un kešatmiņa nonāk atkritnē.</string>
+    <string name="apps.title">Lietotnes un bibliotēka</string>
+    <plurals name="apps.unreadable">
+        <item quantity="zero">macOS neļāva Spacio ieskatīties %1$s mapēs. To saturs nav ieskaitīts.</item>
+        <item quantity="one">macOS neļāva Spacio ieskatīties %1$s mapē. Tās saturs nav ieskaitīts.</item>
+        <item quantity="other">macOS neļāva Spacio ieskatīties %1$s mapēs. To saturs nav ieskaitīts.</item>
+    </plurals>
+    <string name="apps.users">No %1$s</string>
+
+    <string name="archive.attribute_missing">Kopijai NAS trūkst Finder atribūta (%1$s).</string>
+    <string name="archive.checking_backup">Rezerves kopijas pārbaude</string>
+    <string name="archive.checking_copy">NAS kopijas pārbaude</string>
+    <string name="archive.checking_destination">Mērķa vietas pārbaude</string>
+    <string name="archive.choose_nas">Vispirms izvēlieties NAS mapi.</string>
+    <string name="archive.connection_lost">Savienojums vai lasīšana pārtrūka. Oriģināls joprojām ir Mac datorā.</string>
+    <string name="archive.copy_changed">NAS kopija ir mainījusies.</string>
+    <string name="archive.copy_unreachable">NAS kopija pašlaik nav pieejama.</string>
+    <string name="archive.copying">Kopēšana uz NAS</string>
+    <string name="archive.date_differs">NAS kopijas izmaiņu datums atšķiras no oriģināla datuma.</string>
+    <string name="archive.hash_mismatch">NAS kopija neatbilst saglabātajam satura nospiedumam.</string>
+    <string name="archive.interrupted">Pārtraukts. Oriģināls joprojām ir Mac datorā.</string>
+    <string name="archive.nas_full">NAS nav pietiekami daudz brīvas vietas.</string>
+    <string name="archive.nas_unreachable">NAS mape nav pieejama.</string>
+    <string name="archive.no_copy">Šim failam nav zināma neviena kopija NAS.</string>
+    <string name="archive.not_checked">Pārbaudes vēl nav pabeigtas.</string>
+    <string name="archive.other_file">NAS šajā ceļā jau ir cits fails. Lietotne to nepārrakstīs.</string>
+    <string name="archive.other_nas">Šī nav NAS mape, ko iepriekš savienojāt.</string>
+    <string name="archive.overlap">NAS mape un Mac mape pārklājas.</string>
+    <string name="archive.pinned">Šī mape pa to laiku ir piesprausta.</string>
+    <string name="archive.read_back_differs">Atkārtoti nolasītā kopija atšķiras no oriģināla.</string>
+    <string name="archive.same_disk">NAS mape atrodas tajā pašā diskā, kur Mac mape.</string>
+    <string name="archive.source_changed">Oriģināls ir mainījies.</string>
+    <string name="archive.source_changed_rescan">Oriģināls ir mainījies. Skenējiet vēlreiz.</string>
+    <string name="archive.source_gone">Oriģināla šajā ceļā vairs nav.</string>
+    <string name="archive.trash_failed">macOS nevarēja pārvietot failu uz atkritni.</string>
+
+    <string name="archiving.agree">Šis fails man ceļā nav vajadzīgs</string>
+    <string name="archiving.choose_nas">Vispirms izvēlieties mapi savā NAS.</string>
+    <string name="archiving.compared_again">Tieši pirms pārvietošanas visas kopijas tiek salīdzinātas vēlreiz.</string>
+    <string name="archiving.different">Ja saturs atšķiras, kopija saņem savu nosaukumu. Nekas netiek pārrakstīts.</string>
+    <string name="archiving.footer">Atlasīts %1$s, vēl jākopē %2$s. Faili Mac datorā paliek, līdz tos apstiprināt pa vienam.</string>
+    <string name="archiving.goes_to_trash">Tiek pārvietots uz atkritni</string>
+    <string name="archiving.no_copy">Kopijas vēl nav</string>
+    <string name="archiving.no_tasks">Nav nepabeigtu uzdevumu</string>
+    <string name="archiving.no_tasks.why">Faili, ko kopējat uz NAS, nonāk šeit pārbaudei un apstiprināšanai.</string>
+    <string name="archiving.none">Vēl nekas nav atlasīts</string>
+    <string name="archiving.none.why">Priekšlikums rāda, kā jums Mac datorā, visticamāk, nepietrūks. Varat izvēlēties arī paši sadaļā Diska vieta.</string>
+    <string name="archiving.not_found">Vēl nav atrasts</string>
+    <string name="archiving.second_copy">Otra kopija</string>
+    <string name="archiving.stays_on_nas">Paliek NAS</string>
+    <string name="archiving.subtitle">Kopējiet, pārbaudiet, apskatiet rezerves kopiju un tikai tad tīriet.</string>
+    <string name="archiving.tab_confirm">2. Pārbaudīt un apstiprināt, %1$s</string>
+    <string name="archiving.tab_copy">1. Kopēt uz NAS</string>
+    <string name="archiving.unreachable">%1$s, skenēšanas laikā nebija pieejams</string>
+
+    <string name="backup.choose">Izvēlieties rezerves kopiju mapi, lai šo versiju varētu apstiprināt.</string>
+    <string name="backup.none_yet">Rezerves kopija tieši ar šo versiju vēl nav atrasta.</string>
+    <string name="backup.overlap">Rezerves kopiju mape pārklājas ar Mac vai NAS mapi, tāpēc netiek uzskatīta par rezerves kopiju.</string>
+    <string name="backup.same_storage">Rezerves kopija ir tajā pašā datu nesējā, kur NAS mape, tāpēc nav neatkarīga.</string>
+    <string name="backup.unreachable">Rezerves kopiju mape nav pieejama.</string>
+
+    <string name="build_result">Būvējuma rezultāts: %1$s</string>
+    <string name="build_result.what">Viss, ko ir uzbūvējis %1$s.</string>
+
+    <string name="built.title">būvējuma rezultāts (%1$s)</string>
+    <string name="built.what">Starprezultāti, kas paši rodas palaišanas vai būvēšanas laikā.</string>
+
+    <string name="busy">Aizņemts</string>
+
+    <string name="button.arrange_access">Sakārtot vienā reizē</string>
+    <string name="button.ask">Jautāt</string>
+    <string name="button.back">Atpakaļ</string>
+    <string name="button.bring_back">Atgriezt Mac datorā</string>
+    <string name="button.cancel">Atcelt</string>
+    <string name="button.change">Mainīt</string>
+    <string name="button.check_proposal">Pārbaudīt šo priekšlikumu</string>
+    <string name="button.choose_all">Atlasīt visu, %1$s</string>
+    <string name="button.choose_backup">Izvēlēties kopiju mapi</string>
+    <string name="button.choose_duplicates">Izvēlēties no dublikātiem</string>
+    <string name="button.choose_folder">Izvēlēties mapi</string>
+    <string name="button.choose_suggested">Visur izvēlēties ieteikto</string>
+    <string name="button.clear_choice">Notīrīt atlasi</string>
+    <string name="button.clear_choices">Notīrīt izvēles</string>
+    <string name="button.clear_filters">Notīrīt filtrus</string>
+    <string name="button.clear_selection">Noņemt visas atzīmes</string>
+    <string name="button.close">Aizvērt</string>
+    <string name="button.connect">Savienot</string>
+    <string name="button.connect_nas">Savienojiet savu NAS</string>
+    <string name="button.continue">Turpināt</string>
+    <string name="button.continue_with">Turpināt: %1$s</string>
+    <string name="button.copy">Kopēt</string>
+    <string name="button.copy_to_nas">Kopēt uz NAS</string>
+    <string name="button.count_apps">Saskaitīt lietotnes</string>
+    <string name="button.count_files">Saskaitīt manus failus</string>
+    <string name="button.delete">Noņemt</string>
+    <string name="button.delete_dots">Noņemt…</string>
+    <string name="button.find">Skatīt, ko var noņemt</string>
+    <string name="button.find_duplicates">Atrast dublikātus</string>
+    <string name="button.find_first">Vispirms skatīt, ko var noņemt</string>
+    <string name="button.give_access">Piešķirt piekļuvi</string>
+    <string name="button.ignore">Ignorēt</string>
+    <string name="button.in_finder">Programmā Finder</string>
+    <string name="button.make_package">Izveidot pakotni</string>
+    <string name="button.move_to_trash">Pārvietot uz atkritni</string>
+    <string name="button.never">Nekad netīrīt</string>
+    <string name="button.not_now">Ne tagad</string>
+    <string name="button.open_in_space">Atvērt sadaļā Diska vieta</string>
+    <string name="button.open_page">Atvērt pareizo lapu</string>
+    <string name="button.open_terminal">Atvērt Terminal</string>
+    <string name="button.open_trash">Atvērt atkritni</string>
+    <string name="button.park">Nolikt glabāšanā NAS</string>
+    <string name="button.pin">Piespraust</string>
+    <string name="button.prepare_archive">Sagatavot arhivēšanu</string>
+    <string name="button.prepare_clean">Sagatavot tīrīšanu</string>
+    <string name="button.prepare_copy">Sagatavot kopēšanu</string>
+    <string name="button.preview">Priekšskatīt</string>
+    <string name="button.put_all_back">Atlikt visu atpakaļ</string>
+    <string name="button.put_back">Atlikt atpakaļ</string>
+    <string name="button.recheck">Pārbaudīt visu vēlreiz</string>
+    <string name="button.reconnect">Savienot vēlreiz</string>
+    <string name="button.recount">Saskaitīt vēlreiz</string>
+    <string name="button.remove_task">Noņemt no saraksta</string>
+    <string name="button.reopen">Atvērt %1$s no jauna</string>
+    <string name="button.rescan">Skenēt vēlreiz</string>
+    <string name="button.review_clean">Pārskatīt un iztīrīt</string>
+    <string name="button.scan">Skenēt</string>
+    <string name="button.scan_files">Skenēt manus failus</string>
+    <string name="button.search_again">Meklēt vēlreiz</string>
+    <string name="button.second_copy">Izveidot otru kopiju</string>
+    <string name="button.share">Kopīgot šo rezultātu</string>
+    <string name="button.share_space">Paturēt visu, dalīt vietu</string>
+    <string name="button.show">Rādīt</string>
+    <string name="button.show_in_finder">Rādīt programmā Finder</string>
+    <string name="button.show_on_map">Rādīt kartē</string>
+    <string name="button.stays_on_mac">Paliek Mac datorā</string>
+    <string name="button.stop">Apturēt</string>
+    <string name="button.take_off">Noņemt no Mac</string>
+    <string name="button.to_overview">Atpakaļ uz pārskatu</string>
+    <string name="button.to_settings">Uz iestatījumiem</string>
+    <string name="button.to_space">Uz sadaļu Diska vieta</string>
+    <string name="button.trash_this">Pārvietot šo uz atkritni</string>
+    <string name="button.unpin">Atspraust</string>
+    <string name="button.use_this">Izmantot šo</string>
+    <string name="button.verify_copies">Pārbaudīt kopijas</string>
+    <string name="button.view">Skatīt</string>
+    <string name="button.view_app">Skatīt lietotni</string>
+    <string name="button.view_in_cleanup">Skatīt sadaļā Tīrīšana</string>
+    <string name="button.view_per_app">Skatīt pa lietotnēm</string>
+    <string name="button.view_proposal">Skatīt priekšlikumu</string>
+    <string name="button.view_selection">Skatīt atlasi</string>
+
+    <string name="cache.effect">Lietotne visu lejupielādē no jauna. Pirms tīrīšanas aizveriet to.</string>
+    <string name="cache.title">Kešatmiņa: %1$s</string>
+    <string name="cache.what">Šīs lietotnes pagaidu faili, piemēram, jau ielādēti attēli un lapas.</string>
+
+    <string name="changed_during_check">Pārbaudes laikā radās izmaiņas: %1$s.</string>
+
+    <string name="changed_since_scan">Kopš skenēšanas radušās izmaiņas: %1$s.</string>
+
+    <string name="changed_since_scan_rescan">Kopš skenēšanas radušās izmaiņas: %1$s. Skenējiet vēlreiz.</string>
+
+    <string name="checking">Notiek pārbaude…</string>
+
+    <string name="choose_item">Atlasīt %1$s</string>
+
+    <string name="clean.changed">Kopš meklēšanas radušās izmaiņas: %1$s. Meklējiet vēlreiz.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="zero">%1$s vienumu kopš pēdējās reizes ir mainījušies un paliek. Vispirms apskatiet tos vēlreiz.</item>
+        <item quantity="one">%1$s vienums kopš pēdējās reizes ir mainījies un paliek. Vispirms apskatiet to vēlreiz.</item>
+        <item quantity="other">%1$s vienumi kopš pēdējās reizes ir mainījušies un paliek. Vispirms apskatiet tos vēlreiz.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Tas atgriežas pats, kad projektu palaižat vai būvējat no jauna. Vienreiz tas aizņem vairāk laika.</string>
+    <string name="clean.effect.packages">Projekts sāks darboties tikai pēc tam, kad pakotnes lejupielādēsiet no jauna.</string>
+    <string name="clean.effect.rebuild">Tas jums pašiem jāuzbūvē no jauna.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="zero">Pārbaudītas %1$s mapju</item>
+        <item quantity="one">Pārbaudīta %1$s mape</item>
+        <item quantity="other">Pārbaudītas %1$s mapes</item>
+    </plurals>
+    <string name="clean.linked">Šo mapi, izmantojot saiti, lieto arī projekts %1$s.</string>
+    <string name="clean.no_longer_safe">Vairs nav droši zināms, ka %1$s var noņemt bez riska. Meklējiet vēlreiz.</string>
+    <string name="clean.no_package_list">Pakotņu saraksts nav atrasts, tāpēc vēlāk, iespējams, nezināsiet, kas šeit bija.</string>
+    <string name="clean.no_versions">Nekur nav norādīts, kādas tieši versijas šeit ir. Vēlāk varat saņemt jaunākas, kuru dēļ vecs projekts var pārstāt darboties.</string>
+    <string name="clean.now_synced">%1$s ir mapē, kas kopš meklēšanas tiek sinhronizēta ar citu vietu. Meklējiet vēlreiz.</string>
+    <string name="clean.outside_home">%1$s ir ārpus jūsu mājas mapes.</string>
+    <string name="clean.partly_unreadable">Daļu no tā lietotne nedrīkstēja nolasīt, tāpēc viss nav pārbaudīts.</string>
+    <string name="clean.pinned">Piesprausts: %1$s.</string>
+    <string name="clean.quit_first">Vispirms aizveriet %1$s. Pēc tam var noņemt %2$s.</string>
+    <string name="clean.rechecking">Pārbaude, vai viss joprojām ir spēkā</string>
+    <string name="clean.release">Šeit ir izdošanai gatava jūsu lietotnes versija. Paturiet to, ja tā vēl ir vajadzīga.</string>
+    <string name="clean.searching">Meklē, ko var noņemt</string>
+    <string name="clean.tracked">Šī mape ir saglabāta git krātuvē, tāpēc tā var būt vairāk nekā būvējuma rezultāts.</string>
+    <string name="clean.use_tool">Iztīriet %1$s ar pašu programmu.</string>
+
+    <string name="cleanup.choose_safe">Atlasīt visu drošo</string>
+    <string name="cleanup.choose_safe_in">Atlasīt visu drošo: %1$s</string>
+    <string name="cleanup.confirm">Viss nonāk atkritnē. Ja pārdomājat, ar vienu klikšķi to atliekat atpakaļ.</string>
+    <string name="cleanup.denied">Viss nav pārbaudīts</string>
+    <string name="cleanup.denied.one">macOS neļāva lietotnei ieskatīties visur, piemēram, %1$s. Tur var būt vēl kaut kas.</string>
+    <string name="cleanup.goes">Tas nonāk atkritnē</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="zero">%1$s vienumu, kopā aptuveni %2$s. Noņemiet atzīmi tam, ko vēlaties paturēt.</item>
+        <item quantity="one">%1$s vienums, kopā aptuveni %2$s. Noņemiet atzīmi, lai to paturētu.</item>
+        <item quantity="other">%1$s vienumi, kopā aptuveni %2$s. Noņemiet atzīmi tam, ko vēlaties paturēt.</item>
+    </plurals>
+    <string name="cleanup.move">Pārvietot %1$s uz atkritni</string>
+    <string name="cleanup.not_yet">Vēl nav meklēts</string>
+    <string name="cleanup.not_yet.why">Lietotne skatās zināmās vietās un jūsu projektos. Skatīšanās neko nemaina.</string>
+    <string name="cleanup.nothing.why">Zināmajās vietās nav nekā liela. Šeit jūsu Mac jau ir tīrs.</string>
+    <string name="cleanup.subtitle">Ko programmas ir saglabājušas, un projekti, pie kuriem vairs nestrādājat.</string>
+
+    <string name="column.file">Fails</string>
+    <string name="column.freed">Atbrīvojas</string>
+    <string name="column.name">Nosaukums</string>
+    <string name="column.nas_copy">NAS kopija</string>
+    <string name="column.project">Projekts</string>
+    <string name="column.share">Daļa</string>
+    <string name="column.size">Lielums</string>
+    <string name="column.type">Veids</string>
+    <string name="column.unchanged">Nav mainīts</string>
+    <string name="column.which_stays">Kura kopija paliek?</string>
+
+    <string name="compare.photos">Līdzīgu fotoattēlu meklēšana: %1$s no %2$s, pie %3$s</string>
+    <string name="compare.progress">%1$s, %2$s no %3$s failiem, pie %4$s</string>
+    <string name="compare.quick">Ātrā salīdzināšana</string>
+    <string name="compare.quick_nas">Ātrā salīdzināšana ar NAS</string>
+    <string name="compare.read">Salīdzināts %1$s no %2$s</string>
+    <string name="compare.videos">Līdzīgu videoklipu meklēšana: %1$s no %2$s, pie %3$s</string>
+
+    <string name="connection_lost">Savienojums vai lasīšana pārtrūka. Mēģiniet vēlreiz.</string>
+
+    <string name="copied">Nokopēts</string>
+
+    <plurals name="days">
+        <item quantity="zero">%1$s dienu</item>
+        <item quantity="one">%1$s diena</item>
+        <item quantity="other">%1$s dienas</item>
+    </plurals>
+
+    <string name="derived_data.what">Xcode starprezultāti.</string>
+
+    <string name="device_support.effect">Xcode to lejupielādē no jauna, kad pievienojat ierīci ar šo versiju.</string>
+    <string name="device_support.title">Atbalsts: %1$s</string>
+    <string name="device_support.version">Atbalsts: %1$s %2$s</string>
+    <string name="device_support.what">Palīgfaili kļūdu meklēšanai pievienotā ierīcē, katrai sistēmas versijai.</string>
+
+    <string name="disk.free">Brīvs</string>
+    <string name="disk.label">Disks: %1$s</string>
+    <string name="disk.other">Cits aizņemts</string>
+    <string name="disk.safe">Var noņemt</string>
+    <string name="disk.used">Aizņemts</string>
+
+    <string name="docker.effect">Neizmetiet šo failu paši, jo zaudēsiet arī datubāzes. Komanda noņem apturētus konteinerus un nelietotus attēlus un vispirms jums pajautā.</string>
+    <string name="docker.what">Viss, ko glabā Docker: attēli, konteineri un dati, piemēram, datubāzes.</string>
+
+    <string name="duplicate.not_equal">Faili vairs nav identiski.</string>
+    <string name="duplicate.one_gone">Viens no abiem failiem vairs nepastāv.</string>
+    <string name="duplicate.only_apfs">Vietas dalīšana darbojas tikai vienā un tajā pašā Mac diskā (APFS).</string>
+    <string name="duplicate.same_file">Abi ceļi ved uz vienu un to pašu failu.</string>
+
+    <string name="duplicates.all_stay">Visi faili paliek</string>
+    <string name="duplicates.always_stays">Vienmēr paliek: %1$s</string>
+    <string name="duplicates.busy.why">Augšā redzat, cik tālu lietotne ir tikusi. Karte sadaļā Diska vieta ir gatava.</string>
+    <string name="duplicates.can_free">Var atbrīvoties aptuveni %1$s, ja no katras grupas paturat vienu kopiju.</string>
+    <string name="duplicates.choose">Katrai grupai izvēlieties, kura kopija paliek.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="zero">Tīrīšanai atlasīti %1$s failu, kopā %2$s.</item>
+        <item quantity="one">Tīrīšanai atlasīts %1$s fails, kopā %2$s.</item>
+        <item quantity="other">Tīrīšanai atlasīti %1$s faili, kopā %2$s.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Katrs pāris vispirms tiek salīdzināts vēlreiz. Vecā kopija nonāk atkritnē.</string>
+    <string name="duplicates.confirm_trash">Katrs pāris tiek salīdzināts vēlreiz tieši pirms pārvietošanas. Lietotne atkritni neiztukšo.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="zero">%1$s kopiju, katra %2$s</item>
+        <item quantity="one">%1$s kopija, %2$s</item>
+        <item quantity="other">%1$s kopijas, katra %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Vai tas ir pareizi?</string>
+    <string name="duplicates.none">Nav failu dublikātu</string>
+    <string name="duplicates.none.why">Faili ar pilnīgi vienādu saturu nav atrasti.</string>
+    <string name="duplicates.none_cost">Nav dublikātu, kas aizņem vietu.</string>
+    <string name="duplicates.not_all">Vēl nav viss salīdzināts</string>
+    <string name="duplicates.not_all.why">Lietotne meklē kopijas ar pilnīgi vienādu saturu. Jau salīdzinātais paliek saglabāts.</string>
+    <string name="duplicates.review">Izvērtējiet paši, %1$s</string>
+    <string name="duplicates.share.why">macOS identisku failu saturu var glabāt tikai vienreiz. Jūs neko nemanīsiet: ja vēlāk mainīsiet vienu failu, otrs nemainīsies.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="zero">Dalīt vietu: %1$s failu</item>
+        <item quantity="one">Dalīt vietu: %1$s fails</item>
+        <item quantity="other">Dalīt vietu: %1$s faili</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="zero">Ir %1$s grupu ar vienādu saturu, taču tās jau dala vietu diskā. Tīrīšana neko nedos.</item>
+        <item quantity="one">Ir %1$s grupa ar vienādu saturu, taču tā jau dala vietu diskā. Tīrīšana neko nedos.</item>
+        <item quantity="other">Ir %1$s grupas ar vienādu saturu, taču tās jau dala vietu diskā. Tīrīšana neko nedos.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="zero">Vēl %1$s grupu jau dala vietu un šeit nav uzskaitītas.</item>
+        <item quantity="one">Vēl %1$s grupa jau dala vietu un šeit nav uzskaitīta.</item>
+        <item quantity="other">Vēl %1$s grupas jau dala vietu un šeit nav uzskaitītas.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Dala vietu ar</string>
+    <string name="duplicates.similar_stopped">Šīs ir visas precīzās kopijas. Līdzīgu fotoattēlu un videoklipu meklēšana ir apturēta.</string>
+    <string name="duplicates.still_similar">Šīs ir visas precīzās kopijas. Lietotne vēl meklē līdzīgus fotoattēlus un videoklipus. Nav vajadzīgs? Augšā noklikšķiniet uz Apturēt un varēsiet šeit uzreiz turpināt.</string>
+    <string name="duplicates.subtitle">Atrodiet kopijas ar pilnīgi vienādu saturu.</string>
+    <string name="duplicates.suggestion">Ieteikums: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="zero">Pilnīgi vienādi, %1$s grupu</item>
+        <item quantity="one">Pilnīgi vienādi, %1$s grupa</item>
+        <item quantity="other">Pilnīgi vienādi, %1$s grupas</item>
+    </plurals>
+    <string name="duplicates.title">Failu dublikāti</string>
+    <string name="duplicates.trash.why">Pa kreisi ir tas, kas nonāk atkritnē, pa labi tas, kas paliek.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="zero">Pārvietot %1$s failu uz atkritni</item>
+        <item quantity="one">Pārvietot %1$s failu uz atkritni</item>
+        <item quantity="other">Pārvietot %1$s failus uz atkritni</item>
+    </plurals>
+    <string name="duplicates.unfinished">Lietotne vēl salīdzina vai ir to pārtraukusi.</string>
+    <string name="duplicates.up_to">līdz %1$s</string>
+
+    <string name="editor.cache">%1$s, kešatmiņa</string>
+    <string name="editor.code">%1$s, saglabātais kods</string>
+    <string name="editor.code_cache">%1$s, koda kešatmiņa</string>
+    <string name="editor.effect">%1$s to izveido no jauna un vienreiz palaižas lēnāk.</string>
+    <string name="editor.extensions">%1$s, paplašinājumi</string>
+    <string name="editor.what">Pagaidu faili: %1$s. Jūsu iestatījumi un sarunas ir citur.</string>
+
+    <string name="emulator.effect">Tālrunis un viss tajā esošais pazūd. Programmā Android Studio varat izveidot jaunu.</string>
+    <string name="emulator.name">Android tālrunis %1$s</string>
+    <string name="emulator.title">Android emulators</string>
+    <string name="emulator.what">Simulēts Android tālrunis ar lietotnēm un datiem, ko tajā ievietojāt.</string>
+
+    <plurals name="files">
+        <item quantity="zero">%1$s failu</item>
+        <item quantity="one">%1$s fails</item>
+        <item quantity="other">%1$s faili</item>
+    </plurals>
+
+    <string name="filter.any_age">Jebkurš vecums</string>
+    <string name="filter.any_nas">Jebkurš NAS statuss</string>
+    <string name="filter.any_size">Jebkurš lielums</string>
+    <plurals name="filter.from_days">
+        <item quantity="zero">No %1$s dienām</item>
+        <item quantity="one">No %1$s dienas</item>
+        <item quantity="other">No %1$s dienām</item>
+    </plurals>
+    <string name="filter.from_size">No %1$s</string>
+    <string name="filter.name">Meklēt nosaukumu</string>
+    <string name="filter.one_year">No 1 gada</string>
+    <string name="filter.sort">Veids: %1$s</string>
+
+    <string name="folder.build">Bieži lietotnes būvēšanas rezultāts.</string>
+    <string name="folder.cache">Termināļa programmu pagaidu faili, piemēram, MI modeļi no Hugging Face.</string>
+    <string name="folder.cargo">Rust pakotnes un rīki.</string>
+    <string name="folder.claude">Claude Code sarunas un iestatījumi.</string>
+    <string name="folder.codex">Codex sarunas un iestatījumi.</string>
+    <string name="folder.cursor">Cursor paplašinājumi un iestatījumi.</string>
+    <string name="folder.deriveddata">Xcode starprezultāti. Xcode tos izveido no jauna.</string>
+    <string name="folder.dist">Bieži lietotnes vai vietnes uzbūvētā versija.</string>
+    <string name="folder.docker">Docker iestatījumi. Attēli ir citur.</string>
+    <string name="folder.downloads">Viss, ko jebkad esat lejupielādējuši. Šeit bieži ir daudz kas tāds, kas bija vajadzīgs tikai vienreiz.</string>
+    <string name="folder.ds_store">Finder ar to atceras, kā izskatās mape.</string>
+    <string name="folder.git">Projekta vēsture. Ja noņemsiet šo mapi, zaudēsiet visas vecās versijas.</string>
+    <string name="folder.gradle">Gradle lejupielādes un starprezultāti. Gradle būvē Android un Kotlin lietotnes.</string>
+    <string name="folder.library">Šeit jūsu lietotnes glabā datus, iestatījumus un kešatmiņu. Labāk izvēlieties sadaļā Tīrīšana, nevis paši rīkojieties šajā mapē.</string>
+    <string name="folder.library_android">Android SDK, kas vajadzīgs Android lietotņu būvēšanai.</string>
+    <string name="folder.library_application_support">Jūsu lietotņu dati, piemēram, datubāzes, sarunas un projekti. Neaiztieciet to.</string>
+    <string name="folder.library_caches">Lietotņu pagaidu faili. Sadaļa Tīrīšana rāda, ko var noņemt.</string>
+    <string name="folder.library_cloudstorage">Jūsu faili, piemēram, Google Drive, Dropbox vai OneDrive.</string>
+    <string name="folder.library_containers">Atsevišķu lietotņu aizsargāti dati. Neaiztieciet to.</string>
+    <string name="folder.library_developer">Viss no Xcode: simulatori, būvējumu rezultāti un palīgfaili.</string>
+    <string name="folder.library_group_containers">Dati, ko viena ražotāja lietotnes lieto kopīgi. Neaiztieciet to.</string>
+    <string name="folder.library_mail">Jūsu e-pasts ar visiem pielikumiem.</string>
+    <string name="folder.library_messages">Jūsu ziņojumi ar visiem saņemtajiem fotoattēliem un videoklipiem.</string>
+    <string name="folder.library_mobile_documents">Jūsu faili iCloud Drive krātuvē. Šeit izmestais pazūd arī no citām jūsu ierīcēm.</string>
+    <string name="folder.library_photos">Lietotnes Photos palīgfaili.</string>
+    <string name="folder.lmstudio">LM Studio MI modeļi un sarunas.</string>
+    <string name="folder.m2">Java un Kotlin projektu bibliotēkas.</string>
+    <string name="folder.next">Next.js vietnes starprezultāti.</string>
+    <string name="folder.node_modules">Citu autoru pakotnes, uz kurām balstās JavaScript projekts. Tās var lejupielādēt no jauna ar komandu npm install.</string>
+    <string name="folder.npm">Lejupielādes, ko glabā npm.</string>
+    <string name="folder.nvm">Instalētās Node.js versijas.</string>
+    <string name="folder.ollama">MI modeļi, ko lejupielādējāt ar Ollama.</string>
+    <string name="folder.pods">Citu autoru pakotnes iPhone lietotnei.</string>
+    <string name="folder.rustup">Instalētās Rust versijas.</string>
+    <string name="folder.ssh">Jūsu atslēgas pieteikšanai serveros un GitHub. Nekad tās neaiztieciet.</string>
+    <string name="folder.target">Bieži Rust vai Java projekta būvēšanas rezultāts.</string>
+    <string name="folder.trash">Atkritne. Vieta atbrīvojas, kad to iztukšojat.</string>
+    <string name="folder.venv">Atsevišķs Python ar pakotnēm vienam projektam.</string>
+    <string name="folder.vscode">Visual Studio Code paplašinājumi.</string>
+
+    <string name="folder_name.backup">Rezerves kopiju mape</string>
+    <string name="folder_name.choose.backup">Izvēlieties rezerves kopiju mapi</string>
+    <string name="folder_name.choose.mac">Izvēlieties Mac mapi</string>
+    <string name="folder_name.choose.nas">Izvēlieties NAS mapi</string>
+    <string name="folder_name.mac">Mac mape</string>
+    <string name="folder_name.nas">NAS mape</string>
+
+    <string name="goal.clean">Iztīrīt to, ko var droši noņemt</string>
+    <plurals name="goal.clean_then">
+        <item quantity="zero">Iztīriet un pēc tam %1$s failu, kopā %2$s</item>
+        <item quantity="one">Iztīriet un pēc tam %1$s fails, kopā %2$s</item>
+        <item quantity="other">Iztīriet un pēc tam %1$s faili, kopā %2$s</item>
+    </plurals>
+    <string name="goal.easy">Jūs to sasniedzat, neaiztiekot savus failus</string>
+    <plurals name="goal.enough">
+        <item quantity="zero">Pietiek ar %1$s failiem, kopā %2$s</item>
+        <item quantity="one">Pietiek ar %1$s failu, kopā %2$s</item>
+        <item quantity="other">Pietiek ar %1$s failiem, kopā %2$s</item>
+    </plurals>
+    <string name="goal.footer">Šis ir priekšlikums. Nekas nav atzīmēts vai pārvietots. Faktiskais ieguvums var būt mazāks.</string>
+    <string name="goal.label">Mērķis</string>
+    <string name="goal.max">%1$s ir šīs skenēšanas maksimums</string>
+    <string name="goal.maybe">Iespējams, savi faili nebūs jāaiztiek.</string>
+    <string name="goal.none">Nav priekšlikumu</string>
+    <string name="goal.none.why">Nav dublikātu un nav failu, kas atbilst sākuma filtram. Filtru varat paplašināt sadaļā Iestatījumi.</string>
+    <string name="goal.not_needed">nav vajadzīgs</string>
+    <string name="goal.order">Secība: vispirms tas, ko programmas pašas izveido no jauna, tad tas, kas jau ir NAS, tad kopējamais un visbeidzot dublikāti.</string>
+    <string name="goal.subtitle">Lietotne šķiro failus. Izlemjat jūs.</string>
+    <string name="goal.title">Cik daudz vietas vēlaties atbrīvot?</string>
+
+    <string name="gone">%1$s vairs nepastāv.</string>
+
+    <string name="group.ai_models">MI modeļi</string>
+    <string name="group.ai_models.why">Modeļi, kas darbojas lokāli, bieži vairāki gigabaiti katrs. Vēlāk tos var lejupielādēt no jauna.</string>
+    <string name="group.app_building">Lietotņu veidošana</string>
+    <string name="group.app_building.why">Xcode un Android Studio faili, piemēram, būvējumu rezultāti un simulēti tālruņi.</string>
+    <string name="group.caches">Lietotņu pagaidu faili</string>
+    <string name="group.caches.why">Dēvēti arī par kešatmiņu. Lietotne tos pati izveido no jauna.</string>
+    <string name="group.containers">Docker un virtuālās mašīnas</string>
+    <string name="group.containers.why">Viens liels fails, kurā Docker glabā visu: attēlus, konteinerus un datubāzes.</string>
+    <string name="group.editors">Redaktori un MI palīgi</string>
+    <string name="group.editors.why">To programmu pagaidu faili, kurās rakstāt kodu.</string>
+    <string name="group.installers">Instalācijas faili</string>
+    <string name="group.installers.why">Disku attēli un instalētāji lejupielāžu mapē (Downloads). Kad lietotne ir instalēta, tie parasti vairs nav vajadzīgi.</string>
+    <string name="group.packages">npm, pip un citu lejupielādes</string>
+    <string name="group.packages.why">Agrāk lejupielādētas pakotnes. Tās paātrina nākamo instalāciju un neko citu nedara.</string>
+    <string name="group.projects">Pakotnes un būvējumu rezultāti</string>
+    <string name="group.projects.why">Citu autoru kods un būvēšanas starprezultāti. Jūsu paša koda šeit nav.</string>
+    <string name="group.quiet">Dusoši projekti</string>
+    <string name="group.quiet.why">Projekti, kas nav aiztikti vairākus mēnešus. Lietotne pārbauda, vai jūsu darbs ir arī internetā, piemēram, GitHub.</string>
+    <string name="group.worktrees">Papildu git worktree</string>
+    <string name="group.worktrees.why">Projekta kopijas, kurās jūs vai MI palīgs strādāja pie atsevišķa uzdevuma.</string>
+
+    <string name="history.app_all">Lietotne ar datiem un kešatmiņu</string>
+    <string name="history.app_gone">Vairs nav Mac datorā</string>
+    <string name="history.app_new">Jauns Mac datorā</string>
+    <string name="history.comparing">Mērījumu salīdzināšana</string>
+    <string name="history.elsewhere">Citur: %1$s</string>
+    <string name="history.first">Šis ir pirmais mērījums</string>
+    <string name="history.first.why">Turpmāk Spacio katru dienu iegaumē, cik kas ir liels. Pēc nākamās skenēšanas šeit redzēsiet, kas pievienots vai pazudis.</string>
+    <string name="history.folders">Mapes</string>
+    <string name="history.from_to">No %1$s uz %2$s.</string>
+    <string name="history.gone">Vairs nepastāv.</string>
+    <string name="history.in_folder">vietā %1$s</string>
+    <string name="history.in_home">jūsu mājas mapē</string>
+    <string name="history.larger">Pieaudzis</string>
+    <string name="history.loose">Atsevišķi faili un nelielas mapes</string>
+    <plurals name="history.more">
+        <item quantity="zero">Un %1$s mazāku, kopā %2$s.</item>
+        <item quantity="one">Un %1$s mazāks, kopā %2$s.</item>
+        <item quantity="other">Un %1$s mazāki, kopā %2$s.</item>
+    </plurals>
+    <string name="history.new">Jauns</string>
+    <string name="history.no_app">Neviena lietotne nav manāmi pieaugusi vai samazinājusies.</string>
+    <string name="history.no_apps_then">Jūsu lietotnes toreiz netika saskaitītas. Tās parādīsies šeit vēlākā salīdzinājumā.</string>
+    <string name="history.no_folder">Neviena mape nav manāmi pieaugusi vai samazinājusies.</string>
+    <string name="history.no_sort">Neviens veids nav manāmi pieaudzis vai samazinājies.</string>
+    <string name="history.no_sorts_then">Šai skenēšanai nav saglabāts sadalījums pa veidiem.</string>
+    <string name="history.only_top">Šai skenēšanai saglabāts tikai galveno mapju lielums. Turpmāk Spacio iegaumē arī to saturu.</string>
+    <string name="history.outside">ārpus skenētās mapes</string>
+    <string name="history.outside.unknown">Iepriekšējā mērījumā brīvā vieta netika saglabāta.</string>
+    <string name="history.outside.why">Spacio to nevar sadalīt sīkāk. Tas var būt pats macOS, atjauninājumi, Time Machine kopijas un citi lietotāji.</string>
+    <string name="history.same">tāpat</string>
+    <string name="history.since">No %1$s</string>
+    <string name="history.smaller">Samazinājies</string>
+    <string name="history.sorts">Veidi</string>
+    <string name="history.subtitle">Skatiet, kuras mapes, lietotnes un faili ir pieauguši vai samazinājušies.</string>
+    <string name="history.title">No kā rodas pieaugums?</string>
+    <string name="history.was">Bija %1$s</string>
+
+    <string name="home_folder">Mājas mape</string>
+
+    <string name="huggingface.what">Modelis vai datu kopa, ko lejupielādējusi Python programma.</string>
+
+    <string name="in_use_by">%1$s lieto %2$s. Vispirms aizveriet šo programmu.</string>
+
+    <string name="in_use_now">%1$s pašlaik lieto %2$s. Vispirms to apturiet.</string>
+
+    <string name="installer.effect">Jau instalēta lietotne turpina darboties kā parasti.</string>
+    <string name="installer.what">Fails lietotnes vai sistēmas instalēšanai.</string>
+
+    <string name="is_link">%1$s ir saite uz citu vietu.</string>
+
+    <string name="item.ask">Kopēt jautājumu MI palīgam</string>
+    <string name="item.caution">Uzmanību</string>
+    <string name="item.changed">Pēdējās izmaiņas</string>
+    <string name="item.come_back">Tā to vēlāk var atgūt:</string>
+    <string name="item.come_back_project">Tā to var atgūt projekta mapē:</string>
+    <string name="item.comeback_short">Kā atgūt: %1$s</string>
+    <string name="item.command">Ielīmējiet šo komandu lietotnē Terminal un nospiediet Return:</string>
+    <string name="item.copied">Nokopēts, ielīmējiet to, piemēram, Claude Code</string>
+    <string name="item.effect">Ko jūs pamanīsiet?</string>
+    <string name="item.project_changed">Projekts ir mainījies</string>
+    <string name="item.recent">Droši, bet nesen lietots</string>
+    <string name="item.what">Kas tas ir?</string>
+    <string name="item.where">Kur tas atrodas?</string>
+
+    <plurals name="items">
+        <item quantity="zero">%1$s vienumu</item>
+        <item quantity="one">%1$s vienums</item>
+        <item quantity="other">%1$s vienumi</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="zero">Atlasīti %1$s vienumu, kopā aptuveni %2$s.</item>
+        <item quantity="one">Atlasīts %1$s vienums, kopā aptuveni %2$s.</item>
+        <item quantity="other">Atlasīti %1$s vienumi, kopā aptuveni %2$s.</item>
+    </plurals>
+    <string name="items.safe">%1$s, no tiem droši var noņemt %2$s</string>
+
+    <string name="jetbrains.effect">Programma indeksu izveido no jauna, un tas aizņem dažas minūtes. Pazūd arī jūsu failu lokālā vēsture.</string>
+    <string name="jetbrains.name">Indekss: %1$s</string>
+    <string name="jetbrains.what">Indekss, ar kuru JetBrains programma ātri meklē jūsu kodā.</string>
+
+    <string name="keep.duplicate">Dublikāts</string>
+    <string name="keep.mac">Paturēt Mac datorā</string>
+    <string name="keep.nas">Uz NAS?</string>
+
+    <string name="keep_item">Paturēt %1$s</string>
+
+    <string name="kind.archive">Arhīvs</string>
+    <string name="kind.document">Dokuments</string>
+    <string name="kind.other">Cits</string>
+    <string name="kind.photo">Fotoattēls</string>
+
+    <string name="konan.effect">Tiek lejupielādēts no jauna nākamajā būvēšanas reizē.</string>
+    <string name="konan.what">Kompilatori un bibliotēkas Kotlin lietotnēm iPhone un Mac ierīcēs.</string>
+
+    <string name="library.leftover">Iespējami pārpalikumi</string>
+    <string name="library.leftover.why">Šķiet, ka tie pieder lietotnēm, kuru Mac datorā vairs nav, un tie nav mainīti vismaz 180 dienas. Pirms noņemšanas ieskatieties tajos.</string>
+    <string name="library.shared">Kopīgs vairākām lietotnēm</string>
+    <string name="library.shared.why">Šo mapi lieto vairākas lietotnes. Tāpēc tā netiek pieskaitīta nevienai no tām.</string>
+    <string name="library.system">macOS un rīki</string>
+    <string name="library.system.why">Neaiztieciet to. Tas, ko tomēr var noņemt, ir sadaļā Tīrīšana.</string>
+    <string name="library.unknown">Nezināms</string>
+    <string name="library.unknown.why">Spacio precīzi nezina, kurai programmai tas pieder. Tas var būt daļa no spraudņa, fona programmas vai termināļa komandas.</string>
+
+    <string name="limit.app_store">ar App Store</string>
+    <string name="limit.app_store.why">Šo lietotni instalēja App Store vai administrators. Spacio to nedrīkst pārvietot.</string>
+    <string name="limit.apple">no Apple</string>
+    <string name="limit.apple.why">Šī lietotne ir no Apple un saistīta ar macOS. Labāk to vēlāk no jauna iegūt App Store veikalā.</string>
+    <string name="limit.finder">ar Finder</string>
+    <string name="limit.finder.why">Šo lietotni instalēja App Store vai administrators. Noņemiet to programmā Finder, jo macOS tam pieprasa jūsu paroli.</string>
+    <string name="limit.finder_apple.why">Šī lietotne ir no Apple. Noņemiet to programmā Finder, ja tā tiešām nav vajadzīga.</string>
+    <string name="limit.maker">ar ražotāja rīku</string>
+    <string name="limit.maker.why">Šai lietotnei ir daļas ārpus tās pašas, piemēram, VPN vai pretvīrusu programmai. Izmantojiet ražotāja atinstalētāju, citādi kaut kas turpinās darboties.</string>
+    <string name="limit.place">cita vieta</string>
+    <string name="limit.place.why">Šī lietotne nav parastajā vietā.</string>
+    <string name="limit.self">šī ir Spacio</string>
+    <string name="limit.self.why">Spacio nevar noņemt pati sevi.</string>
+    <string name="limit.service">fona pakalpojums</string>
+    <string name="limit.service.why">Šīs lietotnes ražotājs ārpus lietotnes ir instalējis fona pakalpojumu. Tas netiek iekļauts pakotnē.</string>
+    <string name="limit.shielded">aizsargāta</string>
+    <string name="limit.shielded.why">Šīs lietotnes datus aizsargā macOS. Tad atlikšana atpakaļ nav droša, tāpēc Spacio to nepiedāvā.</string>
+    <string name="limit.sync_app">sinhronizē mapes</string>
+    <string name="limit.sync_app.why">Šī lietotne sinhronizē mapes ar citu vietu. Vispirms izslēdziet to pašā lietotnē un pēc tam noņemiet lietotni programmā Finder.</string>
+    <string name="limit.synced">tiek sinhronizēta</string>
+    <string name="limit.synced.why">Daļa šīs lietotnes ir mapē, kas tiek sinhronizēta ar citu vietu.</string>
+    <string name="limit.system">dziļi macOS sistēmā</string>
+    <string name="limit.system.why">Šai lietotnei ir daļa dziļi macOS sistēmā, piemēram, VPN, pretvīrusu programma vai diska savienojums. Šī daļa netiek ņemta līdzi, un to nevar vienkārši atlikt atpakaļ.</string>
+    <string name="limit.unknown">nevarēja pārbaudīt</string>
+    <string name="limit.unknown.why">Spacio nevarēja pārbaudīt šo lietotni, tāpēc to neaiztiek.</string>
+
+    <string name="link.address">Jūsu NAS nosaukums vai IP adrese</string>
+    <string name="link.connected">Savienots. Lietotne tur izveido mapi %1$s.</string>
+    <string name="link.example">piemēram, 192.168.1.20</string>
+    <string name="link.lost">Jūsu NAS nav savienots</string>
+    <string name="link.lost.why">%1$s pašlaik nevar atrast. Vai NAS ir ieslēgts un vai esat tajā pašā tīklā?</string>
+    <string name="link.no_folder">Vietā %1$s nevar izveidot mapi. Pārbaudiet, vai jums tur ir rakstīšanas tiesības.</string>
+    <string name="link.other">Cita mape</string>
+    <string name="link.password">macOS pieprasa jūsu vārdu un paroli un var tos saglabāt Keychain krātuvē. %1$s tos neredz. Qsync mape nav piemērota, jo tā paliek arī Mac datorā.</string>
+    <string name="link.share">%1$s serverī %2$s</string>
+    <string name="link.why">Tas darbojas ar koplietotu mapi. Pēc tam fails ir tikai NAS, tāpēc Mac patiešām atgūst vietu.</string>
+
+    <string name="lmstudio.what">MI modelis, ko lejupielādējāt programmā LM Studio.</string>
+
+    <string name="maven.effect">Tiek lejupielādēts no jauna. Bibliotēkas, ko paši izveidojāt ar „mvn install”, jāuzbūvē no jauna.</string>
+    <string name="maven.what">Java un Kotlin projektu bibliotēkas.</string>
+
+    <string name="menu.free_of">Brīvi %1$s no %2$s</string>
+    <string name="menu.full">Jūsu disks kļūst pilns</string>
+    <string name="menu.full.why">Brīvi ir %1$s. Atveriet %2$s, lai redzētu, ko var noņemt.</string>
+    <string name="menu.open">Atvērt %1$s</string>
+    <string name="menu.quit">Aizvērt %1$s</string>
+
+    <string name="model.effect">Ja gribat to lietot atkal, lejupielādējiet to no jauna. Paša apmācīts modelis neatgriežas.</string>
+
+    <string name="moment.date">%1$s plkst. %2$s</string>
+    <string name="moment.today">šodien plkst. %1$s</string>
+    <string name="moment.yesterday">vakar plkst. %1$s</string>
+
+    <plurals name="months">
+        <item quantity="zero">%1$s mēnešu</item>
+        <item quantity="one">%1$s mēnesis</item>
+        <item quantity="other">%1$s mēneši</item>
+    </plurals>
+
+    <string name="move.archives">Zip faili</string>
+    <string name="move.archives.why">Saspiests fails atkal ir vajadzīgs tikai tad, kad to izpakojat.</string>
+    <string name="move.documents">Lieli dokumenti</string>
+    <string name="move.documents.why">Tos var atvērt arī tieši no NAS.</string>
+    <string name="move.exports">Eksportētie faili</string>
+    <string name="move.exports.why">Šis ir gatavs rezultāts. Tas vajadzīgs tikai tad, kad gribat to vēlreiz apskatīt vai kopīgot.</string>
+    <string name="move.installers.why">Jau instalētas lietotnes turpina darboties. Bieži šos failus var arī lejupielādēt no jauna, un tad pietiek ar tīrīšanu.</string>
+    <string name="move.media">Lieli fotoattēli un skaņas faili</string>
+    <string name="move.media.why">Atsevišķi faili ārpus jūsu Photos un Music bibliotēkām.</string>
+    <string name="move.other">Šos apskatiet paši</string>
+    <string name="move.other.why">Lietotne neatpazīst šo faila veidu. Pārvietojiet to tikai tad, ja zināt, ka tas nav vajadzīgs nevienai programmai.</string>
+    <string name="move.videos">Veci videoklipi un ieraksti</string>
+    <string name="move.videos.why">Tos var skatīties tieši no NAS. Ja kādu vēl lietojat montāžā, atstājiet to šeit.</string>
+
+    <string name="nas.checking">NAS: notiek pārbaude…</string>
+    <string name="nas.copy">Arī NAS</string>
+    <string name="nas.free">NAS: brīvi %1$s</string>
+    <string name="nas.no_copy">Nav NAS</string>
+    <string name="nas.not_connected">NAS: pašlaik nav savienots</string>
+    <string name="nas.unknown">NAS nav pārbaudīts</string>
+
+    <string name="nas_no_answer">NAS vai rezerves kopiju disks vairs neatbild. Oriģināls joprojām ir Mac datorā. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+
+    <string name="never_clean">%1$s ir sarakstā Nekad netīrīt.</string>
+
+    <string name="no_access">Nav piekļuves: %1$s.</string>
+
+    <string name="no_answer">%1$s neatbildēja.</string>
+
+    <string name="node.effect">Projekti, kas lieto šo versiju, sāks darboties tikai pēc jaunas instalācijas.</string>
+    <string name="node.what">Node.js versija, ko instalējāt ar nvm, kopā ar tās rīkiem.</string>
+
+    <string name="node_modules.what">Visas citu autoru pakotnes, uz kurām balstās šis projekts.</string>
+
+    <string name="not_chosen">Vēl nav izvēlēts</string>
+
+    <string name="nothing_chosen">Vēl nekas nav atlasīts.</string>
+
+    <string name="nothing_found">Nekas nav atrasts</string>
+
+    <string name="ollama.effect">Vēlāk to var atgūt ar „ollama pull %1$s”.</string>
+    <string name="ollama.what">MI modelis, ko lejupielādējāt ar Ollama.</string>
+
+    <string name="only_in_cloud">%1$s ir tikai iCloud krātuvē, nevis šajā Mac datorā.</string>
+
+    <string name="only_in_cloud_download">%1$s ir tikai iCloud krātuvē. Vispirms lejupielādējiet to programmā Finder.</string>
+
+    <string name="open_files.unknown">macOS nevarēja pateikt, kuri faili tiek lietoti. Pēc brīža mēģiniet vēlreiz.</string>
+
+    <string name="opening.title">Pēdējā rezultāta atvēršana</string>
+
+    <string name="overview.can_remake">To visu var izveidot vai lejupielādēt no jauna.</string>
+    <string name="overview.cleaned">Lieliski, iztīrīts %1$s</string>
+    <string name="overview.cleaned.why">Viss, ko varēja droši noņemt, ir prom. Zemāk ir tas, ko vēl varat apskatīt paši.</string>
+    <string name="overview.disk_after">Tā jūsu diska aizpildījums mainās no %1$s% uz %2$s%.</string>
+    <string name="overview.found_so_far">atrasts līdz šim</string>
+    <string name="overview.full">Jūsu disks ir pilns par %1$s%. Ar ko?</string>
+    <string name="overview.intro">%1$s noskaidro, kas ir jūsu Mac datorā, vienkāršā valodā pastāsta, kas tas ir, un iztīra to, ko var droši noņemt. Bieži tie nav jūsu faili, bet programmu, projektu un MI modeļu pārpalikumi.</string>
+    <string name="overview.just_found">Tikko atrasts: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Skatīšanās neko nemaina.</string>
+    <string name="overview.nothing">Nav atrasts nekas tīrāms. Izvēlieties Karte, Gredzeni vai Saraksts, lai redzētu, kur paliek vieta.</string>
+    <plurals name="overview.photos">
+        <item quantity="zero">Tā ir vieta aptuveni %1$s tālruņa fotoattēliem.</item>
+        <item quantity="one">Tā ir vieta aptuveni %1$s tālruņa fotoattēlam.</item>
+        <item quantity="other">Tā ir vieta aptuveni %1$s tālruņa fotoattēliem.</item>
+    </plurals>
+    <string name="overview.places">Šeit lietotne meklē</string>
+    <string name="overview.review_first">Vispirms precīzi redzat, kas tiks noņemts.</string>
+    <string name="overview.safe">var droši noņemt</string>
+    <string name="overview.searching">Lietotne pārlūko zemāk norādītās vietas.</string>
+    <string name="overview.soon">Drīz par katru vienumu redzēsiet, kas tas ir un vai to var droši noņemt. Vēl nekas nav mainīts.</string>
+    <string name="overview.tidy">Šeit jūsu Mac jau ir kārtībā</string>
+    <string name="overview.tidy.why">Nav nekā, ko varētu noņemt nedomājot. Zemāk ir tas, ko varat apskatīt paši.</string>
+    <string name="overview.what">Kas aizņem šo vietu?</string>
+    <string name="overview.where">Kur palika diska vieta?</string>
+
+    <string name="own_files.duplicates">failu dublikātos</string>
+    <string name="own_files.duplicates.why">Faili ar pilnīgi vienādu saturu.</string>
+    <string name="own_files.grown">vairāk: %1$s</string>
+    <string name="own_files.grown.why">Visvairāk pieaudzis kopš %1$s.</string>
+    <string name="own_files.map">kartē</string>
+    <string name="own_files.map.why">Pārlūkojiet savas mapes un skatiet, kas ir liels.</string>
+    <string name="own_files.nas">var pārvietot uz jūsu NAS</string>
+    <string name="own_files.nas.why">Ilgi nav lietots, un jums tā, visticamāk, nepietrūks.</string>
+    <string name="own_files.search">Meklēt tagad</string>
+    <string name="own_files.title">Un jūsu pašu faili?</string>
+    <string name="own_files.why">Atrodiet dublikātus un lielus failus, kas sen nav mainīti. Tas aizņem vairāk laika, bieži vairākas minūtes.</string>
+
+    <string name="packages.built">%1$s, būvējumu rezultāti</string>
+    <string name="packages.dart">Dart un Flutter</string>
+    <string name="packages.effect">Nākamā instalācija to lejupielādē no jauna, tāpēc aizņem nedaudz vairāk laika.</string>
+    <string name="packages.modules">Moduļi: %1$s</string>
+    <string name="packages.shared">Projekti dala failus ar šo krātuvi, tāpēc bieži atbrīvojas mazāk vietas, nekā šeit norādīts.</string>
+    <string name="packages.unpacked">%1$s, izpakots</string>
+    <string name="packages.versions">Versijas: %1$s</string>
+    <string name="packages.what">Pakotņu kopijas, ko kādreiz lejupielādēja %1$s.</string>
+
+    <string name="park.already_gone">%1$s vairs nav Mac datorā.</string>
+    <string name="park.backup_full">Rezerves kopiju diskā nav pietiekami daudz brīvas vietas otrajai kopijai.</string>
+    <string name="park.backup_same_name">Rezerves kopiju diskā jau ir pakotne ar šādu nosaukumu.</string>
+    <string name="park.changed">Kopš nolikšanas glabāšanā radušās izmaiņas: %1$s. Nolieciet lietotni glabāšanā no jauna.</string>
+    <string name="park.changed_while_packing">Pakošanas laikā radās izmaiņas: %1$s. Aizveriet lietotni un mēģiniet vēlreiz.</string>
+    <string name="park.checking">Pārbaude: %1$s, %2$s. daļa no %3$s</string>
+    <string name="park.checking_package">Pakotnes pārbaude: %1$s</string>
+    <string name="park.differs">Pakotne atšķiras no oriģināla. Mac datorā nekas nav mainīts.</string>
+    <string name="park.failed">Pakošana neizdevās. Iespējams, Spacio nedrīkst nolasīt visu no šīs lietotnes.</string>
+    <string name="park.incomplete">Pakotnē nav visa šīs lietotnes satura. Mac datorā nekas nav mainīts.</string>
+    <string name="park.looking">Pārbaude: %1$s</string>
+    <string name="park.odd_name">Mapei vietā %1$s ir nosaukums, ko Spacio nevar droši iepakot.</string>
+    <string name="park.other_nas">%1$s pakotnes nav jūsu pašreizējā NAS mapē. Izvēlieties to mapi vēlreiz vai nolieciet lietotni glabāšanā no jauna.</string>
+    <string name="park.package_changed">Pakotne ir mainījusies. %1$s paliek Mac datorā.</string>
+    <string name="park.packing">Pakošana: %1$s, %2$s. daļa no %3$s</string>
+    <string name="park.same_name">Pakotne ar šādu nosaukumu jau pastāv. Mēģiniet vēlreiz pēc minūtes.</string>
+    <string name="park.second_copy">Otras kopijas veidošana</string>
+    <string name="park.second_copy_of">Otras kopijas veidošana: %1$s</string>
+    <string name="park.second_copy_wrong">Otrā kopija nav kārtībā.</string>
+    <string name="park.unreadable">Pakotni nevar pareizi nolasīt atkārtoti.</string>
+
+    <string name="part.app">Pati lietotne</string>
+    <string name="part.app.why">Var instalēt no jauna.</string>
+    <string name="part.cache">Kešatmiņa</string>
+    <string name="part.cache.why">Parasti var noņemt, jo lietotne to izveido no jauna.</string>
+    <string name="part.data">Dati</string>
+    <string name="part.data.why">Vispirms pārbaudiet. Šeit var būt iestatījumi, projekti vai ziņojumi.</string>
+
+    <string name="partly_in_cloud">Daļa no tā ir tikai iCloud krātuvē. Noņemšana vispirms var sākt lejupielādi.</string>
+
+    <string name="place.can_go">var noņemt</string>
+    <string name="place.chosen">atlasīts</string>
+    <string name="place.mac">Jūsu Mac</string>
+    <string name="place.mac.free">Brīvi %1$s, drīz %2$s</string>
+    <string name="place.nas">Jūsu NAS</string>
+    <string name="place.nas.fits">Brīvi %1$s, tātad ietilpst</string>
+    <string name="place.nas.none">Vēl nav savienots</string>
+    <string name="place.nas.offline">Pašlaik nav savienots</string>
+    <string name="place.nas.too_small">Brīvi %1$s, vienā reizē neietilpst</string>
+
+    <string name="plan.copy_first">Vispirms kopēt un pārbaudīt</string>
+    <string name="plan.duplicate">Dublikāts, paši izvēlaties, kurš paliek</string>
+    <string name="plan.on_nas">Jau ir NAS</string>
+
+    <string name="pods.what">Citu autoru pakotnes iPhone lietotnei.</string>
+
+    <string name="project.active">Aktīvs</string>
+    <string name="project.inactive">Nav aktīvs</string>
+    <string name="project.pinned">Piesprausts</string>
+
+    <string name="project_cache">Projekta kešatmiņa: %1$s</string>
+    <string name="project_cache.what">Pagaidu faili: %1$s.</string>
+
+    <string name="promise.local">Viss paliek jūsu Mac datorā</string>
+    <string name="promise.local.why">Lietotne lasa mapes un neko nesūta internetā.</string>
+    <string name="promise.plain">Izskaidrots vienkāršā valodā</string>
+    <string name="promise.plain.why">Par katru vienumu varat izlasīt, kas tas ir un ko pamanīsiet, kad tā vairs nebūs.</string>
+    <string name="promise.undo">Vienmēr var atlikt atpakaļ</string>
+    <string name="promise.undo.why">Viss nonāk atkritnē. Ja pārdomājat, ar vienu klikšķi to atliekat atpakaļ.</string>
+
+    <string name="proposal.backup">Vajadzīga vēl viena lieta: otra kopija</string>
+    <string name="proposal.backup.why">Kopēšana uz NAS jau darbojas. Oriģinālu drīkst noņemt tikai tad, kad kopija ir arī citā datu nesējā, piemēram, ārējā diskā. Tā neko nezaudēsiet, ja NAS sabojāsies.</string>
+    <string name="proposal.can_go">Šo var pārvietot</string>
+    <plurals name="proposal.chosen">
+        <item quantity="zero">Atlasīti %1$s failu, %2$s. Oriģināls tiek noņemts tikai tad, kad kopija ir pārbaudīta un esat apstiprinājuši katru failu.</item>
+        <item quantity="one">Atlasīts %1$s fails, %2$s. Oriģināls tiek noņemts tikai tad, kad kopija ir pārbaudīta un esat apstiprinājuši katru failu.</item>
+        <item quantity="other">Atlasīti %1$s faili, %2$s. Oriģināls tiek noņemts tikai tad, kad kopija ir pārbaudīta un esat apstiprinājuši katru failu.</item>
+    </plurals>
+    <string name="proposal.none">Pašlaik nav priekšlikumu</string>
+    <string name="proposal.none.why">Viss ir nesen lietots, pārāk mazs, lai būtu pūļu vērts, vai labāk paliek Mac datorā.</string>
+    <string name="proposal.nothing_chosen">Vēl nekas nav atlasīts. Nekas netiek pārvietots bez jūsu piekrišanas.</string>
+    <string name="proposal.on_nas">Jau ir jūsu NAS</string>
+    <string name="proposal.quiet">Dusoši projekti, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="zero">%1$s projektu, kas nav aiztikti vairākus mēnešus. Veselu projektu lietotne vēl nevar pārvietot. Tīrīšana par katru projektu rāda, vai jūsu darbs ir arī internetā.</item>
+        <item quantity="one">%1$s projekts, kas nav aiztikts vairākus mēnešus. Veselu projektu lietotne vēl nevar pārvietot. Tīrīšana par katru projektu rāda, vai jūsu darbs ir arī internetā.</item>
+        <item quantity="other">%1$s projekti, kas nav aiztikti vairākus mēnešus. Veselu projektu lietotne vēl nevar pārvietot. Tīrīšana par katru projektu rāda, vai jūsu darbs ir arī internetā.</item>
+    </plurals>
+    <string name="proposal.searching">Lietotne noskaidro, kas sen nav atvērts.</string>
+    <string name="proposal.stays">To atstājam Mac datorā</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="zero">Lieli, nelietoti vismaz %1$s dienu, un jums to, visticamāk, nepietrūks.</item>
+        <item quantity="one">Lieli, nelietoti vismaz %1$s dienu, un jums to, visticamāk, nepietrūks.</item>
+        <item quantity="other">Lieli, nelietoti vismaz %1$s dienas, un jums to, visticamāk, nepietrūks.</item>
+    </plurals>
+    <string name="proposal.title">Ko var pārvietot uz jūsu NAS?</string>
+
+    <string name="protection.cloud">Atrodas tikai mākonī</string>
+    <string name="protection.hidden">Programmas neredzams fails vai mape</string>
+    <string name="protection.library">Pieder lietotnei vai pārvaldītai bibliotēkai</string>
+    <string name="protection.project">Pieder projekta iekšējiem failiem</string>
+    <string name="protection.synced">Atrodas sinhronizētā mapē</string>
+    <string name="protection.system">Pieder macOS vai jūsu lietotņu datiem</string>
+
+    <string name="python.title">Python pakotnes</string>
+    <string name="python.what">Atsevišķs Python ar visām šī projekta pakotnēm.</string>
+
+    <string name="question.ask">Pagaidām tikai apskati un neko nenoņem. Vienkāršā valodā paskaidro, kas tas ir, vai es to vēl lietoju, kas pārstās darboties, kad tā vairs nebūs, un vai tu to iztīrītu.</string>
+    <string name="question.caution">- Uzmanību: %1$s</string>
+    <string name="question.come_back">- Kā atgūt: %1$s</string>
+    <string name="question.command">- Ieteiktā komanda: %1$s</string>
+    <string name="question.explanation">- Manas tīrīšanas lietotnes paskaidrojums: %1$s %2$s</string>
+    <string name="question.intro">Vēlos atbrīvot vietu savā Mac datorā un neesmu drošs, vai šo var noņemt:</string>
+    <string name="question.what">- Kas: %1$s (%2$s)</string>
+    <string name="question.where">- Kur: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="zero">%1$s commit</item>
+        <item quantity="one">%1$s commit</item>
+        <item quantity="other">%1$s commit</item>
+    </plurals>
+    <string name="quiet.effect.online">Projektu vēlāk var lejupielādēt no jauna. Tas balstās uz git pēdējo saziņu ar internetu, tāpēc paši pārbaudiet, vai tas tur vēl ir.</string>
+    <string name="quiet.effect.only_here">Neizmetiet to bez kopijas. Jūsu MI palīgs var palīdzēt to vispirms ievietot internetā.</string>
+    <plurals name="quiet.files">
+        <item quantity="zero">%1$s jaunu vai mainītu failu</item>
+        <item quantity="one">%1$s jauns vai mainīts fails</item>
+        <item quantity="other">%1$s jauni vai mainīti faili</item>
+    </plurals>
+    <string name="quiet.here">Tikai šajā Mac datorā: %1$s.</string>
+    <string name="quiet.ignored">Git šos failus neglabā, tāpēc saglabājiet tos paši: %1$s.</string>
+    <string name="quiet.not_all_online">Šeit ir darbs, kura vēl nav %1$s.</string>
+    <string name="quiet.online">Jūsu commit darbs ir arī %1$s.</string>
+    <string name="quiet.only_here">Šis projekts ir tikai šajā Mac datorā.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="zero">%1$s malā noliktu izmaiņu (stash)</item>
+        <item quantity="one">%1$s malā nolikta izmaiņa (stash)</item>
+        <item quantity="other">%1$s malā noliktas izmaiņas (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Šis projekts satur citus projektus (apakšmoduļus). Paši pārbaudiet, vai arī tie ir internetā.</string>
+    <string name="quiet.unknown">Git nevarēja pateikt, vai jūsu darbs ir arī internetā.</string>
+
+    <string name="quit_first">Vispirms aizveriet %1$s.</string>
+
+    <string name="readme.name">Izlasi mani</string>
+    <string name="readme.part">%1$s\n  vieta: %2$s\n  izpakošana: aa extract -i "%1$s" -d "tukša mape"</string>
+    <string name="readme.text">%1$s, nolikta glabāšanā ar Spacio.\nAtlieciet šo pakotni atpakaļ programmā Spacio, sadaļā Lietotnes. Bez Spacio to var izdarīt terminālī:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Notiek atjaunināšana…</string>
+    <string name="refresh.last">Pēdējoreiz atjaunināts</string>
+    <string name="refresh.now">Atjaunināt tūlīt</string>
+
+    <string name="restore.no_space">Nav pietiekami daudz brīvas vietas, lai atgrieztu %1$s. Vispirms atbrīvojiet %2$s.</string>
+
+    <string name="restoring.archived_on">Arhivēts: %1$s</string>
+    <string name="restoring.choose">Pa kreisi izvēlieties failu.</string>
+    <string name="restoring.choose_folder">Izvēlieties mapi paši</string>
+    <string name="restoring.choose_target">Izvēlieties mapi, kurā to atgriezt</string>
+    <string name="restoring.nas_copy">Kopija NAS</string>
+    <string name="restoring.none">Vēl nekas nav arhivēts</string>
+    <string name="restoring.none.why">Šeit varat atgriezt failus, ko iztīrījāt, izmantojot Arhīvu.</string>
+    <string name="restoring.not_found">Nekas nav atrasts.</string>
+    <string name="restoring.original">Sākotnējā mape</string>
+    <string name="restoring.other">Cita mape</string>
+    <string name="restoring.search">Meklēt arhīvā</string>
+    <string name="restoring.steps">1. Lietotne atrod kopiju NAS.\n2. Kopija Mac datorā saņem pagaidu nosaukumu un tiek pārbaudīta.\n3. Tikai tad fails saņem savu nosaukumu. Esošs fails netiek pārrakstīts.</string>
+    <string name="restoring.subtitle">Atgrieziet arhivētu failu Mac datorā. Kopija NAS paliek.</string>
+    <string name="restoring.was_in">Atradās vietā %1$s</string>
+    <string name="restoring.where">Kur to novietot?</string>
+
+    <string name="review.no_picture">Attēls nav pieejams</string>
+    <string name="review.no_suggestion">Lietotne neko neiesaka, kamēr fails nav pilnībā salīdzināts.</string>
+    <string name="review.none">Nav ko izvērtēt</string>
+    <string name="review.none.why">Līdzīgi fotoattēli vai videoklipi nav atrasti, un visus failus varēja salīdzināt.</string>
+    <string name="review.none_yet">Līdz šim nekas nav atrasts.</string>
+    <string name="review.not_comparable">Nevar salīdzināt</string>
+    <string name="review.photos">Šie fotoattēli ir līdzīgi</string>
+    <string name="review.photos.why">Saturs nav pilnīgi vienāds. Pirms izvēles apskatiet tos paši.</string>
+    <string name="review.resembles">Līdzīgs: %1$s</string>
+    <string name="review.videos">Šie videoklipi ir līdzīgi</string>
+    <string name="review.videos.why">Tie ir vienādi gari un piecos brīžos rāda to pašu attēlu. Skaņa nav salīdzināta. Pirms izvēles apskatiet tos paši.</string>
+    <string name="review.why">Kāpēc tas nav droši?</string>
+
+    <string name="rule.active_project">Pieder projektam, pie kura nesen strādājāt.</string>
+    <string name="rule.hard_link">Stingrā saite uz citu failu.</string>
+    <string name="rule.pinned">Piesprausts lietošanai bezsaistē.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="zero">Nav mainīts mazāk nekā %1$s dienu.</item>
+        <item quantity="one">Nav mainīts mazāk nekā %1$s dienu.</item>
+        <item quantity="other">Nav mainīts mazāk nekā %1$s dienas.</item>
+    </plurals>
+    <string name="rule.too_small">Mazāks par sākuma filtru %1$s.</string>
+
+    <string name="rust.title">Rust būvējuma rezultāts</string>
+    <string name="rust.what">Viss, ko Rust ir uzbūvējis, arī vecās versijas.</string>
+
+    <string name="safety.check">Vispirms pārbaudiet</string>
+    <string name="safety.safe">Var noņemt</string>
+    <string name="safety.tool">Ar pašu programmu</string>
+
+    <string name="scan.busy">Mirkli</string>
+    <string name="scan.busy.why">Augšā redzat, cik tālu lietotne ir tikusi. Pa to laiku varat apskatīt citus ekrānus.</string>
+    <string name="scan.choose_folder">Vispirms izvēlieties mapi</string>
+    <string name="scan.choose_folder.why">Pēc tam lietotne nolasa, kuri faili tur aizņem vietu. Skenēšana neko nemaina.</string>
+    <plurals name="scan.files_read">
+        <item quantity="zero">Nolasīti %1$s failu</item>
+        <item quantity="one">Nolasīts %1$s fails</item>
+        <item quantity="other">Nolasīti %1$s faili</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Mac mape nav pieejama.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="zero">Kartes veidošana: nolasīti %1$s failu</item>
+        <item quantity="one">Kartes veidošana: nolasīts %1$s fails</item>
+        <item quantity="other">Kartes veidošana: nolasīti %1$s faili</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="zero">NAS: nolasīti %1$s failu</item>
+        <item quantity="one">NAS: nolasīts %1$s fails</item>
+        <item quantity="other">NAS: nolasīti %1$s faili</item>
+    </plurals>
+    <string name="scan.nas_unreachable">Jūsu NAS nebija pieejams un nav salīdzināts. Pārējais ir gatavs.</string>
+    <string name="scan.need_mac">Vispirms izvēlieties Mac mapi.</string>
+    <string name="scan.none">Vēl nav skenēts</string>
+    <string name="scan.none.why">Skenēšana tikai nolasa un jūsu failos neko nemaina.</string>
+    <string name="scan.progress">Notiek skenēšana</string>
+
+    <string name="screen.advice">MI padoms</string>
+    <string name="screen.apps">Lietotnes</string>
+    <string name="screen.archive">Arhīvs</string>
+    <string name="screen.cleanup">Tīrīšana</string>
+    <string name="screen.duplicates">Dublikāti</string>
+    <string name="screen.goal">Kas paliek</string>
+    <string name="screen.history">Vēsture</string>
+    <string name="screen.overview">Pārskats</string>
+    <string name="screen.proposal">Priekšlikums</string>
+    <string name="screen.restore">Atgriešana</string>
+    <string name="screen.settings">Iestatījumi</string>
+    <string name="screen.space">Diska vieta</string>
+
+    <string name="section.free">Atbrīvojiet vietu</string>
+    <string name="section.look">Izpētiet</string>
+    <string name="section.nas">Uz jūsu NAS</string>
+
+    <string name="select_item">Atzīmēt %1$s</string>
+
+    <string name="selection.check">Pārbaudiet atlasi</string>
+    <string name="selection.check.why">Noņemiet atzīmi, lai failu izslēgtu no atlases. Vēl nekas nav pārvietots.</string>
+    <string name="selection.copy_found">Kopija atrasta</string>
+    <string name="selection.from">No Mac</string>
+    <string name="selection.keep">Paturēt atlasē %1$s</string>
+    <string name="selection.no_nas">Vispirms izvēlieties NAS mapi</string>
+    <string name="selection.to">Uz NAS</string>
+    <string name="selection.to_copy">Vēl jākopē</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Piekļuve jūsu diskam</string>
+    <string name="settings.access.full">%1$s drīkst skatīties visur. To var izslēgt sistēmas iestatījumos (System Settings), sadaļā Privacy &amp; Security un pēc tam Full Disk Access.</string>
+    <string name="settings.access.per_folder">Tagad macOS par katru mapi jautā, vai %1$s drīkst tajā ieskatīties. Bez piekļuves mape netiek ieskaitīta.</string>
+    <string name="settings.always_skip">Vienmēr izlaists</string>
+    <string name="settings.always_skip.why">Arhivējot un meklējot dublikātus, vienmēr paliek sistēmas faili, lietotnes, lietotņu dati, fotoattēlu bibliotēkas un neredzamās mapes. To nevar izslēgt. Tīrīšana skatās tikai vietās, par kurām ir zināms, kas tajās ir.</string>
+    <string name="settings.backup.why">Otra NAS kopija citā datu nesējā. Bez šīs mapes pēc arhivēšanas nekas netiek iztīrīts.</string>
+    <string name="settings.days">dienas bez izmaiņām</string>
+    <string name="settings.filter">Arhivēšanas sākuma filtrs</string>
+    <string name="settings.filter.why">Sadaļā Kas paliek lietotne iesaka vismaz tik lielus un tik vecus failus. NAS priekšlikums izmanto to pašu vecumu, bet sākas no 100 MB.</string>
+    <string name="settings.full_disk">Pilns disks</string>
+    <string name="settings.gb_and">GB un</string>
+    <string name="settings.language">Valoda</string>
+    <string name="settings.language.system">Šī Mac valoda (%1$s)</string>
+    <string name="settings.language.why">Dzimtās valodas lietotājs vēl nav izlasījis visus tulkojumus. Ja kāda teksta trūkst, redzat to angliski.</string>
+    <string name="settings.local_model">Lokālais modelis ar Ollama</string>
+    <string name="settings.local_model.why">Failu nosaukumi un saturs nekad nenonāk pie modeļa. Ja modeļa nav, darbojas stingrie noteikumi.</string>
+    <string name="settings.locations">Atrašanās vietas</string>
+    <string name="settings.mac.why">Mape, ko lietotne skenē, piemēram, jūsu mājas mape.</string>
+    <string name="settings.min_days">Minimālais dienu skaits bez izmaiņām</string>
+    <string name="settings.min_size">Minimālais lielums gigabaitos</string>
+    <string name="settings.nas.why">Koplietota mape NAS. Kopijas nonāk šeit. Nevar izmantot Qsync vai citas sinhronizācijas lietotnes mapi.</string>
+    <string name="settings.no_ai">Bez MI</string>
+    <string name="settings.no_ai.why">Tikai lietotnes stingrie noteikumi.</string>
+    <string name="settings.no_pins">Nekas nav piesprausts. Sadaļā Diska vieta varat piespraust failus un mapes.</string>
+    <string name="settings.small_files.why">Faili, kas mazāki par %1$s, tiek ieskaitīti savas mapes lielumā, bet netiek atsevišķi rādīti vai salīdzināti. Fotoattēliem šī robeža ir zemāka.</string>
+    <string name="settings.subtitle">%1$s %2$s. Viss paliek šajā Mac datorā.</string>
+    <string name="settings.trash_only">Lietotne tikai pārvieto lietas uz atkritni un nekad to neiztukšo. Vieta atbrīvojas tikai tad, kad jūs iztukšojat atkritni.</string>
+    <string name="settings.watch">Uzraudzīt brīvo vietu</string>
+    <string name="settings.watch.why">%1$s paliek izvēlņu joslā un brīdina, kad brīvi ir mazāk nekā 10%, arī ja logs ir aizvērts.</string>
+
+    <string name="share.cleaned">Savā Mac datorā iztīrīju %1$s ar %2$s.</string>
+    <string name="share.copied">Nokopēts, ielīmējiet to ziņojumā</string>
+    <string name="share.found">No mana Mac var droši noņemt %1$s, saka %2$s.</string>
+    <string name="share.largest">Lielākās vietas: %1$s.</string>
+
+    <string name="side.different">Atšķirīgs saturs</string>
+    <string name="side.only_mac">Tikai Mac datorā</string>
+    <string name="side.only_nas">Tikai NAS</string>
+
+    <string name="simulator_cache.effect">Simulators pirmajā reizē palaižas lēnāk.</string>
+    <string name="simulator_cache.title">Simulatora kešatmiņa</string>
+    <string name="simulator_cache.what">Simulētu iPhone un iPad pagaidu faili.</string>
+
+    <string name="simulators.effect">Komanda noņem tikai simulatorus, kuru iOS versijas Mac datorā vairs nav.</string>
+    <string name="simulators.title">iPhone simulatori</string>
+    <string name="simulators.what">Simulēti iPhone un iPad ar lietotnēm un datiem, ko tajos ievietojāt.</string>
+
+    <string name="small_files">Mazi faili</string>
+    <plurals name="small_files.count">
+        <item quantity="zero">%1$s failu, katrs pārāk mazs atsevišķai rādīšanai</item>
+        <item quantity="one">%1$s fails, pārāk mazs atsevišķai rādīšanai</item>
+        <item quantity="other">%1$s faili, katrs pārāk mazs atsevišķai rādīšanai</item>
+    </plurals>
+    <string name="small_files.locked">Pārāk mazs atsevišķai rādīšanai.</string>
+
+    <string name="sort.app_data">Lietotņu un macOS dati</string>
+    <string name="sort.archive">Arhīvi un instalācijas faili</string>
+    <string name="sort.audio">Skaņa</string>
+    <string name="sort.by_name">Pēc nosaukuma</string>
+    <string name="sort.by_size">Pēc lieluma</string>
+    <string name="sort.document">Dokumenti</string>
+    <string name="sort.other">Citi faili</string>
+    <string name="sort.photo">Fotoattēli</string>
+    <string name="sort.project">Projektu daļas</string>
+    <string name="sort.video">Video</string>
+
+    <string name="space.click">Noklikšķiniet uz mapes, lai tajā ieskatītos, vai uz faila, lai to atlasītu.</string>
+    <string name="space.drawing">Jūsu kartes zīmēšana</string>
+    <string name="space.free">Brīvi %1$s</string>
+    <string name="space.in_trash">%1$s atkritnē</string>
+    <string name="space.of">/ %1$s</string>
+    <string name="space.purgeable">No brīvās vietas macOS pašlaik pats izmanto %1$s. Vajadzības gadījumā tā atbrīvojas pati.</string>
+    <plurals name="space.selected">
+        <item quantity="zero">Atzīmēti %1$s failu, %2$s. Tas ir aptuvens lielums.</item>
+        <item quantity="one">Atzīmēts %1$s fails, %2$s. Tas ir aptuvens lielums.</item>
+        <item quantity="other">Atzīmēti %1$s faili, %2$s. Tas ir aptuvens lielums.</item>
+    </plurals>
+    <string name="space.stays">Paliek</string>
+    <string name="space.stays_mixed">Paliek dažādu iemeslu dēļ</string>
+    <string name="space.subtitle">Skatiet, kas aizņem visvairāk vietas.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="zero">%1$s, %2$s failu. Šajā diskā brīvi: %3$s.</item>
+        <item quantity="one">%1$s, %2$s fails. Šajā diskā brīvi: %3$s.</item>
+        <item quantity="other">%1$s, %2$s faili. Šajā diskā brīvi: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Šajā diskā brīvi: %1$s, par %2$s mazāk nekā iepriekšējā mērījumā.</string>
+    <string name="space.subtitle.more">Šajā diskā brīvi: %1$s, par %2$s vairāk nekā iepriekšējā mērījumā.</string>
+    <string name="space.trash_not_free">%1$s atkritnē vēl nav atbrīvots.</string>
+    <plurals name="space.unreadable">
+        <item quantity="zero">%1$s mapju vai failu nevarēja nolasīt, un tie nav ieskaitīti.</item>
+        <item quantity="one">%1$s mapi vai failu nevarēja nolasīt, un tas nav ieskaitīts.</item>
+        <item quantity="other">%1$s mapes vai failus nevarēja nolasīt, un tie nav ieskaitīti.</item>
+    </plurals>
+    <string name="space.visible">Redzami %1$s</string>
+
+    <string name="stay.databases">Datubāzes, virtuālās mašīnas un MI modeļi</string>
+    <string name="stay.databases.why">Programmas sagaida, ka tie ir pastāvīgā un ātrā vietā.</string>
+    <string name="stay.libraries">Lietotnes un to bibliotēkas, piemēram, Photos un Music</string>
+    <string name="stay.libraries.why">Tās pārstāj pareizi darboties, ja no tām pazūd faili.</string>
+    <string name="stay.projects">Faili projektos</string>
+    <string name="stay.projects.why">Projekts sabojājas, ja no tā pazūd kaut viens fails. Pakotnes, piemēram, node_modules, un kešatmiņas labāk izveidot no jauna.</string>
+    <string name="stay.synced">Mapes, kas tiek sinhronizētas ar jūsu NAS vai mākoni</string>
+    <string name="stay.synced.why">Šeit noņemtais var pazust arī otrā pusē. Atbrīvojiet vietu pašā lietotnē, piemēram, Qsync vai iCloud.</string>
+
+    <string name="stays">%1$s paliek savā vietā. %2$s</string>
+    <string name="stays.sure">%1$s paliek savā vietā. %2$s Noņemiet to paši, ja esat pārliecināti.</string>
+
+    <string name="step.backup">Rezerves kopija</string>
+    <string name="step.backup.why">Otra kopija ir citā datu nesējā.</string>
+    <string name="step.confirm">Apstiprinājums</string>
+    <string name="step.confirm.why">Jūs dodat piekrišanu šim failam.</string>
+    <string name="step.copy">Kopija</string>
+    <string name="step.copy.why">NAS ir pilna kopija.</string>
+    <string name="step.destination">Mērķa vieta</string>
+    <string name="step.destination.why">NAS ir pieejams, un tajā ir pietiekami daudz vietas.</string>
+    <string name="step.not_yet">Vēl ne</string>
+    <string name="step.ok">Kārtībā</string>
+    <string name="step.verify">Pārbaude</string>
+    <string name="step.verify.why">Kopijas saturs ir pilnīgi vienāds.</string>
+
+    <string name="still_in_use">%1$s vēl lieto %2$s. Vispirms aizveriet šo programmu.</string>
+
+    <string name="store.failed">%1$s nevar saglabāt savus datus. Parasti tad disks ir pilnīgi pilns.\nIztukšojiet atkritni vai izdzēsiet lielu failu un mēģiniet vēlreiz.</string>
+
+    <string name="suggest.active_project">Šī kopija pieder aktīvam projektam. Citādi kāda atsauce varētu pārstāt darboties.</string>
+    <string name="suggest.download">Otra kopija ir lejupielāžu mapē (Downloads).</string>
+    <string name="suggest.pinned">Šī mape ir piesprausta. Citādi projekta atsauce varētu pārstāt darboties.</string>
+    <string name="suggest.shortest">Šai kopijai ir īsākais ceļš. Cita atšķirība nav atrasta.</string>
+
+    <string name="sync.devices">%1$s sinhronizē šo mapi ar citām jūsu ierīcēm. Ja to noņemsiet no Mac, tā var pazust arī tur.</string>
+    <string name="sync.nas">%1$s sinhronizē šo mapi ar jūsu NAS. Ja to noņemsiet no Mac, tā var pazust arī tur.</string>
+    <string name="sync.not_a_copy">Šī mape tiek sinhronizēta ar jūsu NAS vai mākoni. Šāda mape netiek uzskatīta par drošu kopiju, jo vienā pusē noņemtais var pazust arī otrā.</string>
+    <string name="sync.other">Cita programma sinhronizē šo mapi ar citu vietu. Ja to noņemsiet no Mac, tā var pazust arī tur.</string>
+    <string name="sync.qsync_target">Qsync sinhronizē šo NAS mapi ar Mac, tāpēc faili atgrieztos Mac datorā. Izvēlieties citu koplietotu mapi.</string>
+    <string name="sync.server">%1$s sinhronizē šo mapi ar jūsu serveri. Ja to noņemsiet no Mac, tā var pazust arī tur.</string>
+
+    <string name="system_images.effect">Simulētie tālruņi palaidīsies tikai pēc tam, kad versiju lejupielādēsiet no jauna.</string>
+    <string name="system_images.title">Android sistēmas attēli</string>
+    <string name="system_images.what">Android versijas, ar kurām darbojas simulētie tālruņi.</string>
+
+    <string name="task.back_in_place">%1$s atkal ir savā vietā.</string>
+    <string name="task.bring_back">Atgriešana: %1$s</string>
+    <string name="task.brought_back">Atgriezts un pārbaudīts: %1$s</string>
+    <string name="task.check">Pārbaude: %1$s</string>
+    <string name="task.compare_again">Atkārtota salīdzināšana: %1$s</string>
+    <string name="task.compare_copies">Kopiju atkārtota salīdzināšana</string>
+    <string name="task.done">Atkritnē</string>
+    <string name="task.duplicates_done">Gatavs. Izvēlētās kopijas ir atkritnē. Tās vēl var atlikt atpakaļ.</string>
+    <string name="task.failed">Apturēts</string>
+    <string name="task.failed_with">Neizdevās: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="zero">%1$s lietotņu ir atkritnē. Vieta atbrīvojas, kad to iztukšojat.</item>
+        <item quantity="one">%1$s lietotne ir atkritnē. Vieta atbrīvojas, kad to iztukšojat.</item>
+        <item quantity="other">%1$s lietotnes ir atkritnē. Vieta atbrīvojas, kad to iztukšojat.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s ir atkritnē. Vieta atbrīvojas, kad to iztukšojat.</string>
+    <string name="task.last_check">Pēdējā pārbaude: %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="zero">Un vēl %1$s.</item>
+        <item quantity="one">Un vēl %1$s.</item>
+        <item quantity="other">Un vēl %1$s.</item>
+    </plurals>
+    <string name="task.nas_lost">Savienojums ar jūsu NAS ir zudis. Visi oriģināli joprojām ir Mac datorā. Savienojiet vēlreiz un izvēlieties Pārbaudīt visu vēlreiz.</string>
+    <string name="task.one_failed">Viens vienums neizdevās: %1$s.</string>
+    <string name="task.other_gone">%1$s paliek, jo otra versija vairs nepastāv.</string>
+    <string name="task.park">Nolikšana glabāšanā: %1$s</string>
+    <string name="task.parked">%1$s ir jūsu NAS kā pārbaudīta pakotne. Tā joprojām ir arī Mac datorā.</string>
+    <string name="task.parked_twice">%1$s ir jūsu NAS kā pārbaudīta pakotne ar otru kopiju. Tagad lietotni varat noņemt no Mac.</string>
+    <string name="task.put_back">Atlikšana atpakaļ: %1$s</string>
+    <string name="task.ready">Gatavs apstiprināšanai</string>
+    <string name="task.recheck">Atkārtota pārbaude</string>
+    <string name="task.running">Notiek</string>
+    <string name="task.second_copy">Otras kopijas veidošana: %1$s</string>
+    <string name="task.share_one">Pārbaude un vietas dalīšana: %1$s</string>
+    <string name="task.shared">Gatavs. Visi faili joprojām ir savā vietā un tagad dala vietu. Vecās kopijas ir atkritnē.</string>
+    <string name="task.sharing">Vietas dalīšana</string>
+    <string name="task.stopped">Apturēts. Atkritnē jau esošo var atlikt atpakaļ. Pārējais joprojām ir savā vietā.</string>
+    <string name="task.take_off">Noņemšana no Mac: %1$s</string>
+    <string name="task.taken_off">%1$s ir nolikta glabāšanā. Lietotne un tās dati ir atkritnē, un vieta atbrīvojas, kad to iztukšojat.</string>
+    <string name="task.unparked">%1$s atkal ir savā vietā ar saviem datiem. Pakotne paliek jūsu NAS.</string>
+    <string name="task.waiting">Gaida pārbaudi</string>
+    <string name="task.waiting_for_backup">Gaida rezerves kopiju</string>
+
+    <string name="to_trash">%1$s uz atkritni</string>
+
+    <string name="to_trash_label">Uz atkritni</string>
+
+    <string name="today">Šodien</string>
+
+    <string name="together">kopā %1$s</string>
+
+    <string name="torch.effect">Programma, kurai tie vajadzīgi, tos lejupielādē no jauna. Jūsu paša modeļi neatgriežas.</string>
+    <string name="torch.what">PyTorch lejupielādētie modeļi.</string>
+
+    <string name="trash.disk_full">%1$s paliek savā vietā. Jūsu disks ir tik pilns, ka macOS neko nevar pārvietot uz atkritni. Vispirms programmā Finder iztukšojiet atkritni.</string>
+    <string name="trash.no_register">%1$s paliek savā vietā. Nav pietiekami daudz brīvas vietas, lai pierakstītu, kas iztīrīts.</string>
+    <string name="trash.put_back_yourself">%1$s ir atkritnē, bet lietotne pati to nevar atlikt atpakaļ. Atkritnē noklikšķiniet uz tā ar labo pogu un izvēlieties „Put Back” (Atlikt atpakaļ).</string>
+    <string name="trash.refused">macOS nevarēja pārvietot uz atkritni: %1$s. Iespējams, lietotnei nav piekļuves šai mapei vai vienums ir bloķēts.</string>
+    <string name="trash.waiting">%1$s gaida atkritnē</string>
+    <string name="trash.waiting.why">Vieta atbrīvojas tikai tad, kad iztukšojat atkritni. Līdz tam visu var atlikt atpakaļ.</string>
+
+    <string name="uncertain.changed">Mainīts skenēšanas laikā</string>
+    <string name="uncertain.no_answer">Izlaists, jo fails pārāk ilgi neatbildēja</string>
+    <string name="uncertain.unreadable">Skenēšanas laikā nevarēja nolasīt</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="zero">Nav mainīts %1$s dienu</item>
+        <item quantity="one">Nav mainīts %1$s dienu</item>
+        <item quantity="other">Nav mainīts %1$s dienas</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="zero">Nav mainīts %1$s mēnešu</item>
+        <item quantity="one">Nav mainīts %1$s mēnesi</item>
+        <item quantity="other">Nav mainīts %1$s mēnešus</item>
+    </plurals>
+    <string name="unchanged.today">Mainīts šodien</string>
+    <plurals name="unchanged.years">
+        <item quantity="zero">Nav mainīts %1$s gadu</item>
+        <item quantity="one">Nav mainīts %1$s gadu</item>
+        <item quantity="other">Nav mainīts %1$s gadus</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Daļas no %1$s atkritnē vairs nav. Pārējo atlieciet atpakaļ programmā Finder.</string>
+    <string name="undelete.occupied">Vietā %1$s atkal kaut kas ir. %2$s paliek atkritnē.</string>
+    <string name="undelete.refused">macOS neļāva atlikt atpakaļ: %1$s. Atveriet atkritni un tur izvēlieties „Put Back” (Atlikt atpakaļ).</string>
+
+    <string name="undo.done">Atlikts atpakaļ vecajā vietā.</string>
+    <string name="undo.gone">%1$s vairs nav atkritnē.</string>
+    <string name="undo.occupied">Vecajā vietā atkal kaut kas ir. %1$s paliek atkritnē.</string>
+    <string name="undo.progress">Atlikšana atpakaļ</string>
+    <string name="undo.refused">macOS neļāva to atlikt atpakaļ. Atveriet atkritni, ar labo pogu noklikšķiniet uz %1$s un izvēlieties „Put Back” (Atlikt atpakaļ).</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="zero">%1$s baitu</item>
+        <item quantity="one">%1$s baits</item>
+        <item quantity="other">%1$s baiti</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Nezināms</string>
+
+    <string name="unpark.damaged">%1$s pakotne ir bojāta. Nekas nav atlikts atpakaļ.</string>
+    <string name="unpark.mismatch">Atpakaļ atliktie faili neatbilst pakotnei. Nekas nav atlikts atpakaļ.</string>
+    <string name="unpark.no_space">Nav pietiekami daudz brīvas vietas, lai atliktu atpakaļ %1$s. Vispirms atbrīvojiet %2$s.</string>
+    <string name="unpark.occupied">Vietā %1$s jau kaut kas ir. Spacio to nepārrakstīs. Vispirms pārvietojiet to paši un mēģiniet vēlreiz.</string>
+    <string name="unpark.occupied_now">Vietā %1$s tagad kaut kas ir. Nekas nav atlikts atpakaļ.</string>
+    <string name="unpark.progress">Atlikšana atpakaļ: %1$s, %2$s. daļa no %3$s</string>
+    <string name="unpark.signature">%1$s paraksts vairs nav derīgs. Nekas nav atlikts atpakaļ.</string>
+    <string name="unpark.unreachable">Jūsu NAS pašlaik nav pieejams. Savienojiet to un mēģiniet vēlreiz.</string>
+
+    <plurals name="unused.days">
+        <item quantity="zero">Nav lietota %1$s dienu</item>
+        <item quantity="one">Nav lietota %1$s dienu</item>
+        <item quantity="other">Nav lietota %1$s dienas</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="zero">Nav lietota %1$s mēnešu</item>
+        <item quantity="one">Nav lietota %1$s mēnesi</item>
+        <item quantity="other">Nav lietota %1$s mēnešus</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="zero">Nav lietota %1$s gadu</item>
+        <item quantity="one">Nav lietota %1$s gadu</item>
+        <item quantity="other">Nav lietota %1$s gadus</item>
+    </plurals>
+
+    <string name="use.rare">Reti lietotās</string>
+    <string name="use.regular">Nesen lietotās</string>
+    <string name="use.unknown">Pēdējā lietošana nav zināma</string>
+
+    <string name="verification.identical">Identisks</string>
+    <string name="verification.missing">Trūkst</string>
+    <string name="verification.unknown">Nav pārbaudīts</string>
+
+    <plurals name="view.chosen">
+        <item quantity="zero">Atlasīti %1$s failu, skatiet sadaļā Diska vieta</item>
+        <item quantity="one">Atlasīts %1$s fails, skatiet sadaļā Diska vieta</item>
+        <item quantity="other">Atlasīti %1$s faili, skatiet sadaļā Diska vieta</item>
+    </plurals>
+    <string name="view.count_first">Šim nolūkam lietotnei vispirms jāsaskaita jūsu faili. Tas neko nemaina.</string>
+    <string name="view.folder">Mape %1$s, %2$s</string>
+    <string name="view.items">Vienumi</string>
+    <string name="view.list">Saraksts</string>
+    <string name="view.map">Karte</string>
+    <string name="view.map.hint">Jo lielāks laukums, jo vairāk vietas. Noklikšķiniet, lai ieskatītos.</string>
+    <string name="view.map.label">Jūsu diska karte</string>
+    <string name="view.no_match">Nekas neatbilst šiem filtriem.</string>
+    <string name="view.other">Pārējais</string>
+    <string name="view.other_folders">Citas mapes, %1$s</string>
+    <string name="view.own_folders">%1$s jūsu pašu mapēs un jūsu lietotņu mapēs</string>
+    <string name="view.rings">Gredzeni</string>
+    <string name="view.rings.hint">No iekšpuses uz ārpusi katrs gredzens ir par vienu mapi dziļāk. Noklikšķiniet, lai ieskatītos.</string>
+    <string name="view.rings.label">Gredzeni: %1$s, %2$s</string>
+    <string name="view.up">↑ vienu mapi augstāk</string>
+    <string name="view.wait">Tas parādīsies šeit, tiklīdz jūsu faili būs saskaitīti.</string>
+
+    <string name="waiting.why">Varat mierīgi klikšķināt tālāk.</string>
+
+    <string name="whisper.effect">Whisper lejupielādē modeli no jauna, tiklīdz to lietojat.</string>
+    <string name="whisper.what">Modeļi, kas runu pārvērš tekstā.</string>
+
+    <string name="worktree.effect">Git mapi noņem uzreiz, apejot atkritni. Ja tajā vēl ir darbs bez commit, git atsakās.</string>
+    <string name="worktree.ignored">Git ignorētie faili, piemēram, .env, pazūd bez brīdinājuma.</string>
+    <string name="worktree.no_branch">Šis worktree nepieder nevienam zaram. Jūs zaudējat commit ierakstus, kas ir tikai šeit.</string>
+    <string name="worktree.what">Papildu worktree projektam %1$s. MI palīgi bieži izveido pa vienam katram uzdevumam.</string>
+
+    <string name="xcode.effect">Nākamā būvēšana aizņem vairāk laika.</string>
+    <string name="xcode.title">Xcode būvēšanas faili</string>
+    <string name="xcode.what">Starprezultāti, ko Xcode izveido, būvējot lietotni.</string>
+
+    <string name="xcode_archives.effect">Šo versiju avāriju atskaites vairs nevarēsiet izlasīt. To nevar izveidot no jauna.</string>
+    <string name="xcode_archives.title">Xcode arhīvi</string>
+    <string name="xcode_archives.what">Jūsu lietotņu versijas, ko esat izdevuši vai sagatavojuši izdošanai.</string>
+
+    <plurals name="years">
+        <item quantity="zero">%1$s gadu</item>
+        <item quantity="one">%1$s gads</item>
+        <item quantity="other">%1$s gadi</item>
+    </plurals>
+</resources>

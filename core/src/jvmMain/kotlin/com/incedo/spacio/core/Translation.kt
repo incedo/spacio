@@ -74,7 +74,7 @@ object Translations {
     const val FALLBACK = "en"
 
     /** De officiële talen van de Europese Unie. */
-    val languages = listOf("bg", "cs", "da", "de", "el", "en", "es", "fi", "fr", "hr", "hu", "it", "nl", "pl", "pt", "ro", "sk", "sl", "sv")
+    val languages = listOf("bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "hr", "hu", "it", "lt", "lv", "nl", "pl", "pt", "ro", "sk", "sl", "sv")
 
     private val loaded = ConcurrentHashMap<String, Translation>()
 
