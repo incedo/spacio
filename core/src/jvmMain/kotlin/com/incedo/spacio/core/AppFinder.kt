@@ -10,7 +10,6 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
-import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.io.path.Path
 import kotlin.io.path.name
 import kotlinx.coroutines.CoroutineDispatcher
@@ -267,14 +266,7 @@ class AppFinder(
 
         /** De tekstwaarden op het hoogste niveau van een plist. */
         internal fun plist(file: Path): Map<String, String>? = runCatching {
-            val process = ProcessBuilder("/usr/bin/plutil", "-convert", "xml1", "-o", "-", file.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start()
-            val text = process.inputStream.use { it.readBytes() }
-            check(process.waitFor(5, TimeUnit.SECONDS) && process.exitValue() == 0)
-            val factory = DocumentBuilderFactory.newInstance().apply {
-                setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false)
-                setFeature("http://xml.org/sax/features/external-general-entities", false)
-            }
-            val dict = factory.newDocumentBuilder().parse(text.inputStream()).documentElement.childNodes.let { nodes -> (0 until nodes.length).map(nodes::item).first { it.nodeName == "dict" } }
+            val dict = readPlist(file).documentElement.children("dict").first()
             val nodes = (0 until dict.childNodes.length).map(dict.childNodes::item).filter { it.nodeName != "#text" && it.nodeName != "#comment" }
             nodes.zipWithNext().filter { (key, value) -> key.nodeName == "key" && value.nodeName == "string" }.associate { (key, value) -> key.textContent to value.textContent }
         }.getOrNull()

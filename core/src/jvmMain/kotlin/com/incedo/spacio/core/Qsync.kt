@@ -2,8 +2,6 @@ package com.incedo.spacio.core
 
 import java.nio.file.Files
 import java.nio.file.Path
-import java.util.concurrent.TimeUnit
-import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.io.path.Path
 
 /**
@@ -30,15 +28,7 @@ object Qsync {
     }
 
     private fun read(file: Path): Set<String> {
-        val process = ProcessBuilder("/usr/bin/plutil", "-convert", "xml1", "-o", "-", file.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start()
-        val text = process.inputStream.use { it.readBytes() }
-        check(process.waitFor(5, TimeUnit.SECONDS) && process.exitValue() == 0)
-        val factory = DocumentBuilderFactory.newInstance().apply {
-            // Het bestand noemt een DTD op internet. Die is niet nodig en wordt nooit opgehaald.
-            setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false)
-            setFeature("http://xml.org/sax/features/external-general-entities", false)
-        }
-        val strings = factory.newDocumentBuilder().parse(text.inputStream()).getElementsByTagName("string")
+        val strings = readPlist(file).getElementsByTagName("string")
         return (0 until strings.length).map { strings.item(it).textContent }.filter { it.startsWith("/") }.mapTo(HashSet()) { it.trimEnd('/').ifEmpty { "/" } }
     }
 }

@@ -182,6 +182,7 @@ class Archiver(
     suspend fun shareDuplicate(extra: FileEntry, keep: FileEntry, rules: Rules): Unit = withContext(dispatcher) {
         rules.cleanupBlocker(extra)?.let { throw CheckFailed(it) }
         val extraPath = Path(extra.path)
+        requireNotSynced(extraPath)
         val keepPath = Path(keep.path)
         val temporary = extraPath.resolveSibling(".${extraPath.fileName}.${UUID.randomUUID().toString().take(8)}.deel")
         val before = Fingerprint.of(extraPath) ?: throw CheckFailed("${extra.name} staat er niet meer.")
@@ -202,11 +203,13 @@ class Archiver(
             if (!Content.sameBytes(extraPath, temporary)) throw CheckFailed("De bestanden zijn niet meer gelijk.")
             requireNoWriter(extraPath)
             if (Fingerprint.of(extraPath) != before) throw FileChangedException(extraPath)
-            val trashed = trash.move(extraPath) ?: throw CheckFailed("macOS kon het bestand niet naar de prullenmand verplaatsen.")
+            // Eerst onthouden waar het oude exemplaar ligt. Stopt de app hierna, dan is het nog terug te zetten.
+            val removal = store.moveToTrash(trash, extra.name, extraPath, extra.allocated, now())
             try {
                 Files.move(temporary, extraPath)
             } catch (failure: IOException) {
-                Files.move(trashed, extraPath)
+                Files.move(Path(removal.trashedPath), extraPath)
+                store.deleteRemoval(removal.id)
                 throw failure
             }
         } finally {
@@ -221,11 +224,9 @@ class Archiver(
 
     private fun moveToTrash(path: Path): Boolean = trash.move(path) != null && !Files.exists(path)
 
-    /** Een map kan na de scan nog aan een NAS gekoppeld zijn. Dan verdwijnt het bestand daar misschien ook. */
+    /** Een map kan na de scan nog aan een andere plek gekoppeld zijn. Dan verdwijnt het bestand daar misschien ook. */
     private fun requireNotSynced(source: Path) {
-        if (Qsync.localFolders(home).any { isWithin(source.toString(), it) }) {
-            throw CheckFailed("${source.fileName} staat in een map die Qsync gelijk houdt met je NAS. Weghalen kan het bestand ook op de NAS weghalen.")
-        }
+        SyncFolders.read(home).serviceOf(source.toString())?.let { throw CheckFailed("${source.fileName} blijft staan. ${it.caution}") }
     }
 
     private fun requireUnchanged(source: Path, task: ArchiveTask) {

@@ -71,8 +71,9 @@ class Cleaner(
 
     suspend fun find(minimumBytes: Long = 5_000_000, onFound: (CleanItem) -> Unit = {}, onProgress: (String) -> Unit = {}): CleanupResult = withContext(dispatcher) {
         unreadable.clear()
+        val synced = SyncFolders.read(home)
         // Alleen om tijdens het zoeken al iets te laten zien. De uitkomst komt aan het eind in één keer.
-        fun show(items: List<CleanItem>) = items.map(::markSynced).also { found -> found.filter { it.bytes >= minimumBytes }.forEach(onFound) }
+        fun show(items: List<CleanItem>) = items.map { markSynced(it, synced) }.also { found -> found.filter { it.bytes >= minimumBytes }.forEach(onFound) }
         coroutineScope {
             val places = knownPlaces.map { place -> async { show(known(place)) } }
             val ollama = async { show(ollama()) }
@@ -86,7 +87,7 @@ class Cleaner(
             val caches = async { show(appCaches()) }
             val items = places.awaitAll().flatten() + ollama.await() + caches.await() + installers.await() + projects.await()
             val disk = Files.getFileStore(Path(home))
-            CleanupResult(items.map(::markSynced).filter { it.bytes >= minimumBytes }.sortedByDescending { it.bytes }, disk.totalSpace, disk.usableSpace, now(), unreadable.sorted())
+            CleanupResult(items.map { markSynced(it, synced) }.filter { it.bytes >= minimumBytes }.sortedByDescending { it.bytes }, disk.totalSpace, disk.usableSpace, now(), unreadable.sorted())
         }
     }
 
@@ -102,8 +103,10 @@ class Cleaner(
         if (!Files.exists(path, LinkOption.NOFOLLOW_LINKS)) throw CheckFailed("${item.title} staat er niet meer.")
         // Een koppeling onderweg kan naar iets anders wijzen dan wat er is beoordeeld.
         if (path.toRealPath() != path) throw CheckFailed("${item.title} is een koppeling naar een andere plek.")
-        val again = recognize(item) ?: throw CheckFailed("${item.title} is veranderd sinds het zoeken. Zoek opnieuw.")
+        val synced = SyncFolders.read(home)
+        val again = recognize(item, synced) ?: throw CheckFailed("${item.title} is veranderd sinds het zoeken. Zoek opnieuw.")
         if (item.safety == Safety.Safe && again.safety != Safety.Safe) throw CheckFailed("${item.title} is niet meer zeker veilig. Zoek opnieuw.")
+        if (markSynced(item, synced) != item) throw CheckFailed("${item.title} staat in een map die sinds het zoeken gelijkloopt met een andere plek. Zoek opnieuw.")
         requireUnused(item)
         item.app?.let { app -> if (runningApps().any { it.startsWith(app) || (app == "JetBrains" && it in jetBrainsApps) }) throw CheckFailed("Sluit eerst $app. Daarna kan ${item.title} weg.") }
         store.moveToTrash(trash, item.title, path, item.bytes, now())
@@ -132,7 +135,7 @@ class Cleaner(
     /** Verplaatst één bestand dat de gebruiker zelf aanwees, mits het sinds de scan niet is veranderd. */
     suspend fun trashFile(file: FileEntry, rules: Rules): Unit = withContext(dispatcher) {
         rules.cleanupBlocker(file)?.let { throw CheckFailed("${file.name} blijft staan. $it") }
-        if (Qsync.localFolders(home).any { isWithin(file.path, it) }) throw CheckFailed("${file.name} staat in een map die Qsync gelijk houdt met je NAS. Haal het daar zelf weg als je zeker bent.")
+        SyncFolders.read(home).serviceOf(file.path)?.let { throw CheckFailed("${file.name} blijft staan. ${it.caution} Haal het zelf weg als je zeker bent.") }
         val path = Path(file.path)
         if (Fingerprint.of(path)?.matches(file) != true) throw CheckFailed("${file.name} is veranderd sinds de scan. Scan opnieuw.")
         if (path.toRealPath() != path) throw CheckFailed("${file.name} is een koppeling naar een andere plek.")
@@ -140,20 +143,42 @@ class Cleaner(
         store.moveToTrash(trash, file.name, path, file.allocated, now())
     }
 
-    /** Zet iets terug uit de prullenmand. Overschrijft nooit wat er intussen staat. */
+    /**
+     * Zet iets terug uit de prullenmand. Overschrijft nooit wat er intussen staat. Alleen een bestand met precies dezelfde
+     * inhoud, zoals na ruimte delen, wisselt van plek: dat gaat dan zelf naar de prullenmand.
+     */
     suspend fun undo(removal: Removal): Unit = withContext(dispatcher) {
         val source = Path(removal.trashedPath)
         val target = Path(removal.path)
-        if (Files.exists(target, LinkOption.NOFOLLOW_LINKS)) throw CheckFailed("Op de oude plek staat alweer iets. ${removal.title} blijft in de prullenmand.")
+        val inTheWay = Files.exists(target, LinkOption.NOFOLLOW_LINKS)
+        if (inTheWay && !sameFile(source, target)) throw CheckFailed("Op de oude plek staat alweer iets. ${removal.title} blijft in de prullenmand.")
         try {
             Files.createDirectories(target.parent)
-            Files.move(source, target)
+            val aside = if (inTheWay) trash.move(target) ?: throw IOException("De prullenmand weigerde $target") else null
+            try {
+                Files.move(source, target)
+            } catch (failure: IOException) {
+                aside?.let { Files.move(it, target) }
+                throw failure
+            }
         } catch (_: java.nio.file.NoSuchFileException) {
             throw CheckFailed("${removal.title} ligt niet meer in de prullenmand.")
         } catch (_: IOException) {
             throw CheckFailed("macOS liet het terugzetten niet toe. Open de prullenmand, klik met rechts op ${source.fileName} en kies 'Zet terug'.")
         }
         store.deleteRemoval(removal.id)
+    }
+
+    /** Gewone bestanden met dezelfde inhoud, waar op dit moment niemand in schrijft. */
+    private suspend fun sameFile(source: Path, target: Path): Boolean {
+        val before = Fingerprint.of(target) ?: return false
+        if (Fingerprint.of(source) == null || OpenFiles.writer(target.toString(), openFiles()) != null) return false
+        val same = try {
+            Content.sameBytes(source, target)
+        } catch (_: IOException) {
+            false
+        }
+        return same && Fingerprint.of(target) == before
     }
 
     /** Alleen wat nog in de prullenmand ligt. Wat daar weg is, kan niet meer terug en verdwijnt uit het overzicht. */
@@ -166,7 +191,7 @@ class Cleaner(
         }
     }
 
-    private suspend fun recognize(item: CleanItem): CleanItem? {
+    private suspend fun recognize(item: CleanItem, synced: SyncFolders): CleanItem? {
         val path = Path(item.path)
         return when (item.group) {
             CleanGroup.Projects -> {
@@ -175,7 +200,7 @@ class Cleaner(
                 projectItem(Found(item.path, rule, siblings, Project(path.parent.toString()).apply { touch(item.lastUsedMillis ?: 0) }))
             }
             CleanGroup.QuietProjects -> quietItem(item.path, item.bytes, item.fileCount, maxOf(item.lastUsedMillis ?: 0, GitCheck.lastAction(path)), measure(item.path).inCloud)
-                ?.takeIf { it.caution == item.caution && it.what == item.what }
+                ?.let { markSynced(it, synced) }?.takeIf { it.caution == item.caution && it.what == item.what }
             CleanGroup.Installers -> item.takeIf { isInstaller(path.fileName.toString()) && path.parent.toString() == "$home/Downloads" }
             CleanGroup.Caches -> item.takeIf { isAppCache(item.path) }
             else -> item.takeIf { knownPlaces.any { place -> place.safety != Safety.Tool && depthBelow("$home/${place.path}", item.path) == place.each } }
@@ -183,12 +208,13 @@ class Cleaner(
     }
 
     /**
-     * In een map die gelijkloopt met een NAS verdwijnt iets mogelijk op beide plekken. Voor pakketten en bouwresultaten maakt dat
+     * In een map die gelijkloopt met een NAS of de cloud verdwijnt iets mogelijk op beide plekken. Voor pakketten en bouwresultaten maakt dat
      * niet uit, want die zijn opnieuw te maken. Voor al het andere hoort de gebruiker het te weten.
      */
-    private fun markSynced(item: CleanItem): CleanItem {
-        if (item.safety == Safety.Safe || item.caution.orEmpty().startsWith(SYNCED) || Qsync.localFolders(home).none { isWithin(item.path, it) }) return item
-        return item.copy(caution = listOfNotNull(SYNCED, item.caution).joinToString(" "))
+    private fun markSynced(item: CleanItem, synced: SyncFolders): CleanItem {
+        val warning = synced.touching(item.path)?.caution ?: return item
+        if (item.safety == Safety.Safe || item.caution.orEmpty().startsWith(warning)) return item
+        return item.copy(caution = listOfNotNull(warning, item.caution).joinToString(" "))
     }
 
     private fun depthBelow(folder: String, path: String): Int = when {
@@ -520,7 +546,6 @@ class Cleaner(
         private val runtimes = listOf("node", "bun", "deno", "npm", "pnpm", "yarn", "python", "ruby", "java", "cargo", "gradle", "flutter", "dart", "next", "uvicorn", "gunicorn", "php", "go")
         private val releases = listOf("outputs/bundle", "outputs/mapping", "app/outputs/bundle", "app/outputs/mapping", "ios/ipa")
         private const val QUIET_DAYS = 90L
-        private const val SYNCED = "Qsync houdt deze map gelijk met je NAS. Weggooien op je Mac kan het ook op je NAS weggooien."
         private const val CACHE_BYTES = 50_000_000L
         private val jetBrainsApps = setOf("IntelliJ IDEA", "PyCharm", "WebStorm", "GoLand", "CLion", "Rider", "DataGrip", "PhpStorm", "RubyMine", "RustRover", "DataSpell", "Fleet")
 

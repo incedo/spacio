@@ -47,7 +47,7 @@ object NasShares {
     /** Waarom [folder] niet geschikt is voor het archief of de back-up, of null als er niets op tegen is. */
     fun syncProblem(folder: Path, home: String, shares: List<NasShare> = connected()): String? {
         val path = folder.toString()
-        if (PathProtection.of("$path/x", home) == Protection.Synced || (Qsync.localFolders(home) + ICloud.syncedFolders(home)).any { isWithin(path, it) || isWithin(it, path) }) {
+        if (SyncFolders.read(home).touching(path) != null) {
             return "Deze map loopt gelijk met je NAS of de cloud. Zo'n map telt niet als veilige kopie, want weghalen aan de ene kant kan ook aan de andere kant weghalen."
         }
         val share = shares.filter { isWithin(path, it.path) }.maxByOrNull { it.path.length } ?: return null

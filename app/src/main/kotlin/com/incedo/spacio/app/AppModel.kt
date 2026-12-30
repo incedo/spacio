@@ -41,7 +41,7 @@ import com.incedo.spacio.core.NoAnswerException
 import com.incedo.spacio.core.OllamaModel
 import com.incedo.spacio.core.Places
 import com.incedo.spacio.core.Protection
-import com.incedo.spacio.core.Qsync
+import com.incedo.spacio.core.SyncFolders
 import com.incedo.spacio.core.Removal
 import com.incedo.spacio.core.Rules
 import com.incedo.spacio.core.Safety
@@ -333,8 +333,8 @@ class AppModel(
     private suspend fun open() {
         val state = withContext(Dispatchers.IO) { lastScan?.load() } ?: return
         if (scan != null || isBusy || state.scan.root != folders[Folder.Mac]) return
-        // Een map kan intussen aan een NAS gekoppeld zijn. Dan is hij vanaf nu beschermd, ook in een oud resultaat.
-        val synced = withContext(Dispatchers.IO) { Qsync.localFolders(home) }
+        // Een map kan intussen aan een NAS of de cloud gekoppeld zijn. Dan is hij vanaf nu beschermd, ook in een oud resultaat.
+        val synced = withContext(Dispatchers.IO) { SyncFolders.read(home).paths }
         fun guard(file: FileEntry) = if (file.protection == null && synced.any { isWithin(file.path, it) }) file.copy(protection = Protection.Synced) else file
         val currentRules = rules
         val (opened, kept) = withContext(Dispatchers.Default) {

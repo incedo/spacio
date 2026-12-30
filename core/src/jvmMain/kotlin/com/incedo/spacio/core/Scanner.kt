@@ -42,7 +42,7 @@ class Scanner(
         val count = AtomicInteger()
         val linked = ConcurrentHashMap.newKeySet<Long>()!!
         val recent = now() - ACTIVE_DAYS * DAY_MILLIS
-        val synced = ICloud.syncedFolders(home) + Qsync.localFolders(home)
+        val synced = SyncFolders.read(home).paths
 
         /** [bucket] is de map waar losse kleine bestanden bij tellen. [closed] betekent dat de hele map als één geheel telt. */
         fun folder(path: String, device: Int?, bucket: String, depth: Int, closed: Boolean) {

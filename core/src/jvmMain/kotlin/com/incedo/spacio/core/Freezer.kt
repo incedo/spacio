@@ -100,12 +100,12 @@ class Freezer(
         val service = AppNames.maker(app.id).let { maker -> serviceFolders.any { folder -> names(folder).any { AppNames.maker(it) == maker } } }
         val foreign = runCatching { Files.getOwner(path).name != Files.getOwner(Path(home)).name }.getOrDefault(true)
         val parts = app.parts.map { it.path }
-        val synced = Qsync.localFolders(home).any { folder -> parts.any { isWithin(it, folder) || isWithin(folder, it) } }
+        val synced = SyncFolders.read(home).let { folders -> parts.firstNotNullOfOrNull(folders::touching) }
         val both = when {
             app.id == "com.incedo.spacio" -> Limit("dit is Spacio", "Spacio kan zichzelf niet weghalen.")
             appFolders.none { path.startsWith(it) } || !Files.isDirectory(path, LinkOption.NOFOLLOW_LINKS) -> Limit("andere plek", "Deze app staat niet op een gewone plek.")
             app.id in syncApps -> Limit("houdt mappen gelijk", "Deze app houdt mappen gelijk met een andere plek. Zet dat eerst uit in de app zelf en verwijder hem daarna in Finder.")
-            synced -> Limit("staat in Qsync", "Een deel van deze app staat in een map die Qsync gelijk houdt met je NAS.")
+            synced != null -> Limit("loopt gelijk", "Een deel van deze app staat in een map die gelijkloopt met ${synced.otherSide}.")
             else -> null
         }
         AppLimits(

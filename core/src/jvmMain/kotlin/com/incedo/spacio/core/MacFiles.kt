@@ -1,9 +1,11 @@
 package com.incedo.spacio.core
 
+import com.sun.jna.FunctionMapper
 import com.sun.jna.Library
 import com.sun.jna.Memory
 import com.sun.jna.Native
 import com.sun.jna.Pointer
+import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Path
@@ -16,11 +18,15 @@ internal object MacStat {
         fun lstat(path: String, buffer: Pointer): Int
     }
 
+    /** Op een Intel-Mac heet de functie met dezelfde indeling anders. De gewone naam geeft daar nog de indeling van voor 2007. */
+    internal fun functionName(architecture: String): String = if (architecture == "aarch64") "lstat" else "lstat\$INODE64"
+
     class Info(val allocated: Long, val cloudOnly: Boolean)
 
     private val libC: LibC? =
-        if (System.getProperty("os.name").startsWith("Mac") && System.getProperty("os.arch") == "aarch64") {
-            Native.load("c", LibC::class.java, mapOf(Library.OPTION_STRING_ENCODING to "UTF-8"))
+        if (System.getProperty("os.name").startsWith("Mac")) {
+            val names = FunctionMapper { _, _ -> functionName(System.getProperty("os.arch")) }
+            Native.load("c", LibC::class.java, mapOf(Library.OPTION_STRING_ENCODING to "UTF-8", Library.OPTION_FUNCTION_MAPPER to names))
         } else {
             null
         }
@@ -28,7 +34,9 @@ internal object MacStat {
 
     fun read(path: Path, size: Long): Info {
         val stat = buffer.get()
-        if (libC == null || libC.lstat(path.toString(), stat) != 0) return Info(size, cloudOnly = false)
+        if (libC == null) return Info(size, cloudOnly = false)
+        // Niet te zien of het bestand op de Mac staat? Dan stopt het hier, want lezen kan een download starten.
+        if (libC.lstat(path.toString(), stat) != 0) throw IOException("Geen kenmerken van $path")
         return Info(stat.getLong(BLOCKS_OFFSET) * 512, stat.getInt(FLAGS_OFFSET) and SF_DATALESS != 0)
     }
 

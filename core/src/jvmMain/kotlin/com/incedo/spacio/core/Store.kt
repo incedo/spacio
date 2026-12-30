@@ -144,7 +144,7 @@ class Store(file: Path) : HashCache, AutoCloseable {
         update("INSERT INTO removal (title, path, trashed, bytes, at) VALUES (?, ?, ?, ?, ?)", title, path, trashed, bytes, atMillis)
 
     /** Verplaatst naar de prullenmand en onthoudt waar het ligt. Lukt onthouden niet, bijvoorbeeld op een volle schijf, dan gaat het meteen terug. */
-    fun moveToTrash(trash: Trash, title: String, path: java.nio.file.Path, bytes: Long, atMillis: Long) {
+    fun moveToTrash(trash: Trash, title: String, path: java.nio.file.Path, bytes: Long, atMillis: Long): Removal {
         val trashed = trash.move(path)
         if (trashed == null || java.nio.file.Files.exists(path, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
             if (java.nio.file.Files.getFileStore(path.parent).usableSpace < FULL_BYTES) {
@@ -154,6 +154,7 @@ class Store(file: Path) : HashCache, AutoCloseable {
         }
         try {
             addRemoval(title, path.toString(), trashed.toString(), bytes, atMillis)
+            return removals().first { it.trashedPath == trashed.toString() }
         } catch (_: java.sql.SQLException) {
             val back = runCatching { java.nio.file.Files.move(trashed, path) }.isSuccess
             throw CheckFailed(
