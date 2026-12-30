@@ -1,13 +1,11 @@
 package com.incedo.spacio.core
 
-import java.io.IOException
 import java.net.URLDecoder
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.UserDefinedFileAttributeView
-import java.util.concurrent.TimeUnit
 import kotlin.io.path.Path
 
 /** Een gedeelde map op het netwerk die macOS nu verbonden heeft. */
@@ -25,14 +23,8 @@ object NasShares {
      * Vraagt alleen aan macOS wat er verbonden is en raakt de NAS zelf niet aan, dus dit blijft nooit hangen op een
      * weggevallen NAS.
      */
-    fun connected(): List<NasShare> = try {
-        val process = ProcessBuilder("/sbin/mount").redirectError(ProcessBuilder.Redirect.DISCARD).start()
-        val text = process.inputStream.bufferedReader().use { it.readText() }
-        process.waitFor(5, TimeUnit.SECONDS)
-        text.lines().mapNotNull(::parse)
-    } catch (_: IOException) {
-        emptyList()
-    }
+    fun connected(): List<NasShare> =
+        Command.run("/sbin/mount", seconds = 5)?.output?.decodeToString().orEmpty().lines().mapNotNull(::parse)
 
     private val line = Regex("""^//(?:([^@/]*)@)?([^/]+)/(.+?) on (/.+) \((smbfs|afpfs)\b.*\)$""")
 

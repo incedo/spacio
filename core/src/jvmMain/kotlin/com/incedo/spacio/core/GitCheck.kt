@@ -2,8 +2,6 @@ package com.incedo.spacio.core
 
 import java.nio.file.Files
 import java.nio.file.Path
-import java.util.concurrent.CompletableFuture
-import java.util.concurrent.TimeUnit
 
 /** Wat er van een project alleen op deze Mac staat. Git leest hiervoor alleen en maakt geen verbinding met internet. */
 internal class GitState(
@@ -22,13 +20,7 @@ internal class GitState(
 internal object GitCheck {
     /** Zonder de hulpmiddelen van Xcode opent /usr/bin/git een installatievenster. Dan blijft git buiten beeld. */
     val available: Boolean by lazy {
-        runCatching {
-            ProcessBuilder("/usr/bin/xcode-select", "-p").redirectErrorStream(true).start().run {
-                inputStream.readAllBytes()
-                waitFor() ==
-                    0
-            }
-        }.getOrDefault(false)
+        Command.run("/usr/bin/xcode-select", "-p", seconds = 5)?.succeeded == true
     }
 
     private val rebuildable = setOf(
@@ -117,39 +109,17 @@ internal object GitCheck {
         }
     }
 
-    private fun git(repository: Path, vararg arguments: String): String? {
-        // Zonder fsmonitor en hooks, want die instellingen kunnen een programma uit de map zelf starten.
-        val process = ProcessBuilder(
-            "/usr/bin/git",
-            "-c",
-            "core.fsmonitor=false",
-            "-c",
-            "core.hooksPath=/dev/null",
-            "-C",
-            repository.toString(),
-            *arguments,
-        )
-            .redirectError(ProcessBuilder.Redirect.DISCARD)
-            .apply {
-                environment() += mapOf(
-                    "GIT_OPTIONAL_LOCKS" to "0",
-                    "GIT_TERMINAL_PROMPT" to "0",
-                    "GIT_NO_LAZY_FETCH" to "1",
-                    "LC_ALL" to "C",
-                )
-            }
-            .start()
-        val limit = CompletableFuture.runAsync(
-            { process.destroyForcibly() },
-            CompletableFuture.delayedExecutor(20, TimeUnit.SECONDS),
-        )
-        return try {
-            val text = process.inputStream.use { it.readAllBytes() }.decodeToString()
-            if (process.waitFor() == 0) text else null
-        } finally {
-            limit.cancel(false)
-        }
-    }
+    /** Zonder fsmonitor en hooks, want die instellingen kunnen een programma uit de map zelf starten. */
+    private fun git(repository: Path, vararg arguments: String): String? = Command.run(
+        "/usr/bin/git", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", repository.toString(),
+        *arguments,
+        environment = mapOf(
+            "GIT_OPTIONAL_LOCKS" to "0",
+            "GIT_TERMINAL_PROMPT" to "0",
+            "GIT_NO_LAZY_FETCH" to "1",
+            "LC_ALL" to "C",
+        ),
+    )?.takeIf { it.succeeded }?.output?.decodeToString()
 
     /** Wanneer hier voor het laatst iets is vastgelegd, opgehaald of gewisseld. */
     fun lastAction(repository: Path): Long = listOf(".git/logs/HEAD", ".git/HEAD").maxOf {

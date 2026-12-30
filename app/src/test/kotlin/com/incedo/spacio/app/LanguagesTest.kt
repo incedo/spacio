@@ -52,7 +52,6 @@ import kotlin.io.path.createDirectory
 import kotlin.io.path.writeText
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /** Toont elk scherm in elke taal in het kleinste venster dat de app toestaat, en zoekt teksten die niet passen. */

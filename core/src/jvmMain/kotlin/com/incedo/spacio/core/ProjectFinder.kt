@@ -10,7 +10,6 @@ import java.nio.file.LinkOption
 import java.nio.file.Path
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.io.path.Path
@@ -248,7 +247,7 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
         while (folder != null && isWithin(folder.toString(), home)) {
             if (Files.exists(folder.resolve(".git"), LinkOption.NOFOLLOW_LINKS)) {
                 // Zonder fsmonitor, want die instelling kan een programma uit de map zelf starten.
-                val process = ProcessBuilder(
+                val command = listOf(
                     "/usr/bin/git",
                     "-c",
                     "core.fsmonitor=false",
@@ -258,13 +257,8 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
                     "--",
                     path,
                 )
-                    .redirectError(ProcessBuilder.Redirect.DISCARD).start()
-                return process.inputStream.use { stream ->
-                    val tracked = stream.read() != -1
-                    process.destroy()
-                    process.waitFor(2, TimeUnit.SECONDS)
-                    tracked
-                }
+                // Eén regel uitvoer is genoeg. Geeft git geen antwoord, dan telt de map als bijgehouden.
+                return Command.read(command, seconds = 20) { it.read() != -1 }?.output ?: true
             }
             folder = folder.parent
         }

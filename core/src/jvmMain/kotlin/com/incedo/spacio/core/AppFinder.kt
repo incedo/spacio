@@ -16,7 +16,6 @@ import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.io.path.Path
 import kotlin.io.path.name
@@ -42,16 +41,11 @@ object MacAppFacts : AppFacts {
         val dates = output(20, "/usr/bin/mdls", "-raw", "-name", "kMDItemLastUsedDate", *part.toTypedArray())?.split(
             '\u0000',
         ).orEmpty()
-        if (dates.size <
-            part.size
-        ) {
+        if (dates.size < part.size) {
             emptyList()
         } else {
             part.zip(dates).mapNotNull { (app, date) ->
-                runCatching {
-                    app to
-                        OffsetDateTime.parse(date.trim(), DATE).toInstant().toEpochMilli()
-                }.getOrNull()
+                runCatching { app to OffsetDateTime.parse(date.trim(), DATE).toInstant().toEpochMilli() }.getOrNull()
             }
         }
     }.toMap()
@@ -64,24 +58,18 @@ object MacAppFacts : AppFacts {
 
     override fun registeredIds(): Set<String>? {
         val tool = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
-        val process = runCatching {
-            ProcessBuilder(tool, "-dump", "Bundle").redirectError(ProcessBuilder.Redirect.DISCARD).start()
-        }.getOrNull() ?: return null
         // De lijst is tientallen megabytes, dus alleen de regels met een naam blijven bewaard.
-        val ids = process.inputStream.bufferedReader().useLines { lines ->
-            lines.filter { it.startsWith("identifier:") }.mapTo(HashSet()) { it.substringAfter(':').trim() }
+        val answer = Command.read(listOf(tool, "-dump", "Bundle"), seconds = 60) { output ->
+            output.bufferedReader().lineSequence().filter { it.startsWith("identifier:") }
+                .mapTo(HashSet()) { it.substringAfter(':').trim() }
         }
-        return ids.takeIf { process.waitFor(5, TimeUnit.SECONDS) && process.exitValue() == 0 && it.size > 50 }
+        return answer?.takeIf { it.succeeded && it.output.size > 50 }?.output
     }
 
     private val DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss Z")
 
-    private fun output(seconds: Long, vararg command: String): String? = runCatching {
-        val process = ProcessBuilder(*command).redirectErrorStream(true).start()
-        process.outputStream.close()
-        val text = process.inputStream.use { String(it.readAllBytes()) }
-        if (process.waitFor(seconds, TimeUnit.SECONDS)) text else null
-    }.getOrNull()
+    private fun output(seconds: Long, vararg command: String): String? =
+        Command.run(*command, seconds = seconds, withErrors = true)?.output?.decodeToString()
 }
 
 /** Telt per app op wat hij inneemt, met alles wat er in Bibliotheek bij hoort. Wijzigt niets. */

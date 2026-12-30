@@ -40,12 +40,7 @@ internal object ICloud {
     private fun finderSetting(home: String, name: String): Boolean {
         val file = Path(home, "Library/Preferences/com.apple.finder.plist")
         if (!Files.isReadable(file)) return false
-        return runCatching {
-            val process =
-                ProcessBuilder("/usr/bin/defaults", "read", file.toString().removeSuffix(".plist"), name).redirectError(
-                    ProcessBuilder.Redirect.DISCARD,
-                ).start()
-            process.inputStream.bufferedReader().readText().trim() == "1"
-        }.getOrDefault(false)
+        val answer = Command.run("/usr/bin/defaults", "read", file.toString().removeSuffix(".plist"), name, seconds = 5)
+        return answer?.output?.decodeToString()?.trim() == "1"
     }
 }

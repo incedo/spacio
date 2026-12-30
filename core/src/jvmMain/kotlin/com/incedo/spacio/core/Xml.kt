@@ -4,7 +4,6 @@ import org.w3c.dom.Document
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 import java.nio.file.Path
-import java.util.concurrent.TimeUnit
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
@@ -17,18 +16,15 @@ internal fun parseXml(bytes: ByteArray): Document = DocumentBuilderFactory.newIn
 }.newDocumentBuilder().parse(bytes.inputStream())
 
 /** Leest een instellingenbestand van macOS, ook als het in de binaire vorm is opgeslagen. */
-internal fun readPlist(file: Path): Document {
-    val process = ProcessBuilder("/usr/bin/plutil", "-convert", "xml1", "-o", "-", file.toString()).redirectError(
-        ProcessBuilder.Redirect.DISCARD,
-    ).start()
-    val text = process.inputStream.use { it.readBytes() }
-    check(process.waitFor(5, TimeUnit.SECONDS) && process.exitValue() == 0)
-    return parseXml(text)
+internal fun readPlist(file: Path): Document = parseXml(readPlistText(file))
+
+internal fun readPlistText(file: Path): ByteArray {
+    val answer = Command.run("/usr/bin/plutil", "-convert", "xml1", "-o", "-", file.toString(), seconds = 5)
+    check(answer?.succeeded == true) { "Niet te lezen: $file" }
+    return answer.output
 }
 
 /** Alleen de onderdelen direct onder dit element, dus niet wat dieper zit. */
 internal fun Element.children(name: String): List<Element> = (0 until childNodes.length).map(childNodes::item).filter {
     it.nodeType == Node.ELEMENT_NODE && it.nodeName == name
-}.map {
-    it as Element
-}
+}.map { it as Element }

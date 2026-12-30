@@ -235,12 +235,12 @@ class Store(file: Path) :
         "INSERT INTO frozen VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET content = excluded.content",
         app.key,
         app.atMillis,
-        Freezer.toJson(app).toString(),
+        FrozenJson.toJson(app).toString(),
     )
 
     /** De apps die op de NAS geparkeerd zijn, nieuwste eerst. */
     fun frozen(): List<FrozenApp> = query("SELECT content FROM frozen ORDER BY at DESC") {
-        Freezer.fromJson(it.getString(1))
+        FrozenJson.fromJson(it.getString(1))
     }
 
     fun deleteRemoval(id: Long) = update("DELETE FROM removal WHERE id = ?", id)
