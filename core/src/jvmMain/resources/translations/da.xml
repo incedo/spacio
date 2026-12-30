@@ -1,0 +1,1386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Giv %1$s adgang igen</string>
+    <string name="access.already">Er %1$s der allerede, kan du springe dette over.</string>
+    <string name="access.done">Færdig. %1$s opdager det selv og åbner igen, hvis det er nødvendigt.</string>
+    <string name="access.drag">Træk symbolet fra det lille vindue til listen.</string>
+    <string name="access.drag_this">Træk dette symbol til listen</string>
+    <string name="access.icon">%1$s, træk dette til listen</string>
+    <string name="access.lost">En ny version betyder, at adgangen til din disk er udløbet. Du sætter den op igen på et øjeblik.</string>
+    <string name="access.no_drag">Virker det ikke at trække? Vis i Finder</string>
+    <string name="access.once">Giv adgang én gang, og så er der ikke flere spørgsmål</string>
+    <string name="access.promise">Selv med adgang rydder %1$s ikke noget uden din godkendelse, og intet sendes til internettet. Springer du dette over, virker alt, men macOS spørger for hver mappe. Du kan gøre det senere i Indstillinger.</string>
+    <string name="access.remove_old">Klik på det gamle %1$s på listen, og fjern det med minusknappen.</string>
+    <string name="access.stuck">Er kontakten slået til, men sker der ikke noget?</string>
+    <string name="access.switch">Slå kontakten ved siden af %1$s til. macOS beder om din adgangskode eller dit fingeraftryk.</string>
+    <string name="access.then_switch">Slå derefter kontakten ved siden af %1$s til.</string>
+    <string name="access.turn_on">Slå %1$s til på listen</string>
+    <string name="access.usage">%1$s ser her på, hvor meget plads dine arkiver fylder. Intet ændres uden din godkendelse.</string>
+    <string name="access.why">Ellers spørger macOS for hver mappe, om %1$s må se i den. Kun du kan slå dette til, ingen app kan gøre det selv.</string>
+    <string name="access.window">Giv %1$s adgang</string>
+
+    <string name="advice.app_fills">Appen udfylder selv de rigtige navne. Modellen får dem ikke at se.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Allerede identisk på NAS og uændret i %1$s dag.</item>
+        <item quantity="other">Allerede identisk på NAS og uændret i %1$s dage.</item>
+    </plurals>
+    <string name="advice.ask">Stil et spørgsmål om dine arkiver, f.eks.:</string>
+    <string name="advice.collecting">Samler fakta</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Uændret i %1$s dag, men en kopi på NAS er ikke bekræftet.</item>
+        <item quantity="other">Uændret i %1$s dage, men en kopi på NAS er ikke bekræftet.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Der er endnu ikke bekræftet en kopi af dette på NAS.</string>
+    <string name="advice.copy_first_title">Kopiér først</string>
+    <string name="advice.example">Jeg vil frigøre 30 GB. Hvilke videoer kan flyttes til NAS?</string>
+    <string name="advice.example_installers">Hvilke installationsarkiver kan fjernes fra min Mac?</string>
+    <string name="advice.facts">Brugte oplysninger</string>
+    <string name="advice.ignored">Ignoreret</string>
+    <string name="advice.keep">Opfylder ikke reglerne for arkivering.</string>
+    <string name="advice.local">Lokal model</string>
+    <string name="advice.model_failed">Den lokale model gav en fejl (%1$s).</string>
+    <string name="advice.model_sees">Modellen får kun en midlertidig kode. Den kan ikke ændre arkiver.</string>
+    <string name="advice.on_nas">Allerede på NAS</string>
+    <string name="advice.on_nas.why">Indholdet er identisk. Når sikkerhedskopien er kontrolleret, kan den lokale kopi fjernes.</string>
+    <string name="advice.placeholder">Stil et spørgsmål om dine arkiver</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s forslag opfyldte dem ikke og blev udeladt.</item>
+        <item quantity="other">%1$s forslag opfyldte dem ikke og blev udeladt.</item>
+    </plurals>
+    <string name="advice.scan_first">Scan først en mappe.</string>
+    <string name="advice.show_model">Vis, hvad modellen ser</string>
+    <string name="advice.show_names">Vis rigtige navne</string>
+    <string name="advice.source">Kilde: %1$s. Appen kontrollerer hvert forslag med de faste regler.</string>
+    <string name="advice.source.model">lokal model %1$s</string>
+    <string name="advice.source.rules">faste regler</string>
+    <string name="advice.stays">Bliver på Mac</string>
+    <string name="advice.stays.why">Fastgjort, i brug eller uden for startfilteret.</string>
+    <string name="advice.subtitle">Appen samler fakta, AI sorterer og forklarer.</string>
+    <string name="advice.summary.none">Ingen af disse arkiver er egnede til NAS lige nu.</string>
+    <string name="advice.summary.not_on_nas">%1$s er egnet. Der er endnu ikke bekræftet en kopi på NAS.</string>
+    <string name="advice.summary.on_nas">Af de %1$s, der er egnet, er %2$s også på NAS.</string>
+    <string name="advice.summary.short">Du bad om %1$s. %2$s er egnet, så det er ikke nok.</string>
+    <string name="advice.title">Spørg AI til råds</string>
+    <string name="advice.uncertain">Usikkert.</string>
+    <string name="advice.unusable">Den lokale model gav ikke et brugbart svar. Dette råd kommer fra de faste regler.</string>
+    <string name="advice.waiting">Venter på %1$s</string>
+    <string name="advice.words.archive">installationsprogram, installation, zip, dmg</string>
+    <string name="advice.words.audio">lyd, musik</string>
+    <string name="advice.words.document">dokument</string>
+    <string name="advice.words.photo">foto, billede</string>
+    <string name="advice.words.video">video, film, eksport</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">for %1$s dag siden</item>
+        <item quantity="other">for %1$s dage siden</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">for %1$s måned siden</item>
+        <item quantity="other">for %1$s måneder siden</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">for %1$s år siden</item>
+        <item quantity="other">for %1$s år siden</item>
+    </plurals>
+
+    <string name="already_there">Der er allerede et arkiv på %1$s.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s og %2$s til</item>
+        <item quantity="other">%1$s og %2$s til</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio opbygger indekset igen.</string>
+    <string name="android_studio.what">Indekset for Android Studio.</string>
+
+    <string name="apps.cache_of">Cache for dine apps</string>
+    <string name="apps.can_take_off">Du kan nu fjerne appen og dens data fra din Mac.</string>
+    <string name="apps.cannot_park">Kan ikke parkeres: %1$s</string>
+    <string name="apps.changes_nothing">Dette ændrer ingenting.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">%1$s app valgt, i alt %2$s.</item>
+        <item quantity="other">%1$s apps valgt, i alt %2$s.</item>
+    </plurals>
+    <string name="apps.counting">Tæller dine apps op</string>
+    <string name="apps.counting_button">Tæller…</string>
+    <string name="apps.data_of">Data for apps</string>
+    <string name="apps.data_of_yours">Data for dine apps</string>
+    <string name="apps.delete.again">Kan installeres igen.</string>
+    <string name="apps.delete.data">Data og indstillinger</string>
+    <string name="apps.delete.data.why">Dette kan indeholde projekter, beskeder eller licenser. Lader du det være uden hak, finder en ny installation det hele igen.</string>
+    <string name="apps.delete.footer">I alt %1$s. Pladsen bliver fri, når du tømmer papirkurven.</string>
+    <string name="apps.delete.open">Slut appen først, ellers bliver den liggende.</string>
+    <string name="apps.delete.why">Alt med hak ryger i papirkurven. Så længe du ikke tømmer den, kan du lægge det tilbage her med ét klik. Mapper, som en app deler med andre apps, bliver.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Fjern %1$s app?</item>
+        <item quantity="other">Fjern %1$s apps?</item>
+    </plurals>
+    <string name="apps.delete_one">Fjern %1$s?</string>
+    <string name="apps.failed">Optællingen mislykkedes</string>
+    <string name="apps.failed.why">Der er ikke ændret noget. Prøv igen.</string>
+    <string name="apps.in_trash">I papirkurven, %1$s</string>
+    <string name="apps.in_trash.why">Pladsen bliver fri, når du tømmer papirkurven. Indtil da kan alt lægges tilbage.</string>
+    <string name="apps.largest">Største</string>
+    <string name="apps.last_changed">Sidst ændret: %1$s</string>
+    <string name="apps.least_used">Mindst brugte</string>
+    <string name="apps.library">Gennemgår din mappe Bibliotek</string>
+    <string name="apps.library_folder">Din mappe Bibliotek</string>
+    <string name="apps.name_open">%1$s, åben nu</string>
+    <string name="apps.no_date">macOS har ikke gemt en dato for disse. Det betyder ikke, at du aldrig bruger dem.</string>
+    <string name="apps.no_delete">Kan ikke fjernes her</string>
+    <string name="apps.no_park">Denne app kan ikke parkeres</string>
+    <string name="apps.open_now">Åben nu</string>
+    <string name="apps.package_checked">Den kontrollerede pakke er på din NAS</string>
+    <string name="apps.package_checked_twice">Den kontrollerede pakke er på din NAS, med en ekstra kopi</string>
+    <string name="apps.package_on_nas">Pakken er på din NAS</string>
+    <string name="apps.park.goes">Dette følger med: appen, dens data og dens indstillinger</string>
+    <string name="apps.park.not">Dette følger ikke med: cache, adgangskoder i nøgleringen og mapper, som den deler med andre apps. Når du har lagt den tilbage, skal du måske logge ind igen eller indtaste din licens. Intet forlader din Mac endnu.</string>
+    <string name="apps.park.offer">Har du ikke brug for den i et stykke tid? Parkér den på din NAS</string>
+    <string name="apps.park.offer.why">Appen og dens data samles i én pakke. Senere lægger du det hele tilbage med ét klik.</string>
+    <string name="apps.park_needs_nas">Du kan parkere apps, så snart du har valgt en NAS-mappe. Du kan allerede fjerne dem.</string>
+    <string name="apps.parked">Parkeret på din NAS, %1$s</string>
+    <string name="apps.parked_at">%1$s, i %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">i %1$s app, du sjældent bruger</item>
+        <item quantity="other">i %1$s apps, du sjældent bruger</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Ingen tegn på brug i mindst %1$s dag.</item>
+        <item quantity="other">Ingen tegn på brug i mindst %1$s dage.</item>
+    </plurals>
+    <string name="apps.removed">Fjernet: %1$s</string>
+    <string name="apps.searching">Leder efter dine apps</string>
+    <string name="apps.second_copy_first">Hvis den indeholder data, du ikke kan undvære, så lav først en ekstra kopi på et andet lager.</string>
+    <string name="apps.subtitle">Hvad dine apps fylder, med alt det, de gemmer i baggrunden.</string>
+    <string name="apps.tab">Apps, %1$s</string>
+    <string name="apps.tab_library">Bibliotek</string>
+    <string name="apps.take_off">Fjern %1$s fra din Mac?</string>
+    <string name="apps.take_off.only_nas">Hvis du tømmer den, er din NAS det eneste sted, hvor det stadig findes.</string>
+    <string name="apps.take_off.second">Der er også en ekstra kopi på din sikkerhedskopieringsdisk.</string>
+    <string name="apps.take_off.why">Spacio læser først pakken igennem igen. Derefter ryger appen, dens data og dens cache i papirkurven.</string>
+    <string name="apps.title">Apps og Bibliotek</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">macOS lod ikke Spacio se i %1$s mappe. Det, der er i den, tælles ikke med.</item>
+        <item quantity="other">macOS lod ikke Spacio se i %1$s mapper. Det, der er i dem, tælles ikke med.</item>
+    </plurals>
+    <string name="apps.users">Af %1$s</string>
+
+    <string name="archive.attribute_missing">En Finder-egenskab (%1$s) mangler på kopien på NAS.</string>
+    <string name="archive.checking_backup">Kontrollerer sikkerhedskopien</string>
+    <string name="archive.checking_copy">Kontrollerer kopien på NAS</string>
+    <string name="archive.checking_destination">Kontrollerer destinationen</string>
+    <string name="archive.choose_nas">Vælg først en NAS-mappe.</string>
+    <string name="archive.connection_lost">Forbindelsen eller læsningen blev afbrudt. Originalen er stadig på din Mac.</string>
+    <string name="archive.copy_changed">Kopien på NAS er ændret.</string>
+    <string name="archive.copy_unreachable">Der er ikke adgang til kopien på NAS lige nu.</string>
+    <string name="archive.copying">Kopierer til NAS</string>
+    <string name="archive.date_differs">Ændringsdatoen for kopien på NAS er forskellig fra originalens.</string>
+    <string name="archive.hash_mismatch">Kopien på NAS passer ikke til det gemte fingeraftryk af indholdet.</string>
+    <string name="archive.interrupted">Afbrudt. Originalen er stadig på din Mac.</string>
+    <string name="archive.nas_full">Der er ikke nok ledig plads på NAS.</string>
+    <string name="archive.nas_unreachable">Der er ikke adgang til NAS-mappen.</string>
+    <string name="archive.no_copy">Der kendes ingen kopi af dette arkiv på NAS.</string>
+    <string name="archive.not_checked">Kontrollerne er ikke færdige endnu.</string>
+    <string name="archive.other_file">NAS har allerede et andet arkiv på denne sti. Appen overskriver det ikke.</string>
+    <string name="archive.other_nas">Dette er ikke den NAS-mappe, du tidligere oprettede forbindelse til.</string>
+    <string name="archive.overlap">NAS-mappen og Mac-mappen overlapper hinanden.</string>
+    <string name="archive.pinned">Denne mappe er blevet fastgjort i mellemtiden.</string>
+    <string name="archive.read_back_differs">Den kopi, der blev læst igen, er forskellig fra originalen.</string>
+    <string name="archive.same_disk">NAS-mappen er på samme disk som Mac-mappen.</string>
+    <string name="archive.source_changed">Originalen er ændret.</string>
+    <string name="archive.source_changed_rescan">Originalen er ændret. Scan igen.</string>
+    <string name="archive.source_gone">Originalen er ikke længere på denne sti.</string>
+    <string name="archive.trash_failed">macOS kunne ikke flytte arkivet til papirkurven.</string>
+
+    <string name="archiving.agree">Jeg har ikke brug for dette arkiv på farten</string>
+    <string name="archiving.choose_nas">Vælg først en mappe på din NAS.</string>
+    <string name="archiving.compared_again">Lige før flytningen sammenlignes alle kopier en gang til.</string>
+    <string name="archiving.different">Hvis indholdet er forskelligt, får kopien sit eget navn. Intet overskrives.</string>
+    <string name="archiving.footer">%1$s valgt, mangler at blive kopieret: %2$s. Arkiverne på din Mac bliver, indtil du bekræfter dem et for et.</string>
+    <string name="archiving.goes_to_trash">Ryger i papirkurven</string>
+    <string name="archiving.no_copy">Ingen kopi endnu</string>
+    <string name="archiving.no_tasks">Ingen åbne opgaver</string>
+    <string name="archiving.no_tasks.why">Arkiver, du kopierer til NAS, kommer her for at blive kontrolleret og bekræftet.</string>
+    <string name="archiving.none">Intet valgt endnu</string>
+    <string name="archiving.none.why">Forslag viser, hvad du sandsynligvis ikke vil savne på din Mac. Du kan også selv vælge i Diskplads.</string>
+    <string name="archiving.not_found">Ikke fundet endnu</string>
+    <string name="archiving.second_copy">Ekstra kopi</string>
+    <string name="archiving.stays_on_nas">Bliver på NAS</string>
+    <string name="archiving.subtitle">Kopiér, kontrollér, tjek sikkerhedskopien, og ryd først derefter op.</string>
+    <string name="archiving.tab_confirm">2. Kontrollér og bekræft, %1$s</string>
+    <string name="archiving.tab_copy">1. Kopiér til NAS</string>
+    <string name="archiving.unreachable">%1$s, ingen adgang under scanningen</string>
+
+    <string name="backup.choose">Vælg en mappe til sikkerhedskopier for at kunne bekræfte denne version.</string>
+    <string name="backup.none_yet">Der er endnu ikke fundet en sikkerhedskopi med præcis denne version.</string>
+    <string name="backup.overlap">Mappen til sikkerhedskopier overlapper Mac- eller NAS-mappen og tæller derfor ikke som sikkerhedskopi.</string>
+    <string name="backup.same_storage">Sikkerhedskopien er på samme lager som NAS-mappen og er derfor ikke uafhængig.</string>
+    <string name="backup.unreachable">Der er ikke adgang til mappen til sikkerhedskopier.</string>
+
+    <string name="build_result">Byggeresultat for %1$s</string>
+    <string name="build_result.what">Alt, hvad %1$s har bygget.</string>
+
+    <string name="built.title">byggeresultat (%1$s)</string>
+    <string name="built.what">Mellemresultater, der opstår af sig selv ved start eller bygning.</string>
+
+    <string name="busy">Optaget</string>
+
+    <string name="button.arrange_access">Ordn det én gang for alle</string>
+    <string name="button.ask">Spørg</string>
+    <string name="button.back">Tilbage</string>
+    <string name="button.bring_back">Hent tilbage til Mac</string>
+    <string name="button.cancel">Annuller</string>
+    <string name="button.change">Skift</string>
+    <string name="button.check_proposal">Gennemgå dette forslag</string>
+    <string name="button.choose_all">Vælg alle, %1$s</string>
+    <string name="button.choose_backup">Vælg mappe til sikkerhedskopier</string>
+    <string name="button.choose_duplicates">Vælg blandt dubletter</string>
+    <string name="button.choose_folder">Vælg mappe</string>
+    <string name="button.choose_suggested">Vælg forslaget overalt</string>
+    <string name="button.clear_choice">Ryd valg</string>
+    <string name="button.clear_choices">Ryd alle valg</string>
+    <string name="button.clear_filters">Ryd filtre</string>
+    <string name="button.clear_selection">Fjern alle markeringer</string>
+    <string name="button.close">Luk</string>
+    <string name="button.connect">Forbind</string>
+    <string name="button.connect_nas">Forbind din NAS</string>
+    <string name="button.continue">Fortsæt</string>
+    <string name="button.continue_with">Fortsæt med %1$s</string>
+    <string name="button.copy">Kopiér</string>
+    <string name="button.copy_to_nas">Kopiér til NAS</string>
+    <string name="button.count_apps">Tæl mine apps op</string>
+    <string name="button.count_files">Tæl mine arkiver op</string>
+    <string name="button.delete">Fjern</string>
+    <string name="button.delete_dots">Fjern…</string>
+    <string name="button.find">Se, hvad der kan fjernes</string>
+    <string name="button.find_duplicates">Find dubletter</string>
+    <string name="button.find_first">Se først, hvad der kan fjernes</string>
+    <string name="button.give_access">Giv adgang</string>
+    <string name="button.ignore">Ignorer</string>
+    <string name="button.in_finder">I Finder</string>
+    <string name="button.make_package">Lav pakke</string>
+    <string name="button.move_to_trash">Flyt til papirkurv</string>
+    <string name="button.never">Ryd aldrig</string>
+    <string name="button.not_now">Ikke nu</string>
+    <string name="button.open_in_space">Åbn i Diskplads</string>
+    <string name="button.open_page">Åbn den rigtige side</string>
+    <string name="button.open_terminal">Åbn Terminal</string>
+    <string name="button.open_trash">Åbn papirkurven</string>
+    <string name="button.park">Parkér på NAS</string>
+    <string name="button.pin">Fastgør</string>
+    <string name="button.prepare_archive">Forbered arkivering</string>
+    <string name="button.prepare_clean">Forbered oprydning</string>
+    <string name="button.prepare_copy">Forbered kopiering</string>
+    <string name="button.preview">Vis</string>
+    <string name="button.put_all_back">Læg alt tilbage</string>
+    <string name="button.put_back">Læg tilbage</string>
+    <string name="button.recheck">Kontrollér alt igen</string>
+    <string name="button.reconnect">Forbind igen</string>
+    <string name="button.recount">Tæl op igen</string>
+    <string name="button.remove_task">Fjern fra listen</string>
+    <string name="button.reopen">Åbn %1$s igen</string>
+    <string name="button.rescan">Scan igen</string>
+    <string name="button.review_clean">Gennemgå og ryd op</string>
+    <string name="button.scan">Scan</string>
+    <string name="button.scan_files">Scan mine arkiver</string>
+    <string name="button.search_again">Søg igen</string>
+    <string name="button.second_copy">Lav en ekstra kopi</string>
+    <string name="button.share">Del dette resultat</string>
+    <string name="button.share_space">Behold alt, del pladsen</string>
+    <string name="button.show">Vis</string>
+    <string name="button.show_in_finder">Vis i Finder</string>
+    <string name="button.show_on_map">Vis på kortet</string>
+    <string name="button.stays_on_mac">Bliver på Mac</string>
+    <string name="button.stop">Stop</string>
+    <string name="button.take_off">Fjern fra Mac</string>
+    <string name="button.to_overview">Tilbage til oversigten</string>
+    <string name="button.to_settings">Gå til Indstillinger</string>
+    <string name="button.to_space">Gå til Diskplads</string>
+    <string name="button.trash_this">Flyt denne til papirkurven</string>
+    <string name="button.unpin">Frigør</string>
+    <string name="button.use_this">Brug denne</string>
+    <string name="button.verify_copies">Kontrollér kopier</string>
+    <string name="button.view">Se</string>
+    <string name="button.view_app">Se app</string>
+    <string name="button.view_in_cleanup">Se i Oprydning</string>
+    <string name="button.view_per_app">Se pr. app</string>
+    <string name="button.view_proposal">Se forslaget</string>
+    <string name="button.view_selection">Se det valgte</string>
+
+    <string name="cache.effect">Appen henter det hele igen. Slut appen, før du rydder dette.</string>
+    <string name="cache.title">Cache for %1$s</string>
+    <string name="cache.what">Midlertidige arkiver for denne app, f.eks. billeder og sider, der allerede er indlæst.</string>
+
+    <string name="changed_during_check">%1$s blev ændret under kontrollen.</string>
+
+    <string name="changed_since_scan">%1$s er ændret siden scanningen.</string>
+
+    <string name="changed_since_scan_rescan">%1$s er ændret siden scanningen. Scan igen.</string>
+
+    <string name="checking">Kontrollerer…</string>
+
+    <string name="choose_item">Vælg %1$s</string>
+
+    <string name="clean.changed">%1$s er ændret siden søgningen. Søg igen.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s emne er ændret siden sidst og bliver. Se på det igen først.</item>
+        <item quantity="other">%1$s emner er ændret siden sidst og bliver. Se på dem igen først.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Dette kommer tilbage af sig selv, når du starter eller bygger projektet igen. Det tager længere tid den ene gang.</string>
+    <string name="clean.effect.packages">Projektet starter først igen, når du har hentet pakkerne på ny.</string>
+    <string name="clean.effect.rebuild">Du skal selv bygge dette igen.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">%1$s mappe kontrolleret</item>
+        <item quantity="other">%1$s mapper kontrolleret</item>
+    </plurals>
+    <string name="clean.linked">Projektet %1$s bruger også denne mappe via et link.</string>
+    <string name="clean.no_longer_safe">Det er ikke længere sikkert, at %1$s kan fjernes uden risiko. Søg igen.</string>
+    <string name="clean.no_package_list">Der blev ikke fundet en pakkeliste, så senere ved du måske ikke, hvad der var her.</string>
+    <string name="clean.no_versions">Der står ingen steder, præcis hvilke versioner der er her. Senere får du måske nyere, og det kan få et gammelt projekt til at gå i stykker.</string>
+    <string name="clean.now_synced">%1$s er i en mappe, der begyndte at synkronisere med et andet sted efter søgningen. Søg igen.</string>
+    <string name="clean.outside_home">%1$s er uden for din hjemmemappe.</string>
+    <string name="clean.partly_unreadable">Appen måtte ikke læse en del af dette, så ikke alt er kontrolleret.</string>
+    <string name="clean.pinned">%1$s er fastgjort.</string>
+    <string name="clean.quit_first">Slut %1$s først. Derefter kan %2$s fjernes.</string>
+    <string name="clean.rechecking">Kontrollerer, at alt stadig passer</string>
+    <string name="clean.release">Her er en version af din app, der er klar til udgivelse. Behold den, hvis du stadig har brug for den.</string>
+    <string name="clean.searching">Leder efter det, der kan fjernes</string>
+    <string name="clean.tracked">Denne mappe er gemt i git, så den kan være mere end et byggeresultat.</string>
+    <string name="clean.use_tool">Ryd %1$s med selve programmet.</string>
+
+    <string name="cleanup.choose_safe">Vælg alt, der er sikkert</string>
+    <string name="cleanup.choose_safe_in">Vælg alt, der er sikkert, i %1$s</string>
+    <string name="cleanup.confirm">Alt ryger i papirkurven. Fortryder du, lægger ét klik det tilbage.</string>
+    <string name="cleanup.denied">Ikke alt er kontrolleret</string>
+    <string name="cleanup.denied.one">macOS lod ikke appen se alle steder, f.eks. i %1$s. Der kan være mere der.</string>
+    <string name="cleanup.goes">Dette ryger i papirkurven</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s emne, i alt cirka %2$s. Fjern hakket for at beholde det.</item>
+        <item quantity="other">%1$s emner, i alt cirka %2$s. Fjern et hak for at beholde noget.</item>
+    </plurals>
+    <string name="cleanup.move">Flyt %1$s til papirkurv</string>
+    <string name="cleanup.not_yet">Ikke søgt endnu</string>
+    <string name="cleanup.not_yet.why">Appen ser på kendte steder og i dine projekter. At se efter ændrer ikke noget.</string>
+    <string name="cleanup.nothing.why">Der er intet stort på de kendte steder. Her er din Mac allerede ryddet op.</string>
+    <string name="cleanup.subtitle">Hvad programmer har gemt, og projekter, du ikke længere arbejder på.</string>
+
+    <string name="column.file">Arkiv</string>
+    <string name="column.freed">Bliver frit</string>
+    <string name="column.name">Navn</string>
+    <string name="column.nas_copy">Kopi på NAS</string>
+    <string name="column.project">Projekt</string>
+    <string name="column.share">Andel</string>
+    <string name="column.size">Størrelse</string>
+    <string name="column.type">Type</string>
+    <string name="column.unchanged">Uændret</string>
+    <string name="column.which_stays">Hvilken kopi bliver?</string>
+
+    <string name="compare.photos">Leder efter lignende fotos: %1$s af %2$s, ved %3$s</string>
+    <string name="compare.progress">%1$s, %2$s af %3$s arkiver, ved %4$s</string>
+    <string name="compare.quick">Hurtig sammenligning</string>
+    <string name="compare.quick_nas">Sammenligner hurtigt med NAS</string>
+    <string name="compare.read">%1$s af %2$s sammenlignet</string>
+    <string name="compare.videos">Leder efter lignende videoer: %1$s af %2$s, ved %3$s</string>
+
+    <string name="connection_lost">Forbindelsen eller læsningen blev afbrudt. Prøv igen.</string>
+
+    <string name="copied">Kopieret</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s dag</item>
+        <item quantity="other">%1$s dage</item>
+    </plurals>
+
+    <string name="derived_data.what">Mellemresultater fra Xcode.</string>
+
+    <string name="device_support.effect">Xcode henter dette igen, når du tilslutter en enhed med denne version.</string>
+    <string name="device_support.title">Understøttelse af %1$s</string>
+    <string name="device_support.version">Understøttelse af %1$s %2$s</string>
+    <string name="device_support.what">Hjælpearkiver til at finde fejl på en tilsluttet enhed, pr. systemversion.</string>
+
+    <string name="disk.free">Ledig</string>
+    <string name="disk.label">Disk: %1$s</string>
+    <string name="disk.other">Andet i brug</string>
+    <string name="disk.safe">Kan fjernes</string>
+    <string name="disk.used">I brug</string>
+
+    <string name="docker.effect">Smid ikke selv dette arkiv ud, for så mister du også databaser. Kommandoen fjerner stoppede containere og ubrugte images og spørger dig først.</string>
+    <string name="docker.what">Alt, hvad Docker gemmer: images, containere og data som databaser.</string>
+
+    <string name="duplicate.not_equal">Arkiverne er ikke længere identiske.</string>
+    <string name="duplicate.one_gone">Et af de to arkiver findes ikke længere.</string>
+    <string name="duplicate.only_apfs">Deling af plads virker kun inden for samme disk på din Mac (APFS).</string>
+    <string name="duplicate.same_file">Begge stier fører til det samme arkiv.</string>
+
+    <string name="duplicates.all_stay">Alle arkiver bliver</string>
+    <string name="duplicates.always_stays">Bliver altid: %1$s</string>
+    <string name="duplicates.busy.why">Øverst ser du, hvor langt appen er. Kortet i Diskplads er klar.</string>
+    <string name="duplicates.can_free">Cirka %1$s kan blive fri, hvis du beholder én kopi af hver gruppe.</string>
+    <string name="duplicates.choose">Vælg for hver gruppe, hvilken kopi der bliver.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">%1$s arkiv valgt til oprydning, i alt %2$s.</item>
+        <item quantity="other">%1$s arkiver valgt til oprydning, i alt %2$s.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Hvert par sammenlignes først en gang til. Den gamle kopi ryger i papirkurven.</string>
+    <string name="duplicates.confirm_trash">Hvert par sammenlignes igen lige før flytningen. Appen tømmer ikke papirkurven.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s kopi på %2$s</item>
+        <item quantity="other">%1$s kopier på %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Passer det?</string>
+    <string name="duplicates.none">Ingen dubletter</string>
+    <string name="duplicates.none.why">Der blev ikke fundet arkiver med præcis samme indhold.</string>
+    <string name="duplicates.none_cost">Der er ingen dubletter, der optager plads.</string>
+    <string name="duplicates.not_all">Ikke alt er sammenlignet endnu</string>
+    <string name="duplicates.not_all.why">Appen leder efter kopier med præcis samme indhold. Det, der allerede er sammenlignet, gemmes.</string>
+    <string name="duplicates.review">Bedøm selv, %1$s</string>
+    <string name="duplicates.share.why">macOS kan gemme indholdet af identiske arkiver én gang. Du mærker ikke noget: Hvis du senere ændrer det ene, ændres det andet ikke.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Lad %1$s arkiv dele plads</item>
+        <item quantity="other">Lad %1$s arkiver dele plads</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">Der er %1$s gruppe med samme indhold, men den deler allerede sin plads på disken. Oprydning giver ingenting.</item>
+        <item quantity="other">Der er %1$s grupper med samme indhold, men de deler allerede deres plads på disken. Oprydning giver ingenting.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Yderligere %1$s gruppe deler allerede sin plads og vises ikke her.</item>
+        <item quantity="other">Yderligere %1$s grupper deler allerede deres plads og vises ikke her.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Deler pladsen med</string>
+    <string name="duplicates.similar_stopped">Dette er alle præcise kopier. Søgningen efter fotos og videoer, der ligner hinanden, blev stoppet.</string>
+    <string name="duplicates.still_similar">Dette er alle præcise kopier. Appen leder stadig efter fotos og videoer, der ligner hinanden. Ikke nødvendigt? Klik på Stop øverst, så kan du fortsætte her med det samme.</string>
+    <string name="duplicates.subtitle">Find kopier med præcis samme indhold.</string>
+    <string name="duplicates.suggestion">Forslag: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Helt ens, %1$s gruppe</item>
+        <item quantity="other">Helt ens, %1$s grupper</item>
+    </plurals>
+    <string name="duplicates.title">Dubletter</string>
+    <string name="duplicates.trash.why">Til venstre står det, der ryger i papirkurven, til højre det, der bliver.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Flyt %1$s arkiv til papirkurv</item>
+        <item quantity="other">Flyt %1$s arkiver til papirkurv</item>
+    </plurals>
+    <string name="duplicates.unfinished">Appen sammenligner stadig eller er holdt op med det.</string>
+    <string name="duplicates.up_to">op til %1$s</string>
+
+    <string name="editor.cache">%1$s, cache</string>
+    <string name="editor.code">%1$s, gemt kode</string>
+    <string name="editor.code_cache">%1$s, kodecache</string>
+    <string name="editor.effect">%1$s laver dette igen og starter langsommere én gang.</string>
+    <string name="editor.extensions">%1$s, udvidelser</string>
+    <string name="editor.what">Midlertidige arkiver for %1$s. Dine indstillinger og samtaler er et andet sted.</string>
+
+    <string name="emulator.effect">Telefonen og alt på den forsvinder. Du kan lave en ny i Android Studio.</string>
+    <string name="emulator.name">Android-telefon %1$s</string>
+    <string name="emulator.title">Android-emulator</string>
+    <string name="emulator.what">En simuleret Android-telefon med de apps og data, du har lagt på den.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s arkiv</item>
+        <item quantity="other">%1$s arkiver</item>
+    </plurals>
+
+    <string name="filter.any_age">Enhver alder</string>
+    <string name="filter.any_nas">Enhver NAS-status</string>
+    <string name="filter.any_size">Enhver størrelse</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Fra %1$s dag</item>
+        <item quantity="other">Fra %1$s dage</item>
+    </plurals>
+    <string name="filter.from_size">Fra %1$s</string>
+    <string name="filter.name">Søg efter navn</string>
+    <string name="filter.one_year">Fra 1 år</string>
+    <string name="filter.sort">Type: %1$s</string>
+
+    <string name="folder.build">Ofte resultatet af at bygge en app.</string>
+    <string name="folder.cache">Midlertidige arkiver for programmer i Terminal, f.eks. AI-modeller fra Hugging Face.</string>
+    <string name="folder.cargo">Pakker og værktøjer til Rust.</string>
+    <string name="folder.claude">Samtaler og indstillinger for Claude Code.</string>
+    <string name="folder.codex">Samtaler og indstillinger for Codex.</string>
+    <string name="folder.cursor">Udvidelser og indstillinger for Cursor.</string>
+    <string name="folder.deriveddata">Mellemresultater fra Xcode. Xcode laver dem igen.</string>
+    <string name="folder.dist">Ofte den byggede version af en app eller et websted.</string>
+    <string name="folder.docker">Indstillinger for Docker. Images er et andet sted.</string>
+    <string name="folder.downloads">Alt, hvad du nogensinde har hentet. Her er ofte meget, du kun skulle bruge én gang.</string>
+    <string name="folder.ds_store">Finder bruger dette til at huske, hvordan en mappe ser ud.</string>
+    <string name="folder.git">Historikken for et projekt. Fjerner du denne mappe, mister du alle gamle versioner.</string>
+    <string name="folder.gradle">Overførsler og mellemresultater fra Gradle, som bygger Android- og Kotlin-apps.</string>
+    <string name="folder.library">Her gemmer dine apps deres data, indstillinger og cache. Det er bedre at vælge i Oprydning end selv at gå ind i denne mappe.</string>
+    <string name="folder.library_android">Android SDK, som du skal bruge for at bygge Android-apps.</string>
+    <string name="folder.library_application_support">Data for dine apps, f.eks. databaser, samtaler og projekter. Lad dem være.</string>
+    <string name="folder.library_caches">Midlertidige arkiver for apps. Skærmen Oprydning viser, hvad der kan fjernes.</string>
+    <string name="folder.library_cloudstorage">Dine arkiver i f.eks. Google Drive, Dropbox eller OneDrive.</string>
+    <string name="folder.library_containers">Beskyttede data pr. app. Lad dem være.</string>
+    <string name="folder.library_developer">Alt fra Xcode: simulatorer, byggeresultater og hjælpearkiver.</string>
+    <string name="folder.library_group_containers">Data, som apps fra samme producent deler med hinanden. Lad dem være.</string>
+    <string name="folder.library_mail">Din e-mail med alle bilag.</string>
+    <string name="folder.library_messages">Dine beskeder med alle de fotos og videoer, du har modtaget.</string>
+    <string name="folder.library_mobile_documents">Dine arkiver i iCloud Drive. Det, du smider ud her, forsvinder også fra dine andre enheder.</string>
+    <string name="folder.library_photos">Hjælpearkiver til appen Fotos.</string>
+    <string name="folder.lmstudio">AI-modeller og samtaler fra LM Studio.</string>
+    <string name="folder.m2">Biblioteker til Java- og Kotlin-projekter.</string>
+    <string name="folder.next">Mellemresultater fra et Next.js-websted.</string>
+    <string name="folder.node_modules">Pakker fra andre, som et JavaScript-projekt bygger på. Du kan hente dem igen med npm install.</string>
+    <string name="folder.npm">Overførsler, som npm gemmer.</string>
+    <string name="folder.nvm">Installerede versioner af Node.js.</string>
+    <string name="folder.ollama">AI-modeller, du har hentet med Ollama.</string>
+    <string name="folder.pods">Pakker fra andre til en iPhone-app.</string>
+    <string name="folder.rustup">Installerede versioner af Rust.</string>
+    <string name="folder.ssh">Dine nøgler til at logge ind på servere og GitHub. Lad dem altid være.</string>
+    <string name="folder.target">Ofte byggeresultatet af et Rust- eller Java-projekt.</string>
+    <string name="folder.trash">Papirkurven. Pladsen bliver fri, når du tømmer den.</string>
+    <string name="folder.venv">En separat Python med pakker til ét projekt.</string>
+    <string name="folder.vscode">Udvidelser til Visual Studio Code.</string>
+
+    <string name="folder_name.backup">Mappe til sikkerhedskopier</string>
+    <string name="folder_name.choose.backup">Vælg mappen til sikkerhedskopier</string>
+    <string name="folder_name.choose.mac">Vælg Mac-mappen</string>
+    <string name="folder_name.choose.nas">Vælg NAS-mappen</string>
+    <string name="folder_name.mac">Mac-mappe</string>
+    <string name="folder_name.nas">NAS-mappe</string>
+
+    <string name="goal.clean">Ryd det, der sikkert kan fjernes</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Ryd op og derefter %1$s arkiv, i alt %2$s</item>
+        <item quantity="other">Ryd op og derefter %1$s arkiver, i alt %2$s</item>
+    </plurals>
+    <string name="goal.easy">Du når dette uden at røre dine egne arkiver</string>
+    <plurals name="goal.enough">
+        <item quantity="one">%1$s arkiv er nok, i alt %2$s</item>
+        <item quantity="other">%1$s arkiver er nok, i alt %2$s</item>
+    </plurals>
+    <string name="goal.footer">Dette er et forslag. Intet er markeret eller flyttet. Den reelle gevinst kan være mindre.</string>
+    <string name="goal.label">Mål</string>
+    <string name="goal.max">%1$s er det højeste for denne scanning</string>
+    <string name="goal.maybe">Du behøver måske ikke røre dine egne arkiver.</string>
+    <string name="goal.none">Intet at foreslå</string>
+    <string name="goal.none.why">Der er ingen dubletter og ingen arkiver, der passer til startfilteret. I Indstillinger kan du gøre filteret bredere.</string>
+    <string name="goal.not_needed">ikke nødvendigt</string>
+    <string name="goal.order">Rækkefølge: først det, programmer selv laver igen, så det, der allerede er på NAS, så det, der skal kopieres, og til sidst dubletter.</string>
+    <string name="goal.subtitle">Appen sorterer arkiverne. Du bestemmer.</string>
+    <string name="goal.title">Hvor meget plads vil du frigøre?</string>
+
+    <string name="gone">%1$s findes ikke længere.</string>
+
+    <string name="group.ai_models">AI-modeller</string>
+    <string name="group.ai_models.why">Modeller, der kører lokalt, ofte flere gigabyte hver. Du kan hente dem igen senere.</string>
+    <string name="group.app_building">Udvikling af apps</string>
+    <string name="group.app_building.why">Arkiver fra Xcode og Android Studio, f.eks. byggeresultater og simulerede telefoner.</string>
+    <string name="group.caches">Midlertidige arkiver for apps</string>
+    <string name="group.caches.why">Kaldes også cache. En app laver dem selv igen.</string>
+    <string name="group.containers">Docker og virtuelle maskiner</string>
+    <string name="group.containers.why">Ét stort arkiv, hvor Docker gemmer alt: images, containere og databaser.</string>
+    <string name="group.editors">Editorer og AI-assistenter</string>
+    <string name="group.editors.why">Midlertidige arkiver for programmer, du skriver kode i.</string>
+    <string name="group.installers">Installationsarkiver</string>
+    <string name="group.installers.why">Diskbilleder og installationsprogrammer i Overførsler. Du skal som regel ikke bruge dem, når appen er installeret.</string>
+    <string name="group.packages">Overførsler fra npm, pip og andre</string>
+    <string name="group.packages.why">Pakker, der er hentet tidligere. De gør næste installation hurtigere og gør ikke andet.</string>
+    <string name="group.projects">Pakker og byggeresultater</string>
+    <string name="group.projects.why">Andres kode og mellemresultater, der opstår ved bygning. Din egen kode er ikke her.</string>
+    <string name="group.quiet">Projekter i dvale</string>
+    <string name="group.quiet.why">Projekter, du ikke har rørt i månedsvis. Appen kontrollerer, om dit arbejde også er online, f.eks. på GitHub.</string>
+    <string name="group.worktrees">Ekstra git-worktrees</string>
+    <string name="group.worktrees.why">Kopier af et projekt, hvor en AI-assistent eller du har arbejdet på en separat opgave.</string>
+
+    <string name="history.app_all">App med data og cache</string>
+    <string name="history.app_gone">Ikke længere på din Mac</string>
+    <string name="history.app_new">Ny på din Mac</string>
+    <string name="history.comparing">Sammenligner målingerne</string>
+    <string name="history.elsewhere">Andre steder i %1$s</string>
+    <string name="history.first">Dette er den første måling</string>
+    <string name="history.first.why">Fra nu af husker Spacio hver dag, hvor stort alting er. Efter næste scanning ser du her, hvad der er kommet til eller forsvundet.</string>
+    <string name="history.folders">Mapper</string>
+    <string name="history.from_to">Fra %1$s til %2$s.</string>
+    <string name="history.gone">Findes ikke længere.</string>
+    <string name="history.in_folder">i %1$s</string>
+    <string name="history.in_home">i din hjemmemappe</string>
+    <string name="history.larger">Vokset</string>
+    <string name="history.loose">Løse arkiver og små mapper</string>
+    <plurals name="history.more">
+        <item quantity="one">Og %1$s mindre, i alt %2$s.</item>
+        <item quantity="other">Og %1$s mindre, i alt %2$s.</item>
+    </plurals>
+    <string name="history.new">Ny</string>
+    <string name="history.no_app">Ingen app er blevet mærkbart større eller mindre.</string>
+    <string name="history.no_apps_then">Dine apps blev ikke talt op dengang. De vises her ved en senere sammenligning.</string>
+    <string name="history.no_folder">Ingen mappe er blevet mærkbart større eller mindre.</string>
+    <string name="history.no_sort">Ingen type er blevet mærkbart større eller mindre.</string>
+    <string name="history.no_sorts_then">For denne scanning blev fordelingen pr. type ikke gemt.</string>
+    <string name="history.only_top">For denne scanning blev kun størrelsen pr. hovedmappe gemt. Fra nu af husker Spacio også, hvad der er i dem.</string>
+    <string name="history.outside">uden for din scannede mappe</string>
+    <string name="history.outside.unknown">Den ledige plads blev ikke gemt ved den forrige måling.</string>
+    <string name="history.outside.why">Spacio kan ikke dele dette mere op. Tænk på macOS selv, opdateringer, sikkerhedskopier fra Time Machine og andre brugere.</string>
+    <string name="history.same">ens</string>
+    <string name="history.since">Siden %1$s</string>
+    <string name="history.smaller">Blevet mindre</string>
+    <string name="history.sorts">Typer</string>
+    <string name="history.subtitle">Se, hvilke mapper, apps og arkiver der er blevet større eller mindre.</string>
+    <string name="history.title">Hvor kommer væksten fra?</string>
+    <string name="history.was">Var %1$s</string>
+
+    <string name="home_folder">Hjemmemappe</string>
+
+    <string name="huggingface.what">En model eller et datasæt, som et Python-program har hentet.</string>
+
+    <string name="in_use_by">%1$s er i brug af %2$s. Slut det først.</string>
+
+    <string name="in_use_now">%1$s er i brug lige nu af %2$s. Stop det først.</string>
+
+    <string name="installer.effect">En app, der allerede er installeret, bliver ved med at virke.</string>
+    <string name="installer.what">Et arkiv til at installere en app eller et system.</string>
+
+    <string name="is_link">%1$s er et link til et andet sted.</string>
+
+    <string name="item.ask">Kopiér et spørgsmål til din AI-assistent</string>
+    <string name="item.caution">Bemærk</string>
+    <string name="item.changed">Sidst ændret</string>
+    <string name="item.come_back">Sådan får du det tilbage senere:</string>
+    <string name="item.come_back_project">Sådan får du det tilbage, i projektets mappe:</string>
+    <string name="item.comeback_short">Få det tilbage: %1$s</string>
+    <string name="item.command">Indsæt denne kommando i appen Terminal, og tryk på Retur:</string>
+    <string name="item.copied">Kopieret, indsæt det f.eks. i Claude Code</string>
+    <string name="item.effect">Hvad mærker du?</string>
+    <string name="item.project_changed">Projektet er ændret</string>
+    <string name="item.recent">Sikkert, men brugt for nylig</string>
+    <string name="item.what">Hvad er det?</string>
+    <string name="item.where">Hvor er det?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s emne</item>
+        <item quantity="other">%1$s emner</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">%1$s emne valgt, i alt cirka %2$s.</item>
+        <item quantity="other">%1$s emner valgt, i alt cirka %2$s.</item>
+    </plurals>
+    <string name="items.safe">%1$s, hvoraf %2$s sikkert kan fjernes</string>
+
+    <string name="jetbrains.effect">Programmet opbygger indekset igen, og det tager nogle minutter. Den lokale historik for dine arkiver forsvinder også.</string>
+    <string name="jetbrains.name">Indeks for %1$s</string>
+    <string name="jetbrains.what">Det indeks, som et JetBrains-program bruger til hurtigt at søge i din kode.</string>
+
+    <string name="keep.duplicate">Dublet</string>
+    <string name="keep.mac">Behold på Mac</string>
+    <string name="keep.nas">Til NAS?</string>
+
+    <string name="keep_item">Behold %1$s</string>
+
+    <string name="kind.archive">Arkivpakke</string>
+    <string name="kind.document">Dokument</string>
+    <string name="kind.other">Andet</string>
+    <string name="kind.photo">Foto</string>
+
+    <string name="konan.effect">Hentes igen, næste gang du bygger.</string>
+    <string name="konan.what">Compilere og biblioteker til Kotlin-apps på iPhone og Mac.</string>
+
+    <string name="library.leftover">Sandsynligvis rester</string>
+    <string name="library.leftover.why">Disse ser ud til at høre til apps, der ikke længere er på din Mac, og er ikke ændret i mindst 180 dage. Se i dem, før du fjerner noget.</string>
+    <string name="library.shared">Delt af apps</string>
+    <string name="library.shared.why">Flere apps bruger denne mappe. Derfor tælles den ikke med for nogen af dem.</string>
+    <string name="library.system">macOS og værktøjer</string>
+    <string name="library.system.why">Lad dem være. Det, der alligevel kan fjernes, står under Oprydning.</string>
+    <string name="library.unknown">Ukendt</string>
+    <string name="library.unknown.why">Spacio ved ikke med sikkerhed, hvilket program dette hører til. Det kan være en del af et tilbehør, et baggrundsprogram eller en Terminal-kommando.</string>
+
+    <string name="limit.app_store">via App Store</string>
+    <string name="limit.app_store.why">Denne app er installeret af App Store eller en administrator. Spacio må ikke flytte den.</string>
+    <string name="limit.apple">fra Apple</string>
+    <string name="limit.apple.why">Denne app er fra Apple og knyttet til macOS. Det er bedre at hente den igen fra App Store senere.</string>
+    <string name="limit.finder">via Finder</string>
+    <string name="limit.finder.why">Denne app er installeret af App Store eller en administrator. Fjern den i Finder, for macOS vil have din adgangskode til det.</string>
+    <string name="limit.finder_apple.why">Denne app er fra Apple. Fjern den i Finder, hvis du virkelig ikke har brug for den.</string>
+    <string name="limit.maker">via producenten</string>
+    <string name="limit.maker.why">Denne app har dele uden for selve appen, som en VPN eller et antivirusprogram. Brug producentens afinstallationsprogram, ellers bliver noget ved med at køre.</string>
+    <string name="limit.place">andet sted</string>
+    <string name="limit.place.why">Denne app er ikke på et almindeligt sted.</string>
+    <string name="limit.self">dette er Spacio</string>
+    <string name="limit.self.why">Spacio kan ikke fjerne sig selv.</string>
+    <string name="limit.service">baggrundstjeneste</string>
+    <string name="limit.service.why">Appens producent har installeret en baggrundstjeneste uden for appen. Den kommer ikke med i en pakke.</string>
+    <string name="limit.shielded">beskyttet</string>
+    <string name="limit.shielded.why">macOS beskytter denne apps data. Så er det ikke sikkert, at de kan lægges tilbage, og derfor tilbyder Spacio det ikke.</string>
+    <string name="limit.sync_app">synkroniserer mapper</string>
+    <string name="limit.sync_app.why">Denne app synkroniserer mapper med et andet sted. Slå det først fra i selve appen, og fjern den derefter i Finder.</string>
+    <string name="limit.synced">synkroniseres</string>
+    <string name="limit.synced.why">En del af denne app er i en mappe, der synkroniserer med et andet sted.</string>
+    <string name="limit.system">dybt i macOS</string>
+    <string name="limit.system.why">Denne app har en del, der sidder dybt i macOS, f.eks. en VPN, et antivirusprogram eller en diskforbindelse. Den del følger ikke med og kan ikke bare lægges tilbage.</string>
+    <string name="limit.unknown">kunne ikke kontrolleres</string>
+    <string name="limit.unknown.why">Spacio kunne ikke kontrollere denne app og lader den derfor være.</string>
+
+    <string name="link.address">Din NAS' navn eller IP-adresse</string>
+    <string name="link.connected">Forbundet. Appen laver en mappe %1$s der.</string>
+    <string name="link.example">f.eks. 192.168.1.20</string>
+    <string name="link.lost">Din NAS er ikke forbundet</string>
+    <string name="link.lost.why">%1$s kan ikke findes lige nu. Er din NAS tændt, og er du på samme netværk?</string>
+    <string name="link.no_folder">Der kan ikke laves en mappe på %1$s. Kontrollér, om du må skrive der.</string>
+    <string name="link.other">En anden mappe</string>
+    <string name="link.password">macOS beder om dit navn og din adgangskode og kan gemme dem i nøgleringen. %1$s ser dem ikke. En mappe fra Qsync er ikke egnet, for den bliver også på din Mac.</string>
+    <string name="link.share">%1$s på %2$s</string>
+    <string name="link.why">Dette virker via en delt mappe. Bagefter findes et arkiv kun på NAS, så din Mac får virkelig plads tilbage.</string>
+
+    <string name="lmstudio.what">En AI-model, du har hentet i LM Studio.</string>
+
+    <string name="maven.effect">Hentes igen. Biblioteker, du selv har lavet med »mvn install«, skal bygges igen.</string>
+    <string name="maven.what">Biblioteker til Java- og Kotlin-projekter.</string>
+
+    <string name="menu.free_of">%1$s ledig af %2$s</string>
+    <string name="menu.full">Din disk er ved at være fuld</string>
+    <string name="menu.full.why">Der er %1$s ledig. Åbn %2$s for at se, hvad der kan fjernes.</string>
+    <string name="menu.open">Åbn %1$s</string>
+    <string name="menu.quit">Slut %1$s</string>
+
+    <string name="model.effect">Vil du bruge modellen igen, henter du den på ny. En model, du selv har trænet, kommer ikke tilbage.</string>
+
+    <string name="moment.date">%1$s kl. %2$s</string>
+    <string name="moment.today">i dag kl. %1$s</string>
+    <string name="moment.yesterday">i går kl. %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s måned</item>
+        <item quantity="other">%1$s måneder</item>
+    </plurals>
+
+    <string name="move.archives">Zip-arkiver</string>
+    <string name="move.archives.why">Et komprimeret arkiv bruger du først igen, når du pakker det ud.</string>
+    <string name="move.documents">Store dokumenter</string>
+    <string name="move.documents.why">Du kan også åbne dem direkte fra NAS.</string>
+    <string name="move.exports">Eksporter</string>
+    <string name="move.exports.why">Dette er et færdigt resultat. Du skal kun bruge det igen, når du vil se eller dele det en gang til.</string>
+    <string name="move.installers.why">Apps, der allerede er installeret, bliver ved med at virke. Ofte kan du også hente disse igen, og så er det nok at rydde op.</string>
+    <string name="move.media">Store fotos og lyd</string>
+    <string name="move.media.why">Løse arkiver uden for dine biblioteker i Fotos og Musik.</string>
+    <string name="move.other">Se selv på disse</string>
+    <string name="move.other.why">Appen kender ikke denne type arkiv. Flyt det kun, hvis du ved, at intet program skal bruge det.</string>
+    <string name="move.videos">Gamle videoer og optagelser</string>
+    <string name="move.videos.why">Du kan se dem direkte fra NAS. Bruger du stadig en i en redigering, så lad den blive her.</string>
+
+    <string name="nas.checking">NAS: kontrollerer…</string>
+    <string name="nas.copy">Også på NAS</string>
+    <string name="nas.free">NAS: %1$s ledig</string>
+    <string name="nas.no_copy">Ikke på NAS</string>
+    <string name="nas.not_connected">NAS: ikke forbundet nu</string>
+    <string name="nas.unknown">NAS ikke kontrolleret</string>
+
+    <string name="nas_no_answer">NAS eller sikkerhedskopieringsdisken svarer ikke længere. Originalen er stadig på din Mac. Kontrollér forbindelsen, og prøv igen.</string>
+
+    <string name="never_clean">%1$s står på listen Ryd aldrig.</string>
+
+    <string name="no_access">Ingen adgang til %1$s.</string>
+
+    <string name="no_answer">%1$s svarede ikke.</string>
+
+    <string name="node.effect">Projekter, der bruger denne version, starter først igen efter en ny installation.</string>
+    <string name="node.what">En version af Node.js, du har installeret med nvm, med de tilhørende værktøjer.</string>
+
+    <string name="node_modules.what">Alle pakker fra andre, som dette projekt bygger på.</string>
+
+    <string name="not_chosen">Ikke valgt endnu</string>
+
+    <string name="nothing_chosen">Intet valgt endnu.</string>
+
+    <string name="nothing_found">Intet fundet</string>
+
+    <string name="ollama.effect">Du får den tilbage senere med »ollama pull %1$s«.</string>
+    <string name="ollama.what">En AI-model, du har hentet med Ollama.</string>
+
+    <string name="only_in_cloud">%1$s er kun i iCloud og ikke på denne Mac.</string>
+
+    <string name="only_in_cloud_download">%1$s er kun i iCloud. Hent det først i Finder.</string>
+
+    <string name="open_files.unknown">macOS kunne ikke sige, hvilke arkiver der er i brug. Prøv igen om lidt.</string>
+
+    <string name="opening.title">Åbner dit seneste resultat</string>
+
+    <string name="overview.can_remake">Alt dette kan laves eller hentes igen.</string>
+    <string name="overview.cleaned">Flot, %1$s ryddet</string>
+    <string name="overview.cleaned.why">Alt, der sikkert kunne fjernes, er væk. Nedenfor er det, du stadig selv kan se på.</string>
+    <string name="overview.disk_after">Din disk går så fra %1$s % til %2$s % fuld.</string>
+    <string name="overview.found_so_far">fundet indtil nu</string>
+    <string name="overview.full">Din disk er %1$s % fuld. Af hvad?</string>
+    <string name="overview.intro">%1$s finder ud af, hvad der er på din Mac, forklarer i almindeligt sprog, hvad det er, og rydder det, der sikkert kan fjernes. Ofte er det ikke dine egne arkiver, men rester af programmer, projekter og AI-modeller.</string>
+    <string name="overview.just_found">Lige fundet: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">At se efter ændrer ikke noget.</string>
+    <string name="overview.nothing">Der blev ikke fundet noget at rydde op i. Vælg Kort, Ringe eller Liste for at se, hvor din plads bliver af.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">Det svarer til cirka %1$s mobilfoto.</item>
+        <item quantity="other">Det svarer til cirka %1$s mobilfotos.</item>
+    </plurals>
+    <string name="overview.places">Her leder appen</string>
+    <string name="overview.review_first">Du ser først præcis, hvad der bliver fjernet.</string>
+    <string name="overview.safe">kan sikkert fjernes</string>
+    <string name="overview.searching">Appen gennemgår stederne nedenfor.</string>
+    <string name="overview.soon">Om lidt ser du for hvert emne, hvad det er, og om det sikkert kan fjernes. Der er ikke ændret noget endnu.</string>
+    <string name="overview.tidy">Her er din Mac allerede ryddet op</string>
+    <string name="overview.tidy.why">Der er intet, der kan fjernes uden omtanke. Nedenfor er det, du selv kan se på.</string>
+    <string name="overview.what">Hvad optager den plads?</string>
+    <string name="overview.where">Hvor blev din diskplads af?</string>
+
+    <string name="own_files.duplicates">i dubletter</string>
+    <string name="own_files.duplicates.why">Arkiver med præcis samme indhold.</string>
+    <string name="own_files.grown">mere i %1$s</string>
+    <string name="own_files.grown.why">Vokset mest siden %1$s.</string>
+    <string name="own_files.map">på kortet</string>
+    <string name="own_files.map.why">Gå gennem dine mapper, og se, hvad der er stort.</string>
+    <string name="own_files.nas">kan flyttes til din NAS</string>
+    <string name="own_files.nas.why">Ikke brugt længe, og du vil sandsynligvis ikke savne det.</string>
+    <string name="own_files.search">Søg nu</string>
+    <string name="own_files.title">Og dine egne arkiver?</string>
+    <string name="own_files.why">Find dubletter og store arkiver, du ikke har ændret længe. Det tager længere tid, ofte flere minutter.</string>
+
+    <string name="packages.built">%1$s, byggeresultater</string>
+    <string name="packages.dart">Dart og Flutter</string>
+    <string name="packages.effect">Næste installation henter dette igen, så den tager lidt længere tid.</string>
+    <string name="packages.modules">Moduler til %1$s</string>
+    <string name="packages.shared">Projekter deler arkiver med dette lager, så den plads, der bliver fri, er ofte mindre end det, der står her.</string>
+    <string name="packages.unpacked">%1$s, udpakket</string>
+    <string name="packages.versions">Versioner af %1$s</string>
+    <string name="packages.what">Kopier af pakker, som %1$s engang har hentet.</string>
+
+    <string name="park.already_gone">%1$s er allerede væk fra din Mac.</string>
+    <string name="park.backup_full">Der er ikke nok ledig plads på sikkerhedskopieringsdisken til en ekstra kopi.</string>
+    <string name="park.backup_same_name">Sikkerhedskopieringsdisken har allerede en pakke med dette navn.</string>
+    <string name="park.changed">%1$s er ændret, siden den blev parkeret. Parkér den igen.</string>
+    <string name="park.changed_while_packing">%1$s blev ændret under pakningen. Slut appen, og prøv igen.</string>
+    <string name="park.checking">Kontrollerer %1$s, del %2$s af %3$s</string>
+    <string name="park.checking_package">Kontrollerer pakken for %1$s</string>
+    <string name="park.differs">Pakken er forskellig fra originalen. Der er ikke ændret noget på din Mac.</string>
+    <string name="park.failed">Pakningen mislykkedes. Måske må Spacio ikke læse alt i denne app.</string>
+    <string name="park.incomplete">Ikke alt fra denne app er i pakken. Der er ikke ændret noget på din Mac.</string>
+    <string name="park.looking">Kontrollerer %1$s</string>
+    <string name="park.odd_name">En mappe i %1$s har et navn, som Spacio ikke kan pakke sikkert.</string>
+    <string name="park.other_nas">Pakken for %1$s er ikke i din nuværende NAS-mappe. Vælg den mappe igen, eller parkér appen på ny.</string>
+    <string name="park.package_changed">Pakken er ændret. %1$s bliver på din Mac.</string>
+    <string name="park.packing">Pakker %1$s, del %2$s af %3$s</string>
+    <string name="park.same_name">Der er allerede en pakke med dette navn. Prøv igen om et minut.</string>
+    <string name="park.second_copy">Laver en ekstra kopi</string>
+    <string name="park.second_copy_of">Laver en ekstra kopi af %1$s</string>
+    <string name="park.second_copy_wrong">Den ekstra kopi er ikke korrekt.</string>
+    <string name="park.unreadable">Pakken kan ikke læses korrekt igen.</string>
+
+    <string name="part.app">Selve appen</string>
+    <string name="part.app.why">Kan installeres igen.</string>
+    <string name="part.cache">Cache</string>
+    <string name="part.cache.why">Kan som regel fjernes, fordi appen laver den igen.</string>
+    <string name="part.data">Data</string>
+    <string name="part.data.why">Kontrollér først. Dette kan indeholde indstillinger, projekter eller beskeder.</string>
+
+    <string name="partly_in_cloud">En del af dette er kun i iCloud. Når det fjernes, kan en overførsel starte først.</string>
+
+    <string name="place.can_go">kan flyttes</string>
+    <string name="place.chosen">valgt</string>
+    <string name="place.mac">Din Mac</string>
+    <string name="place.mac.free">%1$s ledig, snart %2$s</string>
+    <string name="place.nas">Din NAS</string>
+    <string name="place.nas.fits">%1$s ledig, så det kan være der</string>
+    <string name="place.nas.none">Ikke forbundet endnu</string>
+    <string name="place.nas.offline">Ikke forbundet nu</string>
+    <string name="place.nas.too_small">%1$s ledig, det kan ikke være der på én gang</string>
+
+    <string name="plan.copy_first">Kopiér og kontrollér først</string>
+    <string name="plan.duplicate">Dublet, du vælger, hvilken der bliver</string>
+    <string name="plan.on_nas">Allerede på NAS</string>
+
+    <string name="pods.what">Pakker fra andre til en iPhone-app.</string>
+
+    <string name="project.active">Aktiv</string>
+    <string name="project.inactive">Ikke aktiv</string>
+    <string name="project.pinned">Fastgjort</string>
+
+    <string name="project_cache">Projektets %1$s-cache</string>
+    <string name="project_cache.what">Midlertidige arkiver for %1$s.</string>
+
+    <string name="promise.local">Alt bliver på din Mac</string>
+    <string name="promise.local.why">Appen læser mapper og sender ikke noget til internettet.</string>
+    <string name="promise.plain">Forklaret i almindeligt sprog</string>
+    <string name="promise.plain.why">For hvert emne kan du læse, hvad det er, og hvad du mærker, når det er væk.</string>
+    <string name="promise.undo">Du kan altid lægge tilbage</string>
+    <string name="promise.undo.why">Alt ryger i papirkurven. Fortryder du, lægger ét klik det tilbage.</string>
+
+    <string name="proposal.backup">Der mangler én ting: en ekstra kopi</string>
+    <string name="proposal.backup.why">Kopiering til din NAS virker allerede. En original må først fjernes, når der også er en kopi på et andet lager, f.eks. en ekstern disk. Så mister du ikke noget, hvis din NAS går i stykker.</string>
+    <string name="proposal.can_go">Dette kan flyttes</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">%1$s arkiv valgt, %2$s. Originalen fjernes først, når kopien er kontrolleret, og du har godkendt hvert arkiv.</item>
+        <item quantity="other">%1$s arkiver valgt, %2$s. Originalen fjernes først, når kopien er kontrolleret, og du har godkendt hvert arkiv.</item>
+    </plurals>
+    <string name="proposal.none">Der er ikke noget at foreslå lige nu</string>
+    <string name="proposal.none.why">Alt er brugt for nylig, er for lille til at være umagen værd eller har det bedre på din Mac.</string>
+    <string name="proposal.nothing_chosen">Intet valgt endnu. Intet flyttes uden din godkendelse.</string>
+    <string name="proposal.on_nas">Allerede på din NAS</string>
+    <string name="proposal.quiet">Projekter i dvale, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s projekt, du ikke har rørt i månedsvis. Appen kan endnu ikke flytte et helt projekt. Oprydning viser for hvert projekt, om dit arbejde også er online.</item>
+        <item quantity="other">%1$s projekter, du ikke har rørt i månedsvis. Appen kan endnu ikke flytte et helt projekt. Oprydning viser for hvert projekt, om dit arbejde også er online.</item>
+    </plurals>
+    <string name="proposal.searching">Appen finder ud af, hvad du ikke har åbnet længe.</string>
+    <string name="proposal.stays">Dette lader vi blive på din Mac</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Stort, ikke brugt i mindst %1$s dag, og du vil sandsynligvis ikke savne det.</item>
+        <item quantity="other">Stort, ikke brugt i mindst %1$s dage, og du vil sandsynligvis ikke savne det.</item>
+    </plurals>
+    <string name="proposal.title">Hvad kan flyttes til din NAS?</string>
+
+    <string name="protection.cloud">Er kun i skyen</string>
+    <string name="protection.hidden">Usynligt arkiv eller usynlig mappe fra et program</string>
+    <string name="protection.library">Hører til en app eller et administreret bibliotek</string>
+    <string name="protection.project">Hører til et projekts interne arkiver</string>
+    <string name="protection.synced">Er i en synkroniseret mappe</string>
+    <string name="protection.system">Hører til macOS eller dine apps' data</string>
+
+    <string name="python.title">Python-pakker</string>
+    <string name="python.what">En separat Python med alle pakker til dette projekt.</string>
+
+    <string name="question.ask">Kig kun i første omgang, og fjern ikke noget. Forklar i almindeligt sprog, hvad dette er, om jeg stadig bruger det, hvad der holder op med at virke, når det er væk, og om du ville rydde det.</string>
+    <string name="question.caution">- Bemærk: %1$s</string>
+    <string name="question.come_back">- Få det tilbage: %1$s</string>
+    <string name="question.command">- Foreslået kommando: %1$s</string>
+    <string name="question.explanation">- Forklaring fra min oprydningsapp: %1$s %2$s</string>
+    <string name="question.intro">Jeg vil frigøre plads på min Mac og er ikke sikker på, om dette kan fjernes:</string>
+    <string name="question.what">- Hvad: %1$s (%2$s)</string>
+    <string name="question.where">- Hvor: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="other">%1$s commits</item>
+    </plurals>
+    <string name="quiet.effect.online">Du kan hente projektet igen senere. Dette bygger på, hvornår git sidst havde kontakt med internettet, så kontrollér selv, at det stadig er der.</string>
+    <string name="quiet.effect.only_here">Smid ikke dette ud uden en kopi. Din AI-assistent kan hjælpe dig med først at lægge det online.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s nyt eller ændret arkiv</item>
+        <item quantity="other">%1$s nye eller ændrede arkiver</item>
+    </plurals>
+    <string name="quiet.here">Kun på denne Mac: %1$s.</string>
+    <string name="quiet.ignored">Git gemmer ikke disse arkiver, så gem dem selv: %1$s.</string>
+    <string name="quiet.not_all_online">Her er arbejde, der ikke er på %1$s endnu.</string>
+    <string name="quiet.online">Dit committede arbejde er også på %1$s.</string>
+    <string name="quiet.only_here">Dette projekt er kun på denne Mac.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s ændring lagt til side (stash)</item>
+        <item quantity="other">%1$s ændringer lagt til side (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Dette projekt indeholder andre projekter (submoduler). Kontrollér selv, om de også er online.</string>
+    <string name="quiet.unknown">Git kunne ikke sige, om dit arbejde også er online.</string>
+
+    <string name="quit_first">Slut %1$s først.</string>
+
+    <string name="readme.name">Læs mig</string>
+    <string name="readme.part">%1$s\n  hører til på: %2$s\n  pak ud: aa extract -i "%1$s" -d "en tom mappe"</string>
+    <string name="readme.text">%1$s, parkeret med Spacio.\nLæg denne pakke tilbage i Spacio under Apps. Uden Spacio kan du gøre det med Terminal:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Opdaterer…</string>
+    <string name="refresh.last">Sidst opdateret</string>
+    <string name="refresh.now">Opdater nu</string>
+
+    <string name="restore.no_space">Der er ikke nok ledig plads til at hente %1$s tilbage. Frigør først %2$s.</string>
+
+    <string name="restoring.archived_on">Arkiveret: %1$s</string>
+    <string name="restoring.choose">Vælg et arkiv til venstre.</string>
+    <string name="restoring.choose_folder">Vælg selv en mappe</string>
+    <string name="restoring.choose_target">Vælg en mappe at hente det tilbage til</string>
+    <string name="restoring.nas_copy">Kopi på NAS</string>
+    <string name="restoring.none">Intet arkiveret endnu</string>
+    <string name="restoring.none.why">Her kan du hente arkiver tilbage, som du har ryddet via Arkivering.</string>
+    <string name="restoring.not_found">Intet fundet.</string>
+    <string name="restoring.original">Oprindelig mappe</string>
+    <string name="restoring.other">Anden mappe</string>
+    <string name="restoring.search">Søg i arkiverede</string>
+    <string name="restoring.steps">1. Appen finder kopien på NAS.\n2. Kopien får et midlertidigt navn på din Mac og kontrolleres.\n3. Først derefter får arkivet sit eget navn. Et eksisterende arkiv overskrives ikke.</string>
+    <string name="restoring.subtitle">Hent et arkiveret emne tilbage til din Mac. Kopien på NAS bliver.</string>
+    <string name="restoring.was_in">Var i %1$s</string>
+    <string name="restoring.where">Hvor skal det hen?</string>
+
+    <string name="review.no_picture">Intet billede tilgængeligt</string>
+    <string name="review.no_suggestion">Appen foreslår ikke noget, så længe arkivet ikke er helt sammenlignet.</string>
+    <string name="review.none">Intet at bedømme</string>
+    <string name="review.none.why">Der blev ikke fundet fotos eller videoer, der ligner hinanden, og alle arkiver kunne sammenlignes.</string>
+    <string name="review.none_yet">Der er ikke fundet noget indtil nu.</string>
+    <string name="review.not_comparable">Kan ikke sammenlignes</string>
+    <string name="review.photos">Disse fotos ligner hinanden</string>
+    <string name="review.photos.why">Indholdet er ikke præcis det samme. Se selv på dem, før du vælger.</string>
+    <string name="review.resembles">Ligner %1$s</string>
+    <string name="review.videos">Disse videoer ligner hinanden</string>
+    <string name="review.videos.why">De er lige lange og viser det samme billede på fem tidspunkter. Lyden er ikke sammenlignet. Se dem selv, før du vælger.</string>
+    <string name="review.why">Hvorfor er det usikkert?</string>
+
+    <string name="rule.active_project">Hører til et projekt, du har arbejdet på for nylig.</string>
+    <string name="rule.hard_link">Hårdt link til et andet arkiv.</string>
+    <string name="rule.pinned">Fastgjort til offlinebrug.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Uændret i mindre end %1$s dag.</item>
+        <item quantity="other">Uændret i mindre end %1$s dage.</item>
+    </plurals>
+    <string name="rule.too_small">Mindre end startfilteret på %1$s.</string>
+
+    <string name="rust.title">Rust-byggeresultat</string>
+    <string name="rust.what">Alt, hvad Rust har bygget, også gamle versioner.</string>
+
+    <string name="safety.check">Kontrollér først</string>
+    <string name="safety.safe">Kan fjernes</string>
+    <string name="safety.tool">Via selve programmet</string>
+
+    <string name="scan.busy">Et øjeblik</string>
+    <string name="scan.busy.why">Øverst ser du, hvor langt appen er. Imens kan du se på andre skærme.</string>
+    <string name="scan.choose_folder">Vælg først en mappe</string>
+    <string name="scan.choose_folder.why">Derefter læser appen, hvilke arkiver der optager plads der. At scanne ændrer ikke noget.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">%1$s arkiv læst</item>
+        <item quantity="other">%1$s arkiver læst</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Der er ikke adgang til Mac-mappen.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Laver kortet: %1$s arkiv læst</item>
+        <item quantity="other">Laver kortet: %1$s arkiver læst</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: %1$s arkiv læst</item>
+        <item quantity="other">NAS: %1$s arkiver læst</item>
+    </plurals>
+    <string name="scan.nas_unreachable">Der var ikke adgang til din NAS, og den er ikke sammenlignet. Resten er færdigt.</string>
+    <string name="scan.need_mac">Vælg først en Mac-mappe.</string>
+    <string name="scan.none">Ikke scannet endnu</string>
+    <string name="scan.none.why">Scanningen læser kun og ændrer ikke noget i dine arkiver.</string>
+    <string name="scan.progress">Scanner</string>
+
+    <string name="screen.advice">AI-råd</string>
+    <string name="screen.apps">Apps</string>
+    <string name="screen.archive">Arkivering</string>
+    <string name="screen.cleanup">Oprydning</string>
+    <string name="screen.duplicates">Dubletter</string>
+    <string name="screen.goal">Hvad skal blive</string>
+    <string name="screen.history">Historik</string>
+    <string name="screen.overview">Oversigt</string>
+    <string name="screen.proposal">Forslag</string>
+    <string name="screen.restore">Hent tilbage</string>
+    <string name="screen.settings">Indstillinger</string>
+    <string name="screen.space">Diskplads</string>
+
+    <string name="section.free">Frigør plads</string>
+    <string name="section.look">Udforsk</string>
+    <string name="section.nas">Til din NAS</string>
+
+    <string name="select_item">Vælg %1$s</string>
+
+    <string name="selection.check">Gennemgå det valgte</string>
+    <string name="selection.check.why">Fjern et hak for at tage et arkiv ud af det valgte. Der er ikke flyttet noget endnu.</string>
+    <string name="selection.copy_found">Kopi fundet</string>
+    <string name="selection.from">Fra Mac</string>
+    <string name="selection.keep">Behold %1$s i det valgte</string>
+    <string name="selection.no_nas">Vælg først en NAS-mappe</string>
+    <string name="selection.to">Til NAS</string>
+    <string name="selection.to_copy">Mangler at blive kopieret</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Adgang til din disk</string>
+    <string name="settings.access.full">%1$s må se alle steder. Du slår det fra i Systemindstillinger under Anonymitet &amp; sikkerhed og derefter Fuld adgang til disk.</string>
+    <string name="settings.access.per_folder">Nu spørger macOS for hver mappe, om %1$s må se i den. Uden adgang tælles en mappe ikke med.</string>
+    <string name="settings.always_skip">Springes altid over</string>
+    <string name="settings.always_skip.why">Ved arkivering og dubletter bliver systemarkiver, apps, appdata, fotobiblioteker og usynlige mapper altid. Det kan du ikke slå fra. Oprydning ser kun på steder, hvor man ved, hvad der er.</string>
+    <string name="settings.backup.why">En ekstra kopi af NAS på et andet lager. Uden denne mappe ryddes intet op efter arkivering.</string>
+    <string name="settings.days">dage uændret</string>
+    <string name="settings.filter">Startfilter til arkivering</string>
+    <string name="settings.filter.why">I Hvad skal blive foreslår appen arkiver, der er mindst så store og så gamle. NAS-forslaget bruger samme alder, men starter ved 100 MB.</string>
+    <string name="settings.full_disk">Fuld disk</string>
+    <string name="settings.gb_and">GB og</string>
+    <string name="settings.language">Sprog</string>
+    <string name="settings.language.system">Sproget på denne Mac (%1$s)</string>
+    <string name="settings.language.why">Ikke alle oversættelser er læst af en person med sproget som modersmål endnu. Mangler en tekst, ser du engelsk.</string>
+    <string name="settings.local_model">Lokal model via Ollama</string>
+    <string name="settings.local_model.why">Arkivnavne og indhold sendes aldrig til modellen. Hvis der ikke er en model, gælder de faste regler.</string>
+    <string name="settings.locations">Placeringer</string>
+    <string name="settings.mac.why">Den mappe, appen scanner, f.eks. din hjemmemappe.</string>
+    <string name="settings.min_days">Mindste antal dage uændret</string>
+    <string name="settings.min_size">Mindste størrelse i GB</string>
+    <string name="settings.nas.why">En delt mappe på NAS. Kopierne lægges her. En mappe fra Qsync eller en anden synkroniseringsapp kan ikke bruges.</string>
+    <string name="settings.no_ai">Ingen AI</string>
+    <string name="settings.no_ai.why">Kun appens faste regler.</string>
+    <string name="settings.no_pins">Intet fastgjort. I Diskplads kan du fastgøre arkiver og mapper.</string>
+    <string name="settings.small_files.why">Arkiver under %1$s tæller med i mappens størrelse, men vises eller sammenlignes ikke separat. For fotos er grænsen lavere.</string>
+    <string name="settings.subtitle">%1$s %2$s. Alt bliver på denne Mac.</string>
+    <string name="settings.trash_only">Appen flytter kun ting til papirkurven og tømmer den aldrig. Pladsen bliver først fri, når du tømmer papirkurven.</string>
+    <string name="settings.watch">Hold øje med min ledige plads</string>
+    <string name="settings.watch.why">%1$s bliver på menulinjen og advarer dig, når under 10 % er ledig, også når vinduet er lukket.</string>
+
+    <string name="share.cleaned">Jeg ryddede %1$s på min Mac med %2$s.</string>
+    <string name="share.copied">Kopieret, indsæt det i en besked</string>
+    <string name="share.found">På min Mac kan %1$s sikkert fjernes, siger %2$s.</string>
+    <string name="share.largest">De største steder: %1$s.</string>
+
+    <string name="side.different">Forskelligt indhold</string>
+    <string name="side.only_mac">Kun på Mac</string>
+    <string name="side.only_nas">Kun på NAS</string>
+
+    <string name="simulator_cache.effect">Simulatoren starter langsommere første gang.</string>
+    <string name="simulator_cache.title">Simulatorcache</string>
+    <string name="simulator_cache.what">Midlertidige arkiver for simulerede iPhones og iPads.</string>
+
+    <string name="simulators.effect">Kommandoen fjerner kun simulatorer, hvis iOS-version ikke længere er på din Mac.</string>
+    <string name="simulators.title">iPhone-simulatorer</string>
+    <string name="simulators.what">Simulerede iPhones og iPads med de apps og data, du har lagt på dem.</string>
+
+    <string name="small_files">Små arkiver</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s arkiv, der er for lille til at blive vist separat</item>
+        <item quantity="other">%1$s arkiver, der hver især er for små til at blive vist separat</item>
+    </plurals>
+    <string name="small_files.locked">For lille til at blive vist separat.</string>
+
+    <string name="sort.app_data">Data for apps og macOS</string>
+    <string name="sort.archive">Arkivpakker og installationsarkiver</string>
+    <string name="sort.audio">Lyd</string>
+    <string name="sort.by_name">Efter navn</string>
+    <string name="sort.by_size">Efter størrelse</string>
+    <string name="sort.document">Dokumenter</string>
+    <string name="sort.other">Andre arkiver</string>
+    <string name="sort.photo">Fotos</string>
+    <string name="sort.project">Dele af projekter</string>
+    <string name="sort.video">Video</string>
+
+    <string name="space.click">Klik på en mappe for at se i den, eller på et arkiv for at vælge det.</string>
+    <string name="space.drawing">Tegner dit kort</string>
+    <string name="space.free">%1$s ledig</string>
+    <string name="space.in_trash">%1$s i papirkurven</string>
+    <string name="space.of">af %1$s</string>
+    <string name="space.purgeable">Af den ledige plads bruger macOS nu selv %1$s. Det bliver frit af sig selv, når det er nødvendigt.</string>
+    <plurals name="space.selected">
+        <item quantity="one">%1$s arkiv valgt, %2$s. Det er et skøn.</item>
+        <item quantity="other">%1$s arkiver valgt, %2$s. Det er et skøn.</item>
+    </plurals>
+    <string name="space.stays">Bliver</string>
+    <string name="space.stays_mixed">Bliver af forskellige grunde</string>
+    <string name="space.subtitle">Se, hvad der fylder mest.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s med %2$s arkiv. Ledig på denne disk: %3$s.</item>
+        <item quantity="other">%1$s med %2$s arkiver. Ledig på denne disk: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Ledig på denne disk: %1$s, %2$s mindre end ved den forrige måling.</string>
+    <string name="space.subtitle.more">Ledig på denne disk: %1$s, %2$s mere end ved den forrige måling.</string>
+    <string name="space.trash_not_free">%1$s i papirkurven er ikke fri endnu.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">%1$s mappe eller arkiv kunne ikke læses og tælles ikke med.</item>
+        <item quantity="other">%1$s mapper eller arkiver kunne ikke læses og tælles ikke med.</item>
+    </plurals>
+    <string name="space.visible">%1$s synlig</string>
+
+    <string name="stay.databases">Databaser, virtuelle maskiner og AI-modeller</string>
+    <string name="stay.databases.why">Programmer forventer dem på et fast, hurtigt sted.</string>
+    <string name="stay.libraries">Apps og deres biblioteker, f.eks. Fotos og Musik</string>
+    <string name="stay.libraries.why">De holder op med at virke ordentligt, når arkiver forsvinder fra dem.</string>
+    <string name="stay.projects">Arkiver i projekter</string>
+    <string name="stay.projects.why">Et projekt går i stykker, når ét arkiv forsvinder fra det. Pakker som node_modules og cache er det bedre at lave på ny.</string>
+    <string name="stay.synced">Mapper, der synkroniserer med din NAS eller skyen</string>
+    <string name="stay.synced.why">Det, du fjerner her, kan også forsvinde på den anden side. Frigør plads i selve appen, f.eks. Qsync eller iCloud.</string>
+
+    <string name="stays">%1$s bliver, hvor det er. %2$s</string>
+    <string name="stays.sure">%1$s bliver, hvor det er. %2$s Fjern det selv, hvis du er sikker.</string>
+
+    <string name="step.backup">Sikkerhedskopi</string>
+    <string name="step.backup.why">Der er en ekstra kopi på et andet lager.</string>
+    <string name="step.confirm">Bekræftelse</string>
+    <string name="step.confirm.why">Du godkender dette arkiv.</string>
+    <string name="step.copy">Kopi</string>
+    <string name="step.copy.why">Der er en fuldstændig kopi på NAS.</string>
+    <string name="step.destination">Destination</string>
+    <string name="step.destination.why">Der er adgang til NAS, og der er plads nok.</string>
+    <string name="step.not_yet">Ikke endnu</string>
+    <string name="step.ok">I orden</string>
+    <string name="step.verify">Kontrol</string>
+    <string name="step.verify.why">Kopiens indhold er præcis det samme.</string>
+
+    <string name="still_in_use">%1$s er stadig i brug af %2$s. Slut det først.</string>
+
+    <string name="store.failed">%1$s kan ikke gemme sine data. Som regel er disken så helt fuld.\nTøm papirkurven, eller slet et stort arkiv, og prøv igen.</string>
+
+    <string name="suggest.active_project">Denne kopi hører til et aktivt projekt. Ellers kunne en henvisning gå i stykker.</string>
+    <string name="suggest.download">Den anden kopi er i Overførsler.</string>
+    <string name="suggest.pinned">Denne mappe er fastgjort. Ellers kunne en henvisning fra et projekt gå i stykker.</string>
+    <string name="suggest.shortest">Denne kopi har den korteste sti. Der blev ikke fundet andre forskelle.</string>
+
+    <string name="sync.devices">%1$s synkroniserer denne mappe med dine andre enheder. Fjerner du den på din Mac, kan den også forsvinde der.</string>
+    <string name="sync.nas">%1$s synkroniserer denne mappe med din NAS. Fjerner du den på din Mac, kan den også forsvinde der.</string>
+    <string name="sync.not_a_copy">Denne mappe synkroniserer med din NAS eller skyen. Sådan en mappe tæller ikke som en sikker kopi, for det, du fjerner på den ene side, kan også forsvinde på den anden.</string>
+    <string name="sync.other">Et andet program synkroniserer denne mappe med et andet sted. Fjerner du den på din Mac, kan den også forsvinde der.</string>
+    <string name="sync.qsync_target">Qsync synkroniserer denne mappe på din NAS med din Mac, så arkiverne ville komme tilbage på din Mac. Vælg en anden delt mappe.</string>
+    <string name="sync.server">%1$s synkroniserer denne mappe med din server. Fjerner du den på din Mac, kan den også forsvinde der.</string>
+
+    <string name="system_images.effect">Simulerede telefoner starter først igen, når du har hentet versionen på ny.</string>
+    <string name="system_images.title">Android-systemimages</string>
+    <string name="system_images.what">De Android-versioner, som simulerede telefoner kører på.</string>
+
+    <string name="task.back_in_place">%1$s er tilbage på sin plads.</string>
+    <string name="task.bring_back">Henter %1$s tilbage</string>
+    <string name="task.brought_back">Hentet tilbage og kontrolleret: %1$s</string>
+    <string name="task.check">Kontrollerer %1$s</string>
+    <string name="task.compare_again">Sammenligner %1$s igen</string>
+    <string name="task.compare_copies">Sammenligner kopierne igen</string>
+    <string name="task.done">I papirkurven</string>
+    <string name="task.duplicates_done">Færdig. De valgte kopier er i papirkurven. Du kan stadig lægge dem tilbage.</string>
+    <string name="task.failed">Stoppet</string>
+    <string name="task.failed_with">Det lykkedes ikke: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s app er i papirkurven. Pladsen bliver fri, når du tømmer den.</item>
+        <item quantity="other">%1$s apps er i papirkurven. Pladsen bliver fri, når du tømmer den.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s er i papirkurven. Pladsen bliver fri, når du tømmer den.</string>
+    <string name="task.last_check">Sidste kontrol af %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">Og %1$s til.</item>
+        <item quantity="other">Og %1$s til.</item>
+    </plurals>
+    <string name="task.nas_lost">Forbindelsen til din NAS er væk. Alle originaler er stadig på din Mac. Opret forbindelse igen, og vælg Kontrollér alt igen.</string>
+    <string name="task.one_failed">Ét emne mislykkedes: %1$s.</string>
+    <string name="task.other_gone">%1$s bliver, fordi den anden version ikke findes længere.</string>
+    <string name="task.park">Parkerer %1$s</string>
+    <string name="task.parked">%1$s er på din NAS som en kontrolleret pakke. Den er også stadig på din Mac.</string>
+    <string name="task.parked_twice">%1$s er på din NAS som en kontrolleret pakke, med en ekstra kopi. Du kan nu fjerne den fra din Mac.</string>
+    <string name="task.put_back">Lægger %1$s tilbage</string>
+    <string name="task.ready">Klar til at blive bekræftet</string>
+    <string name="task.recheck">Kontrollerer igen</string>
+    <string name="task.running">I gang</string>
+    <string name="task.second_copy">Laver en ekstra kopi af %1$s</string>
+    <string name="task.share_one">Kontrollerer og deler %1$s</string>
+    <string name="task.shared">Færdig. Alle arkiver er stadig på deres plads og deler nu plads. De gamle kopier er i papirkurven.</string>
+    <string name="task.sharing">Deler plads</string>
+    <string name="task.stopped">Stoppet. Det, der allerede er i papirkurven, kan lægges tilbage. Resten er stadig på sin plads.</string>
+    <string name="task.take_off">Fjerner %1$s fra din Mac</string>
+    <string name="task.taken_off">%1$s er parkeret. Appen og dens data er i papirkurven, og pladsen bliver fri, når du tømmer den.</string>
+    <string name="task.unparked">%1$s er tilbage på sin plads med sine data. Pakken bliver på din NAS.</string>
+    <string name="task.waiting">Venter på kontrol</string>
+    <string name="task.waiting_for_backup">Venter på sikkerhedskopi</string>
+
+    <string name="to_trash">%1$s til papirkurv</string>
+
+    <string name="to_trash_label">Til papirkurv</string>
+
+    <string name="today">I dag</string>
+
+    <string name="together">i alt %1$s</string>
+
+    <string name="torch.effect">Et program, der skal bruge dem, henter dem igen. Dine egne modeller kommer ikke tilbage.</string>
+    <string name="torch.what">Modeller, som PyTorch har hentet.</string>
+
+    <string name="trash.disk_full">%1$s bliver, hvor det er. Din disk er så fuld, at macOS ikke kan flytte noget til papirkurven. Tøm først papirkurven i Finder.</string>
+    <string name="trash.no_register">%1$s bliver, hvor det er. Der er ikke nok ledig plads til at holde styr på, hvad der er ryddet.</string>
+    <string name="trash.put_back_yourself">%1$s er i papirkurven, men appen kan ikke selv lægge det tilbage. Højreklik på det i papirkurven, og vælg »Læg tilbage«.</string>
+    <string name="trash.refused">macOS kunne ikke flytte %1$s til papirkurven. Måske har appen ikke adgang til denne mappe, eller også er emnet låst.</string>
+    <string name="trash.waiting">%1$s venter i papirkurven</string>
+    <string name="trash.waiting.why">Pladsen bliver først fri, når du tømmer papirkurven. Indtil da kan du lægge alt tilbage.</string>
+
+    <string name="uncertain.changed">Ændret under scanningen</string>
+    <string name="uncertain.no_answer">Sprunget over, fordi arkivet ikke svarede i for lang tid</string>
+    <string name="uncertain.unreadable">Kunne ikke læses under scanningen</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Uændret i %1$s dag</item>
+        <item quantity="other">Uændret i %1$s dage</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Uændret i %1$s måned</item>
+        <item quantity="other">Uændret i %1$s måneder</item>
+    </plurals>
+    <string name="unchanged.today">Ændret i dag</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Uændret i %1$s år</item>
+        <item quantity="other">Uændret i %1$s år</item>
+    </plurals>
+
+    <string name="undelete.incomplete">En del af %1$s er ikke længere i papirkurven. Læg resten tilbage fra Finder.</string>
+    <string name="undelete.occupied">Der er igen noget på %1$s. %2$s bliver i papirkurven.</string>
+    <string name="undelete.refused">macOS tillod ikke, at %1$s blev lagt tilbage. Åbn papirkurven, og vælg »Læg tilbage« der.</string>
+
+    <string name="undo.done">Lagt tilbage på det gamle sted.</string>
+    <string name="undo.gone">%1$s er ikke længere i papirkurven.</string>
+    <string name="undo.occupied">Der er igen noget på det gamle sted. %1$s bliver i papirkurven.</string>
+    <string name="undo.progress">Lægger tilbage</string>
+    <string name="undo.refused">macOS tillod ikke, at dette blev lagt tilbage. Åbn papirkurven, højreklik på %1$s, og vælg »Læg tilbage«.</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s byte</item>
+        <item quantity="other">%1$s byte</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Ukendt</string>
+
+    <string name="unpark.damaged">Pakken for %1$s er beskadiget. Der er ikke lagt noget tilbage.</string>
+    <string name="unpark.mismatch">De arkiver, der blev lagt tilbage, passer ikke til pakken. Der er ikke lagt noget tilbage.</string>
+    <string name="unpark.no_space">Der er ikke nok ledig plads til at lægge %1$s tilbage. Frigør først %2$s.</string>
+    <string name="unpark.occupied">Der er allerede noget på %1$s. Spacio overskriver det ikke. Flyt det først selv, og prøv igen.</string>
+    <string name="unpark.occupied_now">Der er nu noget på %1$s. Der er ikke lagt noget tilbage.</string>
+    <string name="unpark.progress">Lægger %1$s tilbage, del %2$s af %3$s</string>
+    <string name="unpark.signature">Signaturen for %1$s er ikke længere gyldig. Der er ikke lagt noget tilbage.</string>
+    <string name="unpark.unreachable">Der er ikke adgang til din NAS lige nu. Opret forbindelse til den, og prøv igen.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Ikke brugt i %1$s dag</item>
+        <item quantity="other">Ikke brugt i %1$s dage</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Ikke brugt i %1$s måned</item>
+        <item quantity="other">Ikke brugt i %1$s måneder</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Ikke brugt i %1$s år</item>
+        <item quantity="other">Ikke brugt i %1$s år</item>
+    </plurals>
+
+    <string name="use.rare">Sjældent brugt</string>
+    <string name="use.regular">Brugt for nylig</string>
+    <string name="use.unknown">Sidste brug ukendt</string>
+
+    <string name="verification.identical">Identisk</string>
+    <string name="verification.missing">Mangler</string>
+    <string name="verification.unknown">Ikke kontrolleret</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">%1$s arkiv valgt, se i Diskplads</item>
+        <item quantity="other">%1$s arkiver valgt, se i Diskplads</item>
+    </plurals>
+    <string name="view.count_first">Til dette skal appen først tælle dine arkiver op. Det ændrer ikke noget.</string>
+    <string name="view.folder">Mappe %1$s, %2$s</string>
+    <string name="view.items">Emner</string>
+    <string name="view.list">Liste</string>
+    <string name="view.map">Kort</string>
+    <string name="view.map.hint">Jo større flade, jo mere plads. Klik for at se i den.</string>
+    <string name="view.map.label">Kort over din disk</string>
+    <string name="view.no_match">Intet passer til disse filtre.</string>
+    <string name="view.other">Andet</string>
+    <string name="view.other_folders">Andre mapper, %1$s</string>
+    <string name="view.own_folders">%1$s i dine egne mapper og dine apps' mapper</string>
+    <string name="view.rings">Ringe</string>
+    <string name="view.rings.hint">Indefra og ud er hver ring en mappe dybere. Klik for at se i den.</string>
+    <string name="view.rings.label">Ringe for %1$s, %2$s</string>
+    <string name="view.up">↑ en mappe op</string>
+    <string name="view.wait">Dette vises her, så snart dine arkiver er talt op.</string>
+
+    <string name="waiting.why">Du kan bare klikke videre.</string>
+
+    <string name="whisper.effect">Whisper henter en model igen, så snart du bruger den.</string>
+    <string name="whisper.what">Modeller, der laver tale om til tekst.</string>
+
+    <string name="worktree.effect">Git fjerner mappen med det samme, uden om papirkurven. Er der stadig arbejde i den, som ikke er committet, nægter git.</string>
+    <string name="worktree.ignored">Arkiver, som git ignorerer, f.eks. .env, forsvinder uden advarsel.</string>
+    <string name="worktree.no_branch">Denne worktree hører ikke til en branch. Du mister commits, der kun findes her.</string>
+    <string name="worktree.what">En ekstra worktree til %1$s. AI-assistenter laver ofte en for hver opgave.</string>
+
+    <string name="xcode.effect">Næste bygning tager længere tid.</string>
+    <string name="xcode.title">Xcode-byggearkiver</string>
+    <string name="xcode.what">Mellemresultater, som Xcode laver, når det bygger en app.</string>
+
+    <string name="xcode_archives.effect">Du kan ikke længere læse nedbrudsrapporter for de versioner. Dette kan ikke laves igen.</string>
+    <string name="xcode_archives.title">Xcode-arkiver</string>
+    <string name="xcode_archives.what">De versioner af dine apps, du har udgivet eller klargjort til udgivelse.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s år</item>
+        <item quantity="other">%1$s år</item>
+    </plurals>
+</resources>

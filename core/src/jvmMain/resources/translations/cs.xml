@@ -1,0 +1,1443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Znovu povolit přístup aplikaci %1$s</string>
+    <string name="access.already">Pokud tam %1$s už je, tento krok přeskočte.</string>
+    <string name="access.done">Hotovo. %1$s si toho všimne sama a v případě potřeby se znovu otevře.</string>
+    <string name="access.drag">Přetáhněte ikonu z malého okna do seznamu.</string>
+    <string name="access.drag_this">Přetáhněte tuto ikonu do seznamu</string>
+    <string name="access.icon">%1$s, přetáhněte toto do seznamu</string>
+    <string name="access.lost">Kvůli nové verzi vypršel přístup k vašemu disku. Za chvilku ho znovu nastavíte.</string>
+    <string name="access.no_drag">Přetahování nefunguje? Zobrazit ve Finderu</string>
+    <string name="access.once">Povolte přístup jednou a už žádné dotazy</string>
+    <string name="access.promise">Ani s přístupem %1$s nic neuklidí bez vašeho souhlasu a nic neodejde na internet. Když to přeskočíte, vše bude fungovat, ale macOS se zeptá u každé složky. Můžete to udělat později v Nastavení.</string>
+    <string name="access.remove_old">Klikněte na starou položku %1$s v seznamu a odeberte ji tlačítkem minus.</string>
+    <string name="access.stuck">Přepínač je zapnutý, ale nic se neděje?</string>
+    <string name="access.switch">Zapněte přepínač vedle položky %1$s. macOS požádá o heslo nebo otisk prstu.</string>
+    <string name="access.then_switch">Potom zapněte přepínač vedle položky %1$s.</string>
+    <string name="access.turn_on">Zapněte v seznamu %1$s</string>
+    <string name="access.usage">%1$s se tu dívá, kolik místa zabírají vaše soubory. Bez vašeho souhlasu se nic nezmění.</string>
+    <string name="access.why">Jinak se macOS u každé složky ptá, zda se do ní %1$s smí podívat. Zapnout to můžete jen vy, žádná aplikace to sama neumí.</string>
+    <string name="access.window">Povolit přístup aplikaci %1$s</string>
+
+    <string name="advice.app_fills">Skutečné názvy doplňuje aplikace sama. Model je nevidí.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Už stejné na NAS a beze změny %1$s den.</item>
+        <item quantity="few">Už stejné na NAS a beze změny %1$s dny.</item>
+        <item quantity="other">Už stejné na NAS a beze změny %1$s dní.</item>
+    </plurals>
+    <string name="advice.ask">Zeptejte se na své soubory, například:</string>
+    <string name="advice.collecting">Sbírám údaje</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Beze změny %1$s den, ale kopie na NAS není potvrzená.</item>
+        <item quantity="few">Beze změny %1$s dny, ale kopie na NAS není potvrzená.</item>
+        <item quantity="other">Beze změny %1$s dní, ale kopie na NAS není potvrzená.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Kopie na NAS zatím není potvrzená.</string>
+    <string name="advice.copy_first_title">Nejdřív zkopírovat</string>
+    <string name="advice.example">Chci uvolnit 30 GB. Která videa mohou na NAS?</string>
+    <string name="advice.example_installers">Které instalační soubory mohou z mého Macu pryč?</string>
+    <string name="advice.facts">Použité údaje</string>
+    <string name="advice.ignored">Ignorováno</string>
+    <string name="advice.keep">Nesplňuje pravidla archivace.</string>
+    <string name="advice.local">Místní model</string>
+    <string name="advice.model_failed">Místní model ohlásil chybu (%1$s).</string>
+    <string name="advice.model_sees">Model dostane jen dočasný kód. Soubory měnit nemůže.</string>
+    <string name="advice.on_nas">Už na NAS</string>
+    <string name="advice.on_nas.why">Obsah je stejný. Po kontrole zálohy může místní kopie pryč.</string>
+    <string name="advice.placeholder">Zeptejte se na své soubory</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s návrh je nesplňoval a byl vynechán.</item>
+        <item quantity="few">%1$s návrhy je nesplňovaly a byly vynechány.</item>
+        <item quantity="other">%1$s návrhů je nesplňovalo a bylo vynecháno.</item>
+    </plurals>
+    <string name="advice.scan_first">Nejdřív prohledejte složku.</string>
+    <string name="advice.show_model">Ukázat, co vidí model</string>
+    <string name="advice.show_names">Ukázat skutečné názvy</string>
+    <string name="advice.source">Zdroj: %1$s. Aplikace každý návrh kontroluje podle pevných pravidel.</string>
+    <string name="advice.source.model">místní model %1$s</string>
+    <string name="advice.source.rules">pevná pravidla</string>
+    <string name="advice.stays">Zůstává na Macu</string>
+    <string name="advice.stays.why">Připnuté, používané nebo mimo počáteční filtr.</string>
+    <string name="advice.subtitle">Aplikace sbírá údaje, AI třídí a vysvětluje.</string>
+    <string name="advice.summary.none">Žádný z těchto souborů se teď pro NAS nehodí.</string>
+    <string name="advice.summary.not_on_nas">Hodí se %1$s. Kopie na NAS zatím není potvrzená.</string>
+    <string name="advice.summary.on_nas">Z %1$s, které se hodí, je %2$s také na NAS.</string>
+    <string name="advice.summary.short">Chtěli jste %1$s. Hodí se %2$s, takže to nestačí.</string>
+    <string name="advice.title">Zeptat se AI na radu</string>
+    <string name="advice.uncertain">Nejisté.</string>
+    <string name="advice.unusable">Místní model nedal použitelnou odpověď. Tato rada vychází z pevných pravidel.</string>
+    <string name="advice.waiting">Čeká se na %1$s</string>
+    <string name="advice.words.archive">instalátor, instalace, zip, dmg</string>
+    <string name="advice.words.audio">zvuk, hudba, audio</string>
+    <string name="advice.words.document">dokument</string>
+    <string name="advice.words.photo">fotka, fotografie, obrázek</string>
+    <string name="advice.words.video">video, film, export</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">před %1$s dnem</item>
+        <item quantity="few">před %1$s dny</item>
+        <item quantity="other">před %1$s dny</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">před %1$s měsícem</item>
+        <item quantity="few">před %1$s měsíci</item>
+        <item quantity="other">před %1$s měsíci</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">před %1$s rokem</item>
+        <item quantity="few">před %1$s lety</item>
+        <item quantity="other">před %1$s lety</item>
+    </plurals>
+
+    <string name="already_there">Na místě %1$s už soubor je.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s a ještě %2$s</item>
+        <item quantity="few">%1$s a ještě %2$s</item>
+        <item quantity="other">%1$s a ještě %2$s</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio index znovu vytvoří.</string>
+    <string name="android_studio.what">Index Android Studia.</string>
+
+    <string name="apps.cache_of">Mezipaměť vašich aplikací</string>
+    <string name="apps.can_take_off">Aplikaci i s daty teď můžete z Macu odebrat.</string>
+    <string name="apps.cannot_park">Nelze odložit: %1$s</string>
+    <string name="apps.changes_nothing">Tím se nic nezmění.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">Vybrána %1$s aplikace, celkem %2$s.</item>
+        <item quantity="few">Vybrány %1$s aplikace, celkem %2$s.</item>
+        <item quantity="other">Vybráno %1$s aplikací, celkem %2$s.</item>
+    </plurals>
+    <string name="apps.counting">Sčítám vaše aplikace</string>
+    <string name="apps.counting_button">Počítám…</string>
+    <string name="apps.data_of">Data aplikací</string>
+    <string name="apps.data_of_yours">Data vašich aplikací</string>
+    <string name="apps.delete.again">Lze znovu nainstalovat.</string>
+    <string name="apps.delete.data">Data a nastavení</string>
+    <string name="apps.delete.data.why">Mohou tu být projekty, zprávy nebo licence. Když to necháte nezaškrtnuté, nová instalace vše zase najde.</string>
+    <string name="apps.delete.footer">Celkem %1$s. Místo se uvolní, až vysypete koš.</string>
+    <string name="apps.delete.open">Nejdřív aplikaci ukončete, jinak tu zůstane.</string>
+    <string name="apps.delete.why">Vše zaškrtnuté půjde do koše. Dokud ho nevysypete, vrátíte to odtud jedním kliknutím. Složky, které aplikace sdílí s jinými, zůstanou.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Odstranit %1$s aplikaci?</item>
+        <item quantity="few">Odstranit %1$s aplikace?</item>
+        <item quantity="other">Odstranit %1$s aplikací?</item>
+    </plurals>
+    <string name="apps.delete_one">Odstranit %1$s?</string>
+    <string name="apps.failed">Počítání se nezdařilo</string>
+    <string name="apps.failed.why">Nic se nezměnilo. Zkuste to znovu.</string>
+    <string name="apps.in_trash">V koši, %1$s</string>
+    <string name="apps.in_trash.why">Místo se uvolní, až vysypete koš. Do té doby lze vše vrátit zpět.</string>
+    <string name="apps.largest">Největší</string>
+    <string name="apps.last_changed">Poslední změna: %1$s</string>
+    <string name="apps.least_used">Nejméně používané</string>
+    <string name="apps.library">Procházím vaši složku Knihovna</string>
+    <string name="apps.library_folder">Vaše složka Knihovna</string>
+    <string name="apps.name_open">%1$s, teď otevřená</string>
+    <string name="apps.no_date">macOS si u těchto neuložil datum. Neznamená to, že je nikdy nepoužíváte.</string>
+    <string name="apps.no_delete">Tady nelze odstranit</string>
+    <string name="apps.no_park">Tuto aplikaci nelze odložit</string>
+    <string name="apps.open_now">Teď otevřená</string>
+    <string name="apps.package_checked">Zkontrolovaný balíček je na vašem NAS</string>
+    <string name="apps.package_checked_twice">Zkontrolovaný balíček je na vašem NAS, i s druhou kopií</string>
+    <string name="apps.package_on_nas">Balíček je na vašem NAS</string>
+    <string name="apps.park.goes">Tohle půjde s ní: aplikace, její data a nastavení</string>
+    <string name="apps.park.not">Tohle s ní nepůjde: mezipaměť, hesla ve svazku klíčů a složky sdílené s jinými aplikacemi. Po vrácení se možná budete muset znovu přihlásit nebo zadat licenci. Z Macu zatím nic nezmizí.</string>
+    <string name="apps.park.offer">Nepotřebujete ji nějakou dobu? Odložte ji na NAS</string>
+    <string name="apps.park.offer.why">Aplikace a její data půjdou společně do jednoho balíčku. Později vše vrátíte jedním kliknutím.</string>
+    <string name="apps.park_needs_nas">Odkládat aplikace půjde, jakmile vyberete složku NAS. Odstraňování už funguje.</string>
+    <string name="apps.parked">Odloženo na NAS, %1$s</string>
+    <string name="apps.parked_at">%1$s, v %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">v %1$s málo používané aplikaci</item>
+        <item quantity="few">ve %1$s málo používaných aplikacích</item>
+        <item quantity="other">v %1$s málo používaných aplikacích</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Žádná známka používání nejméně %1$s den.</item>
+        <item quantity="few">Žádná známka používání nejméně %1$s dny.</item>
+        <item quantity="other">Žádná známka používání nejméně %1$s dní.</item>
+    </plurals>
+    <string name="apps.removed">Odstraněno: %1$s</string>
+    <string name="apps.searching">Hledám vaše aplikace</string>
+    <string name="apps.second_copy_first">Pokud v ní jsou data, o která nesmíte přijít, udělejte nejdřív druhou kopii na jiném úložišti.</string>
+    <string name="apps.subtitle">Kolik zabírají vaše aplikace, se vším, co si ukládají na pozadí.</string>
+    <string name="apps.tab">Aplikace, %1$s</string>
+    <string name="apps.tab_library">Knihovna</string>
+    <string name="apps.take_off">Odebrat %1$s z Macu?</string>
+    <string name="apps.take_off.only_nas">Pokud ho vysypete, bude NAS jediné místo, kde to ještě je.</string>
+    <string name="apps.take_off.second">Druhá kopie je také na vašem zálohovacím disku.</string>
+    <string name="apps.take_off.why">Spacio nejdřív balíček přečte zpět. Pak aplikace, její data a mezipaměť půjdou do koše.</string>
+    <string name="apps.title">Aplikace a Knihovna</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">macOS nedovolil Spaciu podívat se do %1$s složky. Její obsah se nepočítá.</item>
+        <item quantity="few">macOS nedovolil Spaciu podívat se do %1$s složek. Jejich obsah se nepočítá.</item>
+        <item quantity="other">macOS nedovolil Spaciu podívat se do %1$s složek. Jejich obsah se nepočítá.</item>
+    </plurals>
+    <string name="apps.users">Z %1$s</string>
+
+    <string name="archive.attribute_missing">U kopie na NAS chybí atribut Finderu (%1$s).</string>
+    <string name="archive.checking_backup">Kontroluji zálohu</string>
+    <string name="archive.checking_copy">Kontroluji kopii na NAS</string>
+    <string name="archive.checking_destination">Kontroluji cíl</string>
+    <string name="archive.choose_nas">Nejdřív vyberte složku NAS.</string>
+    <string name="archive.connection_lost">Připojení nebo čtení se přerušilo. Originál je stále na Macu.</string>
+    <string name="archive.copy_changed">Kopie na NAS se změnila.</string>
+    <string name="archive.copy_unreachable">Kopie na NAS teď není dostupná.</string>
+    <string name="archive.copying">Kopíruji na NAS</string>
+    <string name="archive.date_differs">Datum změny kopie na NAS se liší od originálu.</string>
+    <string name="archive.hash_mismatch">Kopie na NAS neodpovídá uloženému otisku obsahu.</string>
+    <string name="archive.interrupted">Přerušeno. Originál je stále na Macu.</string>
+    <string name="archive.nas_full">Na NAS není dost volného místa.</string>
+    <string name="archive.nas_unreachable">Složka NAS není dostupná.</string>
+    <string name="archive.no_copy">K tomuto souboru není známa žádná kopie na NAS.</string>
+    <string name="archive.not_checked">Kontroly ještě neskončily.</string>
+    <string name="archive.other_file">Na NAS už v této cestě jiný soubor je. Aplikace ho nepřepíše.</string>
+    <string name="archive.other_nas">Tohle není složka NAS, kterou jste připojili dřív.</string>
+    <string name="archive.overlap">Složka NAS a složka na Macu se překrývají.</string>
+    <string name="archive.pinned">Tato složka byla mezitím připnuta.</string>
+    <string name="archive.read_back_differs">Zpětně přečtená kopie se liší od originálu.</string>
+    <string name="archive.same_disk">Složka NAS je na stejném disku jako složka na Macu.</string>
+    <string name="archive.source_changed">Originál se změnil.</string>
+    <string name="archive.source_changed_rescan">Originál se změnil. Prohledejte znovu.</string>
+    <string name="archive.source_gone">Originál už v této cestě není.</string>
+    <string name="archive.trash_failed">macOS nemohl soubor přesunout do koše.</string>
+
+    <string name="archiving.agree">Tento soubor na cestách nepotřebuji</string>
+    <string name="archiving.choose_nas">Nejdřív vyberte složku na svém NAS.</string>
+    <string name="archiving.compared_again">Těsně před přesunem se všechny kopie porovnají ještě jednou.</string>
+    <string name="archiving.different">Pokud se obsah liší, kopie dostane vlastní název. Nic se nepřepíše.</string>
+    <string name="archiving.footer">Vybráno %1$s, zbývá zkopírovat: %2$s. Soubory na Macu zůstanou, dokud je jeden po druhém nepotvrdíte.</string>
+    <string name="archiving.goes_to_trash">Půjde do koše</string>
+    <string name="archiving.no_copy">Zatím bez kopie</string>
+    <string name="archiving.no_tasks">Žádné otevřené úkoly</string>
+    <string name="archiving.no_tasks.why">Soubory, které zkopírujete na NAS, se tu objeví ke kontrole a potvrzení.</string>
+    <string name="archiving.none">Zatím nic nevybráno</string>
+    <string name="archiving.none.why">Návrh ukazuje, co vám na Macu nejspíš nebude chybět. Můžete vybírat i sami v části Místo na disku.</string>
+    <string name="archiving.not_found">Zatím nenalezeno</string>
+    <string name="archiving.second_copy">Druhá kopie</string>
+    <string name="archiving.stays_on_nas">Zůstává na NAS</string>
+    <string name="archiving.subtitle">Zkopírovat, zkontrolovat, ověřit zálohu a teprve pak uklidit.</string>
+    <string name="archiving.tab_confirm">2. Zkontrolovat a potvrdit, %1$s</string>
+    <string name="archiving.tab_copy">1. Zkopírovat na NAS</string>
+    <string name="archiving.unreachable">%1$s, při prohledávání nedostupný</string>
+
+    <string name="backup.choose">Vyberte složku pro zálohy, aby šlo tuto verzi potvrdit.</string>
+    <string name="backup.none_yet">Záloha s přesně touto verzí se zatím nenašla.</string>
+    <string name="backup.overlap">Složka pro zálohy se překrývá se složkou na Macu nebo na NAS, takže se nepočítá jako záloha.</string>
+    <string name="backup.same_storage">Záloha je na stejném úložišti jako složka NAS, takže není nezávislá.</string>
+    <string name="backup.unreachable">Složka pro zálohy není dostupná.</string>
+
+    <string name="build_result">Výsledek sestavení %1$s</string>
+    <string name="build_result.what">Vše, co sestavil %1$s.</string>
+
+    <string name="built.title">výsledek sestavení (%1$s)</string>
+    <string name="built.what">Mezivýsledky, které vznikají samy při spuštění nebo sestavení.</string>
+
+    <string name="busy">Pracuje se</string>
+
+    <string name="button.arrange_access">Vyřídit jednou provždy</string>
+    <string name="button.ask">Zeptat se</string>
+    <string name="button.back">Zpět</string>
+    <string name="button.bring_back">Vrátit na Mac</string>
+    <string name="button.cancel">Zrušit</string>
+    <string name="button.change">Změnit</string>
+    <string name="button.check_proposal">Zkontrolovat tento návrh</string>
+    <string name="button.choose_all">Vybrat vše, %1$s</string>
+    <string name="button.choose_backup">Vybrat složku pro zálohy</string>
+    <string name="button.choose_duplicates">Vybrat v duplikátech</string>
+    <string name="button.choose_folder">Vybrat složku</string>
+    <string name="button.choose_suggested">Všude vybrat doporučení</string>
+    <string name="button.clear_choice">Zrušit výběr</string>
+    <string name="button.clear_choices">Zrušit všechny volby</string>
+    <string name="button.clear_filters">Zrušit filtry</string>
+    <string name="button.clear_selection">Odznačit vše</string>
+    <string name="button.close">Zavřít</string>
+    <string name="button.connect">Připojit</string>
+    <string name="button.connect_nas">Připojit NAS</string>
+    <string name="button.continue">Pokračovat</string>
+    <string name="button.continue_with">Pokračovat s %1$s</string>
+    <string name="button.copy">Zkopírovat</string>
+    <string name="button.copy_to_nas">Zkopírovat na NAS</string>
+    <string name="button.count_apps">Spočítat aplikace</string>
+    <string name="button.count_files">Spočítat soubory</string>
+    <string name="button.delete">Odstranit</string>
+    <string name="button.delete_dots">Odstranit…</string>
+    <string name="button.find">Podívat se, co může pryč</string>
+    <string name="button.find_duplicates">Najít duplikáty</string>
+    <string name="button.find_first">Nejdřív ukázat, co může pryč</string>
+    <string name="button.give_access">Povolit přístup</string>
+    <string name="button.ignore">Ignorovat</string>
+    <string name="button.in_finder">Ve Finderu</string>
+    <string name="button.make_package">Vytvořit balíček</string>
+    <string name="button.move_to_trash">Přesunout do koše</string>
+    <string name="button.never">Nikdy neuklízet</string>
+    <string name="button.not_now">Teď ne</string>
+    <string name="button.open_in_space">Otevřít v části Místo na disku</string>
+    <string name="button.open_page">Otevřít správnou stránku</string>
+    <string name="button.open_terminal">Otevřít Terminál</string>
+    <string name="button.open_trash">Otevřít koš</string>
+    <string name="button.park">Odložit na NAS</string>
+    <string name="button.pin">Připnout</string>
+    <string name="button.prepare_archive">Připravit archivaci</string>
+    <string name="button.prepare_clean">Připravit úklid</string>
+    <string name="button.prepare_copy">Připravit kopírování</string>
+    <string name="button.preview">Náhled</string>
+    <string name="button.put_all_back">Vrátit vše zpět</string>
+    <string name="button.put_back">Vrátit zpět</string>
+    <string name="button.recheck">Vše znovu zkontrolovat</string>
+    <string name="button.reconnect">Připojit znovu</string>
+    <string name="button.recount">Spočítat znovu</string>
+    <string name="button.remove_task">Odebrat ze seznamu</string>
+    <string name="button.reopen">Znovu otevřít %1$s</string>
+    <string name="button.rescan">Prohledat znovu</string>
+    <string name="button.review_clean">Projít a uklidit</string>
+    <string name="button.scan">Prohledat</string>
+    <string name="button.scan_files">Prohledat mé soubory</string>
+    <string name="button.search_again">Hledat znovu</string>
+    <string name="button.second_copy">Vytvořit druhou kopii</string>
+    <string name="button.share">Sdílet tento výsledek</string>
+    <string name="button.share_space">Nechat vše, sdílet místo</string>
+    <string name="button.show">Ukázat</string>
+    <string name="button.show_in_finder">Zobrazit ve Finderu</string>
+    <string name="button.show_on_map">Ukázat na mapě</string>
+    <string name="button.stays_on_mac">Zůstává na Macu</string>
+    <string name="button.stop">Zastavit</string>
+    <string name="button.take_off">Odebrat z Macu</string>
+    <string name="button.to_overview">Zpět na přehled</string>
+    <string name="button.to_settings">Přejít do Nastavení</string>
+    <string name="button.to_space">Přejít do části Místo na disku</string>
+    <string name="button.trash_this">Přesunout tento do koše</string>
+    <string name="button.unpin">Odepnout</string>
+    <string name="button.use_this">Použít tuto</string>
+    <string name="button.verify_copies">Zkontrolovat kopie</string>
+    <string name="button.view">Prohlédnout</string>
+    <string name="button.view_app">Prohlédnout aplikaci</string>
+    <string name="button.view_in_cleanup">Prohlédnout v Úklidu</string>
+    <string name="button.view_per_app">Prohlédnout podle aplikací</string>
+    <string name="button.view_proposal">Prohlédnout návrh</string>
+    <string name="button.view_selection">Prohlédnout výběr</string>
+
+    <string name="cache.effect">Aplikace vše stáhne znovu. Než to uklidíte, aplikaci ukončete.</string>
+    <string name="cache.title">Mezipaměť %1$s</string>
+    <string name="cache.what">Dočasné soubory této aplikace, například už načtené obrázky a stránky.</string>
+
+    <string name="changed_during_check">%1$s: během kontroly došlo ke změně.</string>
+
+    <string name="changed_since_scan">%1$s: od prohledání došlo ke změně.</string>
+
+    <string name="changed_since_scan_rescan">%1$s: od prohledání došlo ke změně. Prohledejte znovu.</string>
+
+    <string name="checking">Kontroluji…</string>
+
+    <string name="choose_item">Vybrat %1$s</string>
+
+    <string name="clean.changed">%1$s: od hledání došlo ke změně. Hledejte znovu.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s položka se od minule změnila a zůstává. Nejdřív si ji znovu prohlédněte.</item>
+        <item quantity="few">%1$s položky se od minule změnily a zůstávají. Nejdřív si je znovu prohlédněte.</item>
+        <item quantity="other">%1$s položek se od minule změnilo a zůstává. Nejdřív si je znovu prohlédněte.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Vrátí se samo, až projekt znovu spustíte nebo sestavíte. Jednou to potrvá déle.</string>
+    <string name="clean.effect.packages">Projekt se spustí, až balíčky znovu stáhnete.</string>
+    <string name="clean.effect.rebuild">Tohle budete muset sami znovu sestavit.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">Zkontrolována %1$s složka</item>
+        <item quantity="few">Zkontrolovány %1$s složky</item>
+        <item quantity="other">Zkontrolováno %1$s složek</item>
+    </plurals>
+    <string name="clean.linked">Tuto složku používá přes odkaz i projekt %1$s.</string>
+    <string name="clean.no_longer_safe">Už není jisté, že %1$s může bezpečně pryč. Hledejte znovu.</string>
+    <string name="clean.no_package_list">Seznam balíčků se nenašel, takže později možná nebudete vědět, co tu bylo.</string>
+    <string name="clean.no_versions">Nikde není uvedeno, jaké přesné verze tu jsou. Později možná dostanete novější a starý projekt kvůli nim může přestat fungovat.</string>
+    <string name="clean.now_synced">%1$s je ve složce, která se po hledání začala synchronizovat s jiným místem. Hledejte znovu.</string>
+    <string name="clean.outside_home">%1$s je mimo vaši domovskou složku.</string>
+    <string name="clean.partly_unreadable">Část aplikace přečíst nesměla, takže není zkontrolováno vše.</string>
+    <string name="clean.pinned">%1$s: připnuto.</string>
+    <string name="clean.quit_first">Nejdřív ukončete %1$s. Potom může pryč %2$s.</string>
+    <string name="clean.rechecking">Kontroluji, zda vše stále platí</string>
+    <string name="clean.release">Je tu verze vaší aplikace připravená k vydání. Pokud ji ještě potřebujete, nechte si ji.</string>
+    <string name="clean.searching">Hledám, co může pryč</string>
+    <string name="clean.tracked">Tato složka je uložená v gitu, takže to nemusí být jen výsledek sestavení.</string>
+    <string name="clean.use_tool">%1$s ukliďte pomocí samotného programu.</string>
+
+    <string name="cleanup.choose_safe">Vybrat vše bezpečné</string>
+    <string name="cleanup.choose_safe_in">Vybrat vše bezpečné v %1$s</string>
+    <string name="cleanup.confirm">Vše půjde do koše. Když si to rozmyslíte, jedním kliknutím to vrátíte.</string>
+    <string name="cleanup.denied">Není zkontrolováno vše</string>
+    <string name="cleanup.denied.one">macOS nedovolil aplikaci podívat se všude, například do %1$s. Může tam být víc.</string>
+    <string name="cleanup.goes">Tohle půjde do koše</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s položka, celkem asi %2$s. Chcete-li ji nechat, zrušte zaškrtnutí.</item>
+        <item quantity="few">%1$s položky, celkem asi %2$s. Chcete-li něco nechat, zrušte zaškrtnutí.</item>
+        <item quantity="other">%1$s položek, celkem asi %2$s. Chcete-li něco nechat, zrušte zaškrtnutí.</item>
+    </plurals>
+    <string name="cleanup.move">Přesunout %1$s do koše</string>
+    <string name="cleanup.not_yet">Zatím se nehledalo</string>
+    <string name="cleanup.not_yet.why">Aplikace se dívá na známá místa a do vašich projektů. Dívání nic nemění.</string>
+    <string name="cleanup.nothing.why">Na známých místech není nic velkého. Tady je váš Mac už uklizený.</string>
+    <string name="cleanup.subtitle">Co si programy uložily a projekty, na kterých už nepracujete.</string>
+
+    <string name="column.file">Soubor</string>
+    <string name="column.freed">Uvolní se</string>
+    <string name="column.name">Název</string>
+    <string name="column.nas_copy">Kopie na NAS</string>
+    <string name="column.project">Projekt</string>
+    <string name="column.share">Podíl</string>
+    <string name="column.size">Velikost</string>
+    <string name="column.type">Druh</string>
+    <string name="column.unchanged">Beze změny</string>
+    <string name="column.which_stays">Která kopie zůstane?</string>
+
+    <string name="compare.photos">Hledám podobné fotky: %1$s z %2$s, u %3$s</string>
+    <string name="compare.progress">%1$s, %2$s z %3$s souborů, u %4$s</string>
+    <string name="compare.quick">Rychlé porovnání</string>
+    <string name="compare.quick_nas">Rychlé porovnání s NAS</string>
+    <string name="compare.read">Porovnáno %1$s z %2$s</string>
+    <string name="compare.videos">Hledám podobná videa: %1$s z %2$s, u %3$s</string>
+
+    <string name="connection_lost">Připojení nebo čtení se přerušilo. Zkuste to znovu.</string>
+
+    <string name="copied">Zkopírováno</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s den</item>
+        <item quantity="few">%1$s dny</item>
+        <item quantity="other">%1$s dní</item>
+    </plurals>
+
+    <string name="derived_data.what">Mezivýsledky Xcode.</string>
+
+    <string name="device_support.effect">Xcode to znovu stáhne, až připojíte zařízení s touto verzí.</string>
+    <string name="device_support.title">Podpora pro %1$s</string>
+    <string name="device_support.version">Podpora pro %1$s %2$s</string>
+    <string name="device_support.what">Pomocné soubory pro hledání chyb na připojeném zařízení, pro každou verzi systému.</string>
+
+    <string name="disk.free">Volné</string>
+    <string name="disk.label">Disk: %1$s</string>
+    <string name="disk.other">Ostatní obsazené</string>
+    <string name="disk.safe">Může pryč</string>
+    <string name="disk.used">Obsazené</string>
+
+    <string name="docker.effect">Tento soubor sami nevyhazujte, přišli byste i o databáze. Příkaz odstraní zastavené kontejnery a nepoužívané obrazy a nejdřív se vás zeptá.</string>
+    <string name="docker.what">Vše, co ukládá Docker: obrazy, kontejnery a data, například databáze.</string>
+
+    <string name="duplicate.not_equal">Soubory už nejsou stejné.</string>
+    <string name="duplicate.one_gone">Jeden z obou souborů už neexistuje.</string>
+    <string name="duplicate.only_apfs">Sdílení místa funguje jen v rámci jednoho disku Macu (APFS).</string>
+    <string name="duplicate.same_file">Obě cesty vedou ke stejnému souboru.</string>
+
+    <string name="duplicates.all_stay">Všechny soubory zůstanou</string>
+    <string name="duplicates.always_stays">Vždy zůstane: %1$s</string>
+    <string name="duplicates.busy.why">Nahoře vidíte, jak je aplikace daleko. Mapa v části Místo na disku je hotová.</string>
+    <string name="duplicates.can_free">Může se uvolnit asi %1$s, když si z každé skupiny necháte jednu kopii.</string>
+    <string name="duplicates.choose">U každé skupiny vyberte, která kopie zůstane.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">K úklidu vybrán %1$s soubor, celkem %2$s.</item>
+        <item quantity="few">K úklidu vybrány %1$s soubory, celkem %2$s.</item>
+        <item quantity="other">K úklidu vybráno %1$s souborů, celkem %2$s.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Každá dvojice se nejdřív ještě jednou porovná. Stará kopie půjde do koše.</string>
+    <string name="duplicates.confirm_trash">Každá dvojice se těsně před přesunem znovu porovná. Aplikace koš nevysypává.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s kopie po %2$s</item>
+        <item quantity="few">%1$s kopie po %2$s</item>
+        <item quantity="other">%1$s kopií po %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Je to správně?</string>
+    <string name="duplicates.none">Žádné duplicitní soubory</string>
+    <string name="duplicates.none.why">Nenašly se žádné soubory s přesně stejným obsahem.</string>
+    <string name="duplicates.none_cost">Nejsou tu žádné duplikáty, které by zabíraly místo.</string>
+    <string name="duplicates.not_all">Ještě není porovnáno vše</string>
+    <string name="duplicates.not_all.why">Aplikace hledá kopie s přesně stejným obsahem. Co už je porovnané, zůstává uložené.</string>
+    <string name="duplicates.review">Posuďte sami, %1$s</string>
+    <string name="duplicates.share.why">macOS umí obsah stejných souborů uložit jen jednou. Ničeho si nevšimnete: když později jeden změníte, druhý se nezmění.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Nechat %1$s soubor sdílet místo</item>
+        <item quantity="few">Nechat %1$s soubory sdílet místo</item>
+        <item quantity="other">Nechat %1$s souborů sdílet místo</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">Je tu %1$s skupina se stejným obsahem, ale už na disku místo sdílí. Úklid nic nepřinese.</item>
+        <item quantity="few">Jsou tu %1$s skupiny se stejným obsahem, ale už na disku místo sdílejí. Úklid nic nepřinese.</item>
+        <item quantity="other">Je tu %1$s skupin se stejným obsahem, ale už na disku místo sdílejí. Úklid nic nepřinese.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Ještě %1$s skupina už místo sdílí a není tu uvedená.</item>
+        <item quantity="few">Ještě %1$s skupiny už místo sdílejí a nejsou tu uvedené.</item>
+        <item quantity="other">Ještě %1$s skupin už místo sdílí a není tu uvedeno.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Sdílí místo s</string>
+    <string name="duplicates.similar_stopped">Tohle jsou všechny přesné kopie. Hledání podobných fotek a videí bylo zastaveno.</string>
+    <string name="duplicates.still_similar">Tohle jsou všechny přesné kopie. Aplikace ještě hledá podobné fotky a videa. Nepotřebujete to? Klikněte nahoře na Zastavit a můžete tu hned pokračovat.</string>
+    <string name="duplicates.subtitle">Najděte kopie s přesně stejným obsahem.</string>
+    <string name="duplicates.suggestion">Doporučení: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Přesně stejné, %1$s skupina</item>
+        <item quantity="few">Přesně stejné, %1$s skupiny</item>
+        <item quantity="other">Přesně stejné, %1$s skupin</item>
+    </plurals>
+    <string name="duplicates.title">Duplicitní soubory</string>
+    <string name="duplicates.trash.why">Vlevo je to, co půjde do koše, vpravo to, co zůstane.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Přesunout %1$s soubor do koše</item>
+        <item quantity="few">Přesunout %1$s soubory do koše</item>
+        <item quantity="other">Přesunout %1$s souborů do koše</item>
+    </plurals>
+    <string name="duplicates.unfinished">Aplikace ještě porovnává, nebo s tím přestala.</string>
+    <string name="duplicates.up_to">až %1$s</string>
+
+    <string name="editor.cache">%1$s, mezipaměť</string>
+    <string name="editor.code">%1$s, uložený kód</string>
+    <string name="editor.code_cache">%1$s, mezipaměť kódu</string>
+    <string name="editor.effect">%1$s to znovu vytvoří a jednou se spustí pomaleji.</string>
+    <string name="editor.extensions">%1$s, rozšíření</string>
+    <string name="editor.what">Dočasné soubory %1$s. Vaše nastavení a konverzace jsou jinde.</string>
+
+    <string name="emulator.effect">Telefon i vše v něm zmizí. Nový si můžete vytvořit v Android Studiu.</string>
+    <string name="emulator.name">Telefon Android %1$s</string>
+    <string name="emulator.title">Emulátor Androidu</string>
+    <string name="emulator.what">Simulovaný telefon s Androidem, s aplikacemi a daty, které jste do něj dali.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s soubor</item>
+        <item quantity="few">%1$s soubory</item>
+        <item quantity="other">%1$s souborů</item>
+    </plurals>
+
+    <string name="filter.any_age">Jakékoli stáří</string>
+    <string name="filter.any_nas">Jakýkoli stav NAS</string>
+    <string name="filter.any_size">Jakákoli velikost</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Od %1$s dne</item>
+        <item quantity="few">Od %1$s dnů</item>
+        <item quantity="other">Od %1$s dnů</item>
+    </plurals>
+    <string name="filter.from_size">Od %1$s</string>
+    <string name="filter.name">Hledat podle názvu</string>
+    <string name="filter.one_year">Od 1 roku</string>
+    <string name="filter.sort">Druh: %1$s</string>
+
+    <string name="folder.build">Často výsledek sestavení aplikace.</string>
+    <string name="folder.cache">Dočasné soubory programů v Terminálu, například modely AI z Hugging Face.</string>
+    <string name="folder.cargo">Balíčky a nástroje Rustu.</string>
+    <string name="folder.claude">Konverzace a nastavení Claude Code.</string>
+    <string name="folder.codex">Konverzace a nastavení Codexu.</string>
+    <string name="folder.cursor">Rozšíření a nastavení Cursoru.</string>
+    <string name="folder.deriveddata">Mezivýsledky Xcode. Xcode je vytvoří znovu.</string>
+    <string name="folder.dist">Často sestavená verze aplikace nebo webu.</string>
+    <string name="folder.docker">Nastavení Dockeru. Obrazy jsou jinde.</string>
+    <string name="folder.downloads">Vše, co jste kdy stáhli. Často je tu hodně věcí, které byly potřeba jen jednou.</string>
+    <string name="folder.ds_store">Finder si tu pamatuje, jak složka vypadá.</string>
+    <string name="folder.git">Historie projektu. Když tuto složku odstraníte, přijdete o všechny staré verze.</string>
+    <string name="folder.gradle">Stažené soubory a mezivýsledky Gradlu, který sestavuje aplikace pro Android a v Kotlinu.</string>
+    <string name="folder.library">Sem si aplikace ukládají data, nastavení a mezipaměť. Lepší je vybírat v Úklidu než do této složky chodit sami.</string>
+    <string name="folder.library_android">Android SDK, které je potřeba k sestavování aplikací pro Android.</string>
+    <string name="folder.library_application_support">Data vašich aplikací, například databáze, konverzace a projekty. Nechte je být.</string>
+    <string name="folder.library_caches">Dočasné soubory aplikací. Obrazovka Úklid ukazuje, co může pryč.</string>
+    <string name="folder.library_cloudstorage">Vaše soubory, například na Disku Google, v Dropboxu nebo OneDrivu.</string>
+    <string name="folder.library_containers">Chráněná data jednotlivých aplikací. Nechte je být.</string>
+    <string name="folder.library_developer">Vše z Xcode: simulátory, výsledky sestavení a pomocné soubory.</string>
+    <string name="folder.library_group_containers">Data, která spolu sdílejí aplikace stejného výrobce. Nechte je být.</string>
+    <string name="folder.library_mail">Vaše e-maily se všemi přílohami.</string>
+    <string name="folder.library_messages">Vaše zprávy se všemi fotkami a videi, které jste dostali.</string>
+    <string name="folder.library_mobile_documents">Vaše soubory na iCloud Drivu. Co tu vyhodíte, zmizí i z vašich ostatních zařízení.</string>
+    <string name="folder.library_photos">Pomocné soubory aplikace Fotky.</string>
+    <string name="folder.lmstudio">Modely AI a konverzace z LM Studia.</string>
+    <string name="folder.m2">Knihovny pro projekty v Javě a Kotlinu.</string>
+    <string name="folder.next">Mezivýsledky webu v Next.js.</string>
+    <string name="folder.node_modules">Balíčky od jiných, na kterých stojí projekt v JavaScriptu. Znovu je stáhnete příkazem npm install.</string>
+    <string name="folder.npm">Stažené soubory, které si nechává npm.</string>
+    <string name="folder.nvm">Nainstalované verze Node.js.</string>
+    <string name="folder.ollama">Modely AI, které jste stáhli přes Ollama.</string>
+    <string name="folder.pods">Balíčky od jiných pro aplikaci na iPhone.</string>
+    <string name="folder.rustup">Nainstalované verze Rustu.</string>
+    <string name="folder.ssh">Vaše klíče k přihlašování na servery a GitHub. Nikdy na ně nesahejte.</string>
+    <string name="folder.target">Často výsledek sestavení projektu v Rustu nebo Javě.</string>
+    <string name="folder.trash">Koš. Místo se uvolní, až ho vysypete.</string>
+    <string name="folder.venv">Samostatný Python s balíčky pro jeden projekt.</string>
+    <string name="folder.vscode">Rozšíření Visual Studio Code.</string>
+
+    <string name="folder_name.backup">Složka pro zálohy</string>
+    <string name="folder_name.choose.backup">Vyberte složku pro zálohy</string>
+    <string name="folder_name.choose.mac">Vyberte složku na Macu</string>
+    <string name="folder_name.choose.nas">Vyberte složku NAS</string>
+    <string name="folder_name.mac">Složka na Macu</string>
+    <string name="folder_name.nas">Složka NAS</string>
+
+    <string name="goal.clean">Uklidit, co může bezpečně pryč</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Uklidit a potom %1$s soubor, celkem %2$s</item>
+        <item quantity="few">Uklidit a potom %1$s soubory, celkem %2$s</item>
+        <item quantity="other">Uklidit a potom %1$s souborů, celkem %2$s</item>
+    </plurals>
+    <string name="goal.easy">Zvládnete to bez zásahu do vlastních souborů</string>
+    <plurals name="goal.enough">
+        <item quantity="one">Stačí %1$s soubor, celkem %2$s</item>
+        <item quantity="few">Stačí %1$s soubory, celkem %2$s</item>
+        <item quantity="other">Stačí %1$s souborů, celkem %2$s</item>
+    </plurals>
+    <string name="goal.footer">Tohle je návrh. Nic nebylo zaškrtnuto ani přesunuto. Skutečná úspora může být menší.</string>
+    <string name="goal.label">Cíl</string>
+    <string name="goal.max">%1$s je maximum pro toto prohledání</string>
+    <string name="goal.maybe">Možná nebudete muset sahat na vlastní soubory.</string>
+    <string name="goal.none">Není co navrhnout</string>
+    <string name="goal.none.why">Nejsou tu žádné duplikáty ani soubory, které by odpovídaly počátečnímu filtru. V Nastavení ho můžete rozšířit.</string>
+    <string name="goal.not_needed">není potřeba</string>
+    <string name="goal.order">Pořadí: nejdřív to, co si programy samy znovu vytvoří, pak to, co už je na NAS, pak to, co se musí zkopírovat, a nakonec duplikáty.</string>
+    <string name="goal.subtitle">Aplikace soubory seřadí. Rozhodnutí je na vás.</string>
+    <string name="goal.title">Kolik místa chcete uvolnit?</string>
+
+    <string name="gone">%1$s už neexistuje.</string>
+
+    <string name="group.ai_models">Modely AI</string>
+    <string name="group.ai_models.why">Modely, které běží místně, často několik gigabajtů každý. Později je můžete stáhnout znovu.</string>
+    <string name="group.app_building">Vývoj aplikací</string>
+    <string name="group.app_building.why">Soubory z Xcode a Android Studia, například výsledky sestavení a simulované telefony.</string>
+    <string name="group.caches">Dočasné soubory aplikací</string>
+    <string name="group.caches.why">Říká se jim také mezipaměť. Aplikace si je sama znovu vytvoří.</string>
+    <string name="group.containers">Docker a virtuální počítače</string>
+    <string name="group.containers.why">Jeden velký soubor, kam Docker ukládá vše: obrazy, kontejnery a databáze.</string>
+    <string name="group.editors">Editory a asistenti AI</string>
+    <string name="group.editors.why">Dočasné soubory programů, ve kterých píšete kód.</string>
+    <string name="group.installers">Instalační soubory</string>
+    <string name="group.installers.why">Obrazy disků a instalátory ve složce Stahování. Když je aplikace nainstalovaná, většinou už nejsou potřeba.</string>
+    <string name="group.packages">Stažené soubory npm, pip a dalších</string>
+    <string name="group.packages.why">Dříve stažené balíčky. Zrychlí příští instalaci a k ničemu jinému neslouží.</string>
+    <string name="group.projects">Balíčky a výsledky sestavení</string>
+    <string name="group.projects.why">Kód od jiných a mezivýsledky, které vznikají při sestavování. Váš vlastní kód tu není.</string>
+    <string name="group.quiet">Spící projekty</string>
+    <string name="group.quiet.why">Projekty, na které jste měsíce nesáhli. Aplikace kontroluje, zda je vaše práce i online, například na GitHubu.</string>
+    <string name="group.worktrees">Další git worktree</string>
+    <string name="group.worktrees.why">Kopie projektu, ve kterých jste vy nebo asistent AI pracovali na samostatném úkolu.</string>
+
+    <string name="history.app_all">Aplikace s daty a mezipamětí</string>
+    <string name="history.app_gone">Už není na Macu</string>
+    <string name="history.app_new">Nové na Macu</string>
+    <string name="history.comparing">Porovnávám měření</string>
+    <string name="history.elsewhere">Jinde v %1$s</string>
+    <string name="history.first">Tohle je první měření</string>
+    <string name="history.first.why">Odteď si Spacio každý den pamatuje, jak je co velké. Po příštím prohledání tu uvidíte, co přibylo nebo zmizelo.</string>
+    <string name="history.folders">Složky</string>
+    <string name="history.from_to">Z %1$s na %2$s.</string>
+    <string name="history.gone">Už neexistuje.</string>
+    <string name="history.in_folder">v %1$s</string>
+    <string name="history.in_home">ve vaší domovské složce</string>
+    <string name="history.larger">Přibylo</string>
+    <string name="history.loose">Jednotlivé soubory a malé složky</string>
+    <plurals name="history.more">
+        <item quantity="one">A %1$s menší, celkem %2$s.</item>
+        <item quantity="few">A %1$s menší, celkem %2$s.</item>
+        <item quantity="other">A %1$s menších, celkem %2$s.</item>
+    </plurals>
+    <string name="history.new">Nové</string>
+    <string name="history.no_app">Žádná aplikace se znatelně nezvětšila ani nezmenšila.</string>
+    <string name="history.no_apps_then">Vaše aplikace se tehdy nepočítaly. Objeví se tu při pozdějším porovnání.</string>
+    <string name="history.no_folder">Žádná složka se znatelně nezvětšila ani nezmenšila.</string>
+    <string name="history.no_sort">Žádný druh se znatelně nezvětšil ani nezmenšil.</string>
+    <string name="history.no_sorts_then">U tohoto prohledání se neuložilo rozdělení podle druhů.</string>
+    <string name="history.only_top">U tohoto prohledání se uložila jen velikost hlavních složek. Odteď si Spacio pamatuje i to, co v nich je.</string>
+    <string name="history.outside">mimo prohledanou složku</string>
+    <string name="history.outside.unknown">Při předchozím měření se neuložilo volné místo.</string>
+    <string name="history.outside.why">Podrobněji to Spacio rozdělit neumí. Může jít o samotný macOS, aktualizace, zálohy Time Machine a jiné uživatele.</string>
+    <string name="history.same">beze změny</string>
+    <string name="history.since">Od %1$s</string>
+    <string name="history.smaller">Ubylo</string>
+    <string name="history.sorts">Druhy</string>
+    <string name="history.subtitle">Podívejte se, které složky, aplikace a soubory se zvětšily nebo zmenšily.</string>
+    <string name="history.title">Odkud se ten nárůst bere?</string>
+    <string name="history.was">Bylo %1$s</string>
+
+    <string name="home_folder">Domovská složka</string>
+
+    <string name="huggingface.what">Model nebo datová sada, kterou stáhl program v Pythonu.</string>
+
+    <string name="in_use_by">%1$s používá %2$s. Nejdřív tento program ukončete.</string>
+
+    <string name="in_use_now">%1$s právě používá %2$s. Nejdřív ho zastavte.</string>
+
+    <string name="installer.effect">Už nainstalovaná aplikace bude normálně fungovat dál.</string>
+    <string name="installer.what">Soubor k instalaci aplikace nebo systému.</string>
+
+    <string name="is_link">%1$s je odkaz na jiné místo.</string>
+
+    <string name="item.ask">Zkopírovat dotaz pro vašeho asistenta AI</string>
+    <string name="item.caution">Pozor</string>
+    <string name="item.changed">Poslední změna</string>
+    <string name="item.come_back">Takto to později získáte zpět:</string>
+    <string name="item.come_back_project">Takto to získáte zpět, ve složce projektu:</string>
+    <string name="item.comeback_short">Jak získat zpět: %1$s</string>
+    <string name="item.command">Vložte tento příkaz do aplikace Terminál a stiskněte Return:</string>
+    <string name="item.copied">Zkopírováno, vložte to například do Claude Code</string>
+    <string name="item.effect">Čeho si všimnete?</string>
+    <string name="item.project_changed">Projekt se změnil</string>
+    <string name="item.recent">Bezpečné, ale nedávno použité</string>
+    <string name="item.what">Co to je?</string>
+    <string name="item.where">Kde to je?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s položka</item>
+        <item quantity="few">%1$s položky</item>
+        <item quantity="other">%1$s položek</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">Vybrána %1$s položka, celkem asi %2$s.</item>
+        <item quantity="few">Vybrány %1$s položky, celkem asi %2$s.</item>
+        <item quantity="other">Vybráno %1$s položek, celkem asi %2$s.</item>
+    </plurals>
+    <string name="items.safe">%1$s, z toho %2$s může bezpečně pryč</string>
+
+    <string name="jetbrains.effect">Program index znovu vytvoří, což trvá několik minut. Zmizí i místní historie vašich souborů.</string>
+    <string name="jetbrains.name">Index %1$s</string>
+    <string name="jetbrains.what">Index, podle kterého program JetBrains rychle prohledává váš kód.</string>
+
+    <string name="keep.duplicate">Duplikát</string>
+    <string name="keep.mac">Nechat na Macu</string>
+    <string name="keep.nas">Na NAS?</string>
+
+    <string name="keep_item">Nechat %1$s</string>
+
+    <string name="kind.archive">Archiv</string>
+    <string name="kind.document">Dokument</string>
+    <string name="kind.other">Ostatní</string>
+    <string name="kind.photo">Fotka</string>
+
+    <string name="konan.effect">Při příštím sestavení se stáhne znovu.</string>
+    <string name="konan.what">Kompilátory a knihovny pro aplikace v Kotlinu na iPhonu a Macu.</string>
+
+    <string name="library.leftover">Pravděpodobně zbytky</string>
+    <string name="library.leftover.why">Zřejmě patří aplikacím, které už na Macu nejsou, a nejméně 180 dní se nezměnily. Než něco odstraníte, podívejte se dovnitř.</string>
+    <string name="library.shared">Sdílené aplikacemi</string>
+    <string name="library.shared.why">Tuto složku používá více aplikací. Proto se nezapočítává k žádné z nich.</string>
+    <string name="library.system">macOS a nástroje</string>
+    <string name="library.system.why">Nechte to být. Co přesto může pryč, najdete v Úklidu.</string>
+    <string name="library.unknown">Neznámé</string>
+    <string name="library.unknown.why">Spacio neví jistě, ke kterému programu to patří. Může to být část pluginu, programu na pozadí nebo příkazu Terminálu.</string>
+
+    <string name="limit.app_store">přes App Store</string>
+    <string name="limit.app_store.why">Tuto aplikaci nainstaloval App Store nebo správce. Spacio ji přesunout nesmí.</string>
+    <string name="limit.apple">od Applu</string>
+    <string name="limit.apple.why">Tato aplikace je od Applu a je spjatá s macOS. Lepší je ji později znovu získat z App Storu.</string>
+    <string name="limit.finder">přes Finder</string>
+    <string name="limit.finder.why">Tuto aplikaci nainstaloval App Store nebo správce. Odstraňte ji ve Finderu, macOS k tomu chce vaše heslo.</string>
+    <string name="limit.finder_apple.why">Tato aplikace je od Applu. Pokud ji opravdu nepotřebujete, odstraňte ji ve Finderu.</string>
+    <string name="limit.maker">přes výrobce</string>
+    <string name="limit.maker.why">Tato aplikace má části i mimo sebe, jako VPN nebo antivirus. Použijte odinstalátor od výrobce, jinak něco poběží dál.</string>
+    <string name="limit.place">jiné místo</string>
+    <string name="limit.place.why">Tato aplikace není na obvyklém místě.</string>
+    <string name="limit.self">tohle je Spacio</string>
+    <string name="limit.self.why">Spacio nemůže odstranit samo sebe.</string>
+    <string name="limit.service">služba na pozadí</string>
+    <string name="limit.service.why">Výrobce této aplikace nainstaloval službu na pozadí mimo aplikaci. Do balíčku se nedostane.</string>
+    <string name="limit.shielded">chráněná</string>
+    <string name="limit.shielded.why">macOS chrání data této aplikace. Vrácení pak není jisté, a proto ho Spacio nenabízí.</string>
+    <string name="limit.sync_app">synchronizuje složky</string>
+    <string name="limit.sync_app.why">Tato aplikace synchronizuje složky s jiným místem. Nejdřív to vypněte přímo v ní a potom ji odstraňte ve Finderu.</string>
+    <string name="limit.synced">synchronizuje se</string>
+    <string name="limit.synced.why">Část této aplikace je ve složce, která se synchronizuje s jiným místem.</string>
+    <string name="limit.system">hluboko v macOS</string>
+    <string name="limit.system.why">Část této aplikace je hluboko v macOS, například VPN, antivirus nebo připojení disku. Tato část s ní nepůjde a nejde ji jen tak vrátit.</string>
+    <string name="limit.unknown">nejde zkontrolovat</string>
+    <string name="limit.unknown.why">Spacio nedokázalo tuto aplikaci zkontrolovat, a proto ji nechává být.</string>
+
+    <string name="link.address">Název nebo IP adresa vašeho NAS</string>
+    <string name="link.connected">Připojeno. Aplikace tam vytvoří složku %1$s.</string>
+    <string name="link.example">například 192.168.1.20</string>
+    <string name="link.lost">Váš NAS není připojený</string>
+    <string name="link.lost.why">%1$s teď nejde najít. Je NAS zapnutý a jste ve stejné síti?</string>
+    <string name="link.no_folder">V %1$s nejde vytvořit složku. Zkontrolujte, zda tam smíte zapisovat.</string>
+    <string name="link.other">Jiná složka</string>
+    <string name="link.password">macOS se zeptá na jméno a heslo a může je uložit do svazku klíčů. %1$s je nevidí. Složka z Qsyncu se nehodí, protože zůstává i na Macu.</string>
+    <string name="link.share">%1$s na %2$s</string>
+    <string name="link.why">Funguje to přes sdílenou složku. Potom je soubor jen na NAS, takže Mac opravdu získá místo zpět.</string>
+
+    <string name="lmstudio.what">Model AI, který jste stáhli v LM Studiu.</string>
+
+    <string name="maven.effect">Stáhne se znovu. Knihovny, které jste sami vytvořili příkazem „mvn install“, musíte sestavit znovu.</string>
+    <string name="maven.what">Knihovny pro projekty v Javě a Kotlinu.</string>
+
+    <string name="menu.free_of">Volné %1$s z %2$s</string>
+    <string name="menu.full">Disk se plní</string>
+    <string name="menu.full.why">Volné je %1$s. Otevřete %2$s a podívejte se, co může pryč.</string>
+    <string name="menu.open">Otevřít %1$s</string>
+    <string name="menu.quit">Ukončit %1$s</string>
+
+    <string name="model.effect">Když budete chtít model znovu použít, stáhnete ho znovu. Model, který jste sami natrénovali, se nevrátí.</string>
+
+    <string name="moment.date">%1$s v %2$s</string>
+    <string name="moment.today">dnes v %1$s</string>
+    <string name="moment.yesterday">včera v %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s měsíc</item>
+        <item quantity="few">%1$s měsíce</item>
+        <item quantity="other">%1$s měsíců</item>
+    </plurals>
+
+    <string name="move.archives">Soubory zip</string>
+    <string name="move.archives.why">Komprimovaný soubor budete potřebovat, až ho rozbalíte.</string>
+    <string name="move.documents">Velké dokumenty</string>
+    <string name="move.documents.why">Můžete je otevírat i přímo z NAS.</string>
+    <string name="move.exports">Exporty</string>
+    <string name="move.exports.why">Tohle je hotový výsledek. Budete ho potřebovat, jen když si ho budete chtít znovu prohlédnout nebo sdílet.</string>
+    <string name="move.installers.why">Už nainstalované aplikace budou fungovat dál. Často je lze i znovu stáhnout, a pak stačí uklidit.</string>
+    <string name="move.media">Velké fotky a zvuk</string>
+    <string name="move.media.why">Jednotlivé soubory mimo vaše knihovny Fotek a Hudby.</string>
+    <string name="move.other">Tyto si projděte sami</string>
+    <string name="move.other.why">Aplikace tento druh souboru nezná. Přesuňte ho, jen když víte, že ho žádný program nepotřebuje.</string>
+    <string name="move.videos">Stará videa a nahrávky</string>
+    <string name="move.videos.why">Můžete se na ně dívat přímo z NAS. Pokud některé ještě používáte ve střihu, nechte ho tady.</string>
+
+    <string name="nas.checking">NAS: kontroluji…</string>
+    <string name="nas.copy">Také na NAS</string>
+    <string name="nas.free">NAS: volné %1$s</string>
+    <string name="nas.no_copy">Není na NAS</string>
+    <string name="nas.not_connected">NAS: teď nepřipojen</string>
+    <string name="nas.unknown">NAS nezkontrolován</string>
+
+    <string name="nas_no_answer">NAS nebo zálohovací disk přestal odpovídat. Originál je stále na Macu. Zkontrolujte připojení a zkuste to znovu.</string>
+
+    <string name="never_clean">%1$s je na seznamu Nikdy neuklízet.</string>
+
+    <string name="no_access">K %1$s není přístup.</string>
+
+    <string name="no_answer">%1$s neodpovídá.</string>
+
+    <string name="node.effect">Projekty, které tuto verzi používají, se spustí až po nové instalaci.</string>
+    <string name="node.what">Verze Node.js, kterou jste nainstalovali přes nvm, i s příslušnými nástroji.</string>
+
+    <string name="node_modules.what">Všechny balíčky od jiných, na kterých tento projekt stojí.</string>
+
+    <string name="not_chosen">Zatím nevybráno</string>
+
+    <string name="nothing_chosen">Zatím nic nevybráno.</string>
+
+    <string name="nothing_found">Nic se nenašlo</string>
+
+    <string name="ollama.effect">Později ho získáte zpět příkazem „ollama pull %1$s“.</string>
+    <string name="ollama.what">Model AI, který jste stáhli přes Ollama.</string>
+
+    <string name="only_in_cloud">%1$s je jen na iCloudu, ne na tomto Macu.</string>
+
+    <string name="only_in_cloud_download">%1$s je jen na iCloudu. Nejdřív to stáhněte ve Finderu.</string>
+
+    <string name="open_files.unknown">macOS nedokázal říct, které soubory se používají. Zkuste to za chvíli znovu.</string>
+
+    <string name="opening.title">Otevírám poslední výsledek</string>
+
+    <string name="overview.can_remake">Tohle všechno lze znovu vytvořit nebo stáhnout.</string>
+    <string name="overview.cleaned">Paráda, uklizeno %1$s</string>
+    <string name="overview.cleaned.why">Vše, co mohlo bezpečně pryč, je pryč. Níže je to, co si ještě můžete projít sami.</string>
+    <string name="overview.disk_after">Zaplnění disku pak klesne z %1$s % na %2$s %.</string>
+    <string name="overview.found_so_far">zatím nalezeno</string>
+    <string name="overview.full">Disk je zaplněný z %1$s %. Čím?</string>
+    <string name="overview.intro">%1$s zjistí, co na Macu máte, srozumitelně vysvětlí, co to je, a uklidí, co může bezpečně pryč. Často to nejsou vaše vlastní soubory, ale zbytky programů, projektů a modelů AI.</string>
+    <string name="overview.just_found">Právě nalezeno: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Dívání nic nemění.</string>
+    <string name="overview.nothing">Nenašlo se nic k úklidu. Vyberte Mapa, Kruhy nebo Seznam a uvidíte, kam vaše místo mizí.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">To je místo asi na %1$s fotku z telefonu.</item>
+        <item quantity="few">To je místo asi na %1$s fotky z telefonu.</item>
+        <item quantity="other">To je místo asi na %1$s fotek z telefonu.</item>
+    </plurals>
+    <string name="overview.places">Tady aplikace hledá</string>
+    <string name="overview.review_first">Nejdřív přesně uvidíte, co půjde pryč.</string>
+    <string name="overview.safe">může bezpečně pryč</string>
+    <string name="overview.searching">Aplikace prochází místa níže.</string>
+    <string name="overview.soon">Za chvíli u každé položky uvidíte, co to je a zda může bezpečně pryč. Zatím se nic nezměnilo.</string>
+    <string name="overview.tidy">Tady je váš Mac už uklizený</string>
+    <string name="overview.tidy.why">Není tu nic, co by mohlo pryč bez rozmyslu. Níže je to, co si můžete projít sami.</string>
+    <string name="overview.what">Co to místo zabírá?</string>
+    <string name="overview.where">Kam zmizelo místo na disku?</string>
+
+    <string name="own_files.duplicates">v duplicitních souborech</string>
+    <string name="own_files.duplicates.why">Soubory s přesně stejným obsahem.</string>
+    <string name="own_files.grown">navíc v %1$s</string>
+    <string name="own_files.grown.why">Nejvíc přibylo od %1$s.</string>
+    <string name="own_files.map">na mapě</string>
+    <string name="own_files.map.why">Projděte své složky a podívejte se, co je velké.</string>
+    <string name="own_files.nas">může na NAS</string>
+    <string name="own_files.nas.why">Dlouho nepoužité a nejspíš vám to nebude chybět.</string>
+    <string name="own_files.search">Hledat teď</string>
+    <string name="own_files.title">A vaše vlastní soubory?</string>
+    <string name="own_files.why">Najděte duplikáty a velké soubory, které jste dlouho neměnili. Trvá to déle, často několik minut.</string>
+
+    <string name="packages.built">%1$s, výsledky sestavení</string>
+    <string name="packages.dart">Dart a Flutter</string>
+    <string name="packages.effect">Příští instalace to znovu stáhne, takže potrvá o něco déle.</string>
+    <string name="packages.modules">Moduly %1$s</string>
+    <string name="packages.shared">Projekty s tímto skladem sdílejí soubory, takže se často uvolní méně místa, než je tu uvedeno.</string>
+    <string name="packages.unpacked">%1$s, rozbaleno</string>
+    <string name="packages.versions">Verze %1$s</string>
+    <string name="packages.what">Kopie balíčků, které kdysi stáhl %1$s.</string>
+
+    <string name="park.already_gone">%1$s už na Macu není.</string>
+    <string name="park.backup_full">Na zálohovacím disku není dost volného místa na druhou kopii.</string>
+    <string name="park.backup_same_name">Na zálohovacím disku už je balíček s tímto názvem.</string>
+    <string name="park.changed">%1$s: od odložení došlo ke změně. Odložte aplikaci znovu.</string>
+    <string name="park.changed_while_packing">%1$s: během balení došlo ke změně. Ukončete aplikaci a zkuste to znovu.</string>
+    <string name="park.checking">Kontroluji %1$s, část %2$s z %3$s</string>
+    <string name="park.checking_package">Kontroluji balíček %1$s</string>
+    <string name="park.differs">Balíček se liší od originálu. Na Macu se nic nezměnilo.</string>
+    <string name="park.failed">Zabalení se nezdařilo. Spacio možná nesmí v této aplikaci přečíst vše.</string>
+    <string name="park.incomplete">V balíčku není z této aplikace vše. Na Macu se nic nezměnilo.</string>
+    <string name="park.looking">Kontroluji %1$s</string>
+    <string name="park.odd_name">Složka v %1$s má název, který Spacio neumí bezpečně zabalit.</string>
+    <string name="park.other_nas">Balíček %1$s není ve vaší současné složce NAS. Vyberte tu složku znovu nebo aplikaci odložte ještě jednou.</string>
+    <string name="park.package_changed">Balíček se změnil. %1$s zůstává na Macu.</string>
+    <string name="park.packing">Balím %1$s, část %2$s z %3$s</string>
+    <string name="park.same_name">Balíček s tímto názvem už existuje. Zkuste to za minutu znovu.</string>
+    <string name="park.second_copy">Vytvářím druhou kopii</string>
+    <string name="park.second_copy_of">Vytvářím druhou kopii %1$s</string>
+    <string name="park.second_copy_wrong">Druhá kopie není v pořádku.</string>
+    <string name="park.unreadable">Balíček nejde správně přečíst zpět.</string>
+
+    <string name="part.app">Samotná aplikace</string>
+    <string name="part.app.why">Lze znovu nainstalovat.</string>
+    <string name="part.cache">Mezipaměť</string>
+    <string name="part.cache.why">Většinou může pryč, protože si ji aplikace znovu vytvoří.</string>
+    <string name="part.data">Data</string>
+    <string name="part.data.why">Nejdřív zkontrolujte. Mohou tu být nastavení, projekty nebo zprávy.</string>
+
+    <string name="partly_in_cloud">Část je jen na iCloudu. Odstranění může nejdřív spustit stahování.</string>
+
+    <string name="place.can_go">může jít</string>
+    <string name="place.chosen">vybráno</string>
+    <string name="place.mac">Váš Mac</string>
+    <string name="place.mac.free">Volné %1$s, brzy %2$s</string>
+    <string name="place.nas">Váš NAS</string>
+    <string name="place.nas.fits">Volné %1$s, takže se to vejde</string>
+    <string name="place.nas.none">Zatím nepřipojen</string>
+    <string name="place.nas.offline">Teď nepřipojen</string>
+    <string name="place.nas.too_small">Volné %1$s, najednou se to nevejde</string>
+
+    <string name="plan.copy_first">Nejdřív zkopírovat a zkontrolovat</string>
+    <string name="plan.duplicate">Duplikát, vy vyberete, který zůstane</string>
+    <string name="plan.on_nas">Už na NAS</string>
+
+    <string name="pods.what">Balíčky od jiných pro aplikaci na iPhone.</string>
+
+    <string name="project.active">Aktivní</string>
+    <string name="project.inactive">Neaktivní</string>
+    <string name="project.pinned">Připnuto</string>
+
+    <string name="project_cache">Mezipaměť %1$s projektu</string>
+    <string name="project_cache.what">Dočasné soubory %1$s.</string>
+
+    <string name="promise.local">Vše zůstává na vašem Macu</string>
+    <string name="promise.local.why">Aplikace čte složky a na internet nic neposílá.</string>
+    <string name="promise.plain">Srozumitelně vysvětleno</string>
+    <string name="promise.plain.why">U každé položky si přečtete, co to je a čeho si všimnete, až bude pryč.</string>
+    <string name="promise.undo">Vždy to můžete vrátit</string>
+    <string name="promise.undo.why">Vše půjde do koše. Když si to rozmyslíte, jedním kliknutím to vrátíte.</string>
+
+    <string name="proposal.backup">Je potřeba ještě jedna věc: druhá kopie</string>
+    <string name="proposal.backup.why">Kopírování na NAS už funguje. Originál může pryč, až když je kopie i na jiném úložišti, například na externím disku. Tak o nic nepřijdete, když se NAS porouchá.</string>
+    <string name="proposal.can_go">Tohle může jít</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">Vybrán %1$s soubor, %2$s. Originál zmizí, až když je kopie zkontrolovaná a každý soubor schválíte.</item>
+        <item quantity="few">Vybrány %1$s soubory, %2$s. Originál zmizí, až když je kopie zkontrolovaná a každý soubor schválíte.</item>
+        <item quantity="other">Vybráno %1$s souborů, %2$s. Originál zmizí, až když je kopie zkontrolovaná a každý soubor schválíte.</item>
+    </plurals>
+    <string name="proposal.none">Teď není co navrhnout</string>
+    <string name="proposal.none.why">Vše bylo nedávno použité, je moc malé, aby to stálo za to, nebo je na tom lépe na Macu.</string>
+    <string name="proposal.nothing_chosen">Zatím nic nevybráno. Bez vašeho souhlasu se nic nepřesune.</string>
+    <string name="proposal.on_nas">Už na vašem NAS</string>
+    <string name="proposal.quiet">Spící projekty, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s projekt, na který jste měsíce nesáhli. Celý projekt aplikace zatím přesunout neumí. Úklid u každého projektu ukazuje, zda je vaše práce i online.</item>
+        <item quantity="few">%1$s projekty, na které jste měsíce nesáhli. Celý projekt aplikace zatím přesunout neumí. Úklid u každého projektu ukazuje, zda je vaše práce i online.</item>
+        <item quantity="other">%1$s projektů, na které jste měsíce nesáhli. Celý projekt aplikace zatím přesunout neumí. Úklid u každého projektu ukazuje, zda je vaše práce i online.</item>
+    </plurals>
+    <string name="proposal.searching">Aplikace zjišťuje, co jste dlouho neotevřeli.</string>
+    <string name="proposal.stays">Tohle necháme na Macu</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Velké, nepoužité nejméně %1$s den a nejspíš vám to nebude chybět.</item>
+        <item quantity="few">Velké, nepoužité nejméně %1$s dny a nejspíš vám to nebude chybět.</item>
+        <item quantity="other">Velké, nepoužité nejméně %1$s dní a nejspíš vám to nebude chybět.</item>
+    </plurals>
+    <string name="proposal.title">Co může na váš NAS?</string>
+
+    <string name="protection.cloud">Je jen v cloudu</string>
+    <string name="protection.hidden">Neviditelný soubor nebo složka programu</string>
+    <string name="protection.library">Patří k aplikaci nebo spravované knihovně</string>
+    <string name="protection.project">Patří k vnitřním souborům projektu</string>
+    <string name="protection.synced">Je v synchronizované složce</string>
+    <string name="protection.system">Patří k macOS nebo k datům vašich aplikací</string>
+
+    <string name="python.title">Balíčky Pythonu</string>
+    <string name="python.what">Samostatný Python se všemi balíčky tohoto projektu.</string>
+
+    <string name="question.ask">Zatím se jen podívej a nic neodstraňuj. Srozumitelně vysvětli, co to je, jestli to ještě používám, co bez toho přestane fungovat a jestli by ses toho na mém místě zbavil.</string>
+    <string name="question.caution">- Pozor: %1$s</string>
+    <string name="question.come_back">- Jak získat zpět: %1$s</string>
+    <string name="question.command">- Navržený příkaz: %1$s</string>
+    <string name="question.explanation">- Vysvětlení z mé uklízecí aplikace: %1$s %2$s</string>
+    <string name="question.intro">Chci na Macu uvolnit místo a nejsem si jistý, jestli tohle může pryč:</string>
+    <string name="question.what">- Co: %1$s (%2$s)</string>
+    <string name="question.where">- Kde: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="few">%1$s commity</item>
+        <item quantity="other">%1$s commitů</item>
+    </plurals>
+    <string name="quiet.effect.online">Projekt si později můžete stáhnout znovu. Vychází to z doby, kdy byl git naposledy ve spojení s internetem, takže si sami ověřte, že tam ještě je.</string>
+    <string name="quiet.effect.only_here">Nevyhazujte to bez kopie. Asistent AI vám může pomoct dát to nejdřív online.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s nový nebo změněný soubor</item>
+        <item quantity="few">%1$s nové nebo změněné soubory</item>
+        <item quantity="other">%1$s nových nebo změněných souborů</item>
+    </plurals>
+    <string name="quiet.here">Jen na tomto Macu: %1$s.</string>
+    <string name="quiet.ignored">Git tyto soubory neukládá, takže si je uschovejte sami: %1$s.</string>
+    <string name="quiet.not_all_online">Je tu práce, která ještě není na %1$s.</string>
+    <string name="quiet.online">Vaše práce uložená v commitech je i na %1$s.</string>
+    <string name="quiet.only_here">Tento projekt je jen na tomto Macu.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s odložená změna (stash)</item>
+        <item quantity="few">%1$s odložené změny (stash)</item>
+        <item quantity="other">%1$s odložených změn (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Tento projekt obsahuje další projekty (submoduly). Sami zkontrolujte, zda jsou také online.</string>
+    <string name="quiet.unknown">Git nedokázal říct, zda je vaše práce i online.</string>
+
+    <string name="quit_first">Nejdřív ukončete %1$s.</string>
+
+    <string name="readme.name">Přečti si</string>
+    <string name="readme.part">%1$s\n  patří do: %2$s\n  rozbalení: aa extract -i "%1$s" -d "prázdná složka"</string>
+    <string name="readme.text">%1$s, odloženo pomocí Spacia.\nVraťte tento balíček ve Spaciu, v části Aplikace. Bez Spacia to jde v Terminálu:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Aktualizuji…</string>
+    <string name="refresh.last">Naposledy aktualizováno</string>
+    <string name="refresh.now">Aktualizovat teď</string>
+
+    <string name="restore.no_space">Na vrácení %1$s není dost volného místa. Nejdřív uvolněte %2$s.</string>
+
+    <string name="restoring.archived_on">Archivováno: %1$s</string>
+    <string name="restoring.choose">Vyberte soubor vlevo.</string>
+    <string name="restoring.choose_folder">Vybrat složku sami</string>
+    <string name="restoring.choose_target">Vyberte složku, kam se má vrátit</string>
+    <string name="restoring.nas_copy">Kopie na NAS</string>
+    <string name="restoring.none">Zatím nic archivovaného</string>
+    <string name="restoring.none.why">Tady můžete získat zpět soubory, které jste uklidili přes Archiv.</string>
+    <string name="restoring.not_found">Nic se nenašlo.</string>
+    <string name="restoring.original">Původní složka</string>
+    <string name="restoring.other">Jiná složka</string>
+    <string name="restoring.search">Hledat v archivu</string>
+    <string name="restoring.steps">1. Aplikace vyhledá kopii na NAS.\n2. Kopie dostane na Macu dočasný název a zkontroluje se.\n3. Teprve potom soubor dostane svůj vlastní název. Existující soubor se nepřepíše.</string>
+    <string name="restoring.subtitle">Vraťte archivovaný soubor na Mac. Kopie na NAS zůstane.</string>
+    <string name="restoring.was_in">Bylo v %1$s</string>
+    <string name="restoring.where">Kam to má přijít?</string>
+
+    <string name="review.no_picture">Obrázek není k dispozici</string>
+    <string name="review.no_suggestion">Dokud soubor není celý porovnaný, aplikace nic nenavrhuje.</string>
+    <string name="review.none">Není co posuzovat</string>
+    <string name="review.none.why">Nenašly se žádné podobné fotky ani videa a všechny soubory šlo porovnat.</string>
+    <string name="review.none_yet">Zatím se nic nenašlo.</string>
+    <string name="review.not_comparable">Nelze porovnat</string>
+    <string name="review.photos">Tyto fotky jsou si podobné</string>
+    <string name="review.photos.why">Obsah není přesně stejný. Než vyberete, sami si je prohlédněte.</string>
+    <string name="review.resembles">Podobné jako %1$s</string>
+    <string name="review.videos">Tato videa jsou si podobná</string>
+    <string name="review.videos.why">Jsou stejně dlouhá a v pěti okamžicích ukazují stejný obraz. Zvuk se neporovnával. Než vyberete, sami si je prohlédněte.</string>
+    <string name="review.why">Proč je to nejisté?</string>
+
+    <string name="rule.active_project">Patří k projektu, na kterém jste nedávno pracovali.</string>
+    <string name="rule.hard_link">Pevný odkaz na jiný soubor.</string>
+    <string name="rule.pinned">Připnuto pro použití offline.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Beze změny méně než %1$s den.</item>
+        <item quantity="few">Beze změny méně než %1$s dny.</item>
+        <item quantity="other">Beze změny méně než %1$s dní.</item>
+    </plurals>
+    <string name="rule.too_small">Menší než počáteční filtr %1$s.</string>
+
+    <string name="rust.title">Výsledek sestavení Rustu</string>
+    <string name="rust.what">Vše, co Rust sestavil, i staré verze.</string>
+
+    <string name="safety.check">Nejdřív zkontrolovat</string>
+    <string name="safety.safe">Může pryč</string>
+    <string name="safety.tool">Přes samotný program</string>
+
+    <string name="scan.busy">Okamžik</string>
+    <string name="scan.busy.why">Nahoře vidíte, jak je aplikace daleko. Zatím si můžete prohlédnout jiné obrazovky.</string>
+    <string name="scan.choose_folder">Nejdřív vyberte složku</string>
+    <string name="scan.choose_folder.why">Aplikace pak přečte, které soubory tam zabírají místo. Prohledávání nic nemění.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">Přečten %1$s soubor</item>
+        <item quantity="few">Přečteny %1$s soubory</item>
+        <item quantity="other">Přečteno %1$s souborů</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Složka na Macu není dostupná.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Vytvářím mapu: přečten %1$s soubor</item>
+        <item quantity="few">Vytvářím mapu: přečteny %1$s soubory</item>
+        <item quantity="other">Vytvářím mapu: přečteno %1$s souborů</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: přečten %1$s soubor</item>
+        <item quantity="few">NAS: přečteny %1$s soubory</item>
+        <item quantity="other">NAS: přečteno %1$s souborů</item>
+    </plurals>
+    <string name="scan.nas_unreachable">Váš NAS nebyl dostupný a neporovnal se. Zbytek je hotový.</string>
+    <string name="scan.need_mac">Nejdřív vyberte složku na Macu.</string>
+    <string name="scan.none">Zatím neprohledáno</string>
+    <string name="scan.none.why">Prohledávání jen čte a ve vašich souborech nic nemění.</string>
+    <string name="scan.progress">Prohledávám</string>
+
+    <string name="screen.advice">Rada AI</string>
+    <string name="screen.apps">Aplikace</string>
+    <string name="screen.archive">Archiv</string>
+    <string name="screen.cleanup">Úklid</string>
+    <string name="screen.duplicates">Duplikáty</string>
+    <string name="screen.goal">Co má zůstat</string>
+    <string name="screen.history">Historie</string>
+    <string name="screen.overview">Přehled</string>
+    <string name="screen.proposal">Návrh</string>
+    <string name="screen.restore">Získat zpět</string>
+    <string name="screen.settings">Nastavení</string>
+    <string name="screen.space">Místo na disku</string>
+
+    <string name="section.free">Uvolnit místo</string>
+    <string name="section.look">Prozkoumat</string>
+    <string name="section.nas">Na váš NAS</string>
+
+    <string name="select_item">Označit %1$s</string>
+
+    <string name="selection.check">Zkontrolovat výběr</string>
+    <string name="selection.check.why">Zrušením zaškrtnutí soubor z výběru vyřadíte. Zatím se nic nepřesunulo.</string>
+    <string name="selection.copy_found">Kopie nalezena</string>
+    <string name="selection.from">Z Macu</string>
+    <string name="selection.keep">Nechat %1$s ve výběru</string>
+    <string name="selection.no_nas">Nejdřív vyberte složku NAS</string>
+    <string name="selection.to">Na NAS</string>
+    <string name="selection.to_copy">Zbývá zkopírovat</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Přístup k disku</string>
+    <string name="settings.access.full">%1$s se smí dívat všude. Vypnete to v Nastavení systému, v části Soukromí a zabezpečení a potom Plný přístup k disku.</string>
+    <string name="settings.access.per_folder">Teď se macOS u každé složky ptá, zda se do ní %1$s smí podívat. Bez přístupu se složka nepočítá.</string>
+    <string name="settings.always_skip">Vždy vynecháno</string>
+    <string name="settings.always_skip.why">Při archivaci a u duplikátů vždy zůstanou systémové soubory, aplikace, data aplikací, knihovny fotek a neviditelné složky. Vypnout to nelze. Úklid se dívá jen na místa, u kterých se ví, co tam je.</string>
+    <string name="settings.backup.why">Druhá kopie NAS na jiném úložišti. Bez této složky se po archivaci nic neuklidí.</string>
+    <string name="settings.days">dní beze změny</string>
+    <string name="settings.filter">Počáteční filtr archivace</string>
+    <string name="settings.filter.why">V části Co má zůstat aplikace navrhuje soubory nejméně takto velké a staré. Návrh pro NAS používá stejné stáří, ale začíná na 100 MB.</string>
+    <string name="settings.full_disk">Plný disk</string>
+    <string name="settings.gb_and">GB a</string>
+    <string name="settings.language">Jazyk</string>
+    <string name="settings.language.system">Jazyk tohoto Macu (%1$s)</string>
+    <string name="settings.language.why">Ne všechny překlady už četl rodilý mluvčí. Pokud nějaký text chybí, uvidíte angličtinu.</string>
+    <string name="settings.local_model">Místní model přes Ollama</string>
+    <string name="settings.local_model.why">Názvy souborů ani jejich obsah nikdy nejdou do modelu. Když model není, platí pevná pravidla.</string>
+    <string name="settings.locations">Umístění</string>
+    <string name="settings.mac.why">Složka, kterou aplikace prohledává, například vaše domovská složka.</string>
+    <string name="settings.min_days">Nejmenší počet dní beze změny</string>
+    <string name="settings.min_size">Nejmenší velikost v GB</string>
+    <string name="settings.nas.why">Sdílená složka na NAS. Sem přijdou kopie. Složku Qsyncu ani jiné synchronizační aplikace použít nelze.</string>
+    <string name="settings.no_ai">Bez AI</string>
+    <string name="settings.no_ai.why">Jen pevná pravidla aplikace.</string>
+    <string name="settings.no_pins">Nic není připnuto. V části Místo na disku můžete soubory a složky připnout.</string>
+    <string name="settings.small_files.why">Soubory menší než %1$s se počítají do velikosti složky, ale samostatně se neukazují ani neporovnávají. U fotek je tato hranice nižší.</string>
+    <string name="settings.subtitle">%1$s %2$s. Vše zůstává na tomto Macu.</string>
+    <string name="settings.trash_only">Aplikace věci jen přesouvá do koše a nikdy ho nevysypává. Místo se uvolní, až když koš vysypete.</string>
+    <string name="settings.watch">Hlídat volné místo</string>
+    <string name="settings.watch.why">%1$s zůstává v řádku nabídek a upozorní vás, když je volných méně než 10 %, i když je okno zavřené.</string>
+
+    <string name="share.cleaned">Na Macu se mi pomocí %2$s uvolnilo %1$s.</string>
+    <string name="share.copied">Zkopírováno, vložte to do zprávy</string>
+    <string name="share.found">Na mém Macu může bezpečně pryč %1$s, říká %2$s.</string>
+    <string name="share.largest">Největší místa: %1$s.</string>
+
+    <string name="side.different">Jiný obsah</string>
+    <string name="side.only_mac">Jen na Macu</string>
+    <string name="side.only_nas">Jen na NAS</string>
+
+    <string name="simulator_cache.effect">Simulátor se poprvé spustí pomaleji.</string>
+    <string name="simulator_cache.title">Mezipaměť simulátoru</string>
+    <string name="simulator_cache.what">Dočasné soubory simulovaných iPhonů a iPadů.</string>
+
+    <string name="simulators.effect">Příkaz odstraní jen simulátory, jejichž verze iOS už na Macu není.</string>
+    <string name="simulators.title">Simulátory iPhonu</string>
+    <string name="simulators.what">Simulované iPhony a iPady s aplikacemi a daty, které jste do nich dali.</string>
+
+    <string name="small_files">Malé soubory</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s soubor příliš malý na samostatné zobrazení</item>
+        <item quantity="few">%1$s soubory, každý příliš malý na samostatné zobrazení</item>
+        <item quantity="other">%1$s souborů, každý příliš malý na samostatné zobrazení</item>
+    </plurals>
+    <string name="small_files.locked">Příliš malé na samostatné zobrazení.</string>
+
+    <string name="sort.app_data">Data aplikací a macOS</string>
+    <string name="sort.archive">Archivy a instalační soubory</string>
+    <string name="sort.audio">Zvuk</string>
+    <string name="sort.by_name">Podle názvu</string>
+    <string name="sort.by_size">Podle velikosti</string>
+    <string name="sort.document">Dokumenty</string>
+    <string name="sort.other">Jiné soubory</string>
+    <string name="sort.photo">Fotky</string>
+    <string name="sort.project">Části projektů</string>
+    <string name="sort.video">Video</string>
+
+    <string name="space.click">Kliknutím na složku se podíváte dovnitř, kliknutím na soubor ho vyberete.</string>
+    <string name="space.drawing">Kreslím vaši mapu</string>
+    <string name="space.free">Volné %1$s</string>
+    <string name="space.in_trash">%1$s v koši</string>
+    <string name="space.of">z %1$s</string>
+    <string name="space.purgeable">Z volného místa teď macOS sám používá %1$s. V případě potřeby se samo uvolní.</string>
+    <plurals name="space.selected">
+        <item quantity="one">Vybrán %1$s soubor, %2$s. Je to odhad.</item>
+        <item quantity="few">Vybrány %1$s soubory, %2$s. Je to odhad.</item>
+        <item quantity="other">Vybráno %1$s souborů, %2$s. Je to odhad.</item>
+    </plurals>
+    <string name="space.stays">Zůstává</string>
+    <string name="space.stays_mixed">Zůstává, z různých důvodů</string>
+    <string name="space.subtitle">Podívejte se, co zabírá nejvíc místa.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s soubor. Volné na tomto disku: %3$s.</item>
+        <item quantity="few">%1$s, %2$s soubory. Volné na tomto disku: %3$s.</item>
+        <item quantity="other">%1$s, %2$s souborů. Volné na tomto disku: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Volné na tomto disku: %1$s, o %2$s méně než při předchozím měření.</string>
+    <string name="space.subtitle.more">Volné na tomto disku: %1$s, o %2$s více než při předchozím měření.</string>
+    <string name="space.trash_not_free">%1$s v koši ještě není volné.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">%1$s složku nebo soubor nešlo přečíst a nepočítá se.</item>
+        <item quantity="few">%1$s složky nebo soubory nešlo přečíst a nepočítají se.</item>
+        <item quantity="other">%1$s složek nebo souborů nešlo přečíst a nepočítají se.</item>
+    </plurals>
+    <string name="space.visible">Viditelné %1$s</string>
+
+    <string name="stay.databases">Databáze, virtuální počítače a modely AI</string>
+    <string name="stay.databases.why">Programy je očekávají na pevném a rychlém místě.</string>
+    <string name="stay.libraries">Aplikace a jejich knihovny, například Fotky a Hudba</string>
+    <string name="stay.libraries.why">Když z nich zmizí soubory, přestanou správně fungovat.</string>
+    <string name="stay.projects">Soubory v projektech</string>
+    <string name="stay.projects.why">Projekt se rozbije, když z něj zmizí jediný soubor. Balíčky jako node_modules a mezipaměť je lepší vytvořit znovu.</string>
+    <string name="stay.synced">Složky synchronizované s NAS nebo cloudem</string>
+    <string name="stay.synced.why">Co tu odstraníte, může zmizet i na druhé straně. Místo uvolněte přímo v aplikaci, například v Qsyncu nebo iCloudu.</string>
+
+    <string name="stays">%1$s zůstává na místě. %2$s</string>
+    <string name="stays.sure">%1$s zůstává na místě. %2$s Pokud máte jistotu, odstraňte to sami.</string>
+
+    <string name="step.backup">Záloha</string>
+    <string name="step.backup.why">Na jiném úložišti je druhá kopie.</string>
+    <string name="step.confirm">Potvrzení</string>
+    <string name="step.confirm.why">Tento soubor schválíte.</string>
+    <string name="step.copy">Kopie</string>
+    <string name="step.copy.why">Na NAS je úplná kopie.</string>
+    <string name="step.destination">Cíl</string>
+    <string name="step.destination.why">NAS je dostupný a místa je dost.</string>
+    <string name="step.not_yet">Zatím ne</string>
+    <string name="step.ok">V pořádku</string>
+    <string name="step.verify">Kontrola</string>
+    <string name="step.verify.why">Obsah kopie je přesně stejný.</string>
+
+    <string name="still_in_use">%1$s ještě používá %2$s. Nejdřív tento program ukončete.</string>
+
+    <string name="store.failed">%1$s nemůže uložit svá data. Většinou je pak disk úplně plný.\nVysypte koš nebo smažte velký soubor a zkuste to znovu.</string>
+
+    <string name="suggest.active_project">Tato kopie patří k aktivnímu projektu. Jinak by mohl přestat fungovat odkaz.</string>
+    <string name="suggest.download">Druhá kopie je ve složce Stahování.</string>
+    <string name="suggest.pinned">Tato složka je připnutá. Jinak by mohl přestat fungovat odkaz z projektu.</string>
+    <string name="suggest.shortest">Tato kopie má nejkratší cestu. Jiný rozdíl se nenašel.</string>
+
+    <string name="sync.devices">%1$s synchronizuje tuto složku s vašimi dalšími zařízeními. Když ji odstraníte na Macu, může zmizet i tam.</string>
+    <string name="sync.nas">%1$s synchronizuje tuto složku s vaším NAS. Když ji odstraníte na Macu, může zmizet i tam.</string>
+    <string name="sync.not_a_copy">Tato složka se synchronizuje s NAS nebo cloudem. Taková složka se nepočítá jako bezpečná kopie, protože co odstraníte na jedné straně, může zmizet i na druhé.</string>
+    <string name="sync.other">Jiný program synchronizuje tuto složku s jiným místem. Když ji odstraníte na Macu, může zmizet i tam.</string>
+    <string name="sync.qsync_target">Qsync synchronizuje tuto složku na NAS s Macem, takže by se soubory na Mac vrátily. Vyberte jinou sdílenou složku.</string>
+    <string name="sync.server">%1$s synchronizuje tuto složku s vaším serverem. Když ji odstraníte na Macu, může zmizet i tam.</string>
+
+    <string name="system_images.effect">Simulované telefony se spustí, až verzi znovu stáhnete.</string>
+    <string name="system_images.title">Obrazy systému Android</string>
+    <string name="system_images.what">Verze Androidu, na kterých běží simulované telefony.</string>
+
+    <string name="task.back_in_place">%1$s je zpět na svém místě.</string>
+    <string name="task.bring_back">Vracím %1$s</string>
+    <string name="task.brought_back">Získáno zpět a zkontrolováno: %1$s</string>
+    <string name="task.check">Kontroluji %1$s</string>
+    <string name="task.compare_again">Znovu porovnávám %1$s</string>
+    <string name="task.compare_copies">Znovu porovnávám kopie</string>
+    <string name="task.done">V koši</string>
+    <string name="task.duplicates_done">Hotovo. Vybrané kopie jsou v koši. Stále je můžete vrátit zpět.</string>
+    <string name="task.failed">Zastaveno</string>
+    <string name="task.failed_with">Nepovedlo se: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s aplikace je v koši. Místo se uvolní, až ho vysypete.</item>
+        <item quantity="few">%1$s aplikace jsou v koši. Místo se uvolní, až ho vysypete.</item>
+        <item quantity="other">%1$s aplikací je v koši. Místo se uvolní, až ho vysypete.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s je v koši. Místo se uvolní, až ho vysypete.</string>
+    <string name="task.last_check">Poslední kontrola %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">A ještě %1$s.</item>
+        <item quantity="few">A ještě %1$s.</item>
+        <item quantity="other">A ještě %1$s.</item>
+    </plurals>
+    <string name="task.nas_lost">Připojení k NAS se ztratilo. Všechny originály jsou stále na Macu. Připojte se znovu a vyberte Vše znovu zkontrolovat.</string>
+    <string name="task.one_failed">Jedna položka se nezdařila: %1$s.</string>
+    <string name="task.other_gone">%1$s zůstává, protože druhá verze už neexistuje.</string>
+    <string name="task.park">Odkládám %1$s</string>
+    <string name="task.parked">%1$s je na vašem NAS jako zkontrolovaný balíček. Na Macu je stále také.</string>
+    <string name="task.parked_twice">%1$s je na vašem NAS jako zkontrolovaný balíček, i s druhou kopií. Teď můžete aplikaci z Macu odebrat.</string>
+    <string name="task.put_back">Vracím %1$s</string>
+    <string name="task.ready">Připraveno k potvrzení</string>
+    <string name="task.recheck">Znovu kontroluji</string>
+    <string name="task.running">Probíhá</string>
+    <string name="task.second_copy">Vytvářím druhou kopii %1$s</string>
+    <string name="task.share_one">Kontroluji a sdílím %1$s</string>
+    <string name="task.shared">Hotovo. Všechny soubory jsou stále na svém místě a teď sdílejí místo na disku. Staré kopie jsou v koši.</string>
+    <string name="task.sharing">Sdílím místo</string>
+    <string name="task.stopped">Zastaveno. Co už je v koši, lze vrátit zpět. Zbytek je stále na svém místě.</string>
+    <string name="task.take_off">Odebírám %1$s z Macu</string>
+    <string name="task.taken_off">%1$s: odloženo. Aplikace a její data jsou v koši, místo se uvolní, až ho vysypete.</string>
+    <string name="task.unparked">%1$s je zpět na svém místě i s daty. Balíček zůstává na NAS.</string>
+    <string name="task.waiting">Čeká na kontrolu</string>
+    <string name="task.waiting_for_backup">Čeká na zálohu</string>
+
+    <string name="to_trash">%1$s do koše</string>
+
+    <string name="to_trash_label">Do koše</string>
+
+    <string name="today">Dnes</string>
+
+    <string name="together">celkem %1$s</string>
+
+    <string name="torch.effect">Program, který je potřebuje, je znovu stáhne. Vaše vlastní modely se nevrátí.</string>
+    <string name="torch.what">Modely, které stáhl PyTorch.</string>
+
+    <string name="trash.disk_full">%1$s zůstává na místě. Disk je tak plný, že macOS nemůže do koše nic přesunout. Nejdřív vysypte koš ve Finderu.</string>
+    <string name="trash.no_register">%1$s zůstává na místě. Není dost volného místa, aby se dalo zaznamenat, co se uklidilo.</string>
+    <string name="trash.put_back_yourself">%1$s je v koši, ale aplikace to sama vrátit nemůže. Klikněte na to v koši pravým tlačítkem a vyberte „Vrátit zpět“.</string>
+    <string name="trash.refused">macOS nemohl %1$s přesunout do koše. Aplikace možná nemá k této složce přístup nebo je položka uzamčená.</string>
+    <string name="trash.waiting">%1$s čeká v koši</string>
+    <string name="trash.waiting.why">Místo se uvolní, až když koš vysypete. Do té doby můžete vše vrátit zpět.</string>
+
+    <string name="uncertain.changed">Změněno během prohledávání</string>
+    <string name="uncertain.no_answer">Přeskočeno, protože soubor příliš dlouho neodpovídal</string>
+    <string name="uncertain.unreadable">Během prohledávání nešlo přečíst</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Beze změny %1$s den</item>
+        <item quantity="few">Beze změny %1$s dny</item>
+        <item quantity="other">Beze změny %1$s dní</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Beze změny %1$s měsíc</item>
+        <item quantity="few">Beze změny %1$s měsíce</item>
+        <item quantity="other">Beze změny %1$s měsíců</item>
+    </plurals>
+    <string name="unchanged.today">Změněno dnes</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Beze změny %1$s rok</item>
+        <item quantity="few">Beze změny %1$s roky</item>
+        <item quantity="other">Beze změny %1$s let</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Část %1$s už v koši není. Zbytek vraťte z Finderu.</string>
+    <string name="undelete.occupied">Na místě %1$s zase něco je. %2$s zůstává v koši.</string>
+    <string name="undelete.refused">macOS nedovolil vrátit %1$s. Otevřete koš a vyberte tam „Vrátit zpět“.</string>
+
+    <string name="undo.done">Vráceno na původní místo.</string>
+    <string name="undo.gone">%1$s už v koši není.</string>
+    <string name="undo.occupied">Na původním místě zase něco je. %1$s zůstává v koši.</string>
+    <string name="undo.progress">Vracím zpět</string>
+    <string name="undo.refused">macOS nedovolil to vrátit. Otevřete koš, klikněte na %1$s pravým tlačítkem a vyberte „Vrátit zpět“.</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s bajt</item>
+        <item quantity="few">%1$s bajty</item>
+        <item quantity="other">%1$s bajtů</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Neznámé</string>
+
+    <string name="unpark.damaged">Balíček %1$s je poškozený. Nic se nevrátilo.</string>
+    <string name="unpark.mismatch">Vrácené soubory neodpovídají balíčku. Nic se nevrátilo.</string>
+    <string name="unpark.no_space">Na vrácení %1$s není dost volného místa. Nejdřív uvolněte %2$s.</string>
+    <string name="unpark.occupied">Na místě %1$s už něco je. Spacio to nepřepíše. Nejdřív to sami přesuňte a zkuste to znovu.</string>
+    <string name="unpark.occupied_now">Na místě %1$s teď něco je. Nic se nevrátilo.</string>
+    <string name="unpark.progress">Vracím %1$s, část %2$s z %3$s</string>
+    <string name="unpark.signature">Podpis %1$s už není platný. Nic se nevrátilo.</string>
+    <string name="unpark.unreachable">Váš NAS teď není dostupný. Připojte ho a zkuste to znovu.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Nepoužito %1$s den</item>
+        <item quantity="few">Nepoužito %1$s dny</item>
+        <item quantity="other">Nepoužito %1$s dní</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Nepoužito %1$s měsíc</item>
+        <item quantity="few">Nepoužito %1$s měsíce</item>
+        <item quantity="other">Nepoužito %1$s měsíců</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Nepoužito %1$s rok</item>
+        <item quantity="few">Nepoužito %1$s roky</item>
+        <item quantity="other">Nepoužito %1$s let</item>
+    </plurals>
+
+    <string name="use.rare">Málo používané</string>
+    <string name="use.regular">Nedávno použité</string>
+    <string name="use.unknown">Poslední použití neznámé</string>
+
+    <string name="verification.identical">Stejné</string>
+    <string name="verification.missing">Chybí</string>
+    <string name="verification.unknown">Nezkontrolováno</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">Vybrán %1$s soubor, viz Místo na disku</item>
+        <item quantity="few">Vybrány %1$s soubory, viz Místo na disku</item>
+        <item quantity="other">Vybráno %1$s souborů, viz Místo na disku</item>
+    </plurals>
+    <string name="view.count_first">K tomu musí aplikace nejdřív spočítat vaše soubory. Nic se tím nezmění.</string>
+    <string name="view.folder">Složka %1$s, %2$s</string>
+    <string name="view.items">Položky</string>
+    <string name="view.list">Seznam</string>
+    <string name="view.map">Mapa</string>
+    <string name="view.map.hint">Čím větší plocha, tím víc místa zabírá. Kliknutím se podíváte dovnitř.</string>
+    <string name="view.map.label">Mapa vašeho disku</string>
+    <string name="view.no_match">Těmto filtrům nic neodpovídá.</string>
+    <string name="view.other">Ostatní</string>
+    <string name="view.other_folders">Ostatní složky, %1$s</string>
+    <string name="view.own_folders">%1$s ve vašich vlastních složkách a složkách vašich aplikací</string>
+    <string name="view.rings">Kruhy</string>
+    <string name="view.rings.hint">Zevnitř ven je každý kruh o složku hlouběji. Kliknutím se podíváte dovnitř.</string>
+    <string name="view.rings.label">Kruhy %1$s, %2$s</string>
+    <string name="view.up">↑ o složku výš</string>
+    <string name="view.wait">Objeví se to tu, jakmile budou vaše soubory spočítané.</string>
+
+    <string name="waiting.why">Můžete v klidu klikat dál.</string>
+
+    <string name="whisper.effect">Whisper model znovu stáhne, jakmile ho použijete.</string>
+    <string name="whisper.what">Modely, které převádějí řeč na text.</string>
+
+    <string name="worktree.effect">Git složku odstraní hned, mimo koš. Pokud je v ní práce bez commitu, git odmítne.</string>
+    <string name="worktree.ignored">Soubory, které git ignoruje, například .env, zmizí bez varování.</string>
+    <string name="worktree.no_branch">Tento worktree nepatří k žádné větvi. Přijdete o commity, které existují jen tady.</string>
+    <string name="worktree.what">Další worktree projektu %1$s. Asistenti AI ho často vytvářejí pro každý úkol.</string>
+
+    <string name="xcode.effect">Příští sestavení potrvá déle.</string>
+    <string name="xcode.title">Soubory sestavení Xcode</string>
+    <string name="xcode.what">Mezivýsledky, které Xcode vytváří při sestavování aplikace.</string>
+
+    <string name="xcode_archives.effect">Hlášení o pádech těchto verzí už nepřečtete. Tohle znovu vytvořit nelze.</string>
+    <string name="xcode_archives.title">Archivy Xcode</string>
+    <string name="xcode_archives.what">Verze vašich aplikací, které jste vydali nebo připravili k vydání.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s rok</item>
+        <item quantity="few">%1$s roky</item>
+        <item quantity="other">%1$s let</item>
+    </plurals>
+</resources>

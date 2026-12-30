@@ -1,0 +1,1500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Ponownie przyznaj dostęp aplikacji %1$s</string>
+    <string name="access.already">Jeśli %1$s już tam jest, pomiń ten krok.</string>
+    <string name="access.done">Gotowe. %1$s sama to zauważy i w razie potrzeby otworzy się ponownie.</string>
+    <string name="access.drag">Przeciągnij ikonę z małego okna na listę.</string>
+    <string name="access.drag_this">Przeciągnij tę ikonę na listę</string>
+    <string name="access.icon">%1$s, przeciągnij to na listę</string>
+    <string name="access.lost">Nowa wersja sprawiła, że dostęp do dysku wygasł. Za chwilę ustawisz go ponownie.</string>
+    <string name="access.no_drag">Przeciąganie nie działa? Pokaż w Finderze</string>
+    <string name="access.once">Przyznaj dostęp raz i koniec pytań</string>
+    <string name="access.promise">Nawet z dostępem %1$s nie usuwa niczego bez Twojej zgody i nic nie trafia do internetu. Jeśli to pominiesz, wszystko zadziała, ale macOS będzie pytać o każdy folder. Możesz to zrobić później w Ustawieniach.</string>
+    <string name="access.remove_old">Kliknij stary wpis %1$s na liście i usuń go przyciskiem minus.</string>
+    <string name="access.stuck">Przełącznik jest włączony, a nic się nie dzieje?</string>
+    <string name="access.switch">Włącz przełącznik obok %1$s. macOS poprosi o hasło lub odcisk palca.</string>
+    <string name="access.then_switch">Następnie włącz przełącznik obok %1$s.</string>
+    <string name="access.turn_on">Włącz %1$s na liście</string>
+    <string name="access.usage">%1$s sprawdza tutaj, ile miejsca zajmują Twoje pliki. Nic się nie zmieni bez Twojej zgody.</string>
+    <string name="access.why">W przeciwnym razie macOS pyta przy każdym folderze, czy %1$s może do niego zajrzeć. Tylko Ty możesz to włączyć, żadna aplikacja nie zrobi tego sama.</string>
+    <string name="access.window">Przyznaj dostęp aplikacji %1$s</string>
+
+    <string name="advice.app_fills">Aplikacja sama wstawia prawdziwe nazwy. Model ich nie widzi.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Już identyczny na NAS i niezmieniony od %1$s dnia.</item>
+        <item quantity="few">Już identyczny na NAS i niezmieniony od %1$s dni.</item>
+        <item quantity="many">Już identyczny na NAS i niezmieniony od %1$s dni.</item>
+        <item quantity="other">Już identyczny na NAS i niezmieniony od %1$s dnia.</item>
+    </plurals>
+    <string name="advice.ask">Zadaj pytanie o swoje pliki, na przykład:</string>
+    <string name="advice.collecting">Zbieranie danych</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Niezmieniony od %1$s dnia, ale kopia na NAS nie jest potwierdzona.</item>
+        <item quantity="few">Niezmieniony od %1$s dni, ale kopia na NAS nie jest potwierdzona.</item>
+        <item quantity="many">Niezmieniony od %1$s dni, ale kopia na NAS nie jest potwierdzona.</item>
+        <item quantity="other">Niezmieniony od %1$s dnia, ale kopia na NAS nie jest potwierdzona.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Kopia na NAS nie została jeszcze potwierdzona.</string>
+    <string name="advice.copy_first_title">Najpierw skopiuj</string>
+    <string name="advice.example">Chcę zwolnić 30 GB. Które filmy mogą trafić na NAS?</string>
+    <string name="advice.example_installers">Które instalatory można usunąć z mojego Maca?</string>
+    <string name="advice.facts">Wykorzystane dane</string>
+    <string name="advice.ignored">Zignorowane</string>
+    <string name="advice.keep">Nie spełnia reguł archiwizacji.</string>
+    <string name="advice.local">Model lokalny</string>
+    <string name="advice.model_failed">Model lokalny zgłosił błąd (%1$s).</string>
+    <string name="advice.model_sees">Model otrzymuje tylko tymczasowy kod. Nie może zmieniać plików.</string>
+    <string name="advice.on_nas">Już na NAS</string>
+    <string name="advice.on_nas.why">Zawartość jest identyczna. Po sprawdzeniu kopii zapasowej kopię lokalną można usunąć.</string>
+    <string name="advice.placeholder">Zadaj pytanie o swoje pliki</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s propozycja ich nie spełniała i została pominięta.</item>
+        <item quantity="few">%1$s propozycje ich nie spełniały i zostały pominięte.</item>
+        <item quantity="many">%1$s propozycji ich nie spełniało i zostało pominiętych.</item>
+        <item quantity="other">%1$s propozycji ich nie spełniało i zostało pominiętych.</item>
+    </plurals>
+    <string name="advice.scan_first">Najpierw przeskanuj folder.</string>
+    <string name="advice.show_model">Pokaż, co widzi model</string>
+    <string name="advice.show_names">Pokaż prawdziwe nazwy</string>
+    <string name="advice.source">Źródło: %1$s. Aplikacja sprawdza każdą propozycję stałymi regułami.</string>
+    <string name="advice.source.model">model lokalny %1$s</string>
+    <string name="advice.source.rules">stałe reguły</string>
+    <string name="advice.stays">Zostaje na Macu</string>
+    <string name="advice.stays.why">Przypięte, w użyciu lub poza filtrem początkowym.</string>
+    <string name="advice.subtitle">Aplikacja zbiera dane, AI porządkuje i wyjaśnia.</string>
+    <string name="advice.summary.none">Żaden z tych plików nie nadaje się teraz na NAS.</string>
+    <string name="advice.summary.not_on_nas">Nadaje się %1$s. Kopia na NAS nie została jeszcze potwierdzona.</string>
+    <string name="advice.summary.on_nas">Z %1$s, które się nadają, %2$s jest też na NAS.</string>
+    <string name="advice.summary.short">Prośba dotyczyła %1$s. Nadaje się %2$s, więc to za mało.</string>
+    <string name="advice.title">Zapytaj AI o radę</string>
+    <string name="advice.uncertain">Niepewne.</string>
+    <string name="advice.unusable">Model lokalny nie dał użytecznej odpowiedzi. Ta rada pochodzi ze stałych reguł.</string>
+    <string name="advice.waiting">Oczekiwanie na %1$s</string>
+    <string name="advice.words.archive">instalator, instalacja, zip, dmg</string>
+    <string name="advice.words.audio">dźwięk, muzyka, audio</string>
+    <string name="advice.words.document">dokument</string>
+    <string name="advice.words.photo">zdjęcie, fotografia, obraz</string>
+    <string name="advice.words.video">wideo, film, eksport</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">%1$s dzień temu</item>
+        <item quantity="few">%1$s dni temu</item>
+        <item quantity="many">%1$s dni temu</item>
+        <item quantity="other">%1$s dnia temu</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">%1$s miesiąc temu</item>
+        <item quantity="few">%1$s miesiące temu</item>
+        <item quantity="many">%1$s miesięcy temu</item>
+        <item quantity="other">%1$s miesiąca temu</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">%1$s rok temu</item>
+        <item quantity="few">%1$s lata temu</item>
+        <item quantity="many">%1$s lat temu</item>
+        <item quantity="other">%1$s roku temu</item>
+    </plurals>
+
+    <string name="already_there">W miejscu %1$s jest już plik.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s i jeszcze %2$s</item>
+        <item quantity="few">%1$s i jeszcze %2$s</item>
+        <item quantity="many">%1$s i jeszcze %2$s</item>
+        <item quantity="other">%1$s i jeszcze %2$s</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio odbuduje indeks.</string>
+    <string name="android_studio.what">Indeks Android Studio.</string>
+
+    <string name="apps.cache_of">Pamięć podręczna aplikacji</string>
+    <string name="apps.can_take_off">Możesz teraz usunąć aplikację i jej dane z Maca.</string>
+    <string name="apps.cannot_park">Nie można odstawić: %1$s</string>
+    <string name="apps.changes_nothing">To niczego nie zmienia.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">Wybrano %1$s aplikację, łącznie %2$s.</item>
+        <item quantity="few">Wybrano %1$s aplikacje, łącznie %2$s.</item>
+        <item quantity="many">Wybrano %1$s aplikacji, łącznie %2$s.</item>
+        <item quantity="other">Wybrano %1$s aplikacji, łącznie %2$s.</item>
+    </plurals>
+    <string name="apps.counting">Podliczanie aplikacji</string>
+    <string name="apps.counting_button">Liczenie…</string>
+    <string name="apps.data_of">Dane aplikacji</string>
+    <string name="apps.data_of_yours">Dane Twoich aplikacji</string>
+    <string name="apps.delete.again">Można zainstalować ponownie.</string>
+    <string name="apps.delete.data">Dane i ustawienia</string>
+    <string name="apps.delete.data.why">Mogą tu być projekty, wiadomości lub licencje. Jeśli zostawisz to pole niezaznaczone, nowa instalacja znajdzie wszystko z powrotem.</string>
+    <string name="apps.delete.footer">Łącznie %1$s. Miejsce zwolni się po opróżnieniu Kosza.</string>
+    <string name="apps.delete.open">Najpierw zakończ aplikację, inaczej zostanie na miejscu.</string>
+    <string name="apps.delete.why">Wszystko, co zaznaczono, trafi do Kosza. Dopóki go nie opróżnisz, przywrócisz to tutaj jednym kliknięciem. Foldery wspólne z innymi aplikacjami zostają.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">Usunąć %1$s aplikację?</item>
+        <item quantity="few">Usunąć %1$s aplikacje?</item>
+        <item quantity="many">Usunąć %1$s aplikacji?</item>
+        <item quantity="other">Usunąć %1$s aplikacji?</item>
+    </plurals>
+    <string name="apps.delete_one">Usunąć %1$s?</string>
+    <string name="apps.failed">Nie udało się policzyć</string>
+    <string name="apps.failed.why">Nic się nie zmieniło. Spróbuj ponownie.</string>
+    <string name="apps.in_trash">W Koszu, %1$s</string>
+    <string name="apps.in_trash.why">Miejsce zwolni się po opróżnieniu Kosza. Do tego czasu wszystko można przywrócić.</string>
+    <string name="apps.largest">Największe</string>
+    <string name="apps.last_changed">Ostatnia zmiana: %1$s</string>
+    <string name="apps.least_used">Najrzadziej używane</string>
+    <string name="apps.library">Przeglądanie folderu Biblioteki</string>
+    <string name="apps.library_folder">Twój folder Biblioteki</string>
+    <string name="apps.name_open">%1$s, teraz otwarta</string>
+    <string name="apps.no_date">macOS nie zapisał dla nich daty. To nie znaczy, że nigdy ich nie używasz.</string>
+    <string name="apps.no_delete">Tutaj nie można usunąć</string>
+    <string name="apps.no_park">Tej aplikacji nie można odstawić</string>
+    <string name="apps.open_now">Teraz otwarta</string>
+    <string name="apps.package_checked">Sprawdzony pakiet jest na Twoim NAS</string>
+    <string name="apps.package_checked_twice">Sprawdzony pakiet jest na Twoim NAS, razem z drugą kopią</string>
+    <string name="apps.package_on_nas">Pakiet jest na Twoim NAS</string>
+    <string name="apps.park.goes">To jest w pakiecie: aplikacja, jej dane i ustawienia</string>
+    <string name="apps.park.not">Tego nie ma w pakiecie: pamięci podręcznej, haseł z pęku kluczy i folderów wspólnych z innymi aplikacjami. Po przywróceniu może być konieczne ponowne logowanie lub podanie licencji. Na razie nic nie znika z Maca.</string>
+    <string name="apps.park.offer">Przez jakiś czas niepotrzebna? Odstaw ją na NAS</string>
+    <string name="apps.park.offer.why">Aplikacja i jej dane trafiają razem do jednego pakietu. Później przywrócisz wszystko jednym kliknięciem.</string>
+    <string name="apps.park_needs_nas">Odstawianie aplikacji będzie możliwe po wybraniu folderu NAS. Usuwanie już działa.</string>
+    <string name="apps.parked">Odstawione na NAS, %1$s</string>
+    <string name="apps.parked_at">%1$s, w %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">w %1$s rzadko używanej aplikacji</item>
+        <item quantity="few">w %1$s rzadko używanych aplikacjach</item>
+        <item quantity="many">w %1$s rzadko używanych aplikacjach</item>
+        <item quantity="other">w %1$s rzadko używanych aplikacjach</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Brak śladów używania od co najmniej %1$s dnia.</item>
+        <item quantity="few">Brak śladów używania od co najmniej %1$s dni.</item>
+        <item quantity="many">Brak śladów używania od co najmniej %1$s dni.</item>
+        <item quantity="other">Brak śladów używania od co najmniej %1$s dnia.</item>
+    </plurals>
+    <string name="apps.removed">Usunięto: %1$s</string>
+    <string name="apps.searching">Szukanie aplikacji</string>
+    <string name="apps.second_copy_first">Jeśli są w niej dane, których nie możesz stracić, najpierw zrób drugą kopię na innym nośniku.</string>
+    <string name="apps.subtitle">Ile zajmują Twoje aplikacje, razem ze wszystkim, co przechowują w tle.</string>
+    <string name="apps.tab">Aplikacje, %1$s</string>
+    <string name="apps.tab_library">Biblioteki</string>
+    <string name="apps.take_off">Usunąć %1$s z Maca?</string>
+    <string name="apps.take_off.only_nas">Jeśli go opróżnisz, NAS będzie jedynym miejscem, w którym to jeszcze jest.</string>
+    <string name="apps.take_off.second">Druga kopia jest też na dysku kopii zapasowych.</string>
+    <string name="apps.take_off.why">Spacio najpierw odczyta pakiet z powrotem. Potem aplikacja, jej dane i pamięć podręczna trafią do Kosza.</string>
+    <string name="apps.title">Aplikacje i Biblioteki</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">macOS nie pozwolił Spacio zajrzeć do %1$s folderu. Jego zawartość nie jest liczona.</item>
+        <item quantity="few">macOS nie pozwolił Spacio zajrzeć do %1$s folderów. Ich zawartość nie jest liczona.</item>
+        <item quantity="many">macOS nie pozwolił Spacio zajrzeć do %1$s folderów. Ich zawartość nie jest liczona.</item>
+        <item quantity="other">macOS nie pozwolił Spacio zajrzeć do %1$s folderów. Ich zawartość nie jest liczona.</item>
+    </plurals>
+    <string name="apps.users">Z %1$s</string>
+
+    <string name="archive.attribute_missing">W kopii na NAS brakuje atrybutu Findera (%1$s).</string>
+    <string name="archive.checking_backup">Sprawdzanie kopii zapasowej</string>
+    <string name="archive.checking_copy">Sprawdzanie kopii na NAS</string>
+    <string name="archive.checking_destination">Sprawdzanie miejsca docelowego</string>
+    <string name="archive.choose_nas">Najpierw wybierz folder NAS.</string>
+    <string name="archive.connection_lost">Połączenie lub odczyt zostały przerwane. Oryginał nadal jest na Macu.</string>
+    <string name="archive.copy_changed">Kopia na NAS się zmieniła.</string>
+    <string name="archive.copy_unreachable">Kopia na NAS jest teraz niedostępna.</string>
+    <string name="archive.copying">Kopiowanie na NAS</string>
+    <string name="archive.date_differs">Data modyfikacji kopii na NAS różni się od oryginału.</string>
+    <string name="archive.hash_mismatch">Kopia na NAS nie zgadza się z zapisanym odciskiem zawartości.</string>
+    <string name="archive.interrupted">Przerwano. Oryginał nadal jest na Macu.</string>
+    <string name="archive.nas_full">Na NAS jest za mało wolnego miejsca.</string>
+    <string name="archive.nas_unreachable">Folder NAS jest niedostępny.</string>
+    <string name="archive.no_copy">Nie ma znanej kopii tego pliku na NAS.</string>
+    <string name="archive.not_checked">Sprawdzanie jeszcze się nie zakończyło.</string>
+    <string name="archive.other_file">Na NAS w tej ścieżce jest już inny plik. Aplikacja go nie nadpisze.</string>
+    <string name="archive.other_nas">To nie jest folder NAS połączony wcześniej.</string>
+    <string name="archive.overlap">Folder NAS i folder na Macu nakładają się.</string>
+    <string name="archive.pinned">W międzyczasie ten folder został przypięty.</string>
+    <string name="archive.read_back_differs">Odczytana kopia różni się od oryginału.</string>
+    <string name="archive.same_disk">Folder NAS jest na tym samym dysku co folder na Macu.</string>
+    <string name="archive.source_changed">Oryginał się zmienił.</string>
+    <string name="archive.source_changed_rescan">Oryginał się zmienił. Przeskanuj ponownie.</string>
+    <string name="archive.source_gone">Oryginału nie ma już w tej ścieżce.</string>
+    <string name="archive.trash_failed">macOS nie mógł przenieść pliku do Kosza.</string>
+
+    <string name="archiving.agree">Nie potrzebuję tego pliku w podróży</string>
+    <string name="archiving.choose_nas">Najpierw wybierz folder na swoim NAS.</string>
+    <string name="archiving.compared_again">Tuż przed przeniesieniem wszystkie kopie są porównywane jeszcze raz.</string>
+    <string name="archiving.different">Jeśli zawartość jest inna, kopia dostaje własną nazwę. Nic nie jest nadpisywane.</string>
+    <string name="archiving.footer">Wybrano %1$s, do skopiowania zostało %2$s. Pliki na Macu zostają, dopóki nie potwierdzisz ich pojedynczo.</string>
+    <string name="archiving.goes_to_trash">Trafi do Kosza</string>
+    <string name="archiving.no_copy">Jeszcze bez kopii</string>
+    <string name="archiving.no_tasks">Brak otwartych zadań</string>
+    <string name="archiving.no_tasks.why">Pliki skopiowane na NAS pojawią się tutaj do sprawdzenia i potwierdzenia.</string>
+    <string name="archiving.none">Nic jeszcze nie wybrano</string>
+    <string name="archiving.none.why">Propozycja pokazuje, czego na Macu raczej nie będzie Ci brakować. Możesz też wybierać samodzielnie w Miejscu na dysku.</string>
+    <string name="archiving.not_found">Jeszcze nie znaleziono</string>
+    <string name="archiving.second_copy">Druga kopia</string>
+    <string name="archiving.stays_on_nas">Zostaje na NAS</string>
+    <string name="archiving.subtitle">Skopiuj, sprawdź, zweryfikuj kopię zapasową i dopiero potem wyczyść.</string>
+    <string name="archiving.tab_confirm">2. Sprawdź i potwierdź, %1$s</string>
+    <string name="archiving.tab_copy">1. Skopiuj na NAS</string>
+    <string name="archiving.unreachable">%1$s, niedostępny podczas skanowania</string>
+
+    <string name="backup.choose">Wybierz folder kopii zapasowej, aby można było potwierdzić tę wersję.</string>
+    <string name="backup.none_yet">Nie znaleziono jeszcze kopii zapasowej z dokładnie tą wersją.</string>
+    <string name="backup.overlap">Folder kopii zapasowej nakłada się na folder na Macu lub NAS, więc nie liczy się jako kopia zapasowa.</string>
+    <string name="backup.same_storage">Kopia zapasowa jest na tym samym nośniku co folder NAS, więc nie jest niezależna.</string>
+    <string name="backup.unreachable">Folder kopii zapasowej jest niedostępny.</string>
+
+    <string name="build_result">Wynik kompilacji %1$s</string>
+    <string name="build_result.what">Wszystko, co skompilował %1$s.</string>
+
+    <string name="built.title">wynik kompilacji (%1$s)</string>
+    <string name="built.what">Wyniki pośrednie, które powstają same przy uruchamianiu lub kompilacji.</string>
+
+    <string name="busy">Zajęte</string>
+
+    <string name="button.arrange_access">Załatw to raz na zawsze</string>
+    <string name="button.ask">Zapytaj</string>
+    <string name="button.back">Wstecz</string>
+    <string name="button.bring_back">Przywróć na Maca</string>
+    <string name="button.cancel">Anuluj</string>
+    <string name="button.change">Zmień</string>
+    <string name="button.check_proposal">Sprawdź tę propozycję</string>
+    <string name="button.choose_all">Wybierz wszystko, %1$s</string>
+    <string name="button.choose_backup">Wybierz folder kopii zapasowej</string>
+    <string name="button.choose_duplicates">Wybierz w duplikatach</string>
+    <string name="button.choose_folder">Wybierz folder</string>
+    <string name="button.choose_suggested">Wszędzie wybierz sugestię</string>
+    <string name="button.clear_choice">Wyczyść wybór</string>
+    <string name="button.clear_choices">Wyczyść wybory</string>
+    <string name="button.clear_filters">Wyczyść filtry</string>
+    <string name="button.clear_selection">Odznacz wszystko</string>
+    <string name="button.close">Zamknij</string>
+    <string name="button.connect">Połącz</string>
+    <string name="button.connect_nas">Połącz swój NAS</string>
+    <string name="button.continue">Dalej</string>
+    <string name="button.continue_with">Dalej z %1$s</string>
+    <string name="button.copy">Kopiuj</string>
+    <string name="button.copy_to_nas">Kopiuj na NAS</string>
+    <string name="button.count_apps">Policz moje aplikacje</string>
+    <string name="button.count_files">Policz moje pliki</string>
+    <string name="button.delete">Usuń</string>
+    <string name="button.delete_dots">Usuń…</string>
+    <string name="button.find">Zobacz, co można usunąć</string>
+    <string name="button.find_duplicates">Znajdź duplikaty</string>
+    <string name="button.find_first">Najpierw zobacz, co można usunąć</string>
+    <string name="button.give_access">Przyznaj dostęp</string>
+    <string name="button.ignore">Ignoruj</string>
+    <string name="button.in_finder">W Finderze</string>
+    <string name="button.make_package">Utwórz pakiet</string>
+    <string name="button.move_to_trash">Przenieś do Kosza</string>
+    <string name="button.never">Nigdy nie usuwaj</string>
+    <string name="button.not_now">Nie teraz</string>
+    <string name="button.open_in_space">Otwórz w Miejscu na dysku</string>
+    <string name="button.open_page">Otwórz właściwą stronę</string>
+    <string name="button.open_terminal">Otwórz Terminal</string>
+    <string name="button.open_trash">Otwórz Kosz</string>
+    <string name="button.park">Odstaw na NAS</string>
+    <string name="button.pin">Przypnij</string>
+    <string name="button.prepare_archive">Przygotuj archiwizację</string>
+    <string name="button.prepare_clean">Przygotuj czyszczenie</string>
+    <string name="button.prepare_copy">Przygotuj kopiowanie</string>
+    <string name="button.preview">Podgląd</string>
+    <string name="button.put_all_back">Przywróć wszystko</string>
+    <string name="button.put_back">Przywróć</string>
+    <string name="button.recheck">Sprawdź wszystko ponownie</string>
+    <string name="button.reconnect">Połącz ponownie</string>
+    <string name="button.recount">Policz ponownie</string>
+    <string name="button.remove_task">Usuń z listy</string>
+    <string name="button.reopen">Otwórz ponownie %1$s</string>
+    <string name="button.rescan">Skanuj ponownie</string>
+    <string name="button.review_clean">Przejrzyj i wyczyść</string>
+    <string name="button.scan">Skanuj</string>
+    <string name="button.scan_files">Skanuj moje pliki</string>
+    <string name="button.search_again">Szukaj ponownie</string>
+    <string name="button.second_copy">Zrób drugą kopię</string>
+    <string name="button.share">Udostępnij ten wynik</string>
+    <string name="button.share_space">Zachowaj wszystko, współdziel miejsce</string>
+    <string name="button.show">Pokaż</string>
+    <string name="button.show_in_finder">Pokaż w Finderze</string>
+    <string name="button.show_on_map">Pokaż na mapie</string>
+    <string name="button.stays_on_mac">Zostaje na Macu</string>
+    <string name="button.stop">Zatrzymaj</string>
+    <string name="button.take_off">Usuń z Maca</string>
+    <string name="button.to_overview">Wróć do przeglądu</string>
+    <string name="button.to_settings">Przejdź do Ustawień</string>
+    <string name="button.to_space">Przejdź do Miejsca na dysku</string>
+    <string name="button.trash_this">Przenieś ten do Kosza</string>
+    <string name="button.unpin">Odepnij</string>
+    <string name="button.use_this">Użyj tego</string>
+    <string name="button.verify_copies">Sprawdź kopie</string>
+    <string name="button.view">Zobacz</string>
+    <string name="button.view_app">Zobacz aplikację</string>
+    <string name="button.view_in_cleanup">Zobacz w Czyszczeniu</string>
+    <string name="button.view_per_app">Zobacz według aplikacji</string>
+    <string name="button.view_proposal">Zobacz propozycję</string>
+    <string name="button.view_selection">Zobacz wybór</string>
+
+    <string name="cache.effect">Aplikacja pobierze wszystko ponownie. Zakończ ją przed wyczyszczeniem.</string>
+    <string name="cache.title">Pamięć podręczna %1$s</string>
+    <string name="cache.what">Pliki tymczasowe tej aplikacji, na przykład wczytane wcześniej obrazy i strony.</string>
+
+    <string name="changed_during_check">%1$s: zmiana podczas sprawdzania.</string>
+
+    <string name="changed_since_scan">%1$s: zmiana od czasu skanowania.</string>
+
+    <string name="changed_since_scan_rescan">%1$s: zmiana od czasu skanowania. Przeskanuj ponownie.</string>
+
+    <string name="checking">Sprawdzanie…</string>
+
+    <string name="choose_item">Wybierz %1$s</string>
+
+    <string name="clean.changed">%1$s: zmiana od czasu szukania. Poszukaj ponownie.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s rzecz zmieniła się od ostatniego razu i zostaje. Najpierw obejrzyj ją ponownie.</item>
+        <item quantity="few">%1$s rzeczy zmieniły się od ostatniego razu i zostają. Najpierw obejrzyj je ponownie.</item>
+        <item quantity="many">%1$s rzeczy zmieniło się od ostatniego razu i zostaje. Najpierw obejrzyj je ponownie.</item>
+        <item quantity="other">%1$s rzeczy zmieniło się od ostatniego razu i zostaje. Najpierw obejrzyj je ponownie.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Wróci samo po ponownym uruchomieniu lub kompilacji projektu. Za pierwszym razem potrwa to dłużej.</string>
+    <string name="clean.effect.packages">Projekt uruchomi się dopiero po ponownym pobraniu pakietów.</string>
+    <string name="clean.effect.rebuild">Trzeba będzie skompilować to ponownie samodzielnie.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">Sprawdzono %1$s folder</item>
+        <item quantity="few">Sprawdzono %1$s foldery</item>
+        <item quantity="many">Sprawdzono %1$s folderów</item>
+        <item quantity="other">Sprawdzono %1$s folderów</item>
+    </plurals>
+    <string name="clean.linked">Projekt %1$s też używa tego folderu przez łącze.</string>
+    <string name="clean.no_longer_safe">Nie ma już pewności, że %1$s można bezpiecznie usunąć. Poszukaj ponownie.</string>
+    <string name="clean.no_package_list">Nie znaleziono listy pakietów, więc później możesz nie wiedzieć, co tu było.</string>
+    <string name="clean.no_versions">Nigdzie nie zapisano, jakie dokładnie wersje tu są. Później możesz dostać nowsze, a stary projekt może przez to przestać działać.</string>
+    <string name="clean.now_synced">%1$s jest w folderze, który po szukaniu zaczął się synchronizować z innym miejscem. Poszukaj ponownie.</string>
+    <string name="clean.outside_home">%1$s jest poza Twoim folderem domowym.</string>
+    <string name="clean.partly_unreadable">Aplikacja nie mogła odczytać części zawartości, więc nie wszystko sprawdzono.</string>
+    <string name="clean.pinned">%1$s: przypięte.</string>
+    <string name="clean.quit_first">Najpierw zakończ %1$s. Potem można usunąć %2$s.</string>
+    <string name="clean.rechecking">Sprawdzanie, czy wszystko nadal się zgadza</string>
+    <string name="clean.release">Jest tu wersja Twojej aplikacji gotowa do wydania. Zachowaj ją, jeśli jest jeszcze potrzebna.</string>
+    <string name="clean.searching">Szukanie rzeczy do usunięcia</string>
+    <string name="clean.tracked">Ten folder jest zapisany w git, więc może być czymś więcej niż wynikiem kompilacji.</string>
+    <string name="clean.use_tool">Wyczyść %1$s za pomocą samego programu.</string>
+
+    <string name="cleanup.choose_safe">Wybierz wszystko, co bezpieczne</string>
+    <string name="cleanup.choose_safe_in">Wybierz wszystko, co bezpieczne w %1$s</string>
+    <string name="cleanup.confirm">Wszystko trafi do Kosza. Jeśli zmienisz zdanie, przywrócisz to jednym kliknięciem.</string>
+    <string name="cleanup.denied">Nie wszystko sprawdzono</string>
+    <string name="cleanup.denied.one">macOS nie pozwolił aplikacji zajrzeć wszędzie, na przykład do %1$s. Może tam być coś jeszcze.</string>
+    <string name="cleanup.goes">To trafi do Kosza</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s rzecz, łącznie około %2$s. Usuń zaznaczenie, aby ją zachować.</item>
+        <item quantity="few">%1$s rzeczy, łącznie około %2$s. Usuń zaznaczenie przy tym, co chcesz zachować.</item>
+        <item quantity="many">%1$s rzeczy, łącznie około %2$s. Usuń zaznaczenie przy tym, co chcesz zachować.</item>
+        <item quantity="other">%1$s rzeczy, łącznie około %2$s. Usuń zaznaczenie przy tym, co chcesz zachować.</item>
+    </plurals>
+    <string name="cleanup.move">Przenieś %1$s do Kosza</string>
+    <string name="cleanup.not_yet">Jeszcze nie szukano</string>
+    <string name="cleanup.not_yet.why">Aplikacja sprawdza znane miejsca i Twoje projekty. Samo sprawdzanie niczego nie zmienia.</string>
+    <string name="cleanup.nothing.why">W znanych miejscach nie ma nic dużego. Tu Twój Mac jest już czysty.</string>
+    <string name="cleanup.subtitle">Co zachowały programy i projekty, nad którymi już nie pracujesz.</string>
+
+    <string name="column.file">Plik</string>
+    <string name="column.freed">Zwolni się</string>
+    <string name="column.name">Nazwa</string>
+    <string name="column.nas_copy">Kopia na NAS</string>
+    <string name="column.project">Projekt</string>
+    <string name="column.share">Udział</string>
+    <string name="column.size">Rozmiar</string>
+    <string name="column.type">Rodzaj</string>
+    <string name="column.unchanged">Bez zmian</string>
+    <string name="column.which_stays">Która kopia zostaje?</string>
+
+    <string name="compare.photos">Szukanie podobnych zdjęć: %1$s z %2$s, przy %3$s</string>
+    <string name="compare.progress">%1$s, %2$s z %3$s plików, przy %4$s</string>
+    <string name="compare.quick">Szybkie porównanie</string>
+    <string name="compare.quick_nas">Szybkie porównanie z NAS</string>
+    <string name="compare.read">Porównano %1$s z %2$s</string>
+    <string name="compare.videos">Szukanie podobnych filmów: %1$s z %2$s, przy %3$s</string>
+
+    <string name="connection_lost">Połączenie lub odczyt zostały przerwane. Spróbuj ponownie.</string>
+
+    <string name="copied">Skopiowano</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s dzień</item>
+        <item quantity="few">%1$s dni</item>
+        <item quantity="many">%1$s dni</item>
+        <item quantity="other">%1$s dnia</item>
+    </plurals>
+
+    <string name="derived_data.what">Wyniki pośrednie Xcode.</string>
+
+    <string name="device_support.effect">Xcode pobierze to ponownie, gdy podłączysz urządzenie z tą wersją.</string>
+    <string name="device_support.title">Obsługa %1$s</string>
+    <string name="device_support.version">Obsługa %1$s %2$s</string>
+    <string name="device_support.what">Pliki pomocnicze do szukania błędów na podłączonym urządzeniu, osobno dla każdej wersji systemu.</string>
+
+    <string name="disk.free">Wolne</string>
+    <string name="disk.label">Dysk: %1$s</string>
+    <string name="disk.other">Inne zajęte</string>
+    <string name="disk.safe">Można usunąć</string>
+    <string name="disk.used">Zajęte</string>
+
+    <string name="docker.effect">Nie wyrzucaj tego pliku samodzielnie, bo stracisz też bazy danych. Polecenie usuwa zatrzymane kontenery i nieużywane obrazy, a najpierw pyta o zgodę.</string>
+    <string name="docker.what">Wszystko, co przechowuje Docker: obrazy, kontenery i dane, na przykład bazy danych.</string>
+
+    <string name="duplicate.not_equal">Pliki nie są już identyczne.</string>
+    <string name="duplicate.one_gone">Jeden z dwóch plików już nie istnieje.</string>
+    <string name="duplicate.only_apfs">Współdzielenie miejsca działa tylko w obrębie jednego dysku Maca (APFS).</string>
+    <string name="duplicate.same_file">Obie ścieżki prowadzą do tego samego pliku.</string>
+
+    <string name="duplicates.all_stay">Wszystkie pliki zostają</string>
+    <string name="duplicates.always_stays">Zawsze zostaje: %1$s</string>
+    <string name="duplicates.busy.why">U góry widać, na jakim etapie jest aplikacja. Mapa w Miejscu na dysku jest gotowa.</string>
+    <string name="duplicates.can_free">Może się zwolnić około %1$s, jeśli z każdej grupy zachowasz jedną kopię.</string>
+    <string name="duplicates.choose">Wybierz w każdej grupie, która kopia zostaje.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">Wybrano do wyczyszczenia %1$s plik, łącznie %2$s.</item>
+        <item quantity="few">Wybrano do wyczyszczenia %1$s pliki, łącznie %2$s.</item>
+        <item quantity="many">Wybrano do wyczyszczenia %1$s plików, łącznie %2$s.</item>
+        <item quantity="other">Wybrano do wyczyszczenia %1$s plików, łącznie %2$s.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Każda para jest najpierw porównywana jeszcze raz. Stara kopia trafia do Kosza.</string>
+    <string name="duplicates.confirm_trash">Każda para jest porównywana jeszcze raz tuż przed przeniesieniem. Aplikacja nie opróżnia Kosza.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s kopia po %2$s</item>
+        <item quantity="few">%1$s kopie po %2$s</item>
+        <item quantity="many">%1$s kopii po %2$s</item>
+        <item quantity="other">%1$s kopii po %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">Czy to się zgadza?</string>
+    <string name="duplicates.none">Brak zduplikowanych plików</string>
+    <string name="duplicates.none.why">Nie znaleziono plików o dokładnie takiej samej zawartości.</string>
+    <string name="duplicates.none_cost">Nie ma duplikatów, które zajmują miejsce.</string>
+    <string name="duplicates.not_all">Nie wszystko jeszcze porównano</string>
+    <string name="duplicates.not_all.why">Aplikacja szuka kopii o dokładnie takiej samej zawartości. To, co już porównano, zostaje zapamiętane.</string>
+    <string name="duplicates.review">Oceń samodzielnie, %1$s</string>
+    <string name="duplicates.share.why">macOS może zapisać zawartość identycznych plików tylko raz. Niczego nie zauważysz: jeśli później zmienisz jeden z nich, drugi się nie zmieni.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Niech %1$s plik współdzieli miejsce</item>
+        <item quantity="few">Niech %1$s pliki współdzielą miejsce</item>
+        <item quantity="many">Niech %1$s plików współdzieli miejsce</item>
+        <item quantity="other">Niech %1$s plików współdzieli miejsce</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">Jest %1$s grupa o tej samej zawartości, ale już współdzieli miejsce na dysku. Czyszczenie nic nie da.</item>
+        <item quantity="few">Są %1$s grupy o tej samej zawartości, ale już współdzielą miejsce na dysku. Czyszczenie nic nie da.</item>
+        <item quantity="many">Jest %1$s grup o tej samej zawartości, ale już współdzielą miejsce na dysku. Czyszczenie nic nie da.</item>
+        <item quantity="other">Jest %1$s grup o tej samej zawartości, ale już współdzielą miejsce na dysku. Czyszczenie nic nie da.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Jeszcze %1$s grupa już współdzieli miejsce i nie ma jej na liście.</item>
+        <item quantity="few">Jeszcze %1$s grupy już współdzielą miejsce i nie ma ich na liście.</item>
+        <item quantity="many">Jeszcze %1$s grup już współdzieli miejsce i nie ma ich na liście.</item>
+        <item quantity="other">Jeszcze %1$s grup już współdzieli miejsce i nie ma ich na liście.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Współdzieli miejsce z</string>
+    <string name="duplicates.similar_stopped">To wszystkie dokładne kopie. Szukanie podobnych zdjęć i filmów zostało zatrzymane.</string>
+    <string name="duplicates.still_similar">To wszystkie dokładne kopie. Aplikacja nadal szuka podobnych zdjęć i filmów. Niepotrzebne? Kliknij Zatrzymaj u góry, a od razu przejdziesz dalej.</string>
+    <string name="duplicates.subtitle">Znajdź kopie o dokładnie takiej samej zawartości.</string>
+    <string name="duplicates.suggestion">Sugestia: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Dokładnie takie same, %1$s grupa</item>
+        <item quantity="few">Dokładnie takie same, %1$s grupy</item>
+        <item quantity="many">Dokładnie takie same, %1$s grup</item>
+        <item quantity="other">Dokładnie takie same, %1$s grup</item>
+    </plurals>
+    <string name="duplicates.title">Zduplikowane pliki</string>
+    <string name="duplicates.trash.why">Po lewej jest to, co trafi do Kosza, po prawej to, co zostaje.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Przenieś %1$s plik do Kosza</item>
+        <item quantity="few">Przenieś %1$s pliki do Kosza</item>
+        <item quantity="many">Przenieś %1$s plików do Kosza</item>
+        <item quantity="other">Przenieś %1$s plików do Kosza</item>
+    </plurals>
+    <string name="duplicates.unfinished">Aplikacja nadal porównuje lub przestała to robić.</string>
+    <string name="duplicates.up_to">do %1$s</string>
+
+    <string name="editor.cache">%1$s, pamięć podręczna</string>
+    <string name="editor.code">%1$s, zapisany kod</string>
+    <string name="editor.code_cache">%1$s, pamięć podręczna kodu</string>
+    <string name="editor.effect">%1$s utworzy to ponownie i raz uruchomi się wolniej.</string>
+    <string name="editor.extensions">%1$s, rozszerzenia</string>
+    <string name="editor.what">Pliki tymczasowe %1$s. Twoje ustawienia i rozmowy są gdzie indziej.</string>
+
+    <string name="emulator.effect">Telefon i wszystko, co na nim jest, zniknie. Nowy możesz utworzyć w Android Studio.</string>
+    <string name="emulator.name">Telefon z Androidem %1$s</string>
+    <string name="emulator.title">Emulator Androida</string>
+    <string name="emulator.what">Symulowany telefon z Androidem, z aplikacjami i danymi, które na nim umieszczono.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s plik</item>
+        <item quantity="few">%1$s pliki</item>
+        <item quantity="many">%1$s plików</item>
+        <item quantity="other">%1$s pliku</item>
+    </plurals>
+
+    <string name="filter.any_age">Dowolny wiek</string>
+    <string name="filter.any_nas">Dowolny stan NAS</string>
+    <string name="filter.any_size">Dowolny rozmiar</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Od %1$s dnia</item>
+        <item quantity="few">Od %1$s dni</item>
+        <item quantity="many">Od %1$s dni</item>
+        <item quantity="other">Od %1$s dnia</item>
+    </plurals>
+    <string name="filter.from_size">Od %1$s</string>
+    <string name="filter.name">Szukaj po nazwie</string>
+    <string name="filter.one_year">Od 1 roku</string>
+    <string name="filter.sort">Rodzaj: %1$s</string>
+
+    <string name="folder.build">Często wynik kompilacji aplikacji.</string>
+    <string name="folder.cache">Pliki tymczasowe programów Terminala, na przykład modele AI z Hugging Face.</string>
+    <string name="folder.cargo">Pakiety i narzędzia Rust.</string>
+    <string name="folder.claude">Rozmowy i ustawienia Claude Code.</string>
+    <string name="folder.codex">Rozmowy i ustawienia Codex.</string>
+    <string name="folder.cursor">Rozszerzenia i ustawienia Cursor.</string>
+    <string name="folder.deriveddata">Wyniki pośrednie Xcode. Xcode utworzy je ponownie.</string>
+    <string name="folder.dist">Często skompilowana wersja aplikacji lub strony internetowej.</string>
+    <string name="folder.docker">Ustawienia Dockera. Obrazy są gdzie indziej.</string>
+    <string name="folder.downloads">Wszystko, co kiedykolwiek pobrano. Często jest tu wiele rzeczy potrzebnych tylko raz.</string>
+    <string name="folder.ds_store">Finder zapisuje w nim, jak wygląda folder.</string>
+    <string name="folder.git">Historia projektu. Jeśli usuniesz ten folder, stracisz wszystkie stare wersje.</string>
+    <string name="folder.gradle">Pobrane pliki i wyniki pośrednie Gradle, który kompiluje aplikacje na Androida i w Kotlinie.</string>
+    <string name="folder.library">Tutaj aplikacje przechowują dane, ustawienia i pamięć podręczną. Lepiej wybierać w Czyszczeniu niż samodzielnie zaglądać do tego folderu.</string>
+    <string name="folder.library_android">Android SDK, potrzebny do kompilowania aplikacji na Androida.</string>
+    <string name="folder.library_application_support">Dane Twoich aplikacji, na przykład bazy danych, rozmowy i projekty. Nie ruszaj tego.</string>
+    <string name="folder.library_caches">Pliki tymczasowe aplikacji. Ekran Czyszczenie pokazuje, co można usunąć.</string>
+    <string name="folder.library_cloudstorage">Twoje pliki, na przykład w Google Drive, Dropbox lub OneDrive.</string>
+    <string name="folder.library_containers">Chronione dane poszczególnych aplikacji. Nie ruszaj tego.</string>
+    <string name="folder.library_developer">Wszystko z Xcode: symulatory, wyniki kompilacji i pliki pomocnicze.</string>
+    <string name="folder.library_group_containers">Dane wspólne dla aplikacji tego samego producenta. Nie ruszaj tego.</string>
+    <string name="folder.library_mail">Twoja poczta ze wszystkimi załącznikami.</string>
+    <string name="folder.library_messages">Twoje wiadomości ze wszystkimi otrzymanymi zdjęciami i filmami.</string>
+    <string name="folder.library_mobile_documents">Twoje pliki w iCloud Drive. To, co tu wyrzucisz, zniknie też z innych Twoich urządzeń.</string>
+    <string name="folder.library_photos">Pliki pomocnicze aplikacji Zdjęcia.</string>
+    <string name="folder.lmstudio">Modele AI i rozmowy z LM Studio.</string>
+    <string name="folder.m2">Biblioteki dla projektów Java i Kotlin.</string>
+    <string name="folder.next">Wyniki pośrednie strony Next.js.</string>
+    <string name="folder.node_modules">Pakiety innych autorów, na których opiera się projekt JavaScript. Możesz je pobrać ponownie poleceniem npm install.</string>
+    <string name="folder.npm">Pobrane pliki przechowywane przez npm.</string>
+    <string name="folder.nvm">Zainstalowane wersje Node.js.</string>
+    <string name="folder.ollama">Modele AI pobrane przez Ollama.</string>
+    <string name="folder.pods">Pakiety innych autorów dla aplikacji na iPhone’a.</string>
+    <string name="folder.rustup">Zainstalowane wersje Rust.</string>
+    <string name="folder.ssh">Twoje klucze do logowania na serwery i do GitHuba. Nigdy ich nie ruszaj.</string>
+    <string name="folder.target">Często wynik kompilacji projektu Rust lub Java.</string>
+    <string name="folder.trash">Kosz. Miejsce zwolni się po jego opróżnieniu.</string>
+    <string name="folder.venv">Osobny Python z pakietami dla jednego projektu.</string>
+    <string name="folder.vscode">Rozszerzenia Visual Studio Code.</string>
+
+    <string name="folder_name.backup">Folder kopii zapasowej</string>
+    <string name="folder_name.choose.backup">Wybierz folder kopii zapasowej</string>
+    <string name="folder_name.choose.mac">Wybierz folder na Macu</string>
+    <string name="folder_name.choose.nas">Wybierz folder NAS</string>
+    <string name="folder_name.mac">Folder na Macu</string>
+    <string name="folder_name.nas">Folder NAS</string>
+
+    <string name="goal.clean">Wyczyść to, co można bezpiecznie usunąć</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Wyczyść, a potem %1$s plik, łącznie %2$s</item>
+        <item quantity="few">Wyczyść, a potem %1$s pliki, łącznie %2$s</item>
+        <item quantity="many">Wyczyść, a potem %1$s plików, łącznie %2$s</item>
+        <item quantity="other">Wyczyść, a potem %1$s plików, łącznie %2$s</item>
+    </plurals>
+    <string name="goal.easy">Osiągniesz to bez ruszania własnych plików</string>
+    <plurals name="goal.enough">
+        <item quantity="one">Wystarczy %1$s plik, łącznie %2$s</item>
+        <item quantity="few">Wystarczą %1$s pliki, łącznie %2$s</item>
+        <item quantity="many">Wystarczy %1$s plików, łącznie %2$s</item>
+        <item quantity="other">Wystarczy %1$s plików, łącznie %2$s</item>
+    </plurals>
+    <string name="goal.footer">To jest propozycja. Nic nie zostało zaznaczone ani przeniesione. Rzeczywisty zysk może być mniejszy.</string>
+    <string name="goal.label">Cel</string>
+    <string name="goal.max">%1$s to maksimum dla tego skanowania</string>
+    <string name="goal.maybe">Może nie trzeba będzie ruszać Twoich własnych plików.</string>
+    <string name="goal.none">Brak propozycji</string>
+    <string name="goal.none.why">Nie ma duplikatów ani plików pasujących do filtra początkowego. Filtr możesz poszerzyć w Ustawieniach.</string>
+    <string name="goal.not_needed">niepotrzebne</string>
+    <string name="goal.order">Kolejność: najpierw to, co programy same odtworzą, potem to, co już jest na NAS, potem to, co trzeba skopiować, a na końcu duplikaty.</string>
+    <string name="goal.subtitle">Aplikacja porządkuje pliki. Decyzja należy do Ciebie.</string>
+    <string name="goal.title">Ile miejsca chcesz zwolnić?</string>
+
+    <string name="gone">%1$s już nie istnieje.</string>
+
+    <string name="group.ai_models">Modele AI</string>
+    <string name="group.ai_models.why">Modele działające lokalnie, często po kilka gigabajtów każdy. Możesz je później pobrać ponownie.</string>
+    <string name="group.app_building">Tworzenie aplikacji</string>
+    <string name="group.app_building.why">Pliki Xcode i Android Studio, na przykład wyniki kompilacji i symulowane telefony.</string>
+    <string name="group.caches">Pliki tymczasowe aplikacji</string>
+    <string name="group.caches.why">Nazywane też pamięcią podręczną. Aplikacja sama je odtworzy.</string>
+    <string name="group.containers">Docker i maszyny wirtualne</string>
+    <string name="group.containers.why">Jeden duży plik, w którym Docker przechowuje wszystko: obrazy, kontenery i bazy danych.</string>
+    <string name="group.editors">Edytory i asystenci AI</string>
+    <string name="group.editors.why">Pliki tymczasowe programów, w których piszesz kod.</string>
+    <string name="group.installers">Instalatory</string>
+    <string name="group.installers.why">Obrazy dysków i instalatory w folderze Pobrane rzeczy. Zwykle nie są już potrzebne po zainstalowaniu aplikacji.</string>
+    <string name="group.packages">Pobrane pliki npm, pip i innych</string>
+    <string name="group.packages.why">Pobrane wcześniej pakiety. Przyspieszają następną instalację i do niczego więcej nie służą.</string>
+    <string name="group.projects">Pakiety i wyniki kompilacji</string>
+    <string name="group.projects.why">Kod innych autorów i wyniki pośrednie powstające przy kompilacji. Nie ma tu Twojego kodu.</string>
+    <string name="group.quiet">Uśpione projekty</string>
+    <string name="group.quiet.why">Projekty nieruszane od miesięcy. Aplikacja sprawdza, czy Twoja praca jest też online, na przykład na GitHubie.</string>
+    <string name="group.worktrees">Dodatkowe worktree git</string>
+    <string name="group.worktrees.why">Kopie projektu, w których Ty lub asystent AI pracowaliście nad osobnym zadaniem.</string>
+
+    <string name="history.app_all">Aplikacja z danymi i pamięcią podręczną</string>
+    <string name="history.app_gone">Nie ma już na Macu</string>
+    <string name="history.app_new">Nowe na Macu</string>
+    <string name="history.comparing">Porównywanie pomiarów</string>
+    <string name="history.elsewhere">W innym miejscu w %1$s</string>
+    <string name="history.first">To pierwszy pomiar</string>
+    <string name="history.first.why">Od teraz Spacio codziennie zapamiętuje, ile co zajmuje. Po następnym skanowaniu zobaczysz tutaj, co przybyło lub zniknęło.</string>
+    <string name="history.folders">Foldery</string>
+    <string name="history.from_to">Z %1$s do %2$s.</string>
+    <string name="history.gone">Już nie istnieje.</string>
+    <string name="history.in_folder">w %1$s</string>
+    <string name="history.in_home">w Twoim folderze domowym</string>
+    <string name="history.larger">Przybyło</string>
+    <string name="history.loose">Pojedyncze pliki i małe foldery</string>
+    <plurals name="history.more">
+        <item quantity="one">I %1$s mniejsza, łącznie %2$s.</item>
+        <item quantity="few">I %1$s mniejsze, łącznie %2$s.</item>
+        <item quantity="many">I %1$s mniejszych, łącznie %2$s.</item>
+        <item quantity="other">I %1$s mniejszych, łącznie %2$s.</item>
+    </plurals>
+    <string name="history.new">Nowe</string>
+    <string name="history.no_app">Żadna aplikacja zauważalnie nie urosła ani się nie zmniejszyła.</string>
+    <string name="history.no_apps_then">Aplikacje nie były wtedy liczone. Pojawią się tutaj przy późniejszym porównaniu.</string>
+    <string name="history.no_folder">Żaden folder zauważalnie nie urósł ani się nie zmniejszył.</string>
+    <string name="history.no_sort">Żaden rodzaj zauważalnie nie urósł ani się nie zmniejszył.</string>
+    <string name="history.no_sorts_then">Dla tego skanowania nie zapisano podziału na rodzaje.</string>
+    <string name="history.only_top">Dla tego skanowania zapisano tylko rozmiar głównych folderów. Od teraz Spacio zapamiętuje też, co w nich jest.</string>
+    <string name="history.outside">poza przeskanowanym folderem</string>
+    <string name="history.outside.unknown">Przy poprzednim pomiarze nie zapisano wolnego miejsca.</string>
+    <string name="history.outside.why">Spacio nie może tego dokładniej podzielić. To na przykład sam macOS, uaktualnienia, kopie Time Machine i inni użytkownicy.</string>
+    <string name="history.same">bez zmian</string>
+    <string name="history.since">Od %1$s</string>
+    <string name="history.smaller">Ubyło</string>
+    <string name="history.sorts">Rodzaje</string>
+    <string name="history.subtitle">Zobacz, które foldery, aplikacje i pliki urosły lub się zmniejszyły.</string>
+    <string name="history.title">Skąd ten wzrost?</string>
+    <string name="history.was">Było %1$s</string>
+
+    <string name="home_folder">Folder domowy</string>
+
+    <string name="huggingface.what">Model lub zbiór danych pobrany przez program w Pythonie.</string>
+
+    <string name="in_use_by">%1$s jest w użyciu przez %2$s. Najpierw zakończ ten program.</string>
+
+    <string name="in_use_now">%1$s jest właśnie w użyciu przez %2$s. Najpierw go zatrzymaj.</string>
+
+    <string name="installer.effect">Zainstalowana już aplikacja będzie nadal działać.</string>
+    <string name="installer.what">Plik do instalacji aplikacji lub systemu.</string>
+
+    <string name="is_link">%1$s to łącze do innego miejsca.</string>
+
+    <string name="item.ask">Skopiuj pytanie do asystenta AI</string>
+    <string name="item.caution">Uwaga</string>
+    <string name="item.changed">Ostatnia zmiana</string>
+    <string name="item.come_back">Tak odzyskasz to później:</string>
+    <string name="item.come_back_project">Tak odzyskasz to w folderze projektu:</string>
+    <string name="item.comeback_short">Jak odzyskać: %1$s</string>
+    <string name="item.command">Wklej to polecenie w aplikacji Terminal i naciśnij Return:</string>
+    <string name="item.copied">Skopiowano, wklej na przykład w Claude Code</string>
+    <string name="item.effect">Co zauważysz?</string>
+    <string name="item.project_changed">Projekt się zmienił</string>
+    <string name="item.recent">Bezpieczne, ale niedawno używane</string>
+    <string name="item.what">Co to jest?</string>
+    <string name="item.where">Gdzie to jest?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s rzecz</item>
+        <item quantity="few">%1$s rzeczy</item>
+        <item quantity="many">%1$s rzeczy</item>
+        <item quantity="other">%1$s rzeczy</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">Wybrano %1$s rzecz, łącznie około %2$s.</item>
+        <item quantity="few">Wybrano %1$s rzeczy, łącznie około %2$s.</item>
+        <item quantity="many">Wybrano %1$s rzeczy, łącznie około %2$s.</item>
+        <item quantity="other">Wybrano %1$s rzeczy, łącznie około %2$s.</item>
+    </plurals>
+    <string name="items.safe">%1$s, z czego %2$s można bezpiecznie usunąć</string>
+
+    <string name="jetbrains.effect">Program odbuduje indeks, co potrwa kilka minut. Zniknie też lokalna historia Twoich plików.</string>
+    <string name="jetbrains.name">Indeks %1$s</string>
+    <string name="jetbrains.what">Indeks, dzięki któremu program JetBrains szybko przeszukuje Twój kod.</string>
+
+    <string name="keep.duplicate">Duplikat</string>
+    <string name="keep.mac">Zostaw na Macu</string>
+    <string name="keep.nas">Na NAS?</string>
+
+    <string name="keep_item">Zachowaj %1$s</string>
+
+    <string name="kind.archive">Archiwum</string>
+    <string name="kind.document">Dokument</string>
+    <string name="kind.other">Inne</string>
+    <string name="kind.photo">Zdjęcie</string>
+
+    <string name="konan.effect">Pobierze się ponownie przy następnej kompilacji.</string>
+    <string name="konan.what">Kompilatory i biblioteki dla aplikacji Kotlin na iPhone’a i Maca.</string>
+
+    <string name="library.leftover">Prawdopodobnie pozostałości</string>
+    <string name="library.leftover.why">Wyglądają na należące do aplikacji, których nie ma już na Macu, i nie zmieniły się od co najmniej 180 dni. Zajrzyj do nich, zanim coś usuniesz.</string>
+    <string name="library.shared">Wspólne dla aplikacji</string>
+    <string name="library.shared.why">Tego folderu używa kilka aplikacji. Dlatego nie jest doliczany do żadnej z nich.</string>
+    <string name="library.system">macOS i narzędzia</string>
+    <string name="library.system.why">Nie ruszaj tego. To, co mimo wszystko można usunąć, jest w Czyszczeniu.</string>
+    <string name="library.unknown">Nieznane</string>
+    <string name="library.unknown.why">Spacio nie wie na pewno, do którego programu to należy. Może to być część wtyczki, programu w tle lub polecenia Terminala.</string>
+
+    <string name="limit.app_store">przez App Store</string>
+    <string name="limit.app_store.why">Tę aplikację zainstalował App Store lub administrator. Spacio nie może jej przenieść.</string>
+    <string name="limit.apple">od Apple</string>
+    <string name="limit.apple.why">Ta aplikacja pochodzi od Apple i jest związana z macOS. Lepiej pobrać ją później ponownie z App Store.</string>
+    <string name="limit.finder">przez Findera</string>
+    <string name="limit.finder.why">Tę aplikację zainstalował App Store lub administrator. Usuń ją w Finderze, bo macOS wymaga do tego hasła.</string>
+    <string name="limit.finder_apple.why">Ta aplikacja pochodzi od Apple. Usuń ją w Finderze, jeśli naprawdę jej nie potrzebujesz.</string>
+    <string name="limit.maker">przez producenta</string>
+    <string name="limit.maker.why">Ta aplikacja ma części poza sobą, jak VPN lub antywirus. Użyj programu odinstalowującego producenta, inaczej coś będzie nadal działać.</string>
+    <string name="limit.place">inne miejsce</string>
+    <string name="limit.place.why">Ta aplikacja nie jest w typowym miejscu.</string>
+    <string name="limit.self">to jest Spacio</string>
+    <string name="limit.self.why">Spacio nie może usunąć samej siebie.</string>
+    <string name="limit.service">usługa w tle</string>
+    <string name="limit.service.why">Producent tej aplikacji zainstalował usługę w tle poza aplikacją. Nie trafi ona do pakietu.</string>
+    <string name="limit.shielded">chroniona</string>
+    <string name="limit.shielded.why">macOS chroni dane tej aplikacji. Przywrócenie nie jest wtedy pewne, więc Spacio go nie proponuje.</string>
+    <string name="limit.sync_app">synchronizuje foldery</string>
+    <string name="limit.sync_app.why">Ta aplikacja synchronizuje foldery z innym miejscem. Najpierw wyłącz to w samej aplikacji, a potem usuń ją w Finderze.</string>
+    <string name="limit.synced">synchronizowana</string>
+    <string name="limit.synced.why">Część tej aplikacji jest w folderze synchronizowanym z innym miejscem.</string>
+    <string name="limit.system">głęboko w macOS</string>
+    <string name="limit.system.why">Część tej aplikacji działa głęboko w macOS, jak VPN, antywirus lub połączenie z dyskiem. Ta część nie trafi do pakietu i nie da się jej po prostu przywrócić.</string>
+    <string name="limit.unknown">nie można sprawdzić</string>
+    <string name="limit.unknown.why">Spacio nie mogło sprawdzić tej aplikacji, więc jej nie rusza.</string>
+
+    <string name="link.address">Nazwa lub adres IP Twojego NAS</string>
+    <string name="link.connected">Połączono. Aplikacja utworzy tam folder %1$s.</string>
+    <string name="link.example">na przykład 192.168.1.20</string>
+    <string name="link.lost">Twój NAS nie jest połączony</string>
+    <string name="link.lost.why">Nie można teraz znaleźć %1$s. Czy NAS jest włączony i w tej samej sieci?</string>
+    <string name="link.no_folder">Nie można utworzyć folderu w %1$s. Sprawdź, czy masz tam prawo zapisu.</string>
+    <string name="link.other">Inny folder</string>
+    <string name="link.password">macOS pyta o nazwę i hasło i może je zachować w pęku kluczy. %1$s ich nie widzi. Folder Qsync się nie nadaje, bo zostaje też na Macu.</string>
+    <string name="link.share">%1$s na %2$s</string>
+    <string name="link.why">Działa to przez folder udostępniony. Potem plik jest tylko na NAS, więc Mac naprawdę odzyskuje miejsce.</string>
+
+    <string name="lmstudio.what">Model AI pobrany w LM Studio.</string>
+
+    <string name="maven.effect">Pobierze się ponownie. Biblioteki utworzone samodzielnie poleceniem „mvn install” trzeba skompilować od nowa.</string>
+    <string name="maven.what">Biblioteki dla projektów Java i Kotlin.</string>
+
+    <string name="menu.free_of">%1$s wolne z %2$s</string>
+    <string name="menu.full">Dysk się zapełnia</string>
+    <string name="menu.full.why">Wolne: %1$s. Otwórz %2$s, aby zobaczyć, co można usunąć.</string>
+    <string name="menu.open">Otwórz %1$s</string>
+    <string name="menu.quit">Zakończ %1$s</string>
+
+    <string name="model.effect">Jeśli zechcesz znów użyć tego modelu, pobierzesz go ponownie. Model wytrenowany samodzielnie nie wróci.</string>
+
+    <string name="moment.date">%1$s o %2$s</string>
+    <string name="moment.today">dzisiaj o %1$s</string>
+    <string name="moment.yesterday">wczoraj o %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s miesiąc</item>
+        <item quantity="few">%1$s miesiące</item>
+        <item quantity="many">%1$s miesięcy</item>
+        <item quantity="other">%1$s miesiąca</item>
+    </plurals>
+
+    <string name="move.archives">Pliki zip</string>
+    <string name="move.archives.why">Skompresowany plik przyda się dopiero po rozpakowaniu.</string>
+    <string name="move.documents">Duże dokumenty</string>
+    <string name="move.documents.why">Możesz je też otwierać bezpośrednio z NAS.</string>
+    <string name="move.exports">Eksporty</string>
+    <string name="move.exports.why">To gotowy wynik. Będzie potrzebny tylko wtedy, gdy zechcesz go znów obejrzeć lub udostępnić.</string>
+    <string name="move.installers.why">Zainstalowane już aplikacje będą nadal działać. Często można je też pobrać ponownie, a wtedy wystarczy wyczyścić.</string>
+    <string name="move.media">Duże zdjęcia i dźwięk</string>
+    <string name="move.media.why">Pojedyncze pliki poza bibliotekami Zdjęć i Muzyki.</string>
+    <string name="move.other">Te obejrzyj samodzielnie</string>
+    <string name="move.other.why">Aplikacja nie zna tego rodzaju pliku. Przenieś go tylko wtedy, gdy wiesz, że żaden program go nie potrzebuje.</string>
+    <string name="move.videos">Stare filmy i nagrania</string>
+    <string name="move.videos.why">Możesz je oglądać bezpośrednio z NAS. Jeśli któryś jest jeszcze używany w montażu, zostaw go tutaj.</string>
+
+    <string name="nas.checking">NAS: sprawdzanie…</string>
+    <string name="nas.copy">Też na NAS</string>
+    <string name="nas.free">NAS: %1$s wolne</string>
+    <string name="nas.no_copy">Nie na NAS</string>
+    <string name="nas.not_connected">NAS: teraz niepołączony</string>
+    <string name="nas.unknown">NAS niesprawdzony</string>
+
+    <string name="nas_no_answer">NAS lub dysk kopii zapasowych przestał odpowiadać. Oryginał nadal jest na Macu. Sprawdź połączenie i spróbuj ponownie.</string>
+
+    <string name="never_clean">%1$s jest na liście Nigdy nie usuwaj.</string>
+
+    <string name="no_access">Brak dostępu do %1$s.</string>
+
+    <string name="no_answer">%1$s nie odpowiada.</string>
+
+    <string name="node.effect">Projekty używające tej wersji uruchomią się dopiero po ponownej instalacji.</string>
+    <string name="node.what">Wersja Node.js zainstalowana przez nvm, razem z jej narzędziami.</string>
+
+    <string name="node_modules.what">Wszystkie pakiety innych autorów, na których opiera się ten projekt.</string>
+
+    <string name="not_chosen">Jeszcze nie wybrano</string>
+
+    <string name="nothing_chosen">Nic jeszcze nie wybrano.</string>
+
+    <string name="nothing_found">Nic nie znaleziono</string>
+
+    <string name="ollama.effect">Później odzyskasz go poleceniem „ollama pull %1$s”.</string>
+    <string name="ollama.what">Model AI pobrany przez Ollama.</string>
+
+    <string name="only_in_cloud">%1$s jest tylko w iCloud, a nie na tym Macu.</string>
+
+    <string name="only_in_cloud_download">%1$s jest tylko w iCloud. Najpierw pobierz to w Finderze.</string>
+
+    <string name="open_files.unknown">macOS nie mógł podać, które pliki są w użyciu. Spróbuj ponownie za chwilę.</string>
+
+    <string name="opening.title">Otwieranie ostatniego wyniku</string>
+
+    <string name="overview.can_remake">Wszystko to można utworzyć lub pobrać ponownie.</string>
+    <string name="overview.cleaned">Świetnie, wyczyszczono %1$s</string>
+    <string name="overview.cleaned.why">Wszystko, co można było bezpiecznie usunąć, zniknęło. Poniżej jest to, co możesz jeszcze obejrzeć samodzielnie.</string>
+    <string name="overview.disk_after">Zapełnienie dysku zmieni się wtedy z %1$s% na %2$s%.</string>
+    <string name="overview.found_so_far">znaleziono do tej pory</string>
+    <string name="overview.full">Dysk jest zapełniony w %1$s%. Czym?</string>
+    <string name="overview.intro">%1$s sprawdza, co jest na Twoim Macu, wyjaśnia prostym językiem, co to jest, i czyści to, co można bezpiecznie usunąć. Często to nie Twoje własne pliki, lecz pozostałości po programach, projektach i modelach AI.</string>
+    <string name="overview.just_found">Właśnie znaleziono: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Samo sprawdzanie niczego nie zmienia.</string>
+    <string name="overview.nothing">Nie znaleziono nic do wyczyszczenia. Wybierz Mapa, Pierścienie lub Lista, aby zobaczyć, na co idzie miejsce.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">To tyle, co około %1$s zdjęcie z telefonu.</item>
+        <item quantity="few">To tyle, co około %1$s zdjęcia z telefonu.</item>
+        <item quantity="many">To tyle, co około %1$s zdjęć z telefonu.</item>
+        <item quantity="other">To tyle, co około %1$s zdjęć z telefonu.</item>
+    </plurals>
+    <string name="overview.places">Tutaj szuka aplikacja</string>
+    <string name="overview.review_first">Najpierw zobaczysz dokładnie, co zostanie usunięte.</string>
+    <string name="overview.safe">można bezpiecznie usunąć</string>
+    <string name="overview.searching">Aplikacja sprawdza miejsca poniżej.</string>
+    <string name="overview.soon">Zaraz zobaczysz przy każdej rzeczy, co to jest i czy można ją bezpiecznie usunąć. Nic jeszcze nie zmieniono.</string>
+    <string name="overview.tidy">Tu Twój Mac jest już uporządkowany</string>
+    <string name="overview.tidy.why">Nie ma nic, co można usunąć bez zastanowienia. Poniżej jest to, co możesz obejrzeć samodzielnie.</string>
+    <string name="overview.what">Co zajmuje to miejsce?</string>
+    <string name="overview.where">Gdzie podziało się miejsce na dysku?</string>
+
+    <string name="own_files.duplicates">w zduplikowanych plikach</string>
+    <string name="own_files.duplicates.why">Pliki o dokładnie takiej samej zawartości.</string>
+    <string name="own_files.grown">więcej w %1$s</string>
+    <string name="own_files.grown.why">Przybyło najwięcej od %1$s.</string>
+    <string name="own_files.map">na mapie</string>
+    <string name="own_files.map.why">Przejrzyj swoje foldery i zobacz, co jest duże.</string>
+    <string name="own_files.nas">może trafić na NAS</string>
+    <string name="own_files.nas.why">Od dawna nieużywane i raczej nie będzie Ci tego brakować.</string>
+    <string name="own_files.search">Szukaj teraz</string>
+    <string name="own_files.title">A Twoje własne pliki?</string>
+    <string name="own_files.why">Znajdź duplikaty i duże pliki, które od dawna się nie zmieniły. To trwa dłużej, często kilka minut.</string>
+
+    <string name="packages.built">%1$s, wyniki kompilacji</string>
+    <string name="packages.dart">Dart i Flutter</string>
+    <string name="packages.effect">Następna instalacja pobierze to ponownie, więc potrwa trochę dłużej.</string>
+    <string name="packages.modules">Moduły %1$s</string>
+    <string name="packages.shared">Projekty współdzielą pliki z tym magazynem, więc często zwalnia się mniej miejsca, niż tu podano.</string>
+    <string name="packages.unpacked">%1$s, rozpakowane</string>
+    <string name="packages.versions">Wersje %1$s</string>
+    <string name="packages.what">Kopie pakietów pobranych kiedyś przez %1$s.</string>
+
+    <string name="park.already_gone">%1$s już zniknęło z Maca.</string>
+    <string name="park.backup_full">Na dysku kopii zapasowych jest za mało wolnego miejsca na drugą kopię.</string>
+    <string name="park.backup_same_name">Na dysku kopii zapasowych jest już pakiet o tej nazwie.</string>
+    <string name="park.changed">Od czasu odstawienia aplikacja %1$s się zmieniła. Odstaw ją ponownie.</string>
+    <string name="park.changed_while_packing">Podczas pakowania aplikacja %1$s się zmieniła. Zakończ ją i spróbuj ponownie.</string>
+    <string name="park.checking">Sprawdzanie %1$s, część %2$s z %3$s</string>
+    <string name="park.checking_package">Sprawdzanie pakietu %1$s</string>
+    <string name="park.differs">Pakiet różni się od oryginału. Na Macu nic się nie zmieniło.</string>
+    <string name="park.failed">Nie udało się spakować. Być może Spacio nie może odczytać wszystkiego w tej aplikacji.</string>
+    <string name="park.incomplete">W pakiecie nie ma wszystkiego z tej aplikacji. Na Macu nic się nie zmieniło.</string>
+    <string name="park.looking">Sprawdzanie %1$s</string>
+    <string name="park.odd_name">Folder w %1$s ma nazwę, której Spacio nie może bezpiecznie spakować.</string>
+    <string name="park.other_nas">Pakietu %1$s nie ma w obecnym folderze NAS. Wybierz ponownie tamten folder lub odstaw aplikację jeszcze raz.</string>
+    <string name="park.package_changed">Pakiet się zmienił. %1$s zostaje na Macu.</string>
+    <string name="park.packing">Pakowanie %1$s, część %2$s z %3$s</string>
+    <string name="park.same_name">Jest już pakiet o tej nazwie. Spróbuj ponownie za minutę.</string>
+    <string name="park.second_copy">Tworzenie drugiej kopii</string>
+    <string name="park.second_copy_of">Tworzenie drugiej kopii %1$s</string>
+    <string name="park.second_copy_wrong">Druga kopia nie jest poprawna.</string>
+    <string name="park.unreadable">Nie można poprawnie odczytać pakietu.</string>
+
+    <string name="part.app">Sama aplikacja</string>
+    <string name="part.app.why">Można zainstalować ponownie.</string>
+    <string name="part.cache">Pamięć podręczna</string>
+    <string name="part.cache.why">Zwykle można usunąć, bo aplikacja ją odtworzy.</string>
+    <string name="part.data">Dane</string>
+    <string name="part.data.why">Najpierw sprawdź. Mogą tu być ustawienia, projekty lub wiadomości.</string>
+
+    <string name="partly_in_cloud">Część tego jest tylko w iCloud. Usunięcie może najpierw rozpocząć pobieranie.</string>
+
+    <string name="place.can_go">do przeniesienia</string>
+    <string name="place.chosen">wybrano</string>
+    <string name="place.mac">Twój Mac</string>
+    <string name="place.mac.free">%1$s wolne, wkrótce %2$s</string>
+    <string name="place.nas">Twój NAS</string>
+    <string name="place.nas.fits">%1$s wolne, więc się zmieści</string>
+    <string name="place.nas.none">Jeszcze niepołączony</string>
+    <string name="place.nas.offline">Teraz niepołączony</string>
+    <string name="place.nas.too_small">%1$s wolne, nie zmieści się za jednym razem</string>
+
+    <string name="plan.copy_first">Najpierw skopiuj i sprawdź</string>
+    <string name="plan.duplicate">Duplikat, wybierasz, który zostaje</string>
+    <string name="plan.on_nas">Już na NAS</string>
+
+    <string name="pods.what">Pakiety innych autorów dla aplikacji na iPhone’a.</string>
+
+    <string name="project.active">Aktywny</string>
+    <string name="project.inactive">Nieaktywny</string>
+    <string name="project.pinned">Przypięte</string>
+
+    <string name="project_cache">Pamięć podręczna %1$s projektu</string>
+    <string name="project_cache.what">Pliki tymczasowe %1$s.</string>
+
+    <string name="promise.local">Wszystko zostaje na Twoim Macu</string>
+    <string name="promise.local.why">Aplikacja odczytuje foldery i nic nie wysyła do internetu.</string>
+    <string name="promise.plain">Wyjaśnione prostym językiem</string>
+    <string name="promise.plain.why">Przy każdej rzeczy przeczytasz, co to jest i co zauważysz, gdy zniknie.</string>
+    <string name="promise.undo">Zawsze możesz przywrócić</string>
+    <string name="promise.undo.why">Wszystko trafia do Kosza. Jeśli zmienisz zdanie, przywrócisz to jednym kliknięciem.</string>
+
+    <string name="proposal.backup">Potrzeba jeszcze jednego: drugiej kopii</string>
+    <string name="proposal.backup.why">Kopiowanie na NAS już działa. Oryginał można usunąć dopiero wtedy, gdy jest też kopia na innym nośniku, na przykład na dysku zewnętrznym. Dzięki temu nic nie stracisz, jeśli NAS się zepsuje.</string>
+    <string name="proposal.can_go">To można przenieść</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">Wybrano %1$s plik, %2$s. Oryginał zniknie dopiero po sprawdzeniu kopii i Twojej zgodzie na każdy plik.</item>
+        <item quantity="few">Wybrano %1$s pliki, %2$s. Oryginał zniknie dopiero po sprawdzeniu kopii i Twojej zgodzie na każdy plik.</item>
+        <item quantity="many">Wybrano %1$s plików, %2$s. Oryginał zniknie dopiero po sprawdzeniu kopii i Twojej zgodzie na każdy plik.</item>
+        <item quantity="other">Wybrano %1$s plików, %2$s. Oryginał zniknie dopiero po sprawdzeniu kopii i Twojej zgodzie na każdy plik.</item>
+    </plurals>
+    <string name="proposal.none">Teraz nie ma żadnych propozycji</string>
+    <string name="proposal.none.why">Wszystko było niedawno używane, jest za małe, by się opłacało, lub lepiej, żeby zostało na Macu.</string>
+    <string name="proposal.nothing_chosen">Nic jeszcze nie wybrano. Nic nie zostanie przeniesione bez Twojej zgody.</string>
+    <string name="proposal.on_nas">Już na Twoim NAS</string>
+    <string name="proposal.quiet">Uśpione projekty, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s projekt nieruszany od miesięcy. Aplikacja nie potrafi jeszcze przenieść całego projektu. Czyszczenie pokazuje przy każdym projekcie, czy Twoja praca jest też online.</item>
+        <item quantity="few">%1$s projekty nieruszane od miesięcy. Aplikacja nie potrafi jeszcze przenieść całego projektu. Czyszczenie pokazuje przy każdym projekcie, czy Twoja praca jest też online.</item>
+        <item quantity="many">%1$s projektów nieruszanych od miesięcy. Aplikacja nie potrafi jeszcze przenieść całego projektu. Czyszczenie pokazuje przy każdym projekcie, czy Twoja praca jest też online.</item>
+        <item quantity="other">%1$s projektów nieruszanych od miesięcy. Aplikacja nie potrafi jeszcze przenieść całego projektu. Czyszczenie pokazuje przy każdym projekcie, czy Twoja praca jest też online.</item>
+    </plurals>
+    <string name="proposal.searching">Aplikacja sprawdza, czego od dawna nie otwierano.</string>
+    <string name="proposal.stays">To zostawiamy na Macu</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Duże, nieużywane od co najmniej %1$s dnia i raczej nie będzie Ci tego brakować.</item>
+        <item quantity="few">Duże, nieużywane od co najmniej %1$s dni i raczej nie będzie Ci tego brakować.</item>
+        <item quantity="many">Duże, nieużywane od co najmniej %1$s dni i raczej nie będzie Ci tego brakować.</item>
+        <item quantity="other">Duże, nieużywane od co najmniej %1$s dnia i raczej nie będzie Ci tego brakować.</item>
+    </plurals>
+    <string name="proposal.title">Co może trafić na Twój NAS?</string>
+
+    <string name="protection.cloud">Jest tylko w chmurze</string>
+    <string name="protection.hidden">Niewidoczny plik lub folder programu</string>
+    <string name="protection.library">Należy do aplikacji lub zarządzanej biblioteki</string>
+    <string name="protection.project">Należy do wewnętrznych plików projektu</string>
+    <string name="protection.synced">Jest w synchronizowanym folderze</string>
+    <string name="protection.system">Należy do macOS lub danych aplikacji</string>
+
+    <string name="python.title">Pakiety Pythona</string>
+    <string name="python.what">Osobny Python ze wszystkimi pakietami tego projektu.</string>
+
+    <string name="question.ask">Na razie tylko popatrz i niczego nie usuwaj. Wyjaśnij prostym językiem, co to jest, czy jeszcze tego używam, co przestanie działać, gdy to zniknie, i czy na moim miejscu byś to wyczyścił.</string>
+    <string name="question.caution">- Uwaga: %1$s</string>
+    <string name="question.come_back">- Jak odzyskać: %1$s</string>
+    <string name="question.command">- Sugerowane polecenie: %1$s</string>
+    <string name="question.explanation">- Wyjaśnienie z mojej aplikacji do czyszczenia: %1$s %2$s</string>
+    <string name="question.intro">Chcę zwolnić miejsce na Macu i nie mam pewności, czy można to usunąć:</string>
+    <string name="question.what">- Co: %1$s (%2$s)</string>
+    <string name="question.where">- Gdzie: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="few">%1$s commity</item>
+        <item quantity="many">%1$s commitów</item>
+        <item quantity="other">%1$s commita</item>
+    </plurals>
+    <string name="quiet.effect.online">Projekt możesz później pobrać ponownie. Opiera się to na ostatnim kontakcie git z internetem, więc sprawdź samodzielnie, czy nadal tam jest.</string>
+    <string name="quiet.effect.only_here">Nie wyrzucaj tego bez kopii. Asystent AI może pomóc najpierw umieścić to online.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s nowy lub zmieniony plik</item>
+        <item quantity="few">%1$s nowe lub zmienione pliki</item>
+        <item quantity="many">%1$s nowych lub zmienionych plików</item>
+        <item quantity="other">%1$s nowych lub zmienionych plików</item>
+    </plurals>
+    <string name="quiet.here">Tylko na tym Macu: %1$s.</string>
+    <string name="quiet.ignored">Git nie zapisuje tych plików, więc zachowaj je samodzielnie: %1$s.</string>
+    <string name="quiet.not_all_online">Jest tu praca, której nie ma jeszcze na %1$s.</string>
+    <string name="quiet.online">Twoja zatwierdzona praca (commit) jest też na %1$s.</string>
+    <string name="quiet.only_here">Ten projekt jest tylko na tym Macu.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s odłożona zmiana (stash)</item>
+        <item quantity="few">%1$s odłożone zmiany (stash)</item>
+        <item quantity="many">%1$s odłożonych zmian (stash)</item>
+        <item quantity="other">%1$s odłożonych zmian (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Ten projekt zawiera inne projekty (podmoduły). Sprawdź samodzielnie, czy one też są online.</string>
+    <string name="quiet.unknown">Git nie mógł stwierdzić, czy Twoja praca jest też online.</string>
+
+    <string name="quit_first">Najpierw zakończ %1$s.</string>
+
+    <string name="readme.name">Przeczytaj mnie</string>
+    <string name="readme.part">%1$s\n  miejsce: %2$s\n  rozpakowanie: aa extract -i "%1$s" -d "pusty folder"</string>
+    <string name="readme.text">%1$s, odstawiono przez Spacio.\nPrzywróć ten pakiet w Spacio, w sekcji Aplikacje. Bez Spacio możesz to zrobić w Terminalu:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Uaktualnianie…</string>
+    <string name="refresh.last">Ostatnio uaktualniono</string>
+    <string name="refresh.now">Uaktualnij teraz</string>
+
+    <string name="restore.no_space">Za mało wolnego miejsca, aby odzyskać %1$s. Najpierw zwolnij %2$s.</string>
+
+    <string name="restoring.archived_on">Zarchiwizowano: %1$s</string>
+    <string name="restoring.choose">Wybierz plik po lewej.</string>
+    <string name="restoring.choose_folder">Wybierz folder samodzielnie</string>
+    <string name="restoring.choose_target">Wybierz folder, do którego ma wrócić</string>
+    <string name="restoring.nas_copy">Kopia na NAS</string>
+    <string name="restoring.none">Nic jeszcze nie zarchiwizowano</string>
+    <string name="restoring.none.why">Tutaj odzyskasz pliki wyczyszczone przez Archiwum.</string>
+    <string name="restoring.not_found">Nic nie znaleziono.</string>
+    <string name="restoring.original">Pierwotny folder</string>
+    <string name="restoring.other">Inny folder</string>
+    <string name="restoring.search">Szukaj w archiwum</string>
+    <string name="restoring.steps">1. Aplikacja znajduje kopię na NAS.\n2. Kopia dostaje na Macu tymczasową nazwę i jest sprawdzana.\n3. Dopiero wtedy plik dostaje własną nazwę. Istniejący plik nie zostanie nadpisany.</string>
+    <string name="restoring.subtitle">Przywróć zarchiwizowany plik na Maca. Kopia na NAS zostaje.</string>
+    <string name="restoring.was_in">Było w %1$s</string>
+    <string name="restoring.where">Gdzie ma trafić?</string>
+
+    <string name="review.no_picture">Brak obrazu</string>
+    <string name="review.no_suggestion">Aplikacja niczego nie sugeruje, dopóki plik nie zostanie w całości porównany.</string>
+    <string name="review.none">Nie ma nic do oceny</string>
+    <string name="review.none.why">Nie znaleziono podobnych zdjęć ani filmów, a wszystkie pliki udało się porównać.</string>
+    <string name="review.none_yet">Do tej pory nic nie znaleziono.</string>
+    <string name="review.not_comparable">Nie można porównać</string>
+    <string name="review.photos">Te zdjęcia są podobne</string>
+    <string name="review.photos.why">Zawartość nie jest dokładnie taka sama. Obejrzyj je, zanim wybierzesz.</string>
+    <string name="review.resembles">Podobne do %1$s</string>
+    <string name="review.videos">Te filmy są podobne</string>
+    <string name="review.videos.why">Trwają tyle samo i w pięciu momentach pokazują ten sam obraz. Dźwięku nie porównano. Obejrzyj je, zanim wybierzesz.</string>
+    <string name="review.why">Dlaczego to niepewne?</string>
+
+    <string name="rule.active_project">Należy do projektu, nad którym niedawno pracowano.</string>
+    <string name="rule.hard_link">Twarde dowiązanie do innego pliku.</string>
+    <string name="rule.pinned">Przypięte do użytku offline.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Niezmienione od mniej niż %1$s dnia.</item>
+        <item quantity="few">Niezmienione od mniej niż %1$s dni.</item>
+        <item quantity="many">Niezmienione od mniej niż %1$s dni.</item>
+        <item quantity="other">Niezmienione od mniej niż %1$s dnia.</item>
+    </plurals>
+    <string name="rule.too_small">Mniejsze niż filtr początkowy %1$s.</string>
+
+    <string name="rust.title">Wynik kompilacji Rust</string>
+    <string name="rust.what">Wszystko, co skompilował Rust, także stare wersje.</string>
+
+    <string name="safety.check">Najpierw sprawdź</string>
+    <string name="safety.safe">Można usunąć</string>
+    <string name="safety.tool">Przez sam program</string>
+
+    <string name="scan.busy">Chwileczkę</string>
+    <string name="scan.busy.why">U góry widać, na jakim etapie jest aplikacja. W tym czasie możesz obejrzeć inne ekrany.</string>
+    <string name="scan.choose_folder">Najpierw wybierz folder</string>
+    <string name="scan.choose_folder.why">Potem aplikacja odczyta, które pliki zajmują tam miejsce. Skanowanie niczego nie zmienia.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">Odczytano %1$s plik</item>
+        <item quantity="few">Odczytano %1$s pliki</item>
+        <item quantity="many">Odczytano %1$s plików</item>
+        <item quantity="other">Odczytano %1$s plików</item>
+    </plurals>
+    <string name="scan.mac_unreachable">Folder na Macu jest niedostępny.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Tworzenie mapy: odczytano %1$s plik</item>
+        <item quantity="few">Tworzenie mapy: odczytano %1$s pliki</item>
+        <item quantity="many">Tworzenie mapy: odczytano %1$s plików</item>
+        <item quantity="other">Tworzenie mapy: odczytano %1$s plików</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: odczytano %1$s plik</item>
+        <item quantity="few">NAS: odczytano %1$s pliki</item>
+        <item quantity="many">NAS: odczytano %1$s plików</item>
+        <item quantity="other">NAS: odczytano %1$s plików</item>
+    </plurals>
+    <string name="scan.nas_unreachable">NAS był niedostępny i nie został porównany. Reszta jest gotowa.</string>
+    <string name="scan.need_mac">Najpierw wybierz folder na Macu.</string>
+    <string name="scan.none">Jeszcze nie przeskanowano</string>
+    <string name="scan.none.why">Skanowanie tylko odczytuje i niczego nie zmienia w Twoich plikach.</string>
+    <string name="scan.progress">Skanowanie</string>
+
+    <string name="screen.advice">Porada AI</string>
+    <string name="screen.apps">Aplikacje</string>
+    <string name="screen.archive">Archiwum</string>
+    <string name="screen.cleanup">Czyszczenie</string>
+    <string name="screen.duplicates">Duplikaty</string>
+    <string name="screen.goal">Co ma zostać</string>
+    <string name="screen.history">Historia</string>
+    <string name="screen.overview">Przegląd</string>
+    <string name="screen.proposal">Propozycja</string>
+    <string name="screen.restore">Odzyskiwanie</string>
+    <string name="screen.settings">Ustawienia</string>
+    <string name="screen.space">Miejsce na dysku</string>
+
+    <string name="section.free">Zwolnij miejsce</string>
+    <string name="section.look">Przeglądaj</string>
+    <string name="section.nas">Na Twój NAS</string>
+
+    <string name="select_item">Zaznacz %1$s</string>
+
+    <string name="selection.check">Sprawdź wybór</string>
+    <string name="selection.check.why">Usuń zaznaczenie, aby wyjąć plik z wyboru. Nic jeszcze nie przeniesiono.</string>
+    <string name="selection.copy_found">Znaleziono kopię</string>
+    <string name="selection.from">Z Maca</string>
+    <string name="selection.keep">Zostaw %1$s w wyborze</string>
+    <string name="selection.no_nas">Najpierw wybierz folder NAS</string>
+    <string name="selection.to">Na NAS</string>
+    <string name="selection.to_copy">Do skopiowania</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Dostęp do dysku</string>
+    <string name="settings.access.full">%1$s może zaglądać wszędzie. Wyłączysz to w Ustawieniach systemowych, w części Prywatność i ochrona, a potem Pełny dostęp do dysku.</string>
+    <string name="settings.access.per_folder">Teraz macOS pyta przy każdym folderze, czy %1$s może do niego zajrzeć. Bez dostępu folder nie jest liczony.</string>
+    <string name="settings.always_skip">Zawsze pomijane</string>
+    <string name="settings.always_skip.why">Przy archiwizacji i duplikatach pliki systemowe, aplikacje, dane aplikacji, biblioteki zdjęć i niewidoczne foldery zawsze zostają. Nie można tego wyłączyć. Czyszczenie sprawdza tylko miejsca, o których wiadomo, co w nich jest.</string>
+    <string name="settings.backup.why">Druga kopia NAS na innym nośniku. Bez tego folderu nic nie zostanie wyczyszczone po archiwizacji.</string>
+    <string name="settings.days">dni bez zmian</string>
+    <string name="settings.filter">Filtr początkowy archiwizacji</string>
+    <string name="settings.filter.why">W Co ma zostać aplikacja proponuje pliki co najmniej tak duże i tak stare. Propozycja dla NAS używa tego samego wieku, ale zaczyna od 100 MB.</string>
+    <string name="settings.full_disk">Pełny dysk</string>
+    <string name="settings.gb_and">GB i</string>
+    <string name="settings.language">Język</string>
+    <string name="settings.language.system">Język tego Maca (%1$s)</string>
+    <string name="settings.language.why">Nie wszystkie tłumaczenia przeczytał już rodzimy użytkownik języka. Jeśli brakuje tekstu, zobaczysz angielski.</string>
+    <string name="settings.local_model">Model lokalny przez Ollama</string>
+    <string name="settings.local_model.why">Nazwy plików i ich zawartość nigdy nie trafiają do modelu. Jeśli nie ma modelu, obowiązują stałe reguły.</string>
+    <string name="settings.locations">Położenia</string>
+    <string name="settings.mac.why">Folder skanowany przez aplikację, na przykład folder domowy.</string>
+    <string name="settings.min_days">Minimalna liczba dni bez zmian</string>
+    <string name="settings.min_size">Minimalny rozmiar w GB</string>
+    <string name="settings.nas.why">Folder udostępniony na NAS. Tu trafiają kopie. Nie może to być folder Qsync ani innej aplikacji do synchronizacji.</string>
+    <string name="settings.no_ai">Bez AI</string>
+    <string name="settings.no_ai.why">Tylko stałe reguły aplikacji.</string>
+    <string name="settings.no_pins">Nic nie przypięto. W Miejscu na dysku możesz przypinać pliki i foldery.</string>
+    <string name="settings.small_files.why">Pliki mniejsze niż %1$s liczą się do rozmiaru folderu, ale nie są osobno pokazywane ani porównywane. Dla zdjęć ta granica jest niższa.</string>
+    <string name="settings.subtitle">%1$s %2$s. Wszystko zostaje na tym Macu.</string>
+    <string name="settings.trash_only">Aplikacja tylko przenosi rzeczy do Kosza i nigdy go nie opróżnia. Miejsce zwolni się dopiero, gdy opróżnisz Kosz.</string>
+    <string name="settings.watch">Pilnuj wolnego miejsca</string>
+    <string name="settings.watch.why">%1$s zostaje na pasku menu i ostrzega, gdy wolne jest mniej niż 10%, także przy zamkniętym oknie.</string>
+
+    <string name="share.cleaned">Na moim Macu wyczyszczono %1$s dzięki %2$s.</string>
+    <string name="share.copied">Skopiowano, wklej to do wiadomości</string>
+    <string name="share.found">Na moim Macu można bezpiecznie usunąć %1$s, mówi %2$s.</string>
+    <string name="share.largest">Największe miejsca: %1$s.</string>
+
+    <string name="side.different">Inna zawartość</string>
+    <string name="side.only_mac">Tylko na Macu</string>
+    <string name="side.only_nas">Tylko na NAS</string>
+
+    <string name="simulator_cache.effect">Za pierwszym razem symulator uruchomi się wolniej.</string>
+    <string name="simulator_cache.title">Pamięć podręczna symulatora</string>
+    <string name="simulator_cache.what">Pliki tymczasowe symulowanych iPhone’ów i iPadów.</string>
+
+    <string name="simulators.effect">Polecenie usuwa tylko symulatory, których wersji iOS nie ma już na Macu.</string>
+    <string name="simulators.title">Symulatory iPhone’a</string>
+    <string name="simulators.what">Symulowane iPhone’y i iPady z aplikacjami i danymi, które na nich umieszczono.</string>
+
+    <string name="small_files">Małe pliki</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s plik zbyt mały, by pokazać go osobno</item>
+        <item quantity="few">%1$s pliki zbyt małe, by pokazać je osobno</item>
+        <item quantity="many">%1$s plików zbyt małych, by pokazać je osobno</item>
+        <item quantity="other">%1$s plików zbyt małych, by pokazać je osobno</item>
+    </plurals>
+    <string name="small_files.locked">Zbyt małe, by pokazać osobno.</string>
+
+    <string name="sort.app_data">Dane aplikacji i macOS</string>
+    <string name="sort.archive">Archiwa i instalatory</string>
+    <string name="sort.audio">Dźwięk</string>
+    <string name="sort.by_name">Według nazwy</string>
+    <string name="sort.by_size">Według rozmiaru</string>
+    <string name="sort.document">Dokumenty</string>
+    <string name="sort.other">Inne pliki</string>
+    <string name="sort.photo">Zdjęcia</string>
+    <string name="sort.project">Części projektów</string>
+    <string name="sort.video">Wideo</string>
+
+    <string name="space.click">Kliknij folder, aby do niego zajrzeć, lub plik, aby go wybrać.</string>
+    <string name="space.drawing">Rysowanie mapy</string>
+    <string name="space.free">%1$s wolne</string>
+    <string name="space.in_trash">%1$s w Koszu</string>
+    <string name="space.of">z %1$s</string>
+    <string name="space.purgeable">Z wolnego miejsca macOS sam używa teraz %1$s. W razie potrzeby zwolni się ono samo.</string>
+    <plurals name="space.selected">
+        <item quantity="one">Zaznaczono %1$s plik, %2$s. To szacunek.</item>
+        <item quantity="few">Zaznaczono %1$s pliki, %2$s. To szacunek.</item>
+        <item quantity="many">Zaznaczono %1$s plików, %2$s. To szacunek.</item>
+        <item quantity="other">Zaznaczono %1$s plików, %2$s. To szacunek.</item>
+    </plurals>
+    <string name="space.stays">Zostaje</string>
+    <string name="space.stays_mixed">Zostaje, z różnych powodów</string>
+    <string name="space.subtitle">Zobacz, co zajmuje najwięcej miejsca.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s, %2$s plik. Wolne na tym dysku: %3$s.</item>
+        <item quantity="few">%1$s, %2$s pliki. Wolne na tym dysku: %3$s.</item>
+        <item quantity="many">%1$s, %2$s plików. Wolne na tym dysku: %3$s.</item>
+        <item quantity="other">%1$s, %2$s plików. Wolne na tym dysku: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Wolne na tym dysku: %1$s, o %2$s mniej niż przy poprzednim pomiarze.</string>
+    <string name="space.subtitle.more">Wolne na tym dysku: %1$s, o %2$s więcej niż przy poprzednim pomiarze.</string>
+    <string name="space.trash_not_free">%1$s w Koszu nie jest jeszcze wolne.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">Nie udało się odczytać %1$s folderu lub pliku i nie jest on liczony.</item>
+        <item quantity="few">Nie udało się odczytać %1$s folderów lub plików i nie są one liczone.</item>
+        <item quantity="many">Nie udało się odczytać %1$s folderów lub plików i nie są one liczone.</item>
+        <item quantity="other">Nie udało się odczytać %1$s folderów lub plików i nie są one liczone.</item>
+    </plurals>
+    <string name="space.visible">%1$s widoczne</string>
+
+    <string name="stay.databases">Bazy danych, maszyny wirtualne i modele AI</string>
+    <string name="stay.databases.why">Programy oczekują ich w stałym, szybkim miejscu.</string>
+    <string name="stay.libraries">Aplikacje i ich biblioteki, na przykład Zdjęcia i Muzyka</string>
+    <string name="stay.libraries.why">Przestają dobrze działać, gdy znikają z nich pliki.</string>
+    <string name="stay.projects">Pliki w projektach</string>
+    <string name="stay.projects.why">Projekt psuje się, gdy zniknie z niego choć jeden plik. Pakiety takie jak node_modules i pamięć podręczną lepiej odtworzyć.</string>
+    <string name="stay.synced">Foldery synchronizowane z NAS lub chmurą</string>
+    <string name="stay.synced.why">To, co tu usuniesz, może zniknąć też po drugiej stronie. Zwolnij miejsce w samej aplikacji, na przykład Qsync lub iCloud.</string>
+
+    <string name="stays">%1$s zostaje na miejscu. %2$s</string>
+    <string name="stays.sure">%1$s zostaje na miejscu. %2$s Usuń to samodzielnie, jeśli masz pewność.</string>
+
+    <string name="step.backup">Kopia zapasowa</string>
+    <string name="step.backup.why">Druga kopia jest na innym nośniku.</string>
+    <string name="step.confirm">Potwierdzenie</string>
+    <string name="step.confirm.why">Wyrażasz zgodę dla tego pliku.</string>
+    <string name="step.copy">Kopia</string>
+    <string name="step.copy.why">Na NAS jest pełna kopia.</string>
+    <string name="step.destination">Miejsce docelowe</string>
+    <string name="step.destination.why">NAS jest dostępny i jest dość miejsca.</string>
+    <string name="step.not_yet">Jeszcze nie</string>
+    <string name="step.ok">W porządku</string>
+    <string name="step.verify">Sprawdzenie</string>
+    <string name="step.verify.why">Zawartość kopii jest dokładnie taka sama.</string>
+
+    <string name="still_in_use">%1$s jest nadal w użyciu przez %2$s. Najpierw zakończ ten program.</string>
+
+    <string name="store.failed">%1$s nie może zapisać swoich danych. Zwykle dysk jest wtedy całkiem pełny.\nOpróżnij Kosz lub usuń duży plik i spróbuj ponownie.</string>
+
+    <string name="suggest.active_project">Ta kopia należy do aktywnego projektu. Inaczej odwołanie mogłoby przestać działać.</string>
+    <string name="suggest.download">Druga kopia jest w folderze Pobrane rzeczy.</string>
+    <string name="suggest.pinned">Ten folder jest przypięty. Inaczej odwołanie z projektu mogłoby przestać działać.</string>
+    <string name="suggest.shortest">Ta kopia ma najkrótszą ścieżkę. Nie znaleziono innej różnicy.</string>
+
+    <string name="sync.devices">%1$s synchronizuje ten folder z innymi Twoimi urządzeniami. Jeśli usuniesz go na Macu, może zniknąć także tam.</string>
+    <string name="sync.nas">%1$s synchronizuje ten folder z Twoim NAS. Jeśli usuniesz go na Macu, może zniknąć także tam.</string>
+    <string name="sync.not_a_copy">Ten folder synchronizuje się z NAS lub chmurą. Taki folder nie liczy się jako bezpieczna kopia, bo to, co usuniesz po jednej stronie, może zniknąć też po drugiej.</string>
+    <string name="sync.other">Inny program synchronizuje ten folder z innym miejscem. Jeśli usuniesz go na Macu, może zniknąć także tam.</string>
+    <string name="sync.qsync_target">Qsync synchronizuje ten folder na NAS z Makiem, więc pliki wróciłyby na Maca. Wybierz inny folder udostępniony.</string>
+    <string name="sync.server">%1$s synchronizuje ten folder z Twoim serwerem. Jeśli usuniesz go na Macu, może zniknąć także tam.</string>
+
+    <string name="system_images.effect">Symulowane telefony uruchomią się dopiero po ponownym pobraniu wersji.</string>
+    <string name="system_images.title">Obrazy systemu Android</string>
+    <string name="system_images.what">Wersje Androida, na których działają symulowane telefony.</string>
+
+    <string name="task.back_in_place">%1$s: z powrotem na swoim miejscu.</string>
+    <string name="task.bring_back">Odzyskiwanie %1$s</string>
+    <string name="task.brought_back">Odzyskano i sprawdzono: %1$s</string>
+    <string name="task.check">Sprawdzanie %1$s</string>
+    <string name="task.compare_again">Ponowne porównywanie %1$s</string>
+    <string name="task.compare_copies">Ponowne porównywanie kopii</string>
+    <string name="task.done">W Koszu</string>
+    <string name="task.duplicates_done">Gotowe. Wybrane kopie są w Koszu. Nadal możesz je przywrócić.</string>
+    <string name="task.failed">Zatrzymano</string>
+    <string name="task.failed_with">Nie udało się: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s aplikacja jest w Koszu. Miejsce zwolni się po jego opróżnieniu.</item>
+        <item quantity="few">%1$s aplikacje są w Koszu. Miejsce zwolni się po jego opróżnieniu.</item>
+        <item quantity="many">%1$s aplikacji jest w Koszu. Miejsce zwolni się po jego opróżnieniu.</item>
+        <item quantity="other">%1$s aplikacji jest w Koszu. Miejsce zwolni się po jego opróżnieniu.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s jest w Koszu. Miejsce zwolni się po jego opróżnieniu.</string>
+    <string name="task.last_check">Ostatnie sprawdzenie %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">I jeszcze %1$s.</item>
+        <item quantity="few">I jeszcze %1$s.</item>
+        <item quantity="many">I jeszcze %1$s.</item>
+        <item quantity="other">I jeszcze %1$s.</item>
+    </plurals>
+    <string name="task.nas_lost">Połączenie z NAS zostało utracone. Wszystkie oryginały są nadal na Macu. Połącz się ponownie i wybierz Sprawdź wszystko ponownie.</string>
+    <string name="task.one_failed">Nie udało się z jedną rzeczą: %1$s.</string>
+    <string name="task.other_gone">%1$s zostaje, bo druga wersja już nie istnieje.</string>
+    <string name="task.park">Odstawianie %1$s</string>
+    <string name="task.parked">%1$s jest na Twoim NAS jako sprawdzony pakiet. Nadal jest też na Macu.</string>
+    <string name="task.parked_twice">%1$s jest na Twoim NAS jako sprawdzony pakiet, z drugą kopią. Możesz teraz usunąć aplikację z Maca.</string>
+    <string name="task.put_back">Przywracanie %1$s</string>
+    <string name="task.ready">Gotowe do potwierdzenia</string>
+    <string name="task.recheck">Ponowne sprawdzanie</string>
+    <string name="task.running">W toku</string>
+    <string name="task.second_copy">Tworzenie drugiej kopii %1$s</string>
+    <string name="task.share_one">Sprawdzanie i współdzielenie %1$s</string>
+    <string name="task.shared">Gotowe. Wszystkie pliki są nadal na swoim miejscu i współdzielą teraz miejsce na dysku. Stare kopie są w Koszu.</string>
+    <string name="task.sharing">Współdzielenie miejsca</string>
+    <string name="task.stopped">Zatrzymano. To, co jest już w Koszu, można przywrócić. Reszta jest nadal na swoim miejscu.</string>
+    <string name="task.take_off">Usuwanie %1$s z Maca</string>
+    <string name="task.taken_off">Odstawiono %1$s. Aplikacja i jej dane są w Koszu, a miejsce zwolni się po jego opróżnieniu.</string>
+    <string name="task.unparked">%1$s jest z powrotem na swoim miejscu, razem z danymi. Pakiet zostaje na NAS.</string>
+    <string name="task.waiting">Czeka na sprawdzenie</string>
+    <string name="task.waiting_for_backup">Czeka na kopię zapasową</string>
+
+    <string name="to_trash">%1$s do Kosza</string>
+
+    <string name="to_trash_label">Do Kosza</string>
+
+    <string name="today">Dzisiaj</string>
+
+    <string name="together">łącznie %1$s</string>
+
+    <string name="torch.effect">Program, który ich potrzebuje, pobierze je ponownie. Twoje własne modele nie wrócą.</string>
+    <string name="torch.what">Modele pobrane przez PyTorch.</string>
+
+    <string name="trash.disk_full">%1$s zostaje na miejscu. Dysk jest tak pełny, że macOS nie może nic przenieść do Kosza. Najpierw opróżnij Kosz w Finderze.</string>
+    <string name="trash.no_register">%1$s zostaje na miejscu. Jest za mało wolnego miejsca, by zapisać, co wyczyszczono.</string>
+    <string name="trash.put_back_yourself">%1$s jest w Koszu, ale aplikacja nie może tego przywrócić sama. Kliknij to w Koszu prawym przyciskiem i wybierz „Przywróć z Kosza”.</string>
+    <string name="trash.refused">macOS nie mógł przenieść %1$s do Kosza. Być może aplikacja nie ma dostępu do tego folderu lub rzecz jest zablokowana.</string>
+    <string name="trash.waiting">%1$s czeka w Koszu</string>
+    <string name="trash.waiting.why">Miejsce zwolni się dopiero, gdy opróżnisz Kosz. Do tego czasu możesz wszystko przywrócić.</string>
+
+    <string name="uncertain.changed">Zmienione podczas skanowania</string>
+    <string name="uncertain.no_answer">Pominięto, bo plik zbyt długo nie odpowiadał</string>
+    <string name="uncertain.unreadable">Nieczytelne podczas skanowania</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">Bez zmian od %1$s dnia</item>
+        <item quantity="few">Bez zmian od %1$s dni</item>
+        <item quantity="many">Bez zmian od %1$s dni</item>
+        <item quantity="other">Bez zmian od %1$s dnia</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">Bez zmian od %1$s miesiąca</item>
+        <item quantity="few">Bez zmian od %1$s miesięcy</item>
+        <item quantity="many">Bez zmian od %1$s miesięcy</item>
+        <item quantity="other">Bez zmian od %1$s miesiąca</item>
+    </plurals>
+    <string name="unchanged.today">Zmienione dzisiaj</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">Bez zmian od %1$s roku</item>
+        <item quantity="few">Bez zmian od %1$s lat</item>
+        <item quantity="many">Bez zmian od %1$s lat</item>
+        <item quantity="other">Bez zmian od %1$s roku</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Części %1$s nie ma już w Koszu. Przywróć resztę z Findera.</string>
+    <string name="undelete.occupied">W miejscu %1$s znów coś jest. %2$s zostaje w Koszu.</string>
+    <string name="undelete.refused">macOS nie pozwolił przywrócić %1$s. Otwórz Kosz i wybierz tam „Przywróć z Kosza”.</string>
+
+    <string name="undo.done">Przywrócono na stare miejsce.</string>
+    <string name="undo.gone">%1$s nie ma już w Koszu.</string>
+    <string name="undo.occupied">Na starym miejscu znów coś jest. %1$s zostaje w Koszu.</string>
+    <string name="undo.progress">Przywracanie</string>
+    <string name="undo.refused">macOS nie pozwolił tego przywrócić. Otwórz Kosz, kliknij %1$s prawym przyciskiem i wybierz „Przywróć z Kosza”.</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s bajt</item>
+        <item quantity="few">%1$s bajty</item>
+        <item quantity="many">%1$s bajtów</item>
+        <item quantity="other">%1$s bajta</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Nieznane</string>
+
+    <string name="unpark.damaged">Pakiet %1$s jest uszkodzony. Niczego nie przywrócono.</string>
+    <string name="unpark.mismatch">Przywrócone pliki nie zgadzają się z pakietem. Niczego nie przywrócono.</string>
+    <string name="unpark.no_space">Za mało wolnego miejsca, aby przywrócić %1$s. Najpierw zwolnij %2$s.</string>
+    <string name="unpark.occupied">W miejscu %1$s już coś jest. Spacio tego nie nadpisze. Najpierw przenieś to samodzielnie i spróbuj ponownie.</string>
+    <string name="unpark.occupied_now">W miejscu %1$s teraz coś jest. Niczego nie przywrócono.</string>
+    <string name="unpark.progress">Przywracanie %1$s, część %2$s z %3$s</string>
+    <string name="unpark.signature">Podpis %1$s nie jest już ważny. Niczego nie przywrócono.</string>
+    <string name="unpark.unreachable">NAS jest teraz niedostępny. Połącz go i spróbuj ponownie.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">Nieużywane od %1$s dnia</item>
+        <item quantity="few">Nieużywane od %1$s dni</item>
+        <item quantity="many">Nieużywane od %1$s dni</item>
+        <item quantity="other">Nieużywane od %1$s dnia</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">Nieużywane od %1$s miesiąca</item>
+        <item quantity="few">Nieużywane od %1$s miesięcy</item>
+        <item quantity="many">Nieużywane od %1$s miesięcy</item>
+        <item quantity="other">Nieużywane od %1$s miesiąca</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">Nieużywane od %1$s roku</item>
+        <item quantity="few">Nieużywane od %1$s lat</item>
+        <item quantity="many">Nieużywane od %1$s lat</item>
+        <item quantity="other">Nieużywane od %1$s roku</item>
+    </plurals>
+
+    <string name="use.rare">Rzadko używane</string>
+    <string name="use.regular">Niedawno używane</string>
+    <string name="use.unknown">Ostatnie użycie nieznane</string>
+
+    <string name="verification.identical">Identyczne</string>
+    <string name="verification.missing">Brakuje</string>
+    <string name="verification.unknown">Niesprawdzone</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">Wybrano %1$s plik, zobacz w Miejscu na dysku</item>
+        <item quantity="few">Wybrano %1$s pliki, zobacz w Miejscu na dysku</item>
+        <item quantity="many">Wybrano %1$s plików, zobacz w Miejscu na dysku</item>
+        <item quantity="other">Wybrano %1$s plików, zobacz w Miejscu na dysku</item>
+    </plurals>
+    <string name="view.count_first">W tym celu aplikacja musi najpierw policzyć Twoje pliki. To niczego nie zmienia.</string>
+    <string name="view.folder">Folder %1$s, %2$s</string>
+    <string name="view.items">Rzeczy</string>
+    <string name="view.list">Lista</string>
+    <string name="view.map">Mapa</string>
+    <string name="view.map.hint">Im większe pole, tym więcej miejsca zajmuje. Kliknij, aby zajrzeć do środka.</string>
+    <string name="view.map.label">Mapa dysku</string>
+    <string name="view.no_match">Nic nie pasuje do tych filtrów.</string>
+    <string name="view.other">Inne</string>
+    <string name="view.other_folders">Inne foldery, %1$s</string>
+    <string name="view.own_folders">%1$s w Twoich folderach i folderach aplikacji</string>
+    <string name="view.rings">Pierścienie</string>
+    <string name="view.rings.hint">Od środka na zewnątrz każdy pierścień to folder o poziom głębiej. Kliknij, aby zajrzeć do środka.</string>
+    <string name="view.rings.label">Pierścienie %1$s, %2$s</string>
+    <string name="view.up">↑ folder wyżej</string>
+    <string name="view.wait">Pojawi się tutaj, gdy tylko Twoje pliki zostaną policzone.</string>
+
+    <string name="waiting.why">Możesz po prostu klikać dalej.</string>
+
+    <string name="whisper.effect">Whisper pobierze model ponownie, gdy tylko go użyjesz.</string>
+    <string name="whisper.what">Modele zamieniające mowę na tekst.</string>
+
+    <string name="worktree.effect">Git usuwa folder od razu, z pominięciem Kosza. Jeśli jest w nim niezatwierdzona praca, git odmówi.</string>
+    <string name="worktree.ignored">Pliki ignorowane przez git, na przykład .env, znikną bez ostrzeżenia.</string>
+    <string name="worktree.no_branch">To worktree nie należy do żadnej gałęzi. Stracisz commity, które istnieją tylko tutaj.</string>
+    <string name="worktree.what">Dodatkowe worktree projektu %1$s. Asystenci AI często tworzą je dla każdego zadania.</string>
+
+    <string name="xcode.effect">Następna kompilacja potrwa dłużej.</string>
+    <string name="xcode.title">Pliki kompilacji Xcode</string>
+    <string name="xcode.what">Wyniki pośrednie tworzone przez Xcode przy kompilacji aplikacji.</string>
+
+    <string name="xcode_archives.effect">Nie odczytasz już raportów o awariach tych wersji. Tego nie można odtworzyć.</string>
+    <string name="xcode_archives.title">Archiwa Xcode</string>
+    <string name="xcode_archives.what">Wersje Twoich aplikacji wydane lub przygotowane do wydania.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s rok</item>
+        <item quantity="few">%1$s lata</item>
+        <item quantity="many">%1$s lat</item>
+        <item quantity="other">%1$s roku</item>
+    </plurals>
+</resources>
