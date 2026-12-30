@@ -43,17 +43,17 @@ private val example get() = tr("advice.example")
 fun ColumnScope.AdviceScreen(model: AppModel, ui: UiState, actions: FileActions) {
     var asked by remember { mutableStateOf<String?>(null) }
     var modelView by remember { mutableStateOf(false) }
-    var ignored by remember(model.factSheet) { mutableStateOf<Set<String>>(emptySet()) }
+    var ignored by remember(model.advisor.factSheet) { mutableStateOf<Set<String>>(emptySet()) }
     Header(tr("advice.title"), tr("advice.subtitle")) {
-        PlainButton(tr("advice.local"), on = model.useAi) { model.changeUseAi(true) }
-        PlainButton(tr("settings.no_ai"), on = !model.useAi) { model.changeUseAi(false) }
+        PlainButton(tr("advice.local"), on = model.settings.useAi) { model.settings.changeUseAi(true) }
+        PlainButton(tr("settings.no_ai"), on = !model.settings.useAi) { model.settings.changeUseAi(false) }
     }
     if (model.scan == null) return NeedsScan(model, ui)
 
     fun ask(question: String) {
         if (question.isBlank() || model.isBusy) return
         asked = question
-        model.askAdvice(question)
+        model.advisor.ask(question)
         ui.question = ""
     }
 
@@ -72,8 +72,8 @@ fun ColumnScope.AdviceScreen(model: AppModel, ui: UiState, actions: FileActions)
                 lineHeight = 22.sp,
             )
         }
-        val advice = model.advice
-        val sheet = model.factSheet
+        val advice = model.advisor.result
+        val sheet = model.advisor.factSheet
         if (advice == null || sheet == null) {
             Text(tr("advice.ask"), color = Palette.muted)
             LinkText(example) { ask(example) }
@@ -184,8 +184,8 @@ fun ColumnScope.AdviceScreen(model: AppModel, ui: UiState, actions: FileActions)
                             ignored =
                                 if (fact.code in ignored) ignored - fact.code else ignored + fact.code
                         }
-                        LinkText(if (path in model.pins) tr("button.unpin") else tr("button.pin")) {
-                            model.setPinned(path, path !in model.pins)
+                        LinkText(if (path in model.settings.pins) tr("button.unpin") else tr("button.pin")) {
+                            model.setPinned(path, path !in model.settings.pins)
                         }
                         LinkText("Finder") { actions.reveal(path) }
                     }

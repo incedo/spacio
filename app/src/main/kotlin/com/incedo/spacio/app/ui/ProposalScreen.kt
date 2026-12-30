@@ -62,7 +62,7 @@ private val moving = Color(0xFFE8913A)
 /** Wat er zonder veel last naar de NAS kan. Er is niets vooraf gekozen en deze pagina verplaatst zelf niets. */
 @Composable
 fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileActions) {
-    Header(tr("proposal.title"), tr("proposal.subtitle", model.filter.minAgeDays))
+    Header(tr("proposal.title"), tr("proposal.subtitle", model.settings.filter.minAgeDays))
     if (model.scan == null) {
         LazyColumn(Modifier.weight(1f)) {
             item { NeedsScan(model, ui) }
@@ -74,7 +74,7 @@ fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileAction
     val chosen = proposal.items.filter { it.file.path in model.selection }
     val sure = proposal.items.filter { it.kind.sure }
     var open by remember { mutableStateOf<Set<MoveKind>>(emptySet()) }
-    val quiet = model.cleanup?.items.orEmpty().filter { it.group == CleanGroup.QuietProjects }
+    val quiet = model.cleaning.result?.items.orEmpty().filter { it.group == CleanGroup.QuietProjects }
 
     LazyColumn(
         Modifier.weight(1f),
@@ -83,7 +83,7 @@ fun ColumnScope.ProposalScreen(model: AppModel, ui: UiState, actions: FileAction
     ) {
         item(key = "beeld") { MacAndNas(model, proposal.bytes, chosen.sumOf { it.file.allocated }) }
         item(key = "koppelen") { NasLink(model, actions) }
-        if (model.folders[Folder.Backup] == null) {
+        if (model.settings.folders[Folder.Backup] == null) {
             item(key = "back-up") {
                 Panel {
                     Row(
@@ -217,7 +217,7 @@ private fun MacAndNas(model: AppModel, possible: Long, chosen: Long) {
         if (nas == null) {
             Place(
                 tr("place.nas"),
-                if (model.folders[Folder.Nas] ==
+                if (model.settings.folders[Folder.Nas] ==
                     null
                 ) {
                     tr("place.nas.none")
@@ -361,7 +361,7 @@ private fun KindCard(
 /** Een NAS koppelen via een gedeelde map. Naam en wachtwoord vraagt en bewaart macOS, niet deze app. */
 @Composable
 fun NasLink(model: AppModel, actions: FileActions) {
-    val folder = model.folders[Folder.Nas]
+    val folder = model.settings.folders[Folder.Nas]
     LaunchedEffect(folder) {
         while (true) {
             model.nasLink.refresh(folder)

@@ -157,25 +157,25 @@ class LanguagesTest {
                 AppScreen(shown, actions, ui, false)
             }
         }
-        for (start in listOf({ model.startScan() }, { model.findCleanup() })) {
+        for (start in listOf({ model.startScan() }, { model.cleaning.find() })) {
             runOnIdle(start)
             waitUntil(timeoutMillis = 30_000) { !model.isBusy }
         }
-        runOnIdle { model.countApps() }
-        waitUntil(timeoutMillis = 30_000) { model.apps != null && !model.isCountingApps }
+        runOnIdle { model.apps.count() }
+        waitUntil(timeoutMillis = 30_000) { model.apps.result != null && !model.apps.isCounting }
         runOnIdle { ui.openGroups = CleanGroup.entries.toSet() }
 
         // Een meting van drie dagen terug, zodat Historie iets te vertellen heeft.
         val scan = model.scan!!
         store.saveSizes(
             home.toString(),
-            Sizes.of(scan, model.apps).let { it.copy(atMillis = it.atMillis - 3 * DAY_MILLIS) },
+            Sizes.of(scan, model.apps.result).let { it.copy(atMillis = it.atMillis - 3 * DAY_MILLIS) },
         )
         file("Downloads/nieuw.mov", "nieuw".repeat(3_000_000))
         runOnIdle { model.startScan() }
-        waitUntil(timeoutMillis = 30_000) { !model.isBusy && model.growth != null }
+        waitUntil(timeoutMillis = 30_000) { !model.isBusy && model.growth.result != null }
 
-        val app = model.apps!!.apps.single().path
+        val app = model.apps.result!!.apps.single().path
         val asking = AppModel(
             store,
             CoroutineScope(work + Dispatchers.Main),
@@ -214,7 +214,7 @@ class LanguagesTest {
             },
             "Opruimen bevestigen" to {
                 ui.screen = Screen.Cleanup
-                model.chooseCleanup(model.cleanup!!.items.map { it.id }, true)
+                model.cleaning.choose(model.cleaning.result!!.items.map { it.id }, true)
                 ui.cleanupConfirm = true
             },
             "Toegang" to { shown = asking },
@@ -223,7 +223,7 @@ class LanguagesTest {
 
         fun look(language: String): Map<String, Set<String>> {
             runOnIdle {
-                model.dismissMessage()
+                model.tasks.dismiss()
                 Language.show(language)
                 shown = model
                 helping = false

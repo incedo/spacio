@@ -48,7 +48,7 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
     var query by remember { mutableStateOf("") }
     var chosen by remember { mutableStateOf<Long?>(null) }
     var other by remember { mutableStateOf<String?>(null) }
-    val done = model.tasks.filter { it.state == TaskState.Done }.sortedByDescending { it.finishedAtMillis }
+    val done = model.archive.list.filter { it.state == TaskState.Done }.sortedByDescending { it.finishedAtMillis }
     Header(tr("screen.restore"), tr("restoring.subtitle")) {
         Input(query, tr("restoring.search"), Modifier.width(240.dp)) { query = it }
     }
@@ -101,7 +101,9 @@ fun ColumnScope.RestoreScreen(model: AppModel, actions: FileActions) {
             }
             HorizontalDivider(color = Palette.line)
             Text(tr("restoring.steps"))
-            PrimaryButton(tr("button.bring_back"), enabled = !model.isBusy) { model.restore(task, Path(target)) }
+            PrimaryButton(tr("button.bring_back"), enabled = !model.isBusy) {
+                model.archive.restore(task, Path(target))
+            }
         }
     }
 }

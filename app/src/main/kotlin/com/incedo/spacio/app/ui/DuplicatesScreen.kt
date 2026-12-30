@@ -99,7 +99,7 @@ fun ColumnScope.DuplicatesScreen(model: AppModel, ui: UiState, actions: FileActi
                 if (sharing) tr("duplicates.share_button", extras.size) else tr("duplicates.trash_button", extras.size),
                 enabled = !model.isBusy,
             ) {
-                if (sharing) model.shareDuplicates(extras) else model.trashDuplicates(extras)
+                if (sharing) model.duplicates.share(extras) else model.duplicates.trash(extras)
                 confirming = null
             }
         }
@@ -111,7 +111,7 @@ fun ColumnScope.DuplicatesScreen(model: AppModel, ui: UiState, actions: FileActi
         ui.duplicateTab =
             it
     }
-    if (model.removals.isNotEmpty()) {
+    if (model.cleaning.removals.isNotEmpty()) {
         Box(Modifier.padding(start = 24.dp, end = 24.dp, top = 12.dp)) {
             TrashNote(model, actions)
         }
@@ -145,9 +145,9 @@ fun ColumnScope.DuplicatesScreen(model: AppModel, ui: UiState, actions: FileActi
             Modifier.weight(1f),
             color = Palette.muted,
         )
-        PlainButton(tr("button.choose_suggested")) { model.chooseSuggestedDuplicates() }
-        PlainButton(tr("button.clear_choices"), enabled = model.duplicateChoices.isNotEmpty()) {
-            model.clearDuplicateChoices()
+        PlainButton(tr("button.choose_suggested")) { model.duplicates.chooseSuggested() }
+        PlainButton(tr("button.clear_choices"), enabled = model.duplicates.choices.isNotEmpty()) {
+            model.duplicates.clear()
         }
     }
     HorizontalDivider(color = Palette.line)
@@ -160,7 +160,7 @@ fun ColumnScope.DuplicatesScreen(model: AppModel, ui: UiState, actions: FileActi
             }
         }
     }
-    val extras = model.chosenExtras()
+    val extras = model.duplicates.chosen()
     Footer(
         if (extras.isEmpty()) {
             tr("nothing_chosen")
@@ -187,7 +187,7 @@ fun ColumnScope.DuplicatesScreen(model: AppModel, ui: UiState, actions: FileActi
 
 @Composable
 private fun GroupRow(model: AppModel, group: DuplicateGroup, actions: FileActions) {
-    val chosen = model.duplicateChoices[group.hash]
+    val chosen = model.duplicates.choices[group.hash]
     Row(
         Modifier.fillMaxWidth().background(
             if (chosen !=
@@ -213,7 +213,7 @@ private fun GroupRow(model: AppModel, group: DuplicateGroup, actions: FileAction
                     Modifier.fillMaxWidth().heightIn(min = 36.dp).clip(RoundedCornerShape(6.dp)).selectable(
                         on,
                         role = Role.RadioButton,
-                    ) { model.chooseDuplicate(group, file.path) },
+                    ) { model.duplicates.choose(group, file.path) },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
@@ -237,7 +237,9 @@ private fun GroupRow(model: AppModel, group: DuplicateGroup, actions: FileAction
                 tr("duplicates.up_to", Size(group.extraBytes))
             } else {
                 formatBytes(
-                    model.chosenExtras().filter { (file, _) -> file in group.files }.sumOf { group.freed(it.first) },
+                    model.duplicates.chosen().filter { (file, _) -> file in group.files }.sumOf {
+                        group.freed(it.first)
+                    },
                 )
             },
             Modifier.weight(.7f),
@@ -356,7 +358,7 @@ private fun Pair(pair: SimilarPair, model: AppModel, actions: FileActions) {
                 PlainButton(
                     tr("button.trash_this"),
                     enabled = !model.isBusy && model.rules.cleanupBlocker(file) == null,
-                ) { model.trashFile(file) }
+                ) { model.duplicates.trashSimilar(file) }
             }
         }
     }

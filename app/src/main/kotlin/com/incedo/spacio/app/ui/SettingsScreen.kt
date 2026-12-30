@@ -50,7 +50,7 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
                     it to Language.nameOf(it)
                 }.sortedBy { it.second },
             Language.chosen,
-        ) { model.changeLanguage(it) }
+        ) { model.settings.changeLanguage(it) }
         Small(tr("settings.language.why"))
 
         Strong(tr("settings.locations"), Modifier.padding(top = 12.dp), size = 18)
@@ -66,11 +66,11 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
             ) {
                 Column(Modifier.weight(1f)) {
                     Strong(text(folder.label))
-                    Text(model.folders[folder]?.let(::shortPath) ?: tr("not_chosen"))
+                    Text(model.settings.folders[folder]?.let(::shortPath) ?: tr("not_chosen"))
                     Small(note)
                 }
                 PlainButton(
-                    if (model.folders[folder] == null) tr("button.choose_folder") else tr("button.change"),
+                    if (model.settings.folders[folder] == null) tr("button.choose_folder") else tr("button.change"),
                     enabled = !model.isBusy,
                 ) {
                     actions.chooseFolder(text(folder.choose))?.let { model.chooseFolder(folder, it) }
@@ -82,7 +82,11 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
 
         Strong(tr("settings.full_disk"), Modifier.padding(top = 12.dp), size = 18)
         Row(
-            Modifier.fillMaxWidth().toggleable(model.watchSpace, role = Role.Switch) { model.changeWatchSpace(it) },
+            Modifier.fillMaxWidth().toggleable(model.settings.watchSpace, role = Role.Switch) {
+                model.settings.changeWatchSpace(
+                    it,
+                )
+            },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -90,28 +94,36 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
                 Text(tr("settings.watch"))
                 Small(tr("settings.watch.why", AppInfo.name))
             }
-            Switch(model.watchSpace, null)
+            Switch(model.settings.watchSpace, null)
         }
         Strong(tr("settings.filter"), Modifier.padding(top = 12.dp), size = 18)
         Text(tr("settings.filter.why"), color = Palette.muted)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            NumberField(model.filter.minBytes / 1e9, tr("settings.min_size")) {
-                model.changeFilter(model.filter.copy(minBytes = (it * 1e9).toLong()))
+            NumberField(model.settings.filter.minBytes / 1e9, tr("settings.min_size")) {
+                model.changeFilter(model.settings.filter.copy(minBytes = (it * 1e9).toLong()))
             }
             Text(tr("settings.gb_and"))
-            NumberField(model.filter.minAgeDays.toDouble(), tr("settings.min_days")) {
-                model.changeFilter(model.filter.copy(minAgeDays = it.toInt()))
+            NumberField(model.settings.filter.minAgeDays.toDouble(), tr("settings.min_days")) {
+                model.changeFilter(model.settings.filter.copy(minAgeDays = it.toInt()))
             }
             Text(tr("settings.days"))
         }
 
         Strong(tr("screen.advice"), Modifier.padding(top = 12.dp), size = 18)
-        Option(tr("settings.local_model"), tr("settings.local_model.why"), model.useAi) { model.changeUseAi(true) }
-        Option(tr("settings.no_ai"), tr("settings.no_ai.why"), !model.useAi) { model.changeUseAi(false) }
+        Option(tr("settings.local_model"), tr("settings.local_model.why"), model.settings.useAi) {
+            model.settings.changeUseAi(
+                true,
+            )
+        }
+        Option(tr("settings.no_ai"), tr("settings.no_ai.why"), !model.settings.useAi) {
+            model.settings.changeUseAi(
+                false,
+            )
+        }
 
         Strong(tr("project.pinned"), Modifier.padding(top = 12.dp), size = 18)
-        if (model.pins.isEmpty()) Text(tr("settings.no_pins"), color = Palette.muted)
-        for (path in model.pins.sorted()) {
+        if (model.settings.pins.isEmpty()) Text(tr("settings.no_pins"), color = Palette.muted)
+        for (path in model.settings.pins.sorted()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(shortPath(path), Modifier.weight(1f), maxLines = 1)
                 LinkText(tr("button.unpin")) { model.setPinned(path, false) }

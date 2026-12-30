@@ -77,9 +77,7 @@ internal object GitCheck {
 
     /** Alleen adressen op een andere computer. Een map op deze Mac is geen tweede kopie. */
     private fun remotes(repository: Path): List<Pair<String, String>> =
-        git(repository, "config", "--local", "--get-regexp", "^remote\\..*\\.url$").orEmpty().lines().mapNotNull {
-                line,
-            ->
+        git(repository, "config", "--local", "--get-regexp", "^remote\\..*\\.url$").orEmpty().lines().mapNotNull { line ->
             val name = line.substringBefore(' ').removePrefix("remote.").removeSuffix(".url")
             val url = line.substringAfter(' ', "").trim()
             if (place(url) == null || !name.matches(Regex("[A-Za-z0-9._-]+"))) null else name to url

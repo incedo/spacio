@@ -54,27 +54,27 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions) {
-    val found = model.cleanup
+    val found = model.cleaning.result
     Header(tr("screen.cleanup"), tr("cleanup.subtitle")) {
-        if (found != null) PlainButton(tr("button.search_again"), enabled = !model.isBusy) { model.findCleanup() }
+        if (found != null) PlainButton(tr("button.search_again"), enabled = !model.isBusy) { model.cleaning.find() }
     }
     if (found == null) {
         return Empty(tr("cleanup.not_yet"), tr("cleanup.not_yet.why")) {
             // Het Overzicht laat zien wat er tijdens het zoeken gevonden wordt.
             PrimaryButton(tr("button.find"), enabled = !model.isBusy) {
-                model.findCleanup()
+                model.cleaning.find()
                 ui.screen = Screen.Overview
             }
         }
     }
-    val chosen = model.chosenCleanup()
+    val chosen = model.cleaning.chosen()
     val bytes = chosen.sumOf { it.bytes }
     if (ui.cleanupConfirm && chosen.isNotEmpty()) {
         Confirm(chosen, model, Modifier.weight(1f))
         Footer(tr("cleanup.confirm")) {
             PlainButton(tr("button.back")) { ui.cleanupConfirm = false }
             PrimaryButton(tr("cleanup.move", Size(bytes)), enabled = !model.isBusy) {
-                model.trashCleanup(chosen)
+                model.cleaning.trash(chosen)
                 ui.cleanupConfirm = false
                 ui.screen = Screen.Overview
             }
@@ -104,11 +104,15 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
         ) {
             0
         } else {
-            start * 2 + listOf(model.removals.isNotEmpty(), found.unreadable.isNotEmpty()).count { it }
+            start * 2 + listOf(model.cleaning.removals.isNotEmpty(), found.unreadable.isNotEmpty()).count { it }
         },
     )
     LazyColumn(Modifier.weight(1f).padding(horizontal = 24.dp), scroll) {
-        if (model.removals.isNotEmpty()) item { Box(Modifier.padding(top = 16.dp)) { TrashNote(model, actions) } }
+        if (model.cleaning.removals.isNotEmpty()) {
+            item {
+            Box(Modifier.padding(top = 16.dp)) { TrashNote(model, actions) }
+        }
+        }
         if (found.unreadable.isNotEmpty()) {
             item {
                 Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -132,10 +136,10 @@ fun ColumnScope.CleanupScreen(model: AppModel, ui: UiState, actions: FileActions
     Footer(if (chosen.isEmpty()) tr("nothing_chosen") else tr("items.chosen", chosen.size, Size(bytes))) {
         if (chosen.isEmpty()) {
             PlainButton(tr("cleanup.choose_safe"), enabled = found.easy.isNotEmpty()) {
-                model.chooseCleanup(found.easy.map { it.id }, true)
+                model.cleaning.choose(found.easy.map { it.id }, true)
             }
         } else {
-            PlainButton(tr("button.clear_choice")) { model.chooseCleanup(chosen.map { it.id }, false) }
+            PlainButton(tr("button.clear_choice")) { model.cleaning.choose(chosen.map { it.id }, false) }
         }
         PrimaryButton(tr("button.review_clean"), enabled = chosen.isNotEmpty() && !model.isBusy) {
             ui.cleanupConfirm =
@@ -160,7 +164,7 @@ private fun GroupHeader(
     onToggle: () -> Unit,
 ) {
     val safe = items.filter { it.safety == Safety.Safe }
-    val chosen = safe.count { it.id in model.cleanupChoice }
+    val chosen = safe.count { it.id in model.cleaning.choice }
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -181,7 +185,7 @@ private fun GroupHeader(
                 } else {
                     ToggleableState.Indeterminate
                 },
-                { model.chooseCleanup(safe.map { it.id }, chosen != safe.size) },
+                { model.cleaning.choose(safe.map { it.id }, chosen != safe.size) },
                 Modifier.size(24.dp).semantics { contentDescription = tr("cleanup.choose_safe_in", group.label) },
             )
         }
@@ -201,8 +205,8 @@ private fun GroupHeader(
 @Composable
 private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
     var open by remember { mutableStateOf(false) }
-    val chosen = item.id in model.cleanupChoice
-    val now = model.cleanup?.atMillis ?: 0
+    val chosen = item.id in model.cleaning.choice
+    val now = model.cleaning.result?.atMillis ?: 0
     Column(
         Modifier.fillMaxWidth().animateContentSize().padding(start = 38.dp, bottom = 4.dp).clip(
             RoundedCornerShape(10.dp),
@@ -229,7 +233,7 @@ private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
             } else {
                 TriStateCheckbox(
                     if (chosen) ToggleableState.On else ToggleableState.Off,
-                    { model.chooseCleanup(listOf(item.id), !chosen) },
+                    { model.cleaning.choose(listOf(item.id), !chosen) },
                     Modifier.size(24.dp).semantics { contentDescription = tr("choose_item", item.title) },
                 )
             }
@@ -279,8 +283,8 @@ private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
                     CopyLink(tr("item.ask")) { actions.copy(item.question(System.getProperty("user.home"), ::text)) }
                     if (item.safety != Safety.Tool) {
                         LinkText(
-                            if (item.path in model.pins) tr("button.unpin") else tr("button.never"),
-                        ) { model.setPinned(item.path, item.path !in model.pins) }
+                            if (item.path in model.settings.pins) tr("button.unpin") else tr("button.never"),
+                        ) { model.setPinned(item.path, item.path !in model.settings.pins) }
                     }
                 }
             }
@@ -387,7 +391,7 @@ private fun Confirm(items: List<CleanItem>, model: AppModel, modifier: Modifier)
             ) {
                 TriStateCheckbox(
                     ToggleableState.On,
-                    { model.chooseCleanup(listOf(item.id), false) },
+                    { model.cleaning.choose(listOf(item.id), false) },
                     Modifier.size(24.dp).semantics { contentDescription = tr("keep_item", item.title) },
                 )
                 Column(Modifier.weight(1f)) {

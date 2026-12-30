@@ -45,20 +45,20 @@ private const val SHOWN = 15
 
 @Composable
 fun ColumnScope.HistoryScreen(model: AppModel, ui: UiState, actions: FileActions) {
-    val growth = model.growth
+    val growth = model.growth.result
     Header(tr("history.title"), tr("history.subtitle")) {
-        if (model.isComparing) Working()
+        if (model.growth.isComparing) Working()
         if (growth != null) {
             Choice(
-                model.measuredAt.map { it to tr("history.since", moment(it)) },
+                model.growth.measuredAt.map { it to tr("history.since", moment(it)) },
                 growth.before.atMillis,
-            ) { model.changeCompareWith(it) }
+            ) { model.growth.since(it) }
         }
         if (model.scan != null) PlainButton(tr("button.rescan"), enabled = !model.isBusy) { model.startScan() }
     }
     val scan = model.scan ?: return NeedsScan(model, ui)
     if (growth == null) {
-        return if (model.isComparing) {
+        return if (model.growth.isComparing) {
             Waiting(tr("history.comparing"))
         } else {
             Empty(tr("history.first"), tr("history.first.why"))

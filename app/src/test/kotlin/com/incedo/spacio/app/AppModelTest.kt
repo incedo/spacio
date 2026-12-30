@@ -76,7 +76,7 @@ class AppModelTest {
     private fun AppModel.await() {
         val end = System.currentTimeMillis() + 10_000
         while (isBusy) {
-            check(System.currentTimeMillis() < end) { "Duurt te lang: $progress" }
+            check(System.currentTimeMillis() < end) { "Duurt te lang: ${tasks.progress}" }
             Thread.sleep(5)
         }
         thread.submit {}.get()
@@ -105,23 +105,27 @@ class AppModelTest {
         file(backup, "oud.mov", "oude export")
         val model = model()
         model.setUp()
-        assertNull(model.message)
+        assertNull(model.tasks.message)
         assertEquals(Group.Nas, model.groups[old.toString()])
 
         model.prepareArchive(listOf(old.toString()))
         model.await()
-        assertEquals(TaskState.Ready, model.tasks.single().state, model.tasks.single().message?.let(::text))
+        assertEquals(
+            TaskState.Ready,
+            model.archive.list.single().state,
+            model.archive.list.single().message?.let(::text),
+        )
         assertTrue(old.exists())
 
-        model.confirmArchive(model.tasks.single())
+        model.archive.confirm(model.archive.list.single())
         model.await()
         assertTrue(!old.exists() && trash.resolve("oud.mov").exists())
         assertTrue(model.scan!!.files.isEmpty())
 
-        model.restore(model.tasks.single(), old.parent)
+        model.archive.restore(model.archive.list.single(), old.parent)
         model.await()
         assertEquals("oude export", old.readText())
-        assertEquals(model.folders, model().folders)
+        assertEquals(model.settings.folders, model().settings.folders)
     }
 
     @Test
@@ -133,10 +137,10 @@ class AppModelTest {
         val group = model.comparison.duplicates.single()
         assertEquals(project.toString(), group.suggestedKeep.path)
 
-        assertTrue(model.chosenExtras().isEmpty())
-        model.chooseDuplicate(group, download.toString())
-        assertEquals(listOf(project.toString()), model.chosenExtras().map { it.first.path })
-        model.trashDuplicates(model.chosenExtras())
+        assertTrue(model.duplicates.chosen().isEmpty())
+        model.duplicates.choose(group, download.toString())
+        assertEquals(listOf(project.toString()), model.duplicates.chosen().map { it.first.path })
+        model.duplicates.trash(model.duplicates.chosen())
         model.await()
         assertTrue(download.exists() && !project.exists())
         assertTrue(model.comparison.duplicates.isEmpty())
@@ -151,7 +155,7 @@ class AppModelTest {
         assertEquals(Group.Keep, model.groups[old.toString()])
         model.prepareArchive(listOf(old.toString()))
         model.await()
-        assertTrue(model.tasks.isEmpty())
+        assertTrue(model.archive.list.isEmpty())
     }
 
     @Test
@@ -168,10 +172,10 @@ class AppModelTest {
             )
         })
         model.setUp()
-        model.askAdvice("Welke video's?")
+        model.advisor.ask("Welke video's?")
         model.await()
-        assertEquals("testmodel", text(model.advice!!.source))
-        assertEquals(2, model.advice!!.rejected)
+        assertEquals("testmodel", text(model.advisor.result!!.source))
+        assertEquals(2, model.advisor.result!!.rejected)
     }
 
     @Test
@@ -182,10 +186,10 @@ class AppModelTest {
             override suspend fun advise(question: String, facts: List<Fact>): ModelAnswer = error("stuk")
         })
         model.setUp()
-        model.askAdvice("Welke video's?")
+        model.advisor.ask("Welke video's?")
         model.await()
-        assertEquals("vaste regels", text(model.advice!!.source))
-        assertEquals(Proposal.CopyFirst, model.advice!!.suggestions.single().proposal)
+        assertEquals("vaste regels", text(model.advisor.result!!.source))
+        assertEquals(Proposal.CopyFirst, model.advisor.result!!.suggestions.single().proposal)
     }
 
     @Test
@@ -203,7 +207,7 @@ class AppModelTest {
         lateinit var model: AppModel
         // Tijdens het eerste onderdeel drukt de gebruiker op Stop.
         val stopping = Trash { source ->
-            model.cancel()
+            model.tasks.cancel()
             Files.move(source, trash.resolve(source.parent.name))
         }
         model = AppModel(
@@ -214,16 +218,16 @@ class AppModelTest {
             cleaner = Cleaner(store, mac, stopping, runningApps = { emptySet() }, openFiles = { emptyList() }),
             homeFolder = mac.toString(),
         )
-        model.findCleanup()
+        model.cleaning.find()
         model.await()
-        assertEquals(3, model.cleanup!!.items.size)
+        assertEquals(3, model.cleaning.result!!.items.size)
         // Op de thread van het scherm, net als in de app. Anders kan Stop er al zijn voordat het werk bekend is.
-        thread.submit { model.trashCleanup(model.cleanup!!.items) }.get()
+        thread.submit { model.cleaning.trash(model.cleaning.result!!.items) }.get()
         model.await()
-        assertEquals(1, model.removals.size)
+        assertEquals(1, model.cleaning.removals.size)
         assertEquals(2, listOf("een", "twee", "drie").count { mac.resolve("$it/node_modules/a.js").exists() })
-        assertTrue("terugzetten" in text(model.message!!))
-        model.undoCleanup(model.removals)
+        assertTrue("terugzetten" in text(model.tasks.message!!))
+        model.cleaning.undo(model.cleaning.removals)
         model.await()
         assertEquals(3, listOf("een", "twee", "drie").count { mac.resolve("$it/node_modules/a.js").exists() })
     }
@@ -280,7 +284,7 @@ class AppModelTest {
         val a = file(mac, "Movies/a.mov", "zelfde inhoud")
         file(mac, "Movies/b.mov", "zelfde inhoud")
         val first = remembering()
-        first.findCleanup()
+        first.cleaning.find()
         first.await()
         first.startScan()
         first.await()
@@ -299,22 +303,22 @@ class AppModelTest {
         assertEquals(first.scan!!.files, saved.scan.files)
         assertEquals(first.scan!!.small, saved.scan.small)
         assertEquals(first.comparison, saved.comparison)
-        assertEquals(first.cleanup, saved.cleanup)
+        assertEquals(first.cleaning.result, saved.cleanup)
 
         // Terwijl de app dicht is, verandert er iets.
         file(mac, "Movies/nieuw.mov", "nieuw")
         file(mac, "Movies/b.mov", "andere inhoud, dus niet meer dubbel")
         val second = remembering()
-        until("openen") { second.scan != null && second.cleanup != null }
+        until("openen") { second.scan != null && second.cleaning.result != null }
         until("bijwerken") { !second.isRefreshing && second.scan!!.files.any { it.name == "nieuw.mov" } }
         assertTrue(second.comparison.exactDone)
         assertTrue(
             second.comparison.duplicates.none { group -> group.files.any { it.name.endsWith(".mov") } },
             "b.mov is veranderd en telt niet meer als kopie",
         )
-        assertEquals(1, second.cleanup!!.items.size)
+        assertEquals(1, second.cleaning.result!!.items.size)
         assertTrue(a.exists() && !second.isBusy)
-        assertNull(second.message)
+        assertNull(second.tasks.message)
     }
 
     /** De knoppen bij een app mogen niet wachten tot de hele schijf is bijgewerkt en alle apps opnieuw zijn geteld. */
@@ -341,30 +345,30 @@ class AppModelTest {
         val first = remembering(facts = facts(false))
         first.startScan()
         first.await()
-        thread.submit { first.countApps() }.get()
-        until("tellen") { !first.isCountingApps && first.apps?.apps?.size == 2 }
+        thread.submit { first.apps.count() }.get()
+        until("tellen") { !first.apps.isCounting && first.apps.result?.apps?.size == 2 }
         val done = java.util.concurrent.CountDownLatch(1)
         thread.submit { first.stop { done.countDown() } }
         assertTrue(done.await(5, java.util.concurrent.TimeUnit.SECONDS))
 
         val second = remembering(facts = facts(true))
-        until("nakijken") { second.appLimits.size == 2 }
-        assertTrue(second.appLimits.values.all { it.delete == null && it.park == null })
+        until("nakijken") { second.apps.limits.size == 2 }
+        assertTrue(second.apps.limits.values.all { it.delete == null && it.park == null })
 
         // Tijdens het tellen gaat er een app weg. Die mag daarna niet terugkomen in de lijst.
-        until("opnieuw tellen") { second.isCountingApps }
+        until("opnieuw tellen") { second.apps.isCounting }
         thread.submit {
-            second.deleteApps(
-                second.apps!!.apps.filter { it.name == "Een" },
+            second.apps.delete(
+                second.apps.result!!.apps.filter { it.name == "Een" },
                 withCache = true,
                 withData = emptySet(),
             )
         }.get()
         until("verwijderen") { !second.isBusy }
-        assertEquals(listOf("Twee"), second.apps!!.apps.map { it.name }, second.message.toString())
+        assertEquals(listOf("Twee"), second.apps.result!!.apps.map { it.name }, second.tasks.message.toString())
         counting.countDown()
-        until("klaar met tellen") { !second.isCountingApps }
-        assertEquals(listOf("Twee"), second.apps!!.apps.map { it.name })
+        until("klaar met tellen") { !second.apps.isCounting }
+        assertEquals(listOf("Twee"), second.apps.result!!.apps.map { it.name })
     }
 
     /** Een project dat intussen weer in gebruik is, verdwijnt niet op grond van een oud lijstje. */
@@ -373,10 +377,10 @@ class AppModelTest {
         project("oud")
         project("weer-bezig")
         val first = remembering()
-        first.findCleanup()
+        first.cleaning.find()
         first.await()
         until("bewaren") { base.resolve("last-scan.bin").exists() }
-        val list = first.cleanup!!.items
+        val list = first.cleaning.result!!.items
         assertEquals(2, list.size)
         file(mac, "weer-bezig/index.js", "nieuw werk").let {
             Files.setLastModifiedTime(it, FileTime.fromMillis(System.currentTimeMillis()))
@@ -384,10 +388,13 @@ class AppModelTest {
 
         val second = remembering()
         // Meteen opruimen, zonder te wachten op het bijwerken.
-        until("openen") { second.cleanup != null }
-        thread.submit { second.trashCleanup(list) }.get()
+        until("openen") { second.cleaning.result != null }
+        thread.submit { second.cleaning.trash(list) }.get()
         second.await()
-        assertTrue(!mac.resolve("oud/node_modules").exists(), "melding: ${second.message}, bezig ${second.isBusy}")
+        assertTrue(
+            !mac.resolve("oud/node_modules").exists(),
+            "melding: ${second.tasks.message}, bezig ${second.isBusy}",
+        )
         assertTrue(mac.resolve("weer-bezig/node_modules").exists(), "Net gebruikt, dus dit blijft staan")
     }
 

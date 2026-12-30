@@ -51,7 +51,7 @@ import com.incedo.spacio.core.TaskState
 
 @Composable
 fun ColumnScope.ArchiveScreen(model: AppModel, ui: UiState) {
-    val open = model.tasks.filter { it.state != TaskState.Done }
+    val open = model.archive.list.filter { it.state != TaskState.Done }
     Header(tr("screen.archive"), tr("archiving.subtitle"))
     Tabs(listOf(tr("archiving.tab_copy"), tr("archiving.tab_confirm", open.size)), ui.archiveTab) { ui.archiveTab = it }
     if (ui.archiveTab == 0) CopyTab(model, ui) else ConfirmTab(model, open)
@@ -61,7 +61,7 @@ fun ColumnScope.ArchiveScreen(model: AppModel, ui: UiState) {
 private fun ColumnScope.CopyTab(model: AppModel, ui: UiState) {
     val scan = model.scan ?: return NeedsScan(model, ui)
     val files = model.selectedFiles()
-    val nas = model.folders[Folder.Nas]
+    val nas = model.settings.folders[Folder.Nas]
     if (files.isEmpty()) {
         return Empty(tr("archiving.none"), tr("archiving.none.why")) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -188,7 +188,7 @@ private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
                 }
             }
             Box(Modifier.padding(16.dp)) {
-                PlainButton(tr("button.recheck"), enabled = !model.isBusy) { model.recheckArchive() }
+                PlainButton(tr("button.recheck"), enabled = !model.isBusy) { model.archive.recheck() }
             }
         }
         VerticalDivider(color = Palette.line)
@@ -270,11 +270,11 @@ private fun ColumnScope.ConfirmTab(model: AppModel, open: List<ArchiveTask>) {
                 }
             }
             Footer(tr("archiving.compared_again")) {
-                PlainButton(tr("button.remove_task"), enabled = !model.isBusy) { model.removeTask(task) }
+                PlainButton(tr("button.remove_task"), enabled = !model.isBusy) { model.archive.remove(task) }
                 PrimaryButton(
                     tr("button.move_to_trash"),
                     enabled = agreed && task.state == TaskState.Ready && !model.isBusy,
-                ) { model.confirmArchive(task) }
+                ) { model.archive.confirm(task) }
             }
         }
     }

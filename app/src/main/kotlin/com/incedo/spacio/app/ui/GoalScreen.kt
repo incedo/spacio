@@ -42,7 +42,7 @@ fun ColumnScope.GoalScreen(model: AppModel, ui: UiState) {
     Header(tr("goal.title"), tr("goal.subtitle"))
     if (scan == null) return NeedsScan(model, ui)
     // Wat programma's zelf opnieuw maken gaat voor je eigen bestanden.
-    val easy = model.cleanup?.easy.orEmpty()
+    val easy = model.cleaning.result?.easy.orEmpty()
     val easyBytes = easy.sumOf { it.bytes }
     val items = remember(scan, model.comparison, model.groups, easy) {
         Plan.candidates(scan, model.comparison, model.groups).filter { item ->
@@ -99,7 +99,7 @@ fun ColumnScope.GoalScreen(model: AppModel, ui: UiState) {
             )
             Text(tr("goal.order"), color = Palette.muted)
         }
-        if (model.cleanup == null) {
+        if (model.cleaning.result == null) {
             Row(
                 Modifier.fillMaxWidth().background(Palette.greenSoft, RoundedCornerShape(10.dp)).padding(
                     horizontal = 16.dp,
@@ -108,7 +108,7 @@ fun ColumnScope.GoalScreen(model: AppModel, ui: UiState) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(tr("goal.maybe"), Modifier.weight(1f))
-                PlainButton(tr("button.find_first"), enabled = !model.isBusy) { model.findCleanup() }
+                PlainButton(tr("button.find_first"), enabled = !model.isBusy) { model.cleaning.find() }
             }
         }
         LazyColumn(Modifier.weight(1f)) {
@@ -129,7 +129,7 @@ fun ColumnScope.GoalScreen(model: AppModel, ui: UiState) {
                             Small(tr("items", easy.size))
                         }
                         LinkText(tr("button.review_clean"), Modifier.weight(1f)) {
-                            model.chooseCleanup(easy.map { it.id }, true)
+                            model.cleaning.choose(easy.map { it.id }, true)
                             ui.cleanupConfirm = true
                             ui.screen = Screen.Cleanup
                         }

@@ -44,9 +44,7 @@ object SimilarVideos {
             .filter { it.name.substringAfterLast('.', "").lowercase() in readable && it.path !in extras }
             .sortedByDescending { it.size }.take(MAX_VIDEOS)
         val videos =
-            media.read(chosen, "duur", "compare.videos", PARALLEL) { answer.seconds(it)?.toString() }.map {
-                    (file, seconds),
-                ->
+            media.read(chosen, "duur", "compare.videos", PARALLEL) { answer.seconds(it)?.toString() }.map { (file, seconds) ->
                 Video(file, seconds.toDouble())
             }.sortedBy { it.seconds }
 

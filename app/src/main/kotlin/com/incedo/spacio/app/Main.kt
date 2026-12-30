@@ -114,10 +114,10 @@ fun main() {
             }
         }
         // In de menubalk blijft de app ook na het sluiten van het venster draaien.
-        if (model.watchSpace) MenuBar(model.space) { open = true }
+        if (model.settings.watchSpace) MenuBar(model.space) { open = true }
         if (open) {
             Window(
-                onCloseRequest = { if (model.watchSpace) open = false else model.stop(::exitApplication) },
+                onCloseRequest = { if (model.settings.watchSpace) open = false else model.stop(::exitApplication) },
                 title = AppInfo.name,
                 state = mainWindow,
             ) {

@@ -219,7 +219,7 @@ class ScreensTest {
         press("Schijfruimte")
         press("Scannen")
         await(model)
-        assertEquals(null, model.message)
+        assertEquals(null, model.tasks.message)
         waitUntil(timeoutMillis = 10_000) {
             onAllNodesWithContentDescription("Selecteer Movies").fetchSemanticsNodes().isNotEmpty()
         }
@@ -287,7 +287,7 @@ class ScreensTest {
         press("Kopieer naar NAS")
         await(model)
         assertTrue(base.resolve("nas/Movies/Exports/verjaardag-opa-1080p.mp4").exists())
-        assertEquals(setOf(TaskState.Ready, TaskState.WaitingForBackup), model.tasks.map { it.state }.toSet())
+        assertEquals(setOf(TaskState.Ready, TaskState.WaitingForBackup), model.archive.list.map { it.state }.toSet())
         shot("13-bevestigen")
         onNodeWithText("Verplaats naar prullenmand").assertIsNotEnabled()
         press("Ik heb dit bestand onderweg niet nodig")
@@ -308,8 +308,8 @@ class ScreensTest {
         press("Historie")
         press("Opnieuw scannen")
         await(model)
-        waitUntil(timeoutMillis = 10_000) { !model.isComparing && model.growth != null }
-        assertEquals("Downloads/model", model.growth!!.folders.first { it.bytes > 0 }.key)
+        waitUntil(timeoutMillis = 10_000) { !model.growth.isComparing && model.growth.result != null }
+        assertEquals("Downloads/model", model.growth.result!!.folders.first { it.bytes > 0 }.key)
         shot("15-historie")
         press("Soorten")
         shot("53-historie-soorten")
@@ -362,14 +362,14 @@ class ScreensTest {
         ui.view = com.incedo.spacio.app.ui.DiskView.Map
         press("Deel dit resultaat")
         assertTrue("veilig weg" in opened.last() && "webshop" !in opened.last(), "Delen noemt alleen totalen")
-        val all = model.cleanup!!.items
-        runOnIdle { model.searching = all.take((all.size * .6).toInt().coerceAtLeast(1)) }
+        val all = model.cleaning.result!!.items
+        runOnIdle { model.cleaning.searching = all.take((all.size * .6).toInt().coerceAtLeast(1)) }
         mainClock.advanceTimeBy(1000)
         shot("28-zoeken")
         dark = true
         shot("29-donker-zoeken")
         dark = false
-        runOnIdle { model.searching = null }
+        runOnIdle { model.cleaning.searching = null }
         press("Bewaarkeuze")
         shot("26-doel-met-opruimen")
         onNodeWithText("Opruimen wat veilig weg kan").assertExists()
@@ -387,7 +387,7 @@ class ScreensTest {
         press("Overzicht")
         val modules = base.resolve("mac/Projecten/webshop/node_modules")
         press("Opruimen")
-        assertTrue(model.cleanupChoice.isEmpty(), "Er mag niets vooraf gekozen zijn")
+        assertTrue(model.cleaning.choice.isEmpty(), "Er mag niets vooraf gekozen zijn")
         runOnIdle { ui.openGroups = setOf(CleanGroup.Projects, CleanGroup.AiModels) }
         press("webshop: node_modules")
         onNodeWithText("macOS liet de app niet overal kijken", substring = true).assertExists()
@@ -406,13 +406,13 @@ class ScreensTest {
         shot("18-opruimen-bevestigen")
         onNode(hasText("Verplaats", substring = true) and hasClickAction()).performClick()
         await(model)
-        assertEquals(null, model.message)
+        assertEquals(null, model.tasks.message)
         assertTrue(!modules.exists() && base.resolve("mac/Projecten/webshop/package.json").exists())
         assertEquals(Screen.Overview, ui.screen)
         shot("19-opgeruimd")
         press("Zet alles terug")
         await(model)
-        assertTrue(modules.exists() && model.removals.isEmpty())
+        assertTrue(modules.exists() && model.cleaning.removals.isEmpty())
 
         press("Dubbel")
         press(
@@ -581,8 +581,8 @@ class ScreensTest {
         // zoeken begint.
         waitUntil(timeoutMillis = 10_000) { model.space.total > 0 }
         waitUntil(timeoutMillis = 10_000) {
-            if (!model.isBusy && model.cleanup == null) press("Kijk wat er weg kan")
-            model.isBusy || model.cleanup != null
+            if (!model.isBusy && model.cleaning.result == null) press("Kijk wat er weg kan")
+            model.isBusy || model.cleaning.result != null
         }
         await(model)
         // De kaart komt er vanzelf bij, zonder dat er al iets vergeleken is.
@@ -609,7 +609,10 @@ class ScreensTest {
         )
         shot("37-nas-koppelen")
         press("Gebruik deze")
-        waitUntil(timeoutMillis = 10_000) { model.folders[Folder.Nas] != null && model.nasLink.reachable == true }
+        waitUntil(timeoutMillis = 10_000) {
+            model.settings.folders[Folder.Nas] != null &&
+                model.nasLink.reachable == true
+        }
         waitForIdle()
         assertTrue(base.resolve("nas/Spacio archive").exists())
         assertTrue(model.scan != null, "De scan blijft staan na het koppelen")
@@ -634,7 +637,7 @@ class ScreensTest {
         assertTrue(base.resolve("nas/Spacio archive/Movies/Exports/verjaardag-opa-1080p.mp4").exists())
         assertTrue(
             home.resolve("Movies/Exports/verjaardag-opa-1080p.mp4").exists() &&
-                model.tasks.none { it.state == TaskState.Done },
+                model.archive.list.none { it.state == TaskState.Done },
         )
 
         base.resolve("nas/Spacio archive").toFile().renameTo(base.resolve("weg").toFile())
@@ -733,13 +736,13 @@ class ScreensTest {
         val ui = UiState()
         setContent { AppScreen(model, actions, ui, dark) }
         press("Apps")
-        waitUntil(timeoutMillis = 20_000) { model.apps != null && !model.isCountingApps }
+        waitUntil(timeoutMillis = 20_000) { model.apps.result != null && !model.apps.isCounting }
         waitForIdle()
         assertEquals(
             listOf("Filmmaker", "Muziekstudio"),
-            model.apps!!.apps(com.incedo.spacio.core.AppUse.Rare).map { it.name }.sorted(),
+            model.apps.result!!.apps(com.incedo.spacio.core.AppUse.Rare).map { it.name }.sorted(),
         )
-        waitUntil(timeoutMillis = 20_000) { model.appLimits.size == 5 }
+        waitUntil(timeoutMillis = 20_000) { model.apps.limits.size == 5 }
         press("Filmmaker")
         shot("46-apps")
 
@@ -753,7 +756,7 @@ class ScreensTest {
         shot("56-apps-verwijderen")
         assertTrue(home.resolve("Applications/Kaartlezer.app").exists(), "Eerst nog een vraag")
         press("Naar de prullenmand")
-        waitUntil(timeoutMillis = 20_000) { !model.isBusy && !model.isCountingApps && model.deletedApps.size == 2 }
+        waitUntil(timeoutMillis = 20_000) { !model.isBusy && !model.apps.isCounting && model.apps.deleted.size == 2 }
         for (path in listOf(
             "Applications/Muziekstudio.app",
             "Applications/Kaartlezer.app",
@@ -765,8 +768,8 @@ class ScreensTest {
         repeat(2) {
             onAllNodesWithText("Zet terug").onFirst().performClick()
             waitUntil(timeoutMillis = 20_000) {
-                !model.isBusy && !model.isCountingApps &&
-                    model.deletedApps.size == 1 - it
+                !model.isBusy && !model.apps.isCounting &&
+                    model.apps.deleted.size == 1 - it
             }
             waitForIdle()
         }
@@ -775,7 +778,7 @@ class ScreensTest {
                 "Applications/Kaartlezer.app",
             ).exists(),
         )
-        waitUntil(timeoutMillis = 20_000) { model.apps!!.apps.size == 5 && model.appLimits.size == 5 }
+        waitUntil(timeoutMillis = 20_000) { model.apps.result!!.apps.size == 5 && model.apps.limits.size == 5 }
         press("Grootste")
         shot("47-apps-grootste")
         press("Bibliotheek")
@@ -808,7 +811,7 @@ class ScreensTest {
         shot("51-van-mac-halen")
         press("Haal van je Mac")
         ready("Zet terug")
-        waitUntil(timeoutMillis = 20_000) { !model.isCountingApps }
+        waitUntil(timeoutMillis = 20_000) { !model.apps.isCounting }
         waitForIdle()
         assertTrue(
             !home.resolve("Applications/Filmmaker.app").exists() && !home.resolve(

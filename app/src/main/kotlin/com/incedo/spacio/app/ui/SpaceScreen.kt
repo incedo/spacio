@@ -111,9 +111,7 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
     var focused by remember { mutableStateOf<String?>(null) }
 
     Column(
-        Modifier.weight(1f).padding(horizontal = 24.dp, vertical = 16.dp).focusRequester(focus).focusable().onPreviewKeyEvent {
-                event,
-            ->
+        Modifier.weight(1f).padding(horizontal = 24.dp, vertical = 16.dp).focusRequester(focus).focusable().onPreviewKeyEvent { event ->
             val path = focused
             when {
                 path == null || event.type != KeyEventType.KeyDown -> false
@@ -139,7 +137,7 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
                 toggle(model, node)
             }
         }
-        Explain.of(folder.path, model.folders[Folder.Mac] ?: "")?.let { Text(text(it), color = Palette.muted) }
+        Explain.of(folder.path, model.settings.folders[Folder.Mac] ?: "")?.let { Text(text(it), color = Palette.muted) }
         if (ui.view == DiskView.Tree) {
             TreeList(model, ui, folder, colors, Modifier.weight(1f)) { focused = it.path }
         } else {
@@ -171,8 +169,8 @@ fun ColumnScope.SpaceScreen(model: AppModel, ui: UiState, actions: FileActions) 
             focused?.takeIf { !it.endsWith("/" + FileTree.SMALL_FILES) }?.let { path ->
                 LinkText(tr("button.preview")) { actions.preview(path) }
                 LinkText(tr("button.show_in_finder")) { actions.reveal(path) }
-                LinkText(if (path in model.pins) tr("button.unpin") else tr("button.pin")) {
-                    model.setPinned(path, path !in model.pins)
+                LinkText(if (path in model.settings.pins) tr("button.unpin") else tr("button.pin")) {
+                    model.setPinned(path, path !in model.settings.pins)
                 }
             }
         }
@@ -456,7 +454,7 @@ internal fun TreeList(
 
 @Composable
 private fun Review(model: AppModel, files: List<FileEntry>, modifier: Modifier) {
-    val nas = model.folders[Folder.Nas]
+    val nas = model.settings.folders[Folder.Nas]
     LazyColumn(modifier.padding(horizontal = 24.dp)) {
         item {
             Column(Modifier.padding(vertical = 20.dp)) {

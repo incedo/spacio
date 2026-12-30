@@ -431,9 +431,7 @@ class AppFinder(
                 it.nodeName != "#text" &&
                     it.nodeName != "#comment"
             }
-            nodes.zipWithNext().filter { (key, value) -> key.nodeName == "key" && value.nodeName == "string" }.associate {
-                    (key, value),
-                ->
+            nodes.zipWithNext().filter { (key, value) -> key.nodeName == "key" && value.nodeName == "string" }.associate { (key, value) ->
                 key.textContent to
                     value.textContent
             }

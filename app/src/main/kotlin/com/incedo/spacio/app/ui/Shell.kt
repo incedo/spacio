@@ -105,7 +105,7 @@ fun AppScreen(
 ) = SpacioTheme(isDark) {
     val focused = LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(focused) { if (focused) model.refreshIfOld() }
-    LaunchedEffect(focused, model.folders) { if (focused) model.refreshAllSpace() }
+    LaunchedEffect(focused, model.settings.folders) { if (focused) model.refreshAllSpace() }
     TreeBuilder(model, ui)
     Row(Modifier.fillMaxSize().background(Palette.surface)) {
         Sidebar(model, ui)
@@ -168,7 +168,7 @@ private fun Sidebar(model: AppModel, ui: UiState) {
                         )
                             .clickable {
                                 ui.screen = screen
-                                model.dismissMessage()
+                                model.tasks.dismiss()
                             }.semantics { selected = on }.padding(horizontal = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -209,7 +209,7 @@ private fun Sidebar(model: AppModel, ui: UiState) {
                 model.trashBytes?.takeIf { it >= 1_000_000 }?.let { tr("space.in_trash", Size(it)) },
             )
         }
-        if (model.folders[Folder.Nas] != null) {
+        if (model.settings.folders[Folder.Nas] != null) {
             val nas = model.nasLink.space
             if (nas != null && nas.total > 0) {
                 SpaceNote(tr("nas.free", Size(nas.free)), nas, null)
@@ -243,19 +243,19 @@ private fun SpaceNote(title: String, space: DiskSpace, note: String?) = Column(
 
 private fun badge(model: AppModel, screen: Screen): String = when (screen) {
     Screen.Space -> model.scan?.let { formatBytes(it.totalAllocated) }
-    Screen.Apps -> model.apps?.apps?.sumOf { it.bytes }?.let(::formatBytes)
-    Screen.Cleanup -> model.cleanup?.easyBytes?.takeIf { it > 0 }?.let(::formatBytes)
+    Screen.Apps -> model.apps.result?.apps?.sumOf { it.bytes }?.let(::formatBytes)
+    Screen.Cleanup -> model.cleaning.result?.easyBytes?.takeIf { it > 0 }?.let(::formatBytes)
     Screen.Duplicates -> model.comparison.duplicates.sumOf { it.extraBytes }.takeIf { it > 0 }?.let(::formatBytes)
     Screen.Proposal -> model.proposal?.bytes?.takeIf { it > 0 }?.let(::formatBytes)
-    Screen.Archive -> model.tasks.count { it.state != TaskState.Done }.takeIf { it > 0 }?.toString()
+    Screen.Archive -> model.archive.list.count { it.state != TaskState.Done }.takeIf { it > 0 }?.toString()
     else -> null
 }.orEmpty()
 
 /** Voortgang met een knop om te stoppen, of de laatste melding. */
 @Composable
 private fun Status(model: AppModel) {
-    val progress = model.progress
-    val message = model.message
+    val progress = model.tasks.progress
+    val message = model.tasks.message
     if (progress == null && message == null) return
     Row(
         Modifier.fillMaxWidth().background(if (progress != null) Palette.selected else Palette.panel).padding(
@@ -268,10 +268,10 @@ private fun Status(model: AppModel) {
         if (progress != null) {
             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
             Text(text(progress), Modifier.weight(1f), maxLines = 1)
-            PlainButton(tr("button.stop")) { model.cancel() }
+            PlainButton(tr("button.stop")) { model.tasks.cancel() }
         } else {
             Text(message?.let(::text).orEmpty(), Modifier.weight(1f))
-            PlainButton(tr("button.close")) { model.dismissMessage() }
+            PlainButton(tr("button.close")) { model.tasks.dismiss() }
         }
     }
 }
@@ -281,7 +281,7 @@ private fun Status(model: AppModel) {
 fun NeedsScan(model: AppModel, ui: UiState) {
     if (model.isOpening) {
         Waiting(tr("opening.title"))
-    } else if (model.folders[Folder.Mac] == null) {
+    } else if (model.settings.folders[Folder.Mac] == null) {
         Empty(tr("scan.choose_folder"), tr("scan.choose_folder.why")) {
             PrimaryButton(tr("button.to_settings")) { ui.screen = Screen.Settings }
         }

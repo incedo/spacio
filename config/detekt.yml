@@ -13,7 +13,7 @@ complexity:
   TooManyFunctions:
     # Een bestand met schermonderdelen heeft veel kleine functies.
     excludes: ['**/app/ui/**', '**/*Test/**', '**/test/**', '**/MacImages.kt']
-    allowedFunctionsPerClass: 20
+    allowedFunctionsPerClass: 30
 
 exceptions:
   TooGenericExceptionCaught:

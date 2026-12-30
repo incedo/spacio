@@ -58,15 +58,15 @@ private val checkColor = Color(0xFFE8913A)
 
 @Composable
 fun ColumnScope.OverviewScreen(model: AppModel, ui: UiState, actions: FileActions) {
-    val found = model.cleanup
-    LaunchedEffect(found, model.scan, model.removals) { model.refreshSpace() }
+    val found = model.cleaning.result
+    LaunchedEffect(found, model.scan, model.cleaning.removals) { model.refreshSpace() }
     val (total, free) = model.space
     val full = if (total > 0) ((total - free) * 100.0 / total).roundToInt() else 0
     Column(
         Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 40.dp, vertical = 36.dp),
         verticalArrangement = Arrangement.spacedBy(26.dp),
     ) {
-        model.searching?.let { return@Column Searching(it) }
+        model.cleaning.searching?.let { return@Column Searching(it) }
         if (found == null && model.isOpening) return@Column Waiting(tr("opening.title"))
         if (found == null) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -81,7 +81,7 @@ fun ColumnScope.OverviewScreen(model: AppModel, ui: UiState, actions: FileAction
             }
             FreeSpace(model, 0, 0)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                PrimaryButton(tr("button.find"), enabled = !model.isBusy) { model.findCleanup() }
+                PrimaryButton(tr("button.find"), enabled = !model.isBusy) { model.cleaning.find() }
                 Text(tr("overview.looking_is_safe"), color = Palette.muted)
             }
             Strong(tr("overview.places"), Modifier.padding(top = 6.dp), size = 20)
@@ -96,7 +96,7 @@ fun ColumnScope.OverviewScreen(model: AppModel, ui: UiState, actions: FileAction
 
         // Bouwsel van een project waar je nu aan werkt kan veilig weg, maar hoort niet bij het voorstel.
         val check = found.items.sumOf { it.bytes } - found.easyBytes
-        val cleaned = model.removals.sumOf { it.bytes }
+        val cleaned = model.cleaning.removals.sumOf { it.bytes }
         FreeSpace(model, found.easyBytes, check)
         if (found.easyBytes > 0) {
             Hero {
@@ -117,7 +117,7 @@ fun ColumnScope.OverviewScreen(model: AppModel, ui: UiState, actions: FileAction
                 }
                 Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     PrimaryButton(tr("button.review_clean"), enabled = !model.isBusy) {
-                        model.chooseCleanup(found.easy.map { it.id }, true)
+                        model.cleaning.choose(found.easy.map { it.id }, true)
                         ui.cleanupConfirm = true
                         ui.screen = Screen.Cleanup
                     }
@@ -138,7 +138,7 @@ fun ColumnScope.OverviewScreen(model: AppModel, ui: UiState, actions: FileAction
                     Text(if (cleaned > 0) tr("overview.cleaned.why") else tr("overview.tidy.why"))
                 }
                 Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    PlainButton(tr("button.search_again"), enabled = !model.isBusy) { model.findCleanup() }
+                    PlainButton(tr("button.search_again"), enabled = !model.isBusy) { model.cleaning.find() }
                     if (cleaned > 0) {
                         CopyLink(tr("button.share"), tr("share.copied")) {
                             actions.copy(shareText(found, tr("share.cleaned", Size(cleaned), AppInfo.name)))
@@ -321,12 +321,14 @@ private fun More(model: AppModel, ui: UiState) {
             tr("own_files.nas.why"),
             Modifier.weight(1f),
         ) { ui.screen = Screen.Proposal }
-        val grown = model.growth?.folders?.filter { it.bytes > 0 && it.key.isNotEmpty() }?.maxByOrNull { it.bytes }
+        val grown = model.growth.result?.folders?.filter { it.bytes > 0 && it.key.isNotEmpty() }?.maxByOrNull {
+            it.bytes
+        }
         if (grown != null) {
             Finding(
                 "+ ${formatBytes(grown.bytes)}",
                 tr("own_files.grown", grown.key.substringAfterLast('/')),
-                tr("own_files.grown.why", moment(model.growth!!.before.atMillis)),
+                tr("own_files.grown.why", moment(model.growth.result!!.before.atMillis)),
                 Modifier.weight(1f),
             ) { ui.screen = Screen.History }
         } else {
@@ -397,7 +399,7 @@ private fun Color.darker() = Color(red * .62f, green * .62f, blue * .62f)
 
 @Composable
 fun TrashNote(model: AppModel, actions: FileActions) {
-    val items = model.removals
+    val items = model.cleaning.removals
     if (items.isEmpty()) return
     Row(
         Modifier.fillMaxWidth().background(Palette.greenSoft, RoundedCornerShape(12.dp)).padding(
@@ -411,7 +413,7 @@ fun TrashNote(model: AppModel, actions: FileActions) {
             Strong(tr("trash.waiting", Size(items.sumOf { it.bytes })), color = Palette.green)
             Text(tr("trash.waiting.why"))
         }
-        PlainButton(tr("button.put_all_back"), enabled = !model.isBusy) { model.undoCleanup(items) }
+        PlainButton(tr("button.put_all_back"), enabled = !model.isBusy) { model.cleaning.undo(items) }
         PlainButton(tr("button.open_trash")) { actions.openTrash() }
     }
 }

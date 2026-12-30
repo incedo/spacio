@@ -70,23 +70,23 @@ private fun color(kind: LibraryKind) = when (kind) {
 
 @Composable
 fun ColumnScope.AppsScreen(model: AppModel, ui: UiState, actions: FileActions) {
-    LaunchedEffect(Unit) { if (model.apps == null) model.countApps() }
-    val result = model.apps
+    LaunchedEffect(Unit) { if (model.apps.result == null) model.apps.count() }
+    val result = model.apps.result
     Header(tr("apps.title"), tr("apps.subtitle")) {
-        if (result != null && model.isCountingApps) Working()
+        if (result != null && model.apps.isCounting) Working()
         if (result != null) {
             PlainButton(
-                if (model.isCountingApps) tr("apps.counting_button") else tr("button.recount"),
-                enabled = !model.isCountingApps,
-            ) { model.countApps() }
+                if (model.apps.isCounting) tr("apps.counting_button") else tr("button.recount"),
+                enabled = !model.apps.isCounting,
+            ) { model.apps.count() }
         }
     }
     if (result == null) {
-        return if (model.isCountingApps) {
-            Waiting(tr("apps.counting"), text = model.countingApps?.let(::text) ?: tr("apps.changes_nothing"))
+        return if (model.apps.isCounting) {
+            Waiting(tr("apps.counting"), text = model.apps.progress?.let(::text) ?: tr("apps.changes_nothing"))
         } else {
             Empty(tr("apps.failed"), tr("apps.failed.why")) {
-                PrimaryButton(tr("button.count_apps")) { model.countApps() }
+                PrimaryButton(tr("button.count_apps")) { model.apps.count() }
             }
         }
     }
@@ -193,11 +193,11 @@ private fun ColumnScope.Apps(result: AppsResult, model: AppModel, ui: UiState, a
         }
     }
     // Van elke app telt alleen het nieuwste pakket.
-    val frozen = model.frozen.distinctBy { it.id }
+    val frozen = model.apps.frozen.distinctBy { it.id }
     val largest = result.apps.maxOfOrNull { it.bytes }?.coerceAtLeast(1) ?: 1
     val away = frozen.filter { it.state == FrozenState.Removed }
-    val deleted = model.deletedApps
-    if (model.folders[Folder.Nas] == null) {
+    val deleted = model.apps.deleted
+    if (model.settings.folders[Folder.Nas] == null) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 24.dp).background(Palette.panel, RoundedCornerShape(10.dp)).padding(
                 horizontal = 16.dp,
@@ -236,7 +236,7 @@ private fun ColumnScope.Apps(result: AppsResult, model: AppModel, ui: UiState, a
                     tr("apps.removed", moment(group[0].atMillis)),
                     group.sumOf { it.bytes },
                     !model.isBusy,
-                ) { model.undeleteApp(group) }
+                ) { model.apps.undelete(group) }
             }
         }
         for ((use, apps) in groups) {
@@ -300,7 +300,7 @@ private fun AppRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            val limits = model.appLimits[app.path]
+            val limits = model.apps.limits[app.path]
             Box(Modifier.size(24.dp)) {
                 if (limits != null && limits.delete == null) {
                     Checkbox(
@@ -383,12 +383,13 @@ private fun AppRow(
     HorizontalDivider(color = Palette.line)
 }
 
-private fun deletable(app: InstalledApp, model: AppModel) = model.appLimits[app.path]?.let { it.delete == null } == true
+private fun deletable(app: InstalledApp, model: AppModel) =
+    model.apps.limits[app.path]?.let { it.delete == null } == true
 
 /** Parkeren in twee stappen: eerst een gecontroleerd pakket, en pas na een tweede vraag van de Mac af. */
 @Composable
 private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: FileActions, stored: FrozenApp?) {
-    val limits = model.appLimits[app.path] ?: return
+    val limits = model.apps.limits[app.path] ?: return
     var asking by remember(app, stored) { mutableStateOf(false) }
     HorizontalDivider(color = Palette.line)
     limits.delete?.let {
@@ -406,7 +407,7 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
         }
         return
     }
-    val hasNas = model.folders[Folder.Nas] != null
+    val hasNas = model.settings.folders[Folder.Nas] != null
     val making = stored == null && hasNas && ui.parking == app.path
     Row(
         Modifier.fillMaxWidth(),
@@ -461,7 +462,7 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
                 PlainButton(tr("button.cancel")) { ui.parking = null }
                 PrimaryButton(tr("button.make_package"), enabled = !model.isBusy) {
                     ui.parking = null
-                    model.freeze(app)
+                    model.apps.freeze(app)
                 }
             }
 
@@ -469,12 +470,12 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
 
             asking -> {
                 PlainButton(tr("button.cancel")) { asking = false }
-                PrimaryButton(tr("button.take_off"), enabled = !model.isBusy) { model.removeFrozen(stored) }
+                PrimaryButton(tr("button.take_off"), enabled = !model.isBusy) { model.apps.removeFrozen(stored) }
             }
 
             else -> {
                 if (stored.backupFolder == null) {
-                    if (model.folders[Folder.Backup] ==
+                    if (model.settings.folders[Folder.Backup] ==
                         null
                     ) {
                         LinkText(tr("button.choose_backup")) {
@@ -484,7 +485,7 @@ private fun Freeze(app: InstalledApp, model: AppModel, ui: UiState, actions: Fil
                         }
                     } else {
                         PlainButton(tr("button.second_copy"), enabled = !model.isBusy) {
-                            model.addFrozenBackup(stored)
+                            model.apps.addBackup(stored)
                         }
                     }
                 }
@@ -562,7 +563,7 @@ private fun ColumnScope.DeleteApps(chosen: List<InstalledApp>, result: AppsResul
     Footer(tr("apps.delete.footer", Size(bytes))) {
         PlainButton(tr("button.cancel")) { ui.deleting = null }
         PrimaryButton(tr("to_trash_label"), enabled = !model.isBusy) {
-            model.deleteApps(chosen, withCache, withData)
+            model.apps.delete(chosen, withCache, withData)
             ui.deleting = null
             ui.chosenApps = emptySet()
         }
@@ -588,7 +589,7 @@ private fun FrozenRow(app: FrozenApp, model: AppModel) = StoredRow(
     tr("apps.parked_at", momentText(app.atMillis), shortPath(app.nasFolder)),
     app.bytes,
     !model.isBusy,
-) { model.restoreFrozen(app) }
+) { model.apps.restoreFrozen(app) }
 
 @Composable
 private fun StoredRow(name: String, text: String, bytes: Long, enabled: Boolean, onRestore: () -> Unit) {

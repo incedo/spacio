@@ -84,16 +84,16 @@ fun ViewSwitch(ui: UiState) = Row(horizontalArrangement = Arrangement.spacedBy(8
 /** Op Overzicht staan de onderdelen voorop. De andere weergaven zijn dezelfde als in Schijfruimte. */
 @Composable
 fun OverviewSwitch(model: AppModel, ui: UiState) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    PlainButton(tr("view.items"), on = overviewView(model) == null) { model.changeOverviewView("") }
+    PlainButton(tr("view.items"), on = overviewView(model) == null) { model.settings.changeOverviewView("") }
     for (view in DiskView.entries) {
         PlainButton(text(view.label), on = overviewView(model) == view) {
-            model.changeOverviewView(view.name)
+            model.settings.changeOverviewView(view.name)
             ui.view = view
         }
     }
 }
 
-fun overviewView(model: AppModel): DiskView? = DiskView.entries.find { it.name == model.overviewView }
+fun overviewView(model: AppModel): DiskView? = DiskView.entries.find { it.name == model.settings.overviewView }
 
 /** De mappenboom met de gekozen filters. Overzicht en Schijfruimte gebruiken dezelfde. */
 @Composable
@@ -118,13 +118,13 @@ class BuiltTree(val key: TreeKey, val root: Node)
 fun TreeBuilder(model: AppModel, ui: UiState) {
     val scan = model.scan
     val comparison = model.comparison.takeIf { ui.filter.nas != null }
-    LaunchedEffect(scan, comparison, model.pins, ui.filter) {
+    LaunchedEffect(scan, comparison, model.settings.pins, ui.filter) {
         if (scan == null) {
             ui.tree = null
             ui.isDrawing = false
             return@LaunchedEffect
         }
-        val key = TreeKey(scan, comparison, model.pins, ui.filter)
+        val key = TreeKey(scan, comparison, model.settings.pins, ui.filter)
         val before = ui.tree
         ui.isDrawing = before == null || !before.key.matches(key)
         if (!ui.isDrawing) return@LaunchedEffect
