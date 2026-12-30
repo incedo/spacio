@@ -217,7 +217,7 @@ internal fun Contents(model: AppModel, folder: Node, total: Long, colors: Folder
                     NodeCheck(model, node)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(node.shownName + if (node.isFolder) " ›" else "", fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-                        Small(info(model, node), maxLines = 1)
+                        Small(info(model, node), maxLines = 2)
                         Bar(share, colorOf(node.path, model.scan!!.root, colors).second, Modifier.fillMaxWidth(), height = 5)
                     }
                     Text(formatBytes(node.bytes), Modifier.width(64.dp), textAlign = TextAlign.End)

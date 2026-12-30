@@ -211,7 +211,7 @@ fun NestedMap(model: AppModel, folder: Node, root: String, colors: FolderColors,
             }
             if (areas.isEmpty()) Text(tr("view.no_match"), color = Palette.muted)
         }
-        Small(pointed?.let { "${shortPath(it.path)}, ${formatBytes(it.bytes)}" } ?: tr("view.map.hint"), maxLines = 1)
+        Small(pointed?.let { "${shortPath(it.path)}, ${formatBytes(it.bytes)}" } ?: tr("view.map.hint"), maxLines = 2)
     }
 }
 
@@ -283,7 +283,7 @@ fun Rings(model: AppModel, folder: Node, root: Node, colors: FolderColors, modif
                 if (shown == null && folder !== root) Small(tr("view.up"), color = palette.blue)
             }
         }
-        Small(pointed?.node?.let { shortPath(it.path) } ?: tr("view.rings.hint"), maxLines = 1)
+        Small(pointed?.node?.let { shortPath(it.path) } ?: tr("view.rings.hint"), maxLines = 2)
     }
 }
 

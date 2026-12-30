@@ -462,6 +462,8 @@ class ScreensTest {
         }
         var dark by mutableStateOf(false)
         setContent { AppScreen(model, actions, ui, dark) }
+        // De vrije ruimte komt even later en schuift de knop omlaag. Een klik op dat moment valt ernaast.
+        waitUntil(timeoutMillis = 10_000) { model.space.total > 0 }
         press("Kijk wat er weg kan")
         await(model)
         // De kaart komt er vanzelf bij, zonder dat er al iets vergeleken is.

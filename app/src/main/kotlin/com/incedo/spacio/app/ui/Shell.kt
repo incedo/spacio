@@ -6,7 +6,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,7 +13,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -127,23 +128,25 @@ fun AppScreen(model: AppModel, actions: FileActions, ui: UiState = remember { Ui
 
 @Composable
 private fun Sidebar(model: AppModel, ui: UiState) {
-    Column(Modifier.width(224.dp).fillMaxHeight().background(Palette.sidebar).padding(start = 12.dp, end = 12.dp, top = 34.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        for ((section, screens) in Screen.entries.groupBy { it.section }) {
-            Strong(text(section), Modifier.padding(start = 12.dp, top = 12.dp, bottom = 4.dp), color = Palette.muted, size = 12)
-            for (screen in screens) {
-                val on = ui.screen == screen
-                Row(
-                    Modifier.fillMaxWidth().heightIn(min = 36.dp).clip(RoundedCornerShape(8.dp)).background(if (on) Palette.active else Color.Transparent)
-                        .clickable { ui.screen = screen; model.dismissMessage() }.semantics { selected = on }.padding(horizontal = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(Icons.screens.getValue(screen), null, Modifier.size(18.dp), tint = if (on) Palette.blue else Palette.muted)
-                    Text(text(screen.label), Modifier.weight(1f).padding(start = 10.dp), fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
-                    Small(badge(model, screen))
+    Column(Modifier.width(224.dp).fillMaxHeight().background(Palette.sidebar).padding(start = 12.dp, end = 12.dp, top = 30.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        // In een laag venster schuift het menu, zodat de vrije ruimte altijd in beeld blijft.
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            for ((section, screens) in Screen.entries.groupBy { it.section }) {
+                Strong(text(section), Modifier.padding(start = 12.dp, top = 9.dp, bottom = 3.dp), color = Palette.muted, size = 12)
+                for (screen in screens) {
+                    val on = ui.screen == screen
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 33.dp).clip(RoundedCornerShape(8.dp)).background(if (on) Palette.active else Color.Transparent)
+                            .clickable { ui.screen = screen; model.dismissMessage() }.semantics { selected = on }.padding(horizontal = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(Icons.screens.getValue(screen), null, Modifier.size(18.dp), tint = if (on) Palette.blue else Palette.muted)
+                        Text(text(screen.label), Modifier.weight(1f).padding(start = 10.dp), fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
+                        Small(badge(model, screen))
+                    }
                 }
             }
         }
-        Spacer(Modifier.weight(1f))
         model.scan?.let { scan ->
             Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
                 Strong(if (model.isRefreshing) tr("refresh.busy") else tr("refresh.last"), size = 12)

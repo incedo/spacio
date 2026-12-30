@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -56,20 +57,20 @@ private val corner = RoundedCornerShape(8.dp)
 
 @Composable
 fun PrimaryButton(text: String, enabled: Boolean = true, onClick: () -> Unit) = Button(
-    onClick, enabled = enabled, shape = corner, contentPadding = PaddingValues(horizontal = 18.dp), modifier = Modifier.heightIn(min = 40.dp),
-) { Text(text, fontWeight = FontWeight.SemiBold, maxLines = 1) }
+    onClick, enabled = enabled, shape = corner, contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp), modifier = Modifier.heightIn(min = 40.dp),
+) { Text(text, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center) }
 
 /** Een gewone knop, of een schakelaar als [on] gegeven is. */
 @Composable
 fun PlainButton(text: String, enabled: Boolean = true, on: Boolean = false, onClick: () -> Unit) = OutlinedButton(
-    onClick, enabled = enabled, shape = corner, contentPadding = PaddingValues(horizontal = 18.dp), modifier = Modifier.heightIn(min = 40.dp),
+    onClick, enabled = enabled, shape = corner, contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp), modifier = Modifier.heightIn(min = 40.dp),
     border = BorderStroke(1.dp, Palette.inputLine),
     colors = ButtonDefaults.outlinedButtonColors(containerColor = if (on) Palette.active else Palette.surface, contentColor = Palette.text),
-) { Text(text, fontWeight = FontWeight.SemiBold, maxLines = 1) }
+) { Text(text, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center) }
 
 @Composable
 fun LinkText(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) =
-    Text(text, modifier.clip(RoundedCornerShape(4.dp)).clickable(onClick = onClick).padding(vertical = 6.dp, horizontal = 2.dp), color = Palette.blue, maxLines = 1)
+    Text(text, modifier.clip(RoundedCornerShape(4.dp)).clickable(onClick = onClick).padding(vertical = 6.dp, horizontal = 2.dp), color = Palette.blue)
 
 @Composable
 fun Header(title: String, subtitle: String, actions: @Composable RowScope.() -> Unit = {}) {

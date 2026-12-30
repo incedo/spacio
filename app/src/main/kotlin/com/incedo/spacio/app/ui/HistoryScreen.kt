@@ -135,7 +135,7 @@ private fun Line(change: Change, name: String, about: String, all: List<Change>,
     val largest = all.maxOf { abs(it.bytes) }.coerceAtLeast(1)
     val row = Modifier.fillMaxWidth().let { if (action != null) it.clickable(onClick = onClick) else it }.heightIn(min = 54.dp).padding(horizontal = 12.dp)
     Row(row, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        Column(Modifier.weight(1.8f)) { Strong(name, maxLines = 1); if (about.isNotEmpty()) Small(about, maxLines = 1) }
+        Column(Modifier.weight(1.8f)) { Strong(name, maxLines = 1); if (about.isNotEmpty()) Small(about) }
         // Bij een deel van een map zou de grootte van de hele map verwarren.
         Text(if (change.rest) "" else if (change.before == 0L) tr("history.new") else if (change.now == 0L) tr("history.was", Size(change.before)) else "${formatBytes(change.before)} → ${formatBytes(change.now)}", Modifier.width(150.dp), color = Palette.muted, maxLines = 1)
         Bar(abs(change.bytes).toFloat() / largest, if (change.bytes > 0) Color(0xFFE8913A) else Color(0xFF12A682), Modifier.weight(.7f))

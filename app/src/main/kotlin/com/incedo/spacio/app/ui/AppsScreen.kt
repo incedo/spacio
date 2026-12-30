@@ -191,7 +191,7 @@ private fun AppRow(app: InstalledApp, result: AppsResult, largest: Long, open: B
                 if (limits != null && limits.delete == null) Checkbox(app.path in ui.chosenApps, { ui.chosenApps = if (it) ui.chosenApps + app.path else ui.chosenApps - app.path }, Modifier.size(24.dp).semantics { contentDescription = tr("choose_item", app.name) })
             }
             Strong(app.name, Modifier.weight(1.3f), maxLines = 1)
-            Text(usedText(app, result.atMillis), Modifier.weight(.8f), color = Palette.muted, maxLines = 1)
+            Text(usedText(app, result.atMillis), Modifier.weight(.8f), color = Palette.muted, maxLines = 2)
             Row(Modifier.weight(.8f).height(8.dp), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                 for (kind in PartKind.entries) if (app.bytes(kind) > 0) Box(Modifier.weight((app.bytes(kind).toFloat() / largest).coerceAtLeast(.002f)).fillMaxHeight().background(color(kind), RoundedCornerShape(2.dp)))
                 val rest = 1f - app.bytes.toFloat() / largest

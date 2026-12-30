@@ -1,0 +1,1384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not reviewed by a native speaker yet. -->
+<resources>
+    <string name="access.again">Dar acceso a %1$s de nuevo</string>
+    <string name="access.already">Si %1$s ya aparece, omite este paso.</string>
+    <string name="access.done">Listo. %1$s lo detecta por sí sola y se vuelve a abrir si hace falta.</string>
+    <string name="access.drag">Arrastra el icono de la ventana pequeña a la lista.</string>
+    <string name="access.drag_this">Arrastra este icono a la lista</string>
+    <string name="access.icon">%1$s, arrástralo a la lista</string>
+    <string name="access.lost">Por una versión nueva ha caducado el acceso a tu disco. Lo vuelves a activar en un momento.</string>
+    <string name="access.no_drag">¿No funciona arrastrar? Mostrar en el Finder</string>
+    <string name="access.once">Da acceso una vez y no habrá más preguntas</string>
+    <string name="access.promise">Incluso con acceso, %1$s no limpia nada sin tu aprobación y nada va a internet. Si lo omites, todo funciona, pero macOS pregunta por cada carpeta. Puedes hacerlo más tarde en Ajustes.</string>
+    <string name="access.remove_old">Haz clic en el %1$s antiguo de la lista y elimínalo con el botón menos.</string>
+    <string name="access.stuck">¿El interruptor está activado y no pasa nada?</string>
+    <string name="access.switch">Activa el interruptor junto a %1$s. macOS te pide la contraseña o la huella.</string>
+    <string name="access.then_switch">Después, activa el interruptor junto a %1$s.</string>
+    <string name="access.turn_on">Activa %1$s en la lista</string>
+    <string name="access.usage">%1$s mira aquí cuánto espacio ocupan tus archivos. Nada cambia sin tu aprobación.</string>
+    <string name="access.why">Si no, macOS pregunta por cada carpeta si %1$s puede mirar dentro. Solo tú puedes activarlo, ninguna app puede hacerlo por sí misma.</string>
+    <string name="access.window">Dar acceso a %1$s</string>
+
+    <string name="advice.app_fills">La app pone los nombres reales. El modelo no llega a verlos.</string>
+    <plurals name="advice.archive_now">
+        <item quantity="one">Ya es idéntico en el NAS y lleva %1$s día sin cambios.</item>
+        <item quantity="other">Ya es idéntico en el NAS y lleva %1$s días sin cambios.</item>
+    </plurals>
+    <string name="advice.ask">Haz una pregunta sobre tus archivos, por ejemplo:</string>
+    <string name="advice.collecting">Reuniendo datos</string>
+    <plurals name="advice.copy_first">
+        <item quantity="one">Lleva %1$s día sin cambios, pero no hay una copia confirmada en el NAS.</item>
+        <item quantity="other">Lleva %1$s días sin cambios, pero no hay una copia confirmada en el NAS.</item>
+    </plurals>
+    <string name="advice.copy_first.why">Todavía no hay una copia confirmada en el NAS.</string>
+    <string name="advice.copy_first_title">Copiar primero</string>
+    <string name="advice.example">Quiero liberar 30 GB. ¿Qué vídeos pueden ir al NAS?</string>
+    <string name="advice.example_installers">¿Qué instaladores puedo quitar de mi Mac?</string>
+    <string name="advice.facts">Datos utilizados</string>
+    <string name="advice.ignored">Ignorado</string>
+    <string name="advice.keep">No cumple las reglas para archivar.</string>
+    <string name="advice.local">Modelo local</string>
+    <string name="advice.model_failed">El modelo local ha dado un error (%1$s).</string>
+    <string name="advice.model_sees">El modelo solo recibe un código temporal. No puede cambiar ningún archivo.</string>
+    <string name="advice.on_nas">Ya está en el NAS</string>
+    <string name="advice.on_nas.why">El contenido es idéntico. Tras comprobar la copia de seguridad, la copia local se puede quitar.</string>
+    <string name="advice.placeholder">Haz una pregunta sobre tus archivos</string>
+    <plurals name="advice.rejected">
+        <item quantity="one">%1$s sugerencia no las cumplía y se ha descartado.</item>
+        <item quantity="other">%1$s sugerencias no las cumplían y se han descartado.</item>
+    </plurals>
+    <string name="advice.scan_first">Escanea primero una carpeta.</string>
+    <string name="advice.show_model">Mostrar lo que ve el modelo</string>
+    <string name="advice.show_names">Mostrar nombres reales</string>
+    <string name="advice.source">Fuente: %1$s. La app comprueba cada sugerencia con las reglas fijas.</string>
+    <string name="advice.source.model">modelo local %1$s</string>
+    <string name="advice.source.rules">reglas fijas</string>
+    <string name="advice.stays">Se queda en el Mac</string>
+    <string name="advice.stays.why">Fijado, en uso o fuera del filtro inicial.</string>
+    <string name="advice.subtitle">La app reúne los datos; la IA ordena y explica.</string>
+    <string name="advice.summary.none">Ahora mismo ninguno de estos archivos sirve para el NAS.</string>
+    <string name="advice.summary.not_on_nas">Hay %1$s que sirven. Todavía no hay una copia confirmada en el NAS.</string>
+    <string name="advice.summary.on_nas">De los %1$s que sirven, %2$s también están en el NAS.</string>
+    <string name="advice.summary.short">Pediste %1$s. Sirven %2$s, así que no es suficiente.</string>
+    <string name="advice.title">Pide consejo a la IA</string>
+    <string name="advice.uncertain">Dudoso.</string>
+    <string name="advice.unusable">El modelo local no ha dado una respuesta útil. Este consejo viene de las reglas fijas.</string>
+    <string name="advice.waiting">Esperando a %1$s</string>
+    <string name="advice.words.archive">instalador, instalación, zip, dmg</string>
+    <string name="advice.words.audio">audio, música, sonido</string>
+    <string name="advice.words.document">documento</string>
+    <string name="advice.words.photo">foto, imagen</string>
+    <string name="advice.words.video">vídeo, película, exportación</string>
+
+    <plurals name="ago.days">
+        <item quantity="one">hace %1$s día</item>
+        <item quantity="other">hace %1$s días</item>
+    </plurals>
+    <plurals name="ago.months">
+        <item quantity="one">hace %1$s mes</item>
+        <item quantity="other">hace %1$s meses</item>
+    </plurals>
+    <plurals name="ago.years">
+        <item quantity="one">hace %1$s año</item>
+        <item quantity="other">hace %1$s años</item>
+    </plurals>
+
+    <string name="already_there">Ya hay un archivo en %1$s.</string>
+
+    <plurals name="and_more">
+        <item quantity="one">%1$s y %2$s más</item>
+        <item quantity="other">%1$s y %2$s más</item>
+    </plurals>
+
+    <string name="android_studio.effect">Android Studio vuelve a crear el índice.</string>
+    <string name="android_studio.what">El índice de Android Studio.</string>
+
+    <string name="apps.cache_of">Caché de tus apps</string>
+    <string name="apps.can_take_off">Ya puedes quitar la app y sus datos de tu Mac.</string>
+    <string name="apps.cannot_park">No se puede aparcar: %1$s</string>
+    <string name="apps.changes_nothing">Esto no cambia nada.</string>
+    <plurals name="apps.chosen">
+        <item quantity="one">%1$s app elegida, %2$s en total.</item>
+        <item quantity="other">%1$s apps elegidas, %2$s en total.</item>
+    </plurals>
+    <string name="apps.counting">Sumando tus apps</string>
+    <string name="apps.counting_button">Contando…</string>
+    <string name="apps.data_of">Datos de apps</string>
+    <string name="apps.data_of_yours">Datos de tus apps</string>
+    <string name="apps.delete.again">Se puede volver a instalar.</string>
+    <string name="apps.delete.data">Datos y ajustes</string>
+    <string name="apps.delete.data.why">Aquí puede haber proyectos, mensajes o licencias. Si lo dejas sin marcar, una instalación nueva lo encontrará todo.</string>
+    <string name="apps.delete.footer">%1$s en total. El espacio se libera cuando vacías la papelera.</string>
+    <string name="apps.delete.open">Cierra primero la app; si no, se queda.</string>
+    <string name="apps.delete.why">Todo lo marcado va a la papelera. Mientras no la vacíes, puedes devolverlo aquí con un clic. Las carpetas que una app comparte con otras apps se quedan.</string>
+    <plurals name="apps.delete_many">
+        <item quantity="one">¿Eliminar %1$s app?</item>
+        <item quantity="other">¿Eliminar %1$s apps?</item>
+    </plurals>
+    <string name="apps.delete_one">¿Eliminar %1$s?</string>
+    <string name="apps.failed">No se ha podido contar</string>
+    <string name="apps.failed.why">No se ha cambiado nada. Inténtalo de nuevo.</string>
+    <string name="apps.in_trash">En la papelera, %1$s</string>
+    <string name="apps.in_trash.why">El espacio se libera cuando vacías la papelera. Hasta entonces, todo puede volver a su sitio.</string>
+    <string name="apps.largest">Más grandes</string>
+    <string name="apps.last_changed">Último cambio: %1$s</string>
+    <string name="apps.least_used">Menos usadas</string>
+    <string name="apps.library">Recorriendo tu carpeta Biblioteca</string>
+    <string name="apps.library_folder">Tu carpeta Biblioteca</string>
+    <string name="apps.name_open">%1$s, abierta ahora</string>
+    <string name="apps.no_date">macOS no ha guardado una fecha para estas. Eso no significa que no las uses nunca.</string>
+    <string name="apps.no_delete">Aquí no se puede eliminar</string>
+    <string name="apps.no_park">Esta app no se puede aparcar</string>
+    <string name="apps.open_now">Abierta ahora</string>
+    <string name="apps.package_checked">El paquete comprobado está en tu NAS</string>
+    <string name="apps.package_checked_twice">El paquete comprobado está en tu NAS, con una segunda copia</string>
+    <string name="apps.package_on_nas">El paquete está en tu NAS</string>
+    <string name="apps.park.goes">Esto se incluye: la app, sus datos y sus ajustes</string>
+    <string name="apps.park.not">Esto no se incluye: la caché, las contraseñas del llavero y las carpetas que comparte con otras apps. Al devolverla, quizá tengas que iniciar sesión de nuevo o introducir tu licencia. Todavía no se quita nada de tu Mac.</string>
+    <string name="apps.park.offer">¿No la necesitas por un tiempo? Apárcala en tu NAS</string>
+    <string name="apps.park.offer.why">La app y sus datos van juntos en un paquete. Más adelante lo devuelves todo con un clic.</string>
+    <string name="apps.park_needs_nas">Podrás aparcar apps en cuanto elijas una carpeta del NAS. Eliminar ya funciona.</string>
+    <string name="apps.parked">Aparcadas en tu NAS, %1$s</string>
+    <string name="apps.parked_at">%1$s, en %2$s</string>
+    <plurals name="apps.rare">
+        <item quantity="one">en %1$s app que usas poco</item>
+        <item quantity="other">en %1$s apps que usas poco</item>
+    </plurals>
+    <plurals name="apps.rare.why">
+        <item quantity="one">Sin señales de uso desde hace al menos %1$s día.</item>
+        <item quantity="other">Sin señales de uso desde hace al menos %1$s días.</item>
+    </plurals>
+    <string name="apps.removed">Eliminado: %1$s</string>
+    <string name="apps.searching">Buscando tus apps</string>
+    <string name="apps.second_copy_first">Si contiene datos que no puedes perder, haz primero una segunda copia en otro almacenamiento.</string>
+    <string name="apps.subtitle">Lo que ocupan tus apps, con todo lo que guardan en segundo plano.</string>
+    <string name="apps.tab">Apps, %1$s</string>
+    <string name="apps.tab_library">Biblioteca</string>
+    <string name="apps.take_off">¿Quitar %1$s de tu Mac?</string>
+    <string name="apps.take_off.only_nas">Si la vacías, tu NAS será el único lugar donde seguirá estando.</string>
+    <string name="apps.take_off.second">También hay una segunda copia en tu disco de copias de seguridad.</string>
+    <string name="apps.take_off.why">Spacio vuelve a leer primero el paquete. Después, la app, sus datos y su caché van a la papelera.</string>
+    <string name="apps.title">Apps y Biblioteca</string>
+    <plurals name="apps.unreadable">
+        <item quantity="one">macOS no ha dejado a Spacio mirar en %1$s carpeta. Lo que hay ahí no se cuenta.</item>
+        <item quantity="other">macOS no ha dejado a Spacio mirar en %1$s carpetas. Lo que hay ahí no se cuenta.</item>
+    </plurals>
+    <string name="apps.users">De %1$s</string>
+
+    <string name="archive.attribute_missing">A la copia del NAS le falta un atributo del Finder (%1$s).</string>
+    <string name="archive.checking_backup">Comprobando la copia de seguridad</string>
+    <string name="archive.checking_copy">Comprobando la copia del NAS</string>
+    <string name="archive.checking_destination">Comprobando el destino</string>
+    <string name="archive.choose_nas">Elige primero una carpeta del NAS.</string>
+    <string name="archive.connection_lost">Se ha interrumpido la conexión o la lectura. El original sigue en el Mac.</string>
+    <string name="archive.copy_changed">La copia del NAS ha cambiado.</string>
+    <string name="archive.copy_unreachable">Ahora no se puede acceder a la copia del NAS.</string>
+    <string name="archive.copying">Copiando al NAS</string>
+    <string name="archive.date_differs">La fecha de modificación de la copia del NAS es distinta de la del original.</string>
+    <string name="archive.hash_mismatch">La copia del NAS no coincide con la huella guardada del contenido.</string>
+    <string name="archive.interrupted">Interrumpido. El original sigue en el Mac.</string>
+    <string name="archive.nas_full">No hay suficiente espacio libre en el NAS.</string>
+    <string name="archive.nas_unreachable">No se puede acceder a la carpeta del NAS.</string>
+    <string name="archive.no_copy">No se conoce ninguna copia de este archivo en el NAS.</string>
+    <string name="archive.not_checked">Las comprobaciones aún no han terminado.</string>
+    <string name="archive.other_file">El NAS ya tiene otro archivo en esta ruta. La app no lo sobrescribirá.</string>
+    <string name="archive.other_nas">Esta no es la carpeta del NAS que conectaste antes.</string>
+    <string name="archive.overlap">La carpeta del NAS y la del Mac se solapan.</string>
+    <string name="archive.pinned">Esta carpeta se ha fijado mientras tanto.</string>
+    <string name="archive.read_back_differs">La copia releída es distinta del original.</string>
+    <string name="archive.same_disk">La carpeta del NAS está en el mismo disco que la del Mac.</string>
+    <string name="archive.source_changed">El original ha cambiado.</string>
+    <string name="archive.source_changed_rescan">El original ha cambiado. Vuelve a escanear.</string>
+    <string name="archive.source_gone">El original ya no está en esta ruta.</string>
+    <string name="archive.trash_failed">macOS no ha podido trasladar el archivo a la papelera.</string>
+
+    <string name="archiving.agree">No necesito este archivo cuando estoy de viaje</string>
+    <string name="archiving.choose_nas">Elige primero una carpeta en tu NAS.</string>
+    <string name="archiving.compared_again">Justo antes de mover, todas las copias se comparan una vez más.</string>
+    <string name="archiving.different">Si el contenido es distinto, la copia recibe su propio nombre. No se sobrescribe nada.</string>
+    <string name="archiving.footer">%1$s elegidos, falta por copiar: %2$s. Los archivos del Mac se quedan hasta que los confirmes uno a uno.</string>
+    <string name="archiving.goes_to_trash">Va a la papelera</string>
+    <string name="archiving.no_copy">Aún sin copia</string>
+    <string name="archiving.no_tasks">No hay tareas pendientes</string>
+    <string name="archiving.no_tasks.why">Los archivos que copias al NAS llegan aquí para comprobarlos y confirmarlos.</string>
+    <string name="archiving.none">Aún no has elegido nada</string>
+    <string name="archiving.none.why">Propuesta muestra lo que probablemente no echarás de menos en tu Mac. También puedes elegir tú en Espacio en disco.</string>
+    <string name="archiving.not_found">Aún no encontrado</string>
+    <string name="archiving.second_copy">Segunda copia</string>
+    <string name="archiving.stays_on_nas">Se queda en el NAS</string>
+    <string name="archiving.subtitle">Copiar, comprobar, revisar la copia de seguridad y solo entonces limpiar.</string>
+    <string name="archiving.tab_confirm">2. Comprobar y confirmar, %1$s</string>
+    <string name="archiving.tab_copy">1. Copiar al NAS</string>
+    <string name="archiving.unreachable">%1$s, sin acceso durante el escaneo</string>
+
+    <string name="backup.choose">Elige una carpeta de copia de seguridad para poder confirmar esta versión.</string>
+    <string name="backup.none_yet">Aún no se ha encontrado una copia de seguridad que contenga exactamente esta versión.</string>
+    <string name="backup.overlap">La carpeta de copia de seguridad se solapa con la del Mac o la del NAS, así que no cuenta como copia de seguridad.</string>
+    <string name="backup.same_storage">La copia de seguridad está en el mismo almacenamiento que la carpeta del NAS, así que no es independiente.</string>
+    <string name="backup.unreachable">No se puede acceder a la carpeta de copia de seguridad.</string>
+
+    <string name="build_result">Resultado de compilación de %1$s</string>
+    <string name="build_result.what">Todo lo que %1$s ha compilado.</string>
+
+    <string name="built.title">resultado de compilación (%1$s)</string>
+    <string name="built.what">Resultados intermedios que aparecen solos al iniciar o compilar.</string>
+
+    <string name="busy">Ocupado</string>
+
+    <string name="button.arrange_access">Resolverlo de una vez</string>
+    <string name="button.ask">Preguntar</string>
+    <string name="button.back">Volver</string>
+    <string name="button.bring_back">Traer de vuelta al Mac</string>
+    <string name="button.cancel">Cancelar</string>
+    <string name="button.change">Cambiar</string>
+    <string name="button.check_proposal">Revisar esta propuesta</string>
+    <string name="button.choose_all">Elegir todo, %1$s</string>
+    <string name="button.choose_backup">Elegir carpeta de copia de seguridad</string>
+    <string name="button.choose_duplicates">Elegir en los duplicados</string>
+    <string name="button.choose_folder">Elegir carpeta</string>
+    <string name="button.choose_suggested">Elegir siempre la sugerencia</string>
+    <string name="button.clear_choice">Borrar elección</string>
+    <string name="button.clear_choices">Borrar elecciones</string>
+    <string name="button.clear_filters">Borrar filtros</string>
+    <string name="button.clear_selection">Deseleccionar todo</string>
+    <string name="button.close">Cerrar</string>
+    <string name="button.connect">Conectar</string>
+    <string name="button.connect_nas">Conectar tu NAS</string>
+    <string name="button.continue">Continuar</string>
+    <string name="button.continue_with">Continuar con %1$s</string>
+    <string name="button.copy">Copiar</string>
+    <string name="button.copy_to_nas">Copiar al NAS</string>
+    <string name="button.count_apps">Contar mis apps</string>
+    <string name="button.count_files">Contar mis archivos</string>
+    <string name="button.delete">Eliminar</string>
+    <string name="button.delete_dots">Eliminar…</string>
+    <string name="button.find">Ver qué se puede quitar</string>
+    <string name="button.find_duplicates">Buscar duplicados</string>
+    <string name="button.find_first">Ver primero qué se puede quitar</string>
+    <string name="button.give_access">Dar acceso</string>
+    <string name="button.ignore">Ignorar</string>
+    <string name="button.in_finder">En el Finder</string>
+    <string name="button.make_package">Crear paquete</string>
+    <string name="button.move_to_trash">Trasladar a la papelera</string>
+    <string name="button.never">No limpiar nunca</string>
+    <string name="button.not_now">Ahora no</string>
+    <string name="button.open_in_space">Abrir en Espacio en disco</string>
+    <string name="button.open_page">Abrir la página correcta</string>
+    <string name="button.open_terminal">Abrir Terminal</string>
+    <string name="button.open_trash">Abrir la papelera</string>
+    <string name="button.park">Aparcar en NAS</string>
+    <string name="button.pin">Fijar</string>
+    <string name="button.prepare_archive">Preparar archivado</string>
+    <string name="button.prepare_clean">Preparar limpieza</string>
+    <string name="button.prepare_copy">Preparar copia</string>
+    <string name="button.preview">Vista previa</string>
+    <string name="button.put_all_back">Devolver todo</string>
+    <string name="button.put_back">Devolver</string>
+    <string name="button.recheck">Comprobar todo de nuevo</string>
+    <string name="button.reconnect">Volver a conectar</string>
+    <string name="button.recount">Volver a contar</string>
+    <string name="button.remove_task">Quitar de la lista</string>
+    <string name="button.reopen">Volver a abrir %1$s</string>
+    <string name="button.rescan">Volver a escanear</string>
+    <string name="button.review_clean">Revisar y limpiar</string>
+    <string name="button.scan">Escanear</string>
+    <string name="button.scan_files">Escanear mis archivos</string>
+    <string name="button.search_again">Buscar de nuevo</string>
+    <string name="button.second_copy">Hacer segunda copia</string>
+    <string name="button.share">Compartir este resultado</string>
+    <string name="button.share_space">Conservar todo, compartir espacio</string>
+    <string name="button.show">Mostrar</string>
+    <string name="button.show_in_finder">Mostrar en el Finder</string>
+    <string name="button.show_on_map">Mostrar en el mapa</string>
+    <string name="button.stays_on_mac">Se queda en el Mac</string>
+    <string name="button.stop">Detener</string>
+    <string name="button.take_off">Quitar de tu Mac</string>
+    <string name="button.to_overview">Volver al resumen</string>
+    <string name="button.to_settings">Ir a Ajustes</string>
+    <string name="button.to_space">Ir a Espacio en disco</string>
+    <string name="button.trash_this">Trasladar este a la papelera</string>
+    <string name="button.unpin">Dejar de fijar</string>
+    <string name="button.use_this">Usar este</string>
+    <string name="button.verify_copies">Comprobar copias</string>
+    <string name="button.view">Ver</string>
+    <string name="button.view_app">Ver app</string>
+    <string name="button.view_in_cleanup">Ver en Limpieza</string>
+    <string name="button.view_per_app">Ver por app</string>
+    <string name="button.view_proposal">Ver la propuesta</string>
+    <string name="button.view_selection">Ver selección</string>
+
+    <string name="cache.effect">La app lo descarga todo de nuevo. Cierra la app antes de limpiar esto.</string>
+    <string name="cache.title">Caché de %1$s</string>
+    <string name="cache.what">Archivos temporales de esta app, como imágenes y páginas que ya se cargaron.</string>
+
+    <string name="changed_during_check">%1$s ha cambiado durante la comprobación.</string>
+
+    <string name="changed_since_scan">%1$s ha cambiado desde el escaneo.</string>
+
+    <string name="changed_since_scan_rescan">%1$s ha cambiado desde el escaneo. Vuelve a escanear.</string>
+
+    <string name="checking">Comprobando…</string>
+
+    <string name="choose_item">Elegir %1$s</string>
+
+    <string name="clean.changed">%1$s ha cambiado desde la búsqueda. Busca de nuevo.</string>
+    <plurals name="clean.changed_items">
+        <item quantity="one">%1$s elemento ha cambiado desde la última vez y se queda. Míralo de nuevo primero.</item>
+        <item quantity="other">%1$s elementos han cambiado desde la última vez y se quedan. Míralos de nuevo primero.</item>
+    </plurals>
+    <string name="clean.effect.automatic">Esto vuelve solo cuando inicias o compilas el proyecto de nuevo. Esa vez tardará más.</string>
+    <string name="clean.effect.packages">El proyecto solo volverá a funcionar cuando descargues los paquetes de nuevo.</string>
+    <string name="clean.effect.rebuild">Tendrás que volver a compilarlo tú.</string>
+    <plurals name="clean.folders_seen">
+        <item quantity="one">%1$s carpeta revisada</item>
+        <item quantity="other">%1$s carpetas revisadas</item>
+    </plurals>
+    <string name="clean.linked">El proyecto %1$s también usa esta carpeta, mediante un enlace.</string>
+    <string name="clean.no_longer_safe">Ya no es seguro que %1$s se pueda quitar. Busca de nuevo.</string>
+    <string name="clean.no_package_list">No se ha encontrado una lista de paquetes, así que quizá después no sepas qué había.</string>
+    <string name="clean.no_versions">En ningún sitio consta qué versiones exactas hay aquí. Más adelante quizá recibas otras más nuevas, y un proyecto antiguo puede fallar por eso.</string>
+    <string name="clean.now_synced">%1$s está en una carpeta que se sincroniza con otro lugar desde la búsqueda. Busca de nuevo.</string>
+    <string name="clean.outside_home">%1$s está fuera de tu carpeta de inicio.</string>
+    <string name="clean.partly_unreadable">La app no ha podido leer una parte, así que no se ha comprobado todo.</string>
+    <string name="clean.pinned">%1$s está fijado.</string>
+    <string name="clean.quit_first">Cierra primero %1$s. Después se puede quitar %2$s.</string>
+    <string name="clean.rechecking">Comprobando que todo sigue bien</string>
+    <string name="clean.release">Aquí hay una versión de tu app lista para publicar. Consérvala si aún la necesitas.</string>
+    <string name="clean.searching">Buscando qué se puede quitar</string>
+    <string name="clean.tracked">Esta carpeta está guardada en git, así que quizá sea más que un resultado de compilación.</string>
+    <string name="clean.use_tool">Limpia %1$s con el propio programa.</string>
+
+    <string name="cleanup.choose_safe">Elegir todo lo seguro</string>
+    <string name="cleanup.choose_safe_in">Elegir todo lo seguro en %1$s</string>
+    <string name="cleanup.confirm">Todo va a la papelera. Si cambias de idea, un clic lo devuelve.</string>
+    <string name="cleanup.denied">No se ha comprobado todo</string>
+    <string name="cleanup.denied.one">macOS no ha dejado que la app mire en todas partes, por ejemplo en %1$s. Puede que ahí haya más.</string>
+    <string name="cleanup.goes">Esto va a la papelera</string>
+    <plurals name="cleanup.goes.why">
+        <item quantity="one">%1$s elemento, unos %2$s en total. Desmarca la casilla para conservarlo.</item>
+        <item quantity="other">%1$s elementos, unos %2$s en total. Desmarca una casilla para conservar algo.</item>
+    </plurals>
+    <string name="cleanup.move">Trasladar %1$s a la papelera</string>
+    <string name="cleanup.not_yet">Aún no se ha buscado</string>
+    <string name="cleanup.not_yet.why">La app mira en lugares conocidos y en tus proyectos. Mirar no cambia nada.</string>
+    <string name="cleanup.nothing.why">No hay nada grande en los lugares conocidos. Aquí tu Mac ya está limpio.</string>
+    <string name="cleanup.subtitle">Lo que han guardado los programas y los proyectos con los que ya no haces nada.</string>
+
+    <string name="column.file">Archivo</string>
+    <string name="column.freed">Se libera</string>
+    <string name="column.name">Nombre</string>
+    <string name="column.nas_copy">Copia en el NAS</string>
+    <string name="column.project">Proyecto</string>
+    <string name="column.share">Parte</string>
+    <string name="column.size">Tamaño</string>
+    <string name="column.type">Tipo</string>
+    <string name="column.unchanged">Sin cambios</string>
+    <string name="column.which_stays">¿Qué copia se queda?</string>
+
+    <string name="compare.photos">Buscando fotos parecidas: %1$s de %2$s, en %3$s</string>
+    <string name="compare.progress">%1$s, %2$s de %3$s archivos, en %4$s</string>
+    <string name="compare.quick">Comparación rápida</string>
+    <string name="compare.quick_nas">Comparación rápida con el NAS</string>
+    <string name="compare.read">%1$s de %2$s comparados</string>
+    <string name="compare.videos">Buscando vídeos parecidos: %1$s de %2$s, en %3$s</string>
+
+    <string name="connection_lost">Se ha interrumpido la conexión o la lectura. Inténtalo de nuevo.</string>
+
+    <string name="copied">Copiado</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s día</item>
+        <item quantity="other">%1$s días</item>
+    </plurals>
+
+    <string name="derived_data.what">Resultados intermedios de Xcode.</string>
+
+    <string name="device_support.effect">Xcode lo descarga de nuevo cuando conectas un dispositivo con esta versión.</string>
+    <string name="device_support.title">Compatibilidad con %1$s</string>
+    <string name="device_support.version">Compatibilidad con %1$s %2$s</string>
+    <string name="device_support.what">Archivos de ayuda para buscar errores en un dispositivo conectado, por versión del sistema.</string>
+
+    <string name="disk.free">Libre</string>
+    <string name="disk.label">Disco: %1$s</string>
+    <string name="disk.other">Otro espacio en uso</string>
+    <string name="disk.safe">Se puede quitar</string>
+    <string name="disk.used">En uso</string>
+
+    <string name="docker.effect">No tires este archivo tú mismo, porque perderías también bases de datos. El comando elimina contenedores detenidos e imágenes sin usar, y antes te pregunta.</string>
+    <string name="docker.what">Todo lo que guarda Docker: imágenes, contenedores y datos como bases de datos.</string>
+
+    <string name="duplicate.not_equal">Los archivos ya no son idénticos.</string>
+    <string name="duplicate.one_gone">Uno de los dos archivos ya no está.</string>
+    <string name="duplicate.only_apfs">Compartir espacio solo funciona dentro del mismo disco del Mac (APFS).</string>
+    <string name="duplicate.same_file">Las dos rutas llevan al mismo archivo.</string>
+
+    <string name="duplicates.all_stay">Todos los archivos se quedan</string>
+    <string name="duplicates.always_stays">Se queda siempre: %1$s</string>
+    <string name="duplicates.busy.why">Arriba ves por dónde va la app. El mapa de Espacio en disco ya está listo.</string>
+    <string name="duplicates.can_free">Se pueden liberar unos %1$s si conservas una copia de cada grupo.</string>
+    <string name="duplicates.choose">Elige en cada grupo qué copia se queda.</string>
+    <plurals name="duplicates.chosen">
+        <item quantity="one">%1$s archivo elegido para limpiar, %2$s en total.</item>
+        <item quantity="other">%1$s archivos elegidos para limpiar, %2$s en total.</item>
+    </plurals>
+    <string name="duplicates.confirm_share">Cada pareja se compara de nuevo antes. La copia antigua va a la papelera.</string>
+    <string name="duplicates.confirm_trash">Cada pareja se compara de nuevo justo antes de mover. La app no vacía la papelera.</string>
+    <plurals name="duplicates.copies">
+        <item quantity="one">%1$s copia de %2$s</item>
+        <item quantity="other">%1$s copias de %2$s</item>
+    </plurals>
+    <string name="duplicates.correct">¿Es correcto?</string>
+    <string name="duplicates.none">No hay archivos duplicados</string>
+    <string name="duplicates.none.why">No se han encontrado archivos con exactamente el mismo contenido.</string>
+    <string name="duplicates.none_cost">No hay duplicados que ocupen espacio.</string>
+    <string name="duplicates.not_all">Aún no se ha comparado todo</string>
+    <string name="duplicates.not_all.why">La app busca copias con exactamente el mismo contenido. Lo que ya se ha comparado se conserva.</string>
+    <string name="duplicates.review">Decide tú, %1$s</string>
+    <string name="duplicates.share.why">macOS puede guardar una sola vez el contenido de archivos idénticos. No notarás nada: si más tarde cambias uno, el otro no cambia.</string>
+    <plurals name="duplicates.share_button">
+        <item quantity="one">Hacer que %1$s archivo comparta espacio</item>
+        <item quantity="other">Hacer que %1$s archivos compartan espacio</item>
+    </plurals>
+    <plurals name="duplicates.shared_only">
+        <item quantity="one">Hay %1$s grupo con el mismo contenido, pero ya comparte su espacio en el disco. Limpiar no aporta nada.</item>
+        <item quantity="other">Hay %1$s grupos con el mismo contenido, pero ya comparten su espacio en el disco. Limpiar no aporta nada.</item>
+    </plurals>
+    <plurals name="duplicates.shared_too">
+        <item quantity="one">Otro %1$s grupo ya comparte su espacio y no aparece aquí.</item>
+        <item quantity="other">Otros %1$s grupos ya comparten su espacio y no aparecen aquí.</item>
+    </plurals>
+    <string name="duplicates.shares_with">Comparte el espacio con</string>
+    <string name="duplicates.similar_stopped">Estas son todas las copias exactas. Se ha detenido la búsqueda de fotos y vídeos que se parecen.</string>
+    <string name="duplicates.still_similar">Estas son todas las copias exactas. La app sigue buscando fotos y vídeos que se parecen. ¿No hace falta? Haz clic en Detener arriba y podrás seguir aquí enseguida.</string>
+    <string name="duplicates.subtitle">Encuentra copias con exactamente el mismo contenido.</string>
+    <string name="duplicates.suggestion">Sugerencia: %1$s</string>
+    <plurals name="duplicates.tab">
+        <item quantity="one">Exactamente iguales, %1$s grupo</item>
+        <item quantity="other">Exactamente iguales, %1$s grupos</item>
+    </plurals>
+    <string name="duplicates.title">Archivos duplicados</string>
+    <string name="duplicates.trash.why">A la izquierda está lo que va a la papelera; a la derecha, lo que se queda.</string>
+    <plurals name="duplicates.trash_button">
+        <item quantity="one">Trasladar %1$s archivo a la papelera</item>
+        <item quantity="other">Trasladar %1$s archivos a la papelera</item>
+    </plurals>
+    <string name="duplicates.unfinished">La app aún está comparando o ha dejado de hacerlo.</string>
+    <string name="duplicates.up_to">hasta %1$s</string>
+
+    <string name="editor.cache">%1$s, caché</string>
+    <string name="editor.code">%1$s, código guardado</string>
+    <string name="editor.code_cache">%1$s, caché de código</string>
+    <string name="editor.effect">%1$s lo vuelve a crear y una vez arranca más despacio.</string>
+    <string name="editor.extensions">%1$s, extensiones</string>
+    <string name="editor.what">Archivos temporales de %1$s. Tus ajustes y conversaciones están en otro lugar.</string>
+
+    <string name="emulator.effect">El teléfono y todo lo que contiene desaparece. Puedes crear otro en Android Studio.</string>
+    <string name="emulator.name">Teléfono Android %1$s</string>
+    <string name="emulator.title">Emulador de Android</string>
+    <string name="emulator.what">Un teléfono Android simulado, con las apps y los datos que pusiste en él.</string>
+
+    <plurals name="files">
+        <item quantity="one">%1$s archivo</item>
+        <item quantity="other">%1$s archivos</item>
+    </plurals>
+
+    <string name="filter.any_age">Cualquier edad</string>
+    <string name="filter.any_nas">Cualquier estado NAS</string>
+    <string name="filter.any_size">Cualquier tamaño</string>
+    <plurals name="filter.from_days">
+        <item quantity="one">Desde %1$s día</item>
+        <item quantity="other">Desde %1$s días</item>
+    </plurals>
+    <string name="filter.from_size">Desde %1$s</string>
+    <string name="filter.name">Buscar por nombre</string>
+    <string name="filter.one_year">Desde 1 año</string>
+    <string name="filter.sort">Tipo: %1$s</string>
+
+    <string name="folder.build">Suele ser el resultado de compilar una app.</string>
+    <string name="folder.cache">Archivos temporales de programas de Terminal, como modelos de IA de Hugging Face.</string>
+    <string name="folder.cargo">Paquetes y herramientas de Rust.</string>
+    <string name="folder.claude">Conversaciones y ajustes de Claude Code.</string>
+    <string name="folder.codex">Conversaciones y ajustes de Codex.</string>
+    <string name="folder.cursor">Extensiones y ajustes de Cursor.</string>
+    <string name="folder.deriveddata">Resultados intermedios de Xcode. Xcode los vuelve a crear.</string>
+    <string name="folder.dist">Suele ser la versión compilada de una app o un sitio web.</string>
+    <string name="folder.docker">Ajustes de Docker. Las imágenes están en otro lugar.</string>
+    <string name="folder.downloads">Todo lo que has descargado alguna vez. Suele haber mucho que solo necesitaste una vez.</string>
+    <string name="folder.ds_store">El Finder lo usa para recordar el aspecto de una carpeta.</string>
+    <string name="folder.git">El historial de un proyecto. Si eliminas esta carpeta, pierdes todas las versiones antiguas.</string>
+    <string name="folder.gradle">Descargas y resultados intermedios de Gradle, que compila apps de Android y Kotlin.</string>
+    <string name="folder.library">Aquí guardan tus apps sus datos, ajustes y cachés. Es mejor elegir en Limpieza que entrar tú en esta carpeta.</string>
+    <string name="folder.library_android">El SDK de Android, que necesitas para compilar apps de Android.</string>
+    <string name="folder.library_application_support">Los datos de tus apps, como bases de datos, conversaciones y proyectos. No lo toques.</string>
+    <string name="folder.library_caches">Archivos temporales de apps. La pantalla Limpieza muestra qué se puede quitar.</string>
+    <string name="folder.library_cloudstorage">Tus archivos en Google Drive, Dropbox u OneDrive, por ejemplo.</string>
+    <string name="folder.library_containers">Datos protegidos de cada app. No lo toques.</string>
+    <string name="folder.library_developer">Todo lo de Xcode: simuladores, resultados de compilación y archivos de ayuda.</string>
+    <string name="folder.library_group_containers">Datos que comparten entre sí las apps del mismo fabricante. No lo toques.</string>
+    <string name="folder.library_mail">Tu correo, con todos los adjuntos.</string>
+    <string name="folder.library_messages">Tus mensajes, con todas las fotos y vídeos que has recibido.</string>
+    <string name="folder.library_mobile_documents">Tus archivos en iCloud Drive. Lo que tires aquí desaparece también de tus otros dispositivos.</string>
+    <string name="folder.library_photos">Archivos de ayuda de la app Fotos.</string>
+    <string name="folder.lmstudio">Modelos de IA y conversaciones de LM Studio.</string>
+    <string name="folder.m2">Bibliotecas para proyectos Java y Kotlin.</string>
+    <string name="folder.next">Resultados intermedios de un sitio web Next.js.</string>
+    <string name="folder.node_modules">Paquetes de otros de los que depende un proyecto JavaScript. Puedes descargarlos de nuevo con npm install.</string>
+    <string name="folder.npm">Descargas que guarda npm.</string>
+    <string name="folder.nvm">Versiones instaladas de Node.js.</string>
+    <string name="folder.ollama">Modelos de IA que descargaste con Ollama.</string>
+    <string name="folder.pods">Paquetes de otros para una app de iPhone.</string>
+    <string name="folder.rustup">Versiones instaladas de Rust.</string>
+    <string name="folder.ssh">Tus claves para entrar en servidores y GitHub. No las toques nunca.</string>
+    <string name="folder.target">Suele ser el resultado de compilación de un proyecto Rust o Java.</string>
+    <string name="folder.trash">La papelera. El espacio se libera cuando la vacías.</string>
+    <string name="folder.venv">Un Python aparte con paquetes para un solo proyecto.</string>
+    <string name="folder.vscode">Extensiones de Visual Studio Code.</string>
+
+    <string name="folder_name.backup">Carpeta de copia de seguridad</string>
+    <string name="folder_name.choose.backup">Elige la carpeta de copia de seguridad</string>
+    <string name="folder_name.choose.mac">Elige la carpeta del Mac</string>
+    <string name="folder_name.choose.nas">Elige la carpeta del NAS</string>
+    <string name="folder_name.mac">Carpeta del Mac</string>
+    <string name="folder_name.nas">Carpeta del NAS</string>
+
+    <string name="goal.clean">Limpiar lo que se puede quitar sin riesgo</string>
+    <plurals name="goal.clean_then">
+        <item quantity="one">Limpiar y después %1$s archivo, %2$s en total</item>
+        <item quantity="other">Limpiar y después %1$s archivos, %2$s en total</item>
+    </plurals>
+    <string name="goal.easy">Lo consigues sin tocar tus propios archivos</string>
+    <plurals name="goal.enough">
+        <item quantity="one">%1$s archivo es suficiente, %2$s en total</item>
+        <item quantity="other">%1$s archivos son suficientes, %2$s en total</item>
+    </plurals>
+    <string name="goal.footer">Esto es una propuesta. No se ha marcado ni movido nada. El ahorro real puede ser menor.</string>
+    <string name="goal.label">Objetivo</string>
+    <string name="goal.max">%1$s es el máximo de este escaneo</string>
+    <string name="goal.maybe">Quizá no tengas que tocar tus propios archivos.</string>
+    <string name="goal.none">Nada que sugerir</string>
+    <string name="goal.none.why">No hay duplicados ni archivos que cumplan el filtro inicial. En Ajustes puedes ampliar ese filtro.</string>
+    <string name="goal.not_needed">no hace falta</string>
+    <string name="goal.order">Orden: primero lo que los programas vuelven a crear solos, luego lo que ya está en el NAS, luego lo que falta por copiar y luego los duplicados.</string>
+    <string name="goal.subtitle">La app ordena los archivos. Tú decides.</string>
+    <string name="goal.title">¿Cuánto espacio quieres liberar?</string>
+
+    <string name="gone">%1$s ya no está.</string>
+
+    <string name="group.ai_models">Modelos de IA</string>
+    <string name="group.ai_models.why">Modelos que funcionan en local, a menudo de varios gigabytes cada uno. Puedes descargarlos de nuevo más adelante.</string>
+    <string name="group.app_building">Desarrollo de apps</string>
+    <string name="group.app_building.why">Archivos de Xcode y Android Studio, como resultados de compilación y teléfonos simulados.</string>
+    <string name="group.caches">Archivos temporales de apps</string>
+    <string name="group.caches.why">También llamados cachés. Una app los vuelve a crear sola.</string>
+    <string name="group.containers">Docker y máquinas virtuales</string>
+    <string name="group.containers.why">Un único archivo grande donde Docker lo guarda todo: imágenes, contenedores y bases de datos.</string>
+    <string name="group.editors">Editores y asistentes de IA</string>
+    <string name="group.editors.why">Archivos temporales de programas en los que escribes código.</string>
+    <string name="group.installers">Instaladores</string>
+    <string name="group.installers.why">Imágenes de disco e instaladores en Descargas. Normalmente ya no los necesitas cuando la app está instalada.</string>
+    <string name="group.packages">Descargas de npm, pip y otros</string>
+    <string name="group.packages.why">Paquetes que ya se descargaron. Aceleran la próxima instalación y no hacen nada más.</string>
+    <string name="group.projects">Paquetes y resultados de compilación</string>
+    <string name="group.projects.why">Código de otros y resultados intermedios que aparecen al compilar. Tu propio código no está aquí.</string>
+    <string name="group.quiet">Proyectos inactivos</string>
+    <string name="group.quiet.why">Proyectos que llevas meses sin tocar. La app comprueba si tu trabajo está también en línea, por ejemplo en GitHub.</string>
+    <string name="group.worktrees">Worktrees de git adicionales</string>
+    <string name="group.worktrees.why">Copias de un proyecto en las que tú o un asistente de IA trabajasteis en una tarea aparte.</string>
+
+    <string name="history.app_all">App con sus datos y su caché</string>
+    <string name="history.app_gone">Ya no está en tu Mac</string>
+    <string name="history.app_new">Nuevo en tu Mac</string>
+    <string name="history.comparing">Comparando las mediciones</string>
+    <string name="history.elsewhere">En otro lugar de %1$s</string>
+    <string name="history.first">Esta es la primera medición</string>
+    <string name="history.first.why">A partir de ahora, Spacio recuerda cada día cuánto ocupa todo. Tras el próximo escaneo verás aquí qué se ha añadido o ha desaparecido.</string>
+    <string name="history.folders">Carpetas</string>
+    <string name="history.from_to">De %1$s a %2$s.</string>
+    <string name="history.gone">Ya no está.</string>
+    <string name="history.in_folder">en %1$s</string>
+    <string name="history.in_home">en tu carpeta de inicio</string>
+    <string name="history.larger">Ha crecido</string>
+    <string name="history.loose">Archivos sueltos y carpetas pequeñas</string>
+    <plurals name="history.more">
+        <item quantity="one">Y %1$s más pequeño, %2$s en total.</item>
+        <item quantity="other">Y %1$s más pequeños, %2$s en total.</item>
+    </plurals>
+    <string name="history.new">Nuevo</string>
+    <string name="history.no_app">Ninguna app ha crecido ni menguado de forma apreciable.</string>
+    <string name="history.no_apps_then">En ese momento no se contaron tus apps. Aparecerán aquí en una comparación posterior.</string>
+    <string name="history.no_folder">Ninguna carpeta ha crecido ni menguado de forma apreciable.</string>
+    <string name="history.no_sort">Ningún tipo ha crecido ni menguado de forma apreciable.</string>
+    <string name="history.no_sorts_then">En este escaneo no se guardó el desglose por tipo.</string>
+    <string name="history.only_top">En este escaneo solo se guardó el tamaño de cada carpeta principal. A partir de ahora, Spacio recuerda también lo que contienen.</string>
+    <string name="history.outside">fuera de la carpeta escaneada</string>
+    <string name="history.outside.unknown">En la medición anterior no se guardó el espacio libre.</string>
+    <string name="history.outside.why">Spacio no puede desglosarlo más. Piensa en el propio macOS, las actualizaciones, las copias de Time Machine y otros usuarios.</string>
+    <string name="history.same">igual</string>
+    <string name="history.since">Desde %1$s</string>
+    <string name="history.smaller">Ha menguado</string>
+    <string name="history.sorts">Tipos</string>
+    <string name="history.subtitle">Mira qué carpetas, apps y archivos han crecido o menguado.</string>
+    <string name="history.title">¿De dónde viene el crecimiento?</string>
+    <string name="history.was">Era %1$s</string>
+
+    <string name="home_folder">Carpeta de inicio</string>
+
+    <string name="huggingface.what">Un modelo o conjunto de datos que descargó un programa de Python.</string>
+
+    <string name="in_use_by">%2$s está usando %1$s. Ciérralo primero.</string>
+
+    <string name="in_use_now">%2$s está usando %1$s ahora mismo. Detenlo primero.</string>
+
+    <string name="installer.effect">Una app ya instalada sigue funcionando sin más.</string>
+    <string name="installer.what">Un archivo para instalar una app o un sistema.</string>
+
+    <string name="is_link">%1$s es un enlace a otro lugar.</string>
+
+    <string name="item.ask">Copiar una pregunta para tu asistente de IA</string>
+    <string name="item.caution">Atención</string>
+    <string name="item.changed">Último cambio</string>
+    <string name="item.come_back">Así lo recuperas más adelante:</string>
+    <string name="item.come_back_project">Así lo recuperas, en la carpeta del proyecto:</string>
+    <string name="item.comeback_short">Cómo recuperarlo: %1$s</string>
+    <string name="item.command">Pega este comando en la app Terminal y pulsa Intro:</string>
+    <string name="item.copied">Copiado; pégalo, por ejemplo, en Claude Code</string>
+    <string name="item.effect">¿Qué notarás?</string>
+    <string name="item.project_changed">Proyecto modificado</string>
+    <string name="item.recent">Seguro, pero recién usado</string>
+    <string name="item.what">¿Qué es?</string>
+    <string name="item.where">¿Dónde está?</string>
+
+    <plurals name="items">
+        <item quantity="one">%1$s elemento</item>
+        <item quantity="other">%1$s elementos</item>
+    </plurals>
+    <plurals name="items.chosen">
+        <item quantity="one">%1$s elemento elegido, unos %2$s en total.</item>
+        <item quantity="other">%1$s elementos elegidos, unos %2$s en total.</item>
+    </plurals>
+    <string name="items.safe">%1$s, de los que %2$s se pueden quitar sin riesgo</string>
+
+    <string name="jetbrains.effect">El programa vuelve a crear el índice, lo que tarda unos minutos. También desaparece el historial local de tus archivos.</string>
+    <string name="jetbrains.name">Índice de %1$s</string>
+    <string name="jetbrains.what">El índice que usa un programa de JetBrains para buscar rápido en tu código.</string>
+
+    <string name="keep.duplicate">Duplicado</string>
+    <string name="keep.mac">Conservar en el Mac</string>
+    <string name="keep.nas">¿Al NAS?</string>
+
+    <string name="keep_item">Conservar %1$s</string>
+
+    <string name="kind.archive">Archivo comprimido</string>
+    <string name="kind.document">Documento</string>
+    <string name="kind.other">Otro</string>
+    <string name="kind.photo">Foto</string>
+
+    <string name="konan.effect">Se descarga de nuevo la próxima vez que compiles.</string>
+    <string name="konan.what">Compiladores y bibliotecas para apps de Kotlin en iPhone y Mac.</string>
+
+    <string name="library.leftover">Probablemente restos</string>
+    <string name="library.leftover.why">Parecen ser de apps que ya no están en tu Mac y no han cambiado desde hace al menos 180 días. Echa un vistazo dentro antes de eliminar nada.</string>
+    <string name="library.shared">Compartido por apps</string>
+    <string name="library.shared.why">Varias apps usan esta carpeta. Por eso no se cuenta en ninguna de ellas.</string>
+    <string name="library.system">macOS y herramientas</string>
+    <string name="library.system.why">No lo toques. Lo que aun así se pueda quitar aparece en Limpieza.</string>
+    <string name="library.unknown">Desconocido</string>
+    <string name="library.unknown.why">Spacio no sabe con seguridad a qué programa pertenece. Puede ser parte de un módulo, de un programa en segundo plano o de un comando de Terminal.</string>
+
+    <string name="limit.app_store">con App Store</string>
+    <string name="limit.app_store.why">Esta app la instaló el App Store o un administrador. Spacio no tiene permiso para moverla.</string>
+    <string name="limit.apple">de Apple</string>
+    <string name="limit.apple.why">Esta app es de Apple y está ligada a macOS. Es mejor volver a obtenerla más adelante en el App Store.</string>
+    <string name="limit.finder">con el Finder</string>
+    <string name="limit.finder.why">Esta app la instaló el App Store o un administrador. Elimínala en el Finder, porque macOS pide tu contraseña para eso.</string>
+    <string name="limit.finder_apple.why">Esta app es de Apple. Elimínala en el Finder si de verdad no la necesitas.</string>
+    <string name="limit.maker">con el fabricante</string>
+    <string name="limit.maker.why">Esta app tiene partes fuera de la propia app, como una VPN o un antivirus. Usa el desinstalador del fabricante; si no, algo seguirá funcionando.</string>
+    <string name="limit.place">otro lugar</string>
+    <string name="limit.place.why">Esta app no está en un lugar habitual.</string>
+    <string name="limit.self">esto es Spacio</string>
+    <string name="limit.self.why">Spacio no puede eliminarse a sí misma.</string>
+    <string name="limit.service">servicio de fondo</string>
+    <string name="limit.service.why">El fabricante de esta app instaló un servicio en segundo plano fuera de la app. No se incluye en un paquete.</string>
+    <string name="limit.shielded">protegida</string>
+    <string name="limit.shielded.why">macOS protege los datos de esta app. Entonces no es seguro que se pueda devolver, así que Spacio no lo ofrece.</string>
+    <string name="limit.sync_app">sincroniza carpetas</string>
+    <string name="limit.sync_app.why">Esta app sincroniza carpetas con otro lugar. Desactívalo primero en la propia app y después elimínala en el Finder.</string>
+    <string name="limit.synced">se sincroniza</string>
+    <string name="limit.synced.why">Una parte de esta app está en una carpeta que se sincroniza con otro lugar.</string>
+    <string name="limit.system">muy dentro de macOS</string>
+    <string name="limit.system.why">Esta app tiene una parte muy dentro de macOS, como una VPN, un antivirus o una conexión de disco. Esa parte no se incluye y no se puede devolver sin más.</string>
+
+    <string name="link.address">Nombre o dirección IP de tu NAS</string>
+    <string name="link.connected">Conectado. La app crea dentro una carpeta %1$s.</string>
+    <string name="link.example">por ejemplo, 192.168.1.20</string>
+    <string name="link.lost">Tu NAS no está conectado</string>
+    <string name="link.lost.why">Ahora mismo no se encuentra %1$s. ¿Está encendido el NAS y estás en la misma red?</string>
+    <string name="link.no_folder">No se puede crear una carpeta en %1$s. Comprueba si tienes permiso para escribir ahí.</string>
+    <string name="link.other">Otra carpeta</string>
+    <string name="link.password">macOS pide tu nombre y contraseña y puede guardarlos en el llavero. %1$s no los ve. Una carpeta de Qsync no sirve, porque también se queda en tu Mac.</string>
+    <string name="link.share">%1$s en %2$s</string>
+    <string name="link.why">Funciona mediante una carpeta compartida. Después, un archivo solo está en el NAS, así que tu Mac recupera espacio de verdad.</string>
+
+    <string name="lmstudio.what">Un modelo de IA que descargaste en LM Studio.</string>
+
+    <string name="maven.effect">Se descarga de nuevo. Las bibliotecas que creaste con «mvn install» tienes que volver a compilarlas.</string>
+    <string name="maven.what">Bibliotecas para proyectos Java y Kotlin.</string>
+
+    <string name="menu.free_of">%1$s libres de %2$s</string>
+    <string name="menu.full">Tu disco se está llenando</string>
+    <string name="menu.full.why">Quedan %1$s libres. Abre %2$s para ver qué se puede quitar.</string>
+    <string name="menu.open">Abrir %1$s</string>
+    <string name="menu.quit">Salir de %1$s</string>
+
+    <string name="model.effect">Si quieres volver a usar este modelo, lo descargas de nuevo. Un modelo que entrenaste tú no vuelve.</string>
+
+    <string name="moment.date">%1$s a las %2$s</string>
+    <string name="moment.today">hoy a las %1$s</string>
+    <string name="moment.yesterday">ayer a las %1$s</string>
+
+    <plurals name="months">
+        <item quantity="one">%1$s mes</item>
+        <item quantity="other">%1$s meses</item>
+    </plurals>
+
+    <string name="move.archives">Archivos zip</string>
+    <string name="move.archives.why">Un archivo comprimido solo se vuelve a usar cuando lo descomprimes.</string>
+    <string name="move.documents">Documentos grandes</string>
+    <string name="move.documents.why">También puedes abrirlos directamente desde el NAS.</string>
+    <string name="move.exports">Exportaciones</string>
+    <string name="move.exports.why">Es un resultado terminado. Solo lo necesitas otra vez cuando quieras volver a verlo o compartirlo.</string>
+    <string name="move.installers.why">Las apps ya instaladas siguen funcionando. A menudo también puedes descargar estos archivos de nuevo, y entonces basta con limpiar.</string>
+    <string name="move.media">Fotos y sonidos grandes</string>
+    <string name="move.media.why">Archivos sueltos fuera de tus fototecas y bibliotecas de música.</string>
+    <string name="move.other">Mira estos tú</string>
+    <string name="move.other.why">La app no reconoce este tipo de archivo. Muévelo solo si sabes que ningún programa lo necesita.</string>
+    <string name="move.videos">Vídeos y grabaciones antiguos</string>
+    <string name="move.videos.why">Puedes verlos directamente desde el NAS. Si aún usas alguno en un montaje, déjalo aquí.</string>
+
+    <string name="nas.checking">NAS: comprobando…</string>
+    <string name="nas.copy">También en el NAS</string>
+    <string name="nas.free">NAS: %1$s libres</string>
+    <string name="nas.no_copy">No está en el NAS</string>
+    <string name="nas.not_connected">NAS: ahora sin conexión</string>
+    <string name="nas.unknown">NAS sin comprobar</string>
+
+    <string name="nas_no_answer">El NAS o el disco de copias de seguridad ya no responde. El original sigue en tu Mac. Comprueba la conexión e inténtalo de nuevo.</string>
+
+    <string name="never_clean">%1$s está en la lista No limpiar nunca.</string>
+
+    <string name="no_access">Sin acceso a %1$s.</string>
+
+    <string name="no_answer">%1$s no ha respondido.</string>
+
+    <string name="node.effect">Los proyectos que usan esta versión solo volverán a funcionar tras una instalación nueva.</string>
+    <string name="node.what">Una versión de Node.js que instalaste con nvm, con las herramientas que la acompañan.</string>
+
+    <string name="node_modules.what">Todos los paquetes de otros de los que depende este proyecto.</string>
+
+    <string name="not_chosen">Aún sin elegir</string>
+
+    <string name="nothing_chosen">Aún no has elegido nada.</string>
+
+    <string name="nothing_found">No se ha encontrado nada</string>
+
+    <string name="ollama.effect">Podrás recuperarlo con «ollama pull %1$s».</string>
+    <string name="ollama.what">Un modelo de IA que descargaste con Ollama.</string>
+
+    <string name="only_in_cloud">%1$s solo está en iCloud y no en este Mac.</string>
+
+    <string name="only_in_cloud_download">%1$s solo está en iCloud. Descárgalo primero en el Finder.</string>
+
+    <string name="open_files.unknown">macOS no ha podido decir qué archivos están en uso. Inténtalo de nuevo en un momento.</string>
+
+    <string name="opening.title">Abriendo tu último resultado</string>
+
+    <string name="overview.can_remake">Todo esto se puede volver a crear o descargar.</string>
+    <string name="overview.cleaned">Muy bien, %1$s limpiados</string>
+    <string name="overview.cleaned.why">Todo lo que se podía quitar sin riesgo ya no está. Abajo tienes lo que aún puedes mirar tú.</string>
+    <string name="overview.disk_after">Tu disco pasará del %1$s% al %2$s% de ocupación.</string>
+    <string name="overview.found_so_far">encontrados hasta ahora</string>
+    <string name="overview.full">Tu disco está al %1$s%. ¿Con qué?</string>
+    <string name="overview.intro">%1$s averigua qué hay en tu Mac, explica con palabras sencillas qué es y limpia lo que se puede quitar sin riesgo. A menudo no son tus propios archivos, sino restos de programas, proyectos y modelos de IA.</string>
+    <string name="overview.just_found">Recién encontrado: %1$s, %2$s.</string>
+    <string name="overview.looking_is_safe">Mirar no cambia nada.</string>
+    <string name="overview.nothing">No se ha encontrado nada que limpiar. Elige Mapa, Anillos o Lista para ver adónde va tu espacio.</string>
+    <plurals name="overview.photos">
+        <item quantity="one">Es el espacio de aproximadamente %1$s foto de móvil.</item>
+        <item quantity="other">Es el espacio de unas %1$s fotos de móvil.</item>
+    </plurals>
+    <string name="overview.places">Aquí es donde mira la app</string>
+    <string name="overview.review_first">Primero ves exactamente qué se va a quitar.</string>
+    <string name="overview.safe">se pueden quitar sin riesgo</string>
+    <string name="overview.searching">La app está recorriendo los lugares de abajo.</string>
+    <string name="overview.soon">Enseguida verás qué es cada elemento y si se puede quitar sin riesgo. Todavía no se ha cambiado nada.</string>
+    <string name="overview.tidy">Aquí tu Mac ya está ordenado</string>
+    <string name="overview.tidy.why">No hay nada que se pueda quitar sin pensarlo. Abajo tienes lo que puedes mirar tú.</string>
+    <string name="overview.what">¿Qué ocupa ese espacio?</string>
+    <string name="overview.where">¿Adónde ha ido el espacio de tu disco?</string>
+
+    <string name="own_files.duplicates">en archivos duplicados</string>
+    <string name="own_files.duplicates.why">Archivos con exactamente el mismo contenido.</string>
+    <string name="own_files.grown">más en %1$s</string>
+    <string name="own_files.grown.why">Lo que más ha crecido desde %1$s.</string>
+    <string name="own_files.map">en el mapa</string>
+    <string name="own_files.map.why">Recorre tus carpetas y mira qué es grande.</string>
+    <string name="own_files.nas">pueden ir a tu NAS</string>
+    <string name="own_files.nas.why">Hace mucho que no se usan y probablemente no los eches de menos.</string>
+    <string name="own_files.search">Buscar ahora</string>
+    <string name="own_files.title">¿Y tus propios archivos?</string>
+    <string name="own_files.why">Encuentra duplicados y archivos grandes que hace mucho que no cambias. Tarda más, a menudo varios minutos.</string>
+
+    <string name="packages.built">%1$s, resultados de compilación</string>
+    <string name="packages.dart">Dart y Flutter</string>
+    <string name="packages.effect">La próxima instalación lo descarga de nuevo, así que tardará un poco más.</string>
+    <string name="packages.modules">Módulos de %1$s</string>
+    <string name="packages.shared">Hay proyectos que comparten archivos con este almacén, así que a menudo se libera menos espacio del que se muestra aquí.</string>
+    <string name="packages.unpacked">%1$s, descomprimido</string>
+    <string name="packages.versions">Versiones de %1$s</string>
+    <string name="packages.what">Copias de paquetes que %1$s descargó en su día.</string>
+
+    <string name="park.already_gone">%1$s ya no está en tu Mac.</string>
+    <string name="park.backup_full">No hay suficiente espacio libre en el disco de copias de seguridad para una segunda copia.</string>
+    <string name="park.backup_same_name">El disco de copias de seguridad ya tiene un paquete con este nombre.</string>
+    <string name="park.changed">%1$s ha cambiado desde que se aparcó. Apárcala de nuevo.</string>
+    <string name="park.changed_while_packing">%1$s ha cambiado mientras se empaquetaba. Cierra la app e inténtalo de nuevo.</string>
+    <string name="park.checking">Comprobando %1$s, parte %2$s de %3$s</string>
+    <string name="park.checking_package">Comprobando el paquete de %1$s</string>
+    <string name="park.differs">El paquete es distinto del original. No ha cambiado nada en tu Mac.</string>
+    <string name="park.failed">No se ha podido empaquetar. Puede que Spacio no tenga permiso para leer todo lo de esta app.</string>
+    <string name="park.incomplete">No todo lo de esta app está en el paquete. No ha cambiado nada en tu Mac.</string>
+    <string name="park.looking">Comprobando %1$s</string>
+    <string name="park.odd_name">Una carpeta de %1$s tiene un nombre que Spacio no puede empaquetar con seguridad.</string>
+    <string name="park.other_nas">El paquete de %1$s no está en tu carpeta actual del NAS. Elige de nuevo esa carpeta o aparca la app otra vez.</string>
+    <string name="park.package_changed">El paquete ha cambiado. %1$s se queda en tu Mac.</string>
+    <string name="park.packing">Empaquetando %1$s, parte %2$s de %3$s</string>
+    <string name="park.same_name">Ya hay un paquete con este nombre. Inténtalo de nuevo en un minuto.</string>
+    <string name="park.second_copy">Haciendo una segunda copia</string>
+    <string name="park.second_copy_of">Haciendo una segunda copia de %1$s</string>
+    <string name="park.second_copy_wrong">La segunda copia no es correcta.</string>
+    <string name="park.unreadable">El paquete no se puede volver a leer correctamente.</string>
+
+    <string name="part.app">La propia app</string>
+    <string name="part.app.why">Se puede volver a instalar.</string>
+    <string name="part.cache">Caché</string>
+    <string name="part.cache.why">Normalmente se puede quitar, porque la app la vuelve a crear.</string>
+    <string name="part.data">Datos</string>
+    <string name="part.data.why">Compruébalo primero. Puede contener ajustes, proyectos o mensajes.</string>
+
+    <string name="partly_in_cloud">Una parte solo está en iCloud. Al eliminarlo, puede que antes empiece una descarga.</string>
+
+    <string name="place.can_go">pueden ir</string>
+    <string name="place.chosen">elegidos</string>
+    <string name="place.mac">Tu Mac</string>
+    <string name="place.mac.free">%1$s libres, pronto %2$s</string>
+    <string name="place.nas">Tu NAS</string>
+    <string name="place.nas.fits">%1$s libres, así que cabe</string>
+    <string name="place.nas.none">Aún sin conectar</string>
+    <string name="place.nas.offline">Ahora sin conexión</string>
+    <string name="place.nas.too_small">%1$s libres, no cabe de una vez</string>
+
+    <string name="plan.copy_first">Copiar y comprobar primero</string>
+    <string name="plan.duplicate">Duplicado, tú eliges cuál se queda</string>
+    <string name="plan.on_nas">Ya está en el NAS</string>
+
+    <string name="pods.what">Paquetes de otros para una app de iPhone.</string>
+
+    <string name="project.active">Activo</string>
+    <string name="project.inactive">Inactivo</string>
+    <string name="project.pinned">Fijado</string>
+
+    <string name="project_cache">Caché %1$s del proyecto</string>
+    <string name="project_cache.what">Archivos temporales de %1$s.</string>
+
+    <string name="promise.local">Todo se queda en tu Mac</string>
+    <string name="promise.local.why">La app lee carpetas y no envía nada a internet.</string>
+    <string name="promise.plain">Explicado con palabras sencillas</string>
+    <string name="promise.plain.why">De cada elemento puedes leer qué es y qué notarás cuando ya no esté.</string>
+    <string name="promise.undo">Siempre puedes devolverlo</string>
+    <string name="promise.undo.why">Todo va a la papelera. Si cambias de idea, un clic lo devuelve.</string>
+
+    <string name="proposal.backup">Falta una cosa: una segunda copia</string>
+    <string name="proposal.backup.why">Copiar a tu NAS ya funciona. Un original solo se puede quitar cuando hay además una copia en otro almacenamiento, como un disco externo. Así no pierdes nada si tu NAS se estropea.</string>
+    <string name="proposal.can_go">Esto puede ir</string>
+    <plurals name="proposal.chosen">
+        <item quantity="one">%1$s archivo elegido, %2$s. El original solo se quita después de comprobar la copia y de que apruebes cada archivo.</item>
+        <item quantity="other">%1$s archivos elegidos, %2$s. El original solo se quita después de comprobar la copia y de que apruebes cada archivo.</item>
+    </plurals>
+    <string name="proposal.none">Ahora mismo no hay nada que sugerir</string>
+    <string name="proposal.none.why">Todo se ha usado hace poco, es demasiado pequeño para que valga la pena o está mejor en tu Mac.</string>
+    <string name="proposal.nothing_chosen">Aún no has elegido nada. No se mueve nada sin tu aprobación.</string>
+    <string name="proposal.on_nas">Ya está en tu NAS</string>
+    <string name="proposal.quiet">Proyectos inactivos, %1$s</string>
+    <plurals name="proposal.quiet.why">
+        <item quantity="one">%1$s proyecto que llevas meses sin tocar. La app aún no puede mover un proyecto entero. Limpieza muestra si el trabajo de cada proyecto está también en línea.</item>
+        <item quantity="other">%1$s proyectos que llevas meses sin tocar. La app aún no puede mover un proyecto entero. Limpieza muestra si el trabajo de cada proyecto está también en línea.</item>
+    </plurals>
+    <string name="proposal.searching">La app está averiguando qué hace mucho que no abres.</string>
+    <string name="proposal.stays">Esto lo dejamos en tu Mac</string>
+    <plurals name="proposal.subtitle">
+        <item quantity="one">Grande, sin usar desde hace al menos %1$s día, y probablemente no lo eches de menos.</item>
+        <item quantity="other">Grande, sin usar desde hace al menos %1$s días, y probablemente no lo eches de menos.</item>
+    </plurals>
+    <string name="proposal.title">¿Qué puede ir a tu NAS?</string>
+
+    <string name="protection.cloud">Solo está en la nube</string>
+    <string name="protection.hidden">Archivo o carpeta oculta de un programa</string>
+    <string name="protection.library">Pertenece a una app o a una biblioteca gestionada</string>
+    <string name="protection.project">Pertenece a los archivos internos de un proyecto</string>
+    <string name="protection.synced">Está en una carpeta sincronizada</string>
+    <string name="protection.system">Pertenece a macOS o a los datos de tus apps</string>
+
+    <string name="python.title">Paquetes de Python</string>
+    <string name="python.what">Un Python aparte con todos los paquetes de este proyecto.</string>
+
+    <string name="question.ask">Primero solo mira y no elimines nada. Explica con palabras sencillas qué es, si todavía lo uso, qué falla si ya no está y si tú lo limpiarías.</string>
+    <string name="question.caution">- Atención: %1$s</string>
+    <string name="question.come_back">- Cómo recuperarlo: %1$s</string>
+    <string name="question.command">- Comando sugerido: %1$s</string>
+    <string name="question.explanation">- Explicación de mi app de limpieza: %1$s %2$s</string>
+    <string name="question.intro">Quiero liberar espacio en mi Mac y no estoy seguro de si esto se puede quitar:</string>
+    <string name="question.what">- Qué: %1$s (%2$s)</string>
+    <string name="question.where">- Dónde: %1$s</string>
+
+    <plurals name="quiet.commits">
+        <item quantity="one">%1$s commit</item>
+        <item quantity="other">%1$s commits</item>
+    </plurals>
+    <string name="quiet.effect.online">Puedes descargar el proyecto de nuevo más adelante. Esto se basa en la última vez que git se conectó a internet, así que comprueba tú que sigue ahí.</string>
+    <string name="quiet.effect.only_here">No tires esto sin una copia. Tu asistente de IA puede ayudarte a subirlo antes.</string>
+    <plurals name="quiet.files">
+        <item quantity="one">%1$s archivo nuevo o modificado</item>
+        <item quantity="other">%1$s archivos nuevos o modificados</item>
+    </plurals>
+    <string name="quiet.here">Solo en este Mac: %1$s.</string>
+    <string name="quiet.ignored">Git no guarda estos archivos, así que guárdalos tú: %1$s.</string>
+    <string name="quiet.not_all_online">Aquí hay trabajo que aún no está en %1$s.</string>
+    <string name="quiet.online">Tu trabajo confirmado también está en %1$s.</string>
+    <string name="quiet.only_here">Este proyecto solo está en este Mac.</string>
+    <plurals name="quiet.stashes">
+        <item quantity="one">%1$s cambio apartado (stash)</item>
+        <item quantity="other">%1$s cambios apartados (stash)</item>
+    </plurals>
+    <string name="quiet.submodules">Este proyecto contiene otros proyectos (submódulos). Comprueba tú si también están en línea.</string>
+    <string name="quiet.unknown">Git no ha podido decir si tu trabajo está también en línea.</string>
+
+    <string name="quit_first">Cierra primero %1$s.</string>
+
+    <string name="readme.name">Léeme</string>
+    <string name="readme.part">%1$s\n  va en: %2$s\n  descomprimir: aa extract -i "%1$s" -d "una carpeta vacía"</string>
+    <string name="readme.text">%1$s, aparcada con Spacio.\nDevuelve este paquete en Spacio, en Apps. Sin Spacio puedes hacerlo con Terminal:\n\n%2$s\n</string>
+
+    <string name="refresh.busy">Actualizando…</string>
+    <string name="refresh.last">Última actualización</string>
+    <string name="refresh.now">Actualizar ahora</string>
+
+    <string name="restore.no_space">No hay suficiente espacio libre para traer de vuelta %1$s. Libera primero %2$s.</string>
+
+    <string name="restoring.archived_on">Archivado: %1$s</string>
+    <string name="restoring.choose">Elige un archivo a la izquierda.</string>
+    <string name="restoring.choose_folder">Elegir una carpeta tú mismo</string>
+    <string name="restoring.choose_target">Elige la carpeta a la que traerlo</string>
+    <string name="restoring.nas_copy">Copia en el NAS</string>
+    <string name="restoring.none">Aún no hay nada archivado</string>
+    <string name="restoring.none.why">Aquí puedes recuperar archivos que limpiaste desde Archivo.</string>
+    <string name="restoring.not_found">No se ha encontrado nada.</string>
+    <string name="restoring.original">Carpeta original</string>
+    <string name="restoring.other">Otra carpeta</string>
+    <string name="restoring.search">Buscar en el archivo</string>
+    <string name="restoring.steps">1. La app busca la copia en el NAS.\n2. La copia recibe un nombre temporal en el Mac y se comprueba.\n3. Solo entonces el archivo recibe su propio nombre. No se sobrescribe ningún archivo existente.</string>
+    <string name="restoring.subtitle">Trae de vuelta al Mac un archivo archivado. La copia del NAS se queda.</string>
+    <string name="restoring.was_in">Estaba en %1$s</string>
+    <string name="restoring.where">¿Dónde lo pongo?</string>
+
+    <string name="review.no_picture">No hay imagen disponible</string>
+    <string name="review.no_suggestion">La app no sugiere nada mientras el archivo no se haya comparado por completo.</string>
+    <string name="review.none">Nada que decidir</string>
+    <string name="review.none.why">No se han encontrado fotos ni vídeos que se parezcan, y se han podido comparar todos los archivos.</string>
+    <string name="review.none_yet">Hasta ahora no se ha encontrado nada.</string>
+    <string name="review.not_comparable">No se puede comparar</string>
+    <string name="review.photos">Estas fotos se parecen</string>
+    <string name="review.photos.why">El contenido no es exactamente el mismo. Míralas tú antes de elegir.</string>
+    <string name="review.resembles">Se parece a %1$s</string>
+    <string name="review.videos">Estos vídeos se parecen</string>
+    <string name="review.videos.why">Duran lo mismo y muestran la misma imagen en cinco momentos. No se ha comparado el sonido. Míralos tú antes de elegir.</string>
+    <string name="review.why">¿Por qué es dudoso?</string>
+
+    <string name="rule.active_project">Pertenece a un proyecto en el que has trabajado hace poco.</string>
+    <string name="rule.hard_link">Enlace físico a otro archivo.</string>
+    <string name="rule.pinned">Fijado para usar sin conexión.</string>
+    <plurals name="rule.too_recent">
+        <item quantity="one">Lleva menos de %1$s día sin cambios.</item>
+        <item quantity="other">Lleva menos de %1$s días sin cambios.</item>
+    </plurals>
+    <string name="rule.too_small">Más pequeño que el filtro inicial de %1$s.</string>
+
+    <string name="rust.title">Resultado de compilación de Rust</string>
+    <string name="rust.what">Todo lo que Rust ha compilado, incluidas las versiones antiguas.</string>
+
+    <string name="safety.check">Comprobar primero</string>
+    <string name="safety.safe">Se puede quitar</string>
+    <string name="safety.tool">Con el propio programa</string>
+
+    <string name="scan.busy">Un momento</string>
+    <string name="scan.busy.why">Arriba ves por dónde va la app. Mientras tanto puedes ver otras pantallas.</string>
+    <string name="scan.choose_folder">Elige primero una carpeta</string>
+    <string name="scan.choose_folder.why">Después, la app lee qué archivos ocupan espacio ahí. Escanear no cambia nada.</string>
+    <plurals name="scan.files_read">
+        <item quantity="one">%1$s archivo leído</item>
+        <item quantity="other">%1$s archivos leídos</item>
+    </plurals>
+    <string name="scan.mac_unreachable">No se puede acceder a la carpeta del Mac.</string>
+    <plurals name="scan.map_files_read">
+        <item quantity="one">Creando el mapa: %1$s archivo leído</item>
+        <item quantity="other">Creando el mapa: %1$s archivos leídos</item>
+    </plurals>
+    <plurals name="scan.nas_files_read">
+        <item quantity="one">NAS: %1$s archivo leído</item>
+        <item quantity="other">NAS: %1$s archivos leídos</item>
+    </plurals>
+    <string name="scan.nas_unreachable">No se ha podido acceder a tu NAS y no se ha comparado. El resto está listo.</string>
+    <string name="scan.need_mac">Elige primero una carpeta del Mac.</string>
+    <string name="scan.none">Aún sin escanear</string>
+    <string name="scan.none.why">Escanear solo lee y no cambia nada en tus archivos.</string>
+    <string name="scan.progress">Escaneando</string>
+
+    <string name="screen.advice">Consejo de IA</string>
+    <string name="screen.apps">Apps</string>
+    <string name="screen.archive">Archivo</string>
+    <string name="screen.cleanup">Limpieza</string>
+    <string name="screen.duplicates">Duplicados</string>
+    <string name="screen.goal">Qué conservar</string>
+    <string name="screen.history">Historial</string>
+    <string name="screen.overview">Resumen</string>
+    <string name="screen.proposal">Propuesta</string>
+    <string name="screen.restore">Recuperar</string>
+    <string name="screen.settings">Ajustes</string>
+    <string name="screen.space">Espacio en disco</string>
+
+    <string name="section.free">Liberar espacio</string>
+    <string name="section.look">Explorar</string>
+    <string name="section.nas">A tu NAS</string>
+
+    <string name="select_item">Seleccionar %1$s</string>
+
+    <string name="selection.check">Revisar selección</string>
+    <string name="selection.check.why">Desmarca una casilla para sacar un archivo de la selección. Todavía no se ha movido nada.</string>
+    <string name="selection.copy_found">Copia encontrada</string>
+    <string name="selection.from">Del Mac</string>
+    <string name="selection.keep">Conservar %1$s en la selección</string>
+    <string name="selection.no_nas">Elige primero una carpeta del NAS</string>
+    <string name="selection.to">Al NAS</string>
+    <string name="selection.to_copy">Falta por copiar</string>
+
+    <string name="sentence">%1$s.</string>
+
+    <string name="settings.access">Acceso a tu disco</string>
+    <string name="settings.access.full">%1$s puede mirar en todas partes. Eso se desactiva en Ajustes del Sistema, en Privacidad y seguridad y luego en Acceso total al disco.</string>
+    <string name="settings.access.per_folder">Ahora macOS pregunta por cada carpeta si %1$s puede mirar dentro. Sin acceso, una carpeta no se cuenta.</string>
+    <string name="settings.always_skip">Siempre se omiten</string>
+    <string name="settings.always_skip.why">Al archivar y con los duplicados, los archivos del sistema, las apps, los datos de apps, las fototecas y las carpetas ocultas se quedan siempre. Eso no se puede desactivar. Limpieza solo mira en lugares cuyo contenido se conoce.</string>
+    <string name="settings.backup.why">Una segunda copia del NAS en otro almacenamiento. Sin esta carpeta no se limpia nada después de archivar.</string>
+    <string name="settings.days">días sin cambios</string>
+    <string name="settings.filter">Filtro inicial para archivar</string>
+    <string name="settings.filter.why">En Qué conservar, la app sugiere archivos que tienen al menos este tamaño y esta antigüedad. La propuesta para el NAS usa la misma antigüedad, pero empieza en 100 MB.</string>
+    <string name="settings.full_disk">Disco lleno</string>
+    <string name="settings.gb_and">GB y</string>
+    <string name="settings.language">Idioma</string>
+    <string name="settings.language.system">Idioma de este Mac (%1$s)</string>
+    <string name="settings.language.why">No todas las traducciones las ha leído ya un hablante nativo. Si falta un texto, verás el inglés.</string>
+    <string name="settings.local_model">Modelo local con Ollama</string>
+    <string name="settings.local_model.why">Los nombres y el contenido de los archivos nunca van al modelo. Si no hay modelo, se aplican las reglas fijas.</string>
+    <string name="settings.locations">Ubicaciones</string>
+    <string name="settings.mac.why">La carpeta que escanea la app, por ejemplo tu carpeta de inicio.</string>
+    <string name="settings.min_days">Número mínimo de días sin cambios</string>
+    <string name="settings.min_size">Tamaño mínimo en GB</string>
+    <string name="settings.nas.why">Una carpeta compartida del NAS. Aquí van las copias. No puede ser una carpeta de Qsync ni de otra app de sincronización.</string>
+    <string name="settings.no_ai">Sin IA</string>
+    <string name="settings.no_ai.why">Solo las reglas fijas de la app.</string>
+    <string name="settings.no_pins">Nada fijado. En Espacio en disco puedes fijar archivos y carpetas.</string>
+    <string name="settings.small_files.why">Los archivos de menos de %1$s cuentan en el tamaño de su carpeta, pero no se muestran ni se comparan por separado. Para las fotos, ese límite es menor.</string>
+    <string name="settings.subtitle">%1$s %2$s. Todo se queda en este Mac.</string>
+    <string name="settings.trash_only">La app solo traslada cosas a la papelera y nunca la vacía. El espacio solo se libera cuando vacías la papelera.</string>
+    <string name="settings.watch">Vigilar mi espacio libre</string>
+    <string name="settings.watch.why">%1$s se queda en la barra de menús y te avisa cuando queda menos del 10% libre, aunque la ventana esté cerrada.</string>
+
+    <string name="share.cleaned">He limpiado %1$s en mi Mac con %2$s.</string>
+    <string name="share.copied">Copiado, pégalo en un mensaje</string>
+    <string name="share.found">En mi Mac se pueden quitar %1$s sin riesgo, según %2$s.</string>
+    <string name="share.largest">Lo que más ocupa: %1$s.</string>
+
+    <string name="side.different">Contenido distinto</string>
+    <string name="side.only_mac">Solo en el Mac</string>
+    <string name="side.only_nas">Solo en el NAS</string>
+
+    <string name="simulator_cache.effect">El simulador arranca más despacio la primera vez.</string>
+    <string name="simulator_cache.title">Caché del simulador</string>
+    <string name="simulator_cache.what">Archivos temporales de iPhone y iPad simulados.</string>
+
+    <string name="simulators.effect">El comando solo elimina simuladores cuya versión de iOS ya no está en tu Mac.</string>
+    <string name="simulators.title">Simuladores de iPhone</string>
+    <string name="simulators.what">iPhone y iPad simulados, con las apps y los datos que pusiste en ellos.</string>
+
+    <string name="small_files">Archivos pequeños</string>
+    <plurals name="small_files.count">
+        <item quantity="one">%1$s archivo demasiado pequeño para mostrarlo por separado</item>
+        <item quantity="other">%1$s archivos, cada uno demasiado pequeño para mostrarlo por separado</item>
+    </plurals>
+    <string name="small_files.locked">Demasiado pequeño para mostrarlo por separado.</string>
+
+    <string name="sort.app_data">Datos de apps y de macOS</string>
+    <string name="sort.archive">Archivos comprimidos e instaladores</string>
+    <string name="sort.audio">Audio</string>
+    <string name="sort.by_name">Por nombre</string>
+    <string name="sort.by_size">Por tamaño</string>
+    <string name="sort.document">Documentos</string>
+    <string name="sort.other">Otros archivos</string>
+    <string name="sort.photo">Fotos</string>
+    <string name="sort.project">Partes de proyectos</string>
+    <string name="sort.video">Vídeo</string>
+
+    <string name="space.click">Haz clic en una carpeta para mirar dentro o en un archivo para elegirlo.</string>
+    <string name="space.drawing">Dibujando tu mapa</string>
+    <string name="space.free">%1$s libres</string>
+    <string name="space.in_trash">%1$s en la papelera</string>
+    <string name="space.of">de %1$s</string>
+    <string name="space.purgeable">Del espacio libre, macOS usa ahora %1$s. Se libera solo cuando hace falta.</string>
+    <plurals name="space.selected">
+        <item quantity="one">%1$s archivo seleccionado, %2$s. Es una estimación.</item>
+        <item quantity="other">%1$s archivos seleccionados, %2$s. Es una estimación.</item>
+    </plurals>
+    <string name="space.stays">Se queda</string>
+    <string name="space.stays_mixed">Se queda, por distintos motivos</string>
+    <string name="space.subtitle">Mira qué ocupa más espacio.</string>
+    <plurals name="space.subtitle.free">
+        <item quantity="one">%1$s con %2$s archivo. Libre en este disco: %3$s.</item>
+        <item quantity="other">%1$s con %2$s archivos. Libre en este disco: %3$s.</item>
+    </plurals>
+    <string name="space.subtitle.less">Libre en este disco: %1$s, %2$s menos que en la medición anterior.</string>
+    <string name="space.subtitle.more">Libre en este disco: %1$s, %2$s más que en la medición anterior.</string>
+    <string name="space.trash_not_free">%1$s en la papelera aún no están libres.</string>
+    <plurals name="space.unreadable">
+        <item quantity="one">%1$s carpeta o archivo no se ha podido leer y no se cuenta.</item>
+        <item quantity="other">%1$s carpetas o archivos no se han podido leer y no se cuentan.</item>
+    </plurals>
+    <string name="space.visible">%1$s visibles</string>
+
+    <string name="stay.databases">Bases de datos, máquinas virtuales y modelos de IA</string>
+    <string name="stay.databases.why">Los programas los esperan en un lugar fijo y rápido.</string>
+    <string name="stay.libraries">Apps y sus bibliotecas, como Fotos y Música</string>
+    <string name="stay.libraries.why">Dejan de funcionar bien cuando desaparecen archivos de ellas.</string>
+    <string name="stay.projects">Archivos de proyectos</string>
+    <string name="stay.projects.why">Un proyecto se rompe cuando desaparece un solo archivo. Los paquetes como node_modules y las cachés es mejor volver a crearlos.</string>
+    <string name="stay.synced">Carpetas que se sincronizan con tu NAS o la nube</string>
+    <string name="stay.synced.why">Lo que elimines aquí también puede desaparecer en el otro lado. Libera espacio en la propia app, como Qsync o iCloud.</string>
+
+    <string name="stays">%1$s se queda donde está. %2$s</string>
+    <string name="stays.sure">%1$s se queda donde está. %2$s Elimínalo tú si estás seguro.</string>
+
+    <string name="step.backup">Copia de seguridad</string>
+    <string name="step.backup.why">Hay una segunda copia en otro almacenamiento.</string>
+    <string name="step.confirm">Confirmación</string>
+    <string name="step.confirm.why">Das tu aprobación para este archivo.</string>
+    <string name="step.copy">Copia</string>
+    <string name="step.copy.why">Hay una copia completa en el NAS.</string>
+    <string name="step.destination">Destino</string>
+    <string name="step.destination.why">Se puede acceder al NAS y hay sitio suficiente.</string>
+    <string name="step.not_yet">Aún no</string>
+    <string name="step.ok">En orden</string>
+    <string name="step.verify">Comprobación</string>
+    <string name="step.verify.why">El contenido de la copia es exactamente el mismo.</string>
+
+    <string name="still_in_use">%2$s todavía está usando %1$s. Ciérralo primero.</string>
+
+    <string name="store.failed">%1$s no puede guardar sus datos. Normalmente es porque el disco está completamente lleno.\nVacía la papelera o elimina un archivo grande e inténtalo de nuevo.</string>
+
+    <string name="suggest.active_project">Esta copia pertenece a un proyecto activo. Si no, podría romperse una referencia.</string>
+    <string name="suggest.download">La otra copia está en Descargas.</string>
+    <string name="suggest.pinned">Esta carpeta está fijada. Si no, podría romperse una referencia de un proyecto.</string>
+    <string name="suggest.shortest">Esta copia tiene la ruta más corta. No se ha encontrado ninguna otra diferencia.</string>
+
+    <string name="sync.devices">%1$s sincroniza esta carpeta con tus otros dispositivos. Si la eliminas en tu Mac, también puede desaparecer allí.</string>
+    <string name="sync.nas">%1$s sincroniza esta carpeta con tu NAS. Si la eliminas en tu Mac, también puede desaparecer allí.</string>
+    <string name="sync.not_a_copy">Esta carpeta se sincroniza con tu NAS o la nube. Una carpeta así no cuenta como copia segura, porque lo que eliminas en un lado también puede desaparecer en el otro.</string>
+    <string name="sync.other">Otro programa sincroniza esta carpeta con otro lugar. Si la eliminas en tu Mac, también puede desaparecer allí.</string>
+    <string name="sync.qsync_target">Qsync sincroniza esta carpeta de tu NAS con tu Mac, así que los archivos volverían a tu Mac. Elige otra carpeta compartida.</string>
+    <string name="sync.server">%1$s sincroniza esta carpeta con tu servidor. Si la eliminas en tu Mac, también puede desaparecer allí.</string>
+
+    <string name="system_images.effect">Los teléfonos simulados solo volverán a arrancar cuando descargues de nuevo la versión.</string>
+    <string name="system_images.title">Imágenes de sistema de Android</string>
+    <string name="system_images.what">Las versiones de Android con las que funcionan los teléfonos simulados.</string>
+
+    <string name="task.back_in_place">%1$s vuelve a estar en su sitio.</string>
+    <string name="task.bring_back">Trayendo de vuelta %1$s</string>
+    <string name="task.brought_back">Recuperado y comprobado: %1$s</string>
+    <string name="task.check">Comprobando %1$s</string>
+    <string name="task.compare_again">Comparando %1$s de nuevo</string>
+    <string name="task.compare_copies">Comparando las copias de nuevo</string>
+    <string name="task.done">En la papelera</string>
+    <string name="task.duplicates_done">Listo. Las copias elegidas están en la papelera. Aún puedes devolverlas.</string>
+    <string name="task.failed">Detenido</string>
+    <string name="task.failed_with">No ha funcionado: %1$s</string>
+    <plurals name="task.in_trash_many">
+        <item quantity="one">%1$s app está en la papelera. El espacio se libera cuando la vacías.</item>
+        <item quantity="other">%1$s apps están en la papelera. El espacio se libera cuando la vacías.</item>
+    </plurals>
+    <string name="task.in_trash_one">%1$s está en la papelera. El espacio se libera cuando la vacías.</string>
+    <string name="task.last_check">Última comprobación de %1$s</string>
+    <plurals name="task.more_problems">
+        <item quantity="one">Y %1$s más.</item>
+        <item quantity="other">Y %1$s más.</item>
+    </plurals>
+    <string name="task.nas_lost">Se ha perdido la conexión con tu NAS. Todos los originales siguen en tu Mac. Conéctate de nuevo y elige Comprobar todo de nuevo.</string>
+    <string name="task.one_failed">Un elemento no ha funcionado: %1$s.</string>
+    <string name="task.other_gone">%1$s se queda, porque la otra versión ya no está.</string>
+    <string name="task.park">Aparcando %1$s</string>
+    <string name="task.parked">%1$s está en tu NAS como paquete comprobado. También sigue en tu Mac.</string>
+    <string name="task.parked_twice">%1$s está en tu NAS como paquete comprobado, con una segunda copia. Ya puedes quitar la app de tu Mac.</string>
+    <string name="task.put_back">Devolviendo %1$s</string>
+    <string name="task.ready">Listo para confirmar</string>
+    <string name="task.recheck">Comprobando de nuevo</string>
+    <string name="task.running">En curso</string>
+    <string name="task.second_copy">Haciendo una segunda copia de %1$s</string>
+    <string name="task.share_one">Comprobando y compartiendo %1$s</string>
+    <string name="task.shared">Listo. Todos los archivos siguen en su sitio y ahora comparten su espacio. Las copias antiguas están en la papelera.</string>
+    <string name="task.sharing">Compartiendo espacio</string>
+    <string name="task.stopped">Detenido. Lo que ya está en la papelera se puede devolver. El resto sigue en su sitio.</string>
+    <string name="task.take_off">Quitando %1$s de tu Mac</string>
+    <string name="task.taken_off">%1$s está aparcada. La app y sus datos están en la papelera; el espacio se libera cuando la vacías.</string>
+    <string name="task.unparked">%1$s vuelve a estar en su sitio, con sus datos. El paquete se queda en tu NAS.</string>
+    <string name="task.waiting">Pendiente de comprobar</string>
+    <string name="task.waiting_for_backup">Pendiente de copia de seguridad</string>
+
+    <string name="to_trash">%1$s a la papelera</string>
+
+    <string name="to_trash_label">A la papelera</string>
+
+    <string name="today">Hoy</string>
+
+    <string name="together">total %1$s</string>
+
+    <string name="torch.effect">Un programa que los necesite los descarga de nuevo. Tus propios modelos no vuelven.</string>
+    <string name="torch.what">Modelos descargados por PyTorch.</string>
+
+    <string name="trash.disk_full">%1$s se queda donde está. Tu disco está tan lleno que macOS no puede trasladar nada a la papelera. Vacía primero la papelera en el Finder.</string>
+    <string name="trash.no_register">%1$s se queda donde está. No hay suficiente espacio libre para anotar lo que se limpia.</string>
+    <string name="trash.put_back_yourself">%1$s está en la papelera, pero la app no puede devolverlo por sí sola. Haz clic con el botón derecho en la papelera y elige «Sacar de la papelera».</string>
+    <string name="trash.refused">macOS no ha podido trasladar %1$s a la papelera. Puede que la app no tenga acceso a esta carpeta o que el elemento esté bloqueado.</string>
+    <string name="trash.waiting">%1$s esperan en la papelera</string>
+    <string name="trash.waiting.why">El espacio solo se libera cuando vacías la papelera. Hasta entonces, puedes devolverlo todo.</string>
+
+    <string name="uncertain.changed">Cambió durante el escaneo</string>
+    <string name="uncertain.no_answer">Omitido, porque el archivo tardó demasiado en responder</string>
+    <string name="uncertain.unreadable">No se pudo leer durante el escaneo</string>
+
+    <plurals name="unchanged.days">
+        <item quantity="one">%1$s día sin cambios</item>
+        <item quantity="other">%1$s días sin cambios</item>
+    </plurals>
+    <plurals name="unchanged.months">
+        <item quantity="one">%1$s mes sin cambios</item>
+        <item quantity="other">%1$s meses sin cambios</item>
+    </plurals>
+    <string name="unchanged.today">Cambiado hoy</string>
+    <plurals name="unchanged.years">
+        <item quantity="one">%1$s año sin cambios</item>
+        <item quantity="other">%1$s años sin cambios</item>
+    </plurals>
+
+    <string name="undelete.incomplete">Una parte de %1$s ya no está en la papelera. Devuelve el resto desde el Finder.</string>
+    <string name="undelete.occupied">Vuelve a haber algo en %1$s. %2$s se queda en la papelera.</string>
+    <string name="undelete.refused">macOS no ha permitido devolver %1$s. Abre la papelera y elige allí «Sacar de la papelera».</string>
+
+    <string name="undo.done">Devuelto a su lugar anterior.</string>
+    <string name="undo.gone">%1$s ya no está en la papelera.</string>
+    <string name="undo.occupied">Vuelve a haber algo en el lugar anterior. %1$s se queda en la papelera.</string>
+    <string name="undo.progress">Devolviendo</string>
+    <string name="undo.refused">macOS no ha permitido devolver esto. Abre la papelera, haz clic con el botón derecho en %1$s y elige «Sacar de la papelera».</string>
+
+    <plurals name="unit.bytes">
+        <item quantity="one">%1$s byte</item>
+        <item quantity="other">%1$s bytes</item>
+    </plurals>
+    <string name="unit.gb">%1$s GB</string>
+    <string name="unit.kb">%1$s kB</string>
+    <string name="unit.mb">%1$s MB</string>
+    <string name="unit.tb">%1$s TB</string>
+
+    <string name="unknown">Desconocido</string>
+
+    <string name="unpark.damaged">El paquete de %1$s está dañado. No se ha devuelto nada.</string>
+    <string name="unpark.mismatch">Los archivos devueltos no coinciden con el paquete. No se ha devuelto nada.</string>
+    <string name="unpark.no_space">No hay suficiente espacio libre para devolver %1$s. Libera primero %2$s.</string>
+    <string name="unpark.occupied">Ya hay algo en %1$s. Spacio no lo sobrescribirá. Muévelo tú primero e inténtalo de nuevo.</string>
+    <string name="unpark.occupied_now">Ahora hay algo en %1$s. No se ha devuelto nada.</string>
+    <string name="unpark.progress">Devolviendo %1$s, parte %2$s de %3$s</string>
+    <string name="unpark.signature">La firma de %1$s ya no es válida. No se ha devuelto nada.</string>
+    <string name="unpark.unreachable">Ahora no se puede acceder a tu NAS. Conéctalo e inténtalo de nuevo.</string>
+
+    <plurals name="unused.days">
+        <item quantity="one">%1$s día sin usar</item>
+        <item quantity="other">%1$s días sin usar</item>
+    </plurals>
+    <plurals name="unused.months">
+        <item quantity="one">%1$s mes sin usar</item>
+        <item quantity="other">%1$s meses sin usar</item>
+    </plurals>
+    <plurals name="unused.years">
+        <item quantity="one">%1$s año sin usar</item>
+        <item quantity="other">%1$s años sin usar</item>
+    </plurals>
+
+    <string name="use.rare">Poco usadas</string>
+    <string name="use.regular">Usadas hace poco</string>
+    <string name="use.unknown">Último uso desconocido</string>
+
+    <string name="verification.identical">Idéntico</string>
+    <string name="verification.missing">Falta</string>
+    <string name="verification.unknown">Sin comprobar</string>
+
+    <plurals name="view.chosen">
+        <item quantity="one">%1$s archivo elegido, ver en Espacio en disco</item>
+        <item quantity="other">%1$s archivos elegidos, ver en Espacio en disco</item>
+    </plurals>
+    <string name="view.count_first">Para esto, la app tiene que contar antes tus archivos. Eso no cambia nada.</string>
+    <string name="view.folder">Carpeta %1$s, %2$s</string>
+    <string name="view.items">Elementos</string>
+    <string name="view.list">Lista</string>
+    <string name="view.map">Mapa</string>
+    <string name="view.map.hint">Cuanto mayor es el área, más espacio ocupa. Haz clic para mirar dentro.</string>
+    <string name="view.map.label">Mapa de tu disco</string>
+    <string name="view.no_match">Nada cumple estos filtros.</string>
+    <string name="view.other">Otros</string>
+    <string name="view.other_folders">Otras carpetas, %1$s</string>
+    <string name="view.own_folders">%1$s en tus propias carpetas y las de tus apps</string>
+    <string name="view.rings">Anillos</string>
+    <string name="view.rings.hint">De dentro afuera, cada anillo es una carpeta más profunda. Haz clic para mirar dentro.</string>
+    <string name="view.rings.label">Anillos de %1$s, %2$s</string>
+    <string name="view.up">↑ subir una carpeta</string>
+    <string name="view.wait">Esto aparece aquí en cuanto se hayan contado tus archivos.</string>
+
+    <string name="waiting.why">Puedes seguir haciendo clic sin problema.</string>
+
+    <string name="whisper.effect">Whisper descarga un modelo de nuevo en cuanto lo usas.</string>
+    <string name="whisper.what">Modelos que convierten la voz en texto.</string>
+
+    <string name="worktree.effect">Git elimina la carpeta de inmediato, sin pasar por la papelera. Si aún contiene trabajo sin confirmar, git se niega.</string>
+    <string name="worktree.ignored">Los archivos que git ignora, como .env, desaparecen sin aviso.</string>
+    <string name="worktree.no_branch">Este worktree no pertenece a ninguna rama. Perderás los commits que solo existen aquí.</string>
+    <string name="worktree.what">Un worktree adicional de %1$s. Los asistentes de IA suelen crear uno para cada tarea.</string>
+
+    <string name="xcode.effect">La próxima compilación tarda más.</string>
+    <string name="xcode.title">Archivos de compilación de Xcode</string>
+    <string name="xcode.what">Resultados intermedios que Xcode crea al compilar una app.</string>
+
+    <string name="xcode_archives.effect">Ya no podrás leer los informes de fallos de esas versiones. Esto no se puede volver a crear.</string>
+    <string name="xcode_archives.title">Archivos de Xcode</string>
+    <string name="xcode_archives.what">Las versiones de tus apps que has publicado o preparado para publicar.</string>
+
+    <plurals name="years">
+        <item quantity="one">%1$s año</item>
+        <item quantity="other">%1$s años</item>
+    </plurals>
+</resources>
