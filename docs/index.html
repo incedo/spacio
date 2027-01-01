@@ -55,12 +55,18 @@ img { display: block; max-width: 100%; height: auto; }
 .rules strong { display: block; color: var(--green); font-size: 1.125rem; }
 .rules span { color: var(--muted); }
 .build { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding-block: 40px 72px; }
+.plan { padding-block: 32px 24px; }
+.plan ol { list-style: none; margin: 32px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.plan li li { padding-block: 12px; border-top: 1px solid var(--line); }
+.plan ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.plan h3 { font-size: 1.125rem; letter-spacing: 0; color: var(--blue); }
 .build > div { display: grid; gap: 16px; align-content: start; }
 pre { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font: .9375rem/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
 footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: .9375rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 @media (max-width: 800px) {
   .feature, .feature.turned, .build, .rules { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .plan ol { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .feature { padding-block: 36px; }
   .feature.turned > div { order: 0; }
   .hero { padding-block: 24px; }
@@ -140,6 +146,33 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
         <li><strong>In doubt, it does nothing</strong><span>If macOS gives no clear answer, Spacio leaves the item alone and tells you why.</span></li>
       </ul>
     </div>
+  </section>
+
+  <section class="wrap plan" id="roadmap">
+    <h2>What comes next</h2>
+    <ol>
+      <li>
+        <h3>Now</h3>
+        <ul>
+          <li>Try archiving and parking apps on a real NAS. So far this was tested with made-up files.</li>
+          <li>Have native speakers review the translations.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Next</h3>
+        <ul>
+          <li>Move a whole project to a NAS in one go.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Later</h3>
+        <ul>
+          <li>Windows and Linux, once the Mac version has proven itself on real disks.</li>
+          <li>Perhaps a ready-made download. That is not decided yet.</li>
+        </ul>
+      </li>
+    </ol>
+    <p>There are no dates, and the order can change. <a href="https://github.com/incedo/spacio/blob/main/ROADMAP.md">See the full list</a></p>
   </section>
 
   <section class="wrap build" id="build">

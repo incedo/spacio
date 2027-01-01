@@ -63,6 +63,10 @@ language has been reviewed by a native speaker yet, so corrections are very welc
 
 Third-party components and their licences are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## What comes next
+
+The plans are in [ROADMAP.md](ROADMAP.md).
+
 ## Licence
 
 Spacio is available under the [Apache License 2.0](LICENSE).
