@@ -135,7 +135,8 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
      * openstaat.
      */
     fun worktreeItem(project: Project): CleanItem {
-        fun quote(path: String) = "'" + path.replace("'", "'\\''") + "'"
+        // De opdrachtprompt van Windows kent alleen dubbele aanhalingstekens, en die kunnen daar niet in een pad staan.
+        fun quote(path: String) = if (Os.current == Os.Windows) "\"$path\"" else "'" + path.replace("'", "'\\''") + "'"
         val main = project.worktreeOf!!
         return CleanItem(
             path = project.path, group = CleanGroup.Worktrees, title = plain(project.path.substringAfterLast('/')),

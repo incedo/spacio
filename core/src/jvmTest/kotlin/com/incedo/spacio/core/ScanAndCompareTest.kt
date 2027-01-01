@@ -39,6 +39,8 @@ class ScanAndCompareTest {
 
     @Test
     fun toegewezenRuimteStaatLosVanGrootte() = runBlocking {
+        // Windows laat zulke lege stukken alleen weg als een programma daarom vraagt. Zie WindowsTest.
+        onlyOn(Os.Mac, Os.Linux)
         java.io.RandomAccessFile(folders.mac.resolve("ijl.bin").toFile(), "rw").use { it.setLength(50_000_000) }
         val file = scanner.scan(folders.mac).files.single()
         assertEquals(50_000_000, file.size)
@@ -185,8 +187,8 @@ class ScanAndCompareTest {
         assertEquals(3, scan.fileCount)
         val tree = FileTree.build(scan, Comparison(), folders.rules)
         assertEquals(scan.totalAllocated, tree.bytes)
-        assertFalse(tree.find("${folders.mac}/app/node_modules")!!.selectable)
-        assertTrue(tree.find("${folders.mac}/map")!!.selectable)
+        assertFalse(tree.find("${folders.mac.slashed()}/app/node_modules")!!.selectable)
+        assertTrue(tree.find("${folders.mac.slashed()}/map")!!.selectable)
     }
 
     @Test

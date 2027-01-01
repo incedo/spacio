@@ -56,7 +56,7 @@ internal object WindowsStat {
         Item(
             name = path.substringAfterLast('/'), type = type, device = detail.getInt(VOLUME),
             inode = (detail.getInt(44).toLong() shl 32) or (detail.getInt(48).toLong() and LOW),
-            links = detail.getInt(40), size = size, allocated = allocated(path, flags, type, null) ?: size,
+            links = detail.getInt(40), size = size, allocated = allocated(path, flags, type, reserved(handle)) ?: size,
             modifiedMillis = millis((detail.getInt(24).toLong() shl 32) or (detail.getInt(20).toLong() and LOW)),
             cloudOnly = isCloudOnly(flags),
         )
@@ -66,6 +66,12 @@ internal object WindowsStat {
 
     private fun detail(handle: Pointer): Memory? =
         details.get().takeIf { WindowsApi.kernel.GetFileInformationByHandle(handle, it) }
+
+    /** De ruimte die een gewoon bestand op de schijf inneemt. */
+    private fun reserved(handle: Pointer): Long? {
+        val answer = Memory(24)
+        return if (WindowsApi.kernel.GetFileInformationByHandleEx(handle, SIZES, answer, 24)) answer.getLong(0) else null
+    }
 
     private fun tag(handle: Pointer): Int {
         val answer = Memory(8)
@@ -107,7 +113,8 @@ internal object WindowsStat {
     private const val LOW = 0xffffffffL
     private const val EPOCH = 116_444_736_000_000_000L
 
-    // FileIdBothDirectoryInfo en FileAttributeTagInfo
+    // FileStandardInfo, FileIdBothDirectoryInfo en FileAttributeTagInfo
+    private const val SIZES = 1
     private const val FOLDER_ENTRIES = 10
     private const val TAG = 9
     private const val NO_MORE_FILES = 18

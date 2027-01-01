@@ -32,7 +32,7 @@ class TrustTest {
         assertFailsWith<CheckFailed> { runBlocking { block() } }.explanation.nl
     private fun entry(path: Path) = runBlocking { Scanner(home = home.slashed()).scan(home) }.files.single {
         it.path ==
-            path.toString()
+            path.slashed()
     }
     private fun app() {
         file("app/package.json")

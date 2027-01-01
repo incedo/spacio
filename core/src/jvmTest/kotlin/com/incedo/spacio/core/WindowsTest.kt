@@ -103,6 +103,17 @@ class WindowsTest {
     }
 
     @Test
+    fun wissenVolgtGeenJunction() {
+        val outside = file("buiten/blijft.txt")
+        val folder = home.resolve("tijdelijk").createDirectories()
+        ProcessBuilder("cmd", "/c", "mklink", "/J", folder.resolve("naar-buiten").toString(), outside.parent.toString())
+            .start().waitFor(10, TimeUnit.SECONDS)
+        assertTrue(folder.resolve("naar-buiten/blijft.txt").exists())
+        folder.deleteTree()
+        assertTrue(!folder.exists() && outside.exists())
+    }
+
+    @Test
     fun langPadEnSamengedruktBestand() {
         val deep = file((1..12).joinToString("/") { "een-map-met-een-lange-naam-$it" } + "/x.txt")
         assertTrue(deep.toString().length > 300)

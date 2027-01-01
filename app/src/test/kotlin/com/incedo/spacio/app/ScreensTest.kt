@@ -109,7 +109,10 @@ class ScreensTest {
     private fun file(path: String, text: String) = base.resolve(path).let {
         it.parent.createDirectories()
         it.writeText(text)
-        Files.setLastModifiedTime(it, FileTime.fromMillis(System.currentTimeMillis() - 400 * DAY_MILLIS))
+        val time = FileTime.fromMillis(System.currentTimeMillis() - 400 * DAY_MILLIS)
+        // De Mac zet de aanmaakdatum zelf terug, maar Windows niet.
+        Files.getFileAttributeView(it, java.nio.file.attribute.BasicFileAttributeView::class.java)
+            .setTimes(time, null, if (Os.current == Os.Windows) time else null)
     }
 
     private val actions = object : FileActions {
@@ -396,10 +399,13 @@ class ScreensTest {
         assertTrue(model.cleaning.choice.isEmpty(), "Er mag niets vooraf gekozen zijn")
         runOnIdle { ui.openGroups = setOf(CleanGroup.Projects, CleanGroup.AiModels) }
         press("webshop: node_modules")
-        onNodeWithText(
-            "${if (Os.current == Os.Mac) "macOS" else "Linux"} liet de app niet overal kijken",
-            substring = true,
-        ).assertExists()
+        // Op Windows maakt deze test geen afgeschermde map.
+        if (Os.current != Os.Windows) {
+            onNodeWithText(
+                "${if (Os.current == Os.Mac) "macOS" else "Linux"} liet de app niet overal kijken",
+                substring = true,
+            ).assertExists()
+        }
         shot("17-opruimen")
         press("Kopieer vraag voor je AI-assistent")
         assertTrue(opened.last().contains("node_modules"))

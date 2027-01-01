@@ -15,7 +15,7 @@ object Qsync {
 
     /** De mappen aan de kant van de NAS, zoals /data. Het eerste deel is de naam van de gedeelde map. */
     fun remoteFolders(home: String): Set<String> = paths(home).filterTo(HashSet()) {
-        !it.startsWith("/Users/") &&
+        it.startsWith("/") && !it.startsWith("/Users/") &&
             !it.startsWith("/Volumes") && !isWithin(it, home) && it.length > 1
     }
 
@@ -35,8 +35,11 @@ object Qsync {
 
     private fun read(file: Path): Set<String> {
         val strings = readPlist(file).getElementsByTagName("string")
-        return (0 until strings.length).map { strings.item(it).textContent }.filter { it.startsWith("/") }.mapTo(
+        return (0 until strings.length).map { strings.item(it).textContent }.filter {
+            it.startsWith("/") ||
+                Path(it).isAbsolute
+        }.mapTo(
             HashSet(),
-        ) { it.trimEnd('/').ifEmpty { "/" } }
+        ) { (if (Os.current == Os.Windows) Path(it).slashed() else it).trimEnd('/').ifEmpty { "/" } }
     }
 }

@@ -213,7 +213,11 @@ class CleanerTest {
         val result = find()
         val tree = result.items.single { it.group == CleanGroup.Worktrees }
         assertEquals("taak", tree.title.nl)
-        assertEquals("git -C '$home/app' worktree remove '$home/app/.claude/worktrees/taak'", tree.toolCommand)
+        val quote = if (Os.current == Os.Windows) '"' else '\''
+        assertEquals(
+            "git -C $quote$root/app$quote worktree remove $quote$root/app/.claude/worktrees/taak$quote",
+            tree.toolCommand,
+        )
         assertNotNull(result.at("app/.claude/worktrees/taak/node_modules"))
         assertTrue(".env" in tree.caution.nl && "branch" !in tree.caution.nl)
         git("-C", "$root/app/.claude/worktrees/taak", "checkout", "--detach")

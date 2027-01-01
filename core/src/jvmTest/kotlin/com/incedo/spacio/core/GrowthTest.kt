@@ -116,6 +116,8 @@ class GrowthTest {
                 space.purgeable,
             )}",
         )
+        // Windows telt de Prullenbak zelf, en die is niet na te maken. Zie WindowsTest.
+        if (Os.current == Os.Windows) return home.deleteTree()
         assertEquals(0, MacSpace.trashBytes(home.slashed()))
         Files.write(
             Files.createDirectories(

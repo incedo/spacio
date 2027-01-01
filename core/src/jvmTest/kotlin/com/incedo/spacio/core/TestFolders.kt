@@ -36,7 +36,7 @@ class TestFolders : AutoCloseable {
         val file = folder.resolve(path)
         file.parent.createDirectories()
         file.writeBytes(content.toByteArray())
-        Files.setLastModifiedTime(file, FileTime.fromMillis(System.currentTimeMillis() - ageDays * DAY_MILLIS))
+        file.setAge(System.currentTimeMillis() - ageDays * DAY_MILLIS)
         return file
     }
 
@@ -49,4 +49,11 @@ class TestFolders : AutoCloseable {
         store.close()
         base.deleteTree()
     }
+}
+
+/** Maakt een bestand ouder. De Mac zet de aanmaakdatum dan zelf terug, maar Windows niet. */
+fun Path.setAge(millis: Long) {
+    val time = FileTime.fromMillis(millis)
+    Files.getFileAttributeView(this, java.nio.file.attribute.BasicFileAttributeView::class.java)
+        .setTimes(time, null, if (Os.current == Os.Windows) time else null)
 }
