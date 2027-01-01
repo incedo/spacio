@@ -26,6 +26,7 @@ class Scanner(
     private val smallFileBytes: Long = 0,
     private val now: () -> Long = System::currentTimeMillis,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(PARALLEL),
+    private val freeSpace: (Path) -> Long = { Files.getFileStore(it).usableSpace },
 ) {
     private class Bucket {
         val bytes = AtomicLong()
@@ -153,7 +154,7 @@ class Scanner(
             unreadable = run.unreadable.sorted(),
             skippedLinks = run.links.get(),
             finishedAtMillis = now(),
-            freeBytes = Files.getFileStore(root).usableSpace,
+            freeBytes = freeSpace(root),
             projects = run.projects.toSet(),
             synced = run.synced,
         )

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacio: see what fills your Mac, and clean up safely</title>
+<meta name="description" content="Spacio is a free, open source Mac app that shows where your disk space goes, explains what each item is, and helps you clean up without surprises.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Spacio">
+<meta property="og:description" content="See what fills your Mac, and clean up safely. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://incedo.github.io/spacio/">
+<meta property="og:image" content="https://incedo.github.io/spacio/images/overview.jpg">
+<link rel="icon" href="images/icon.png">
+<style>
+:root {
+  --page: #fff; --panel: #f3f5f9; --text: #1d1d1f; --muted: #5a5a62; --line: #dcdce0;
+  --blue: #0a63c7; --on-blue: #fff; --green: #0b6b50; --shadow: 0 24px 60px -24px rgb(20 50 100 / .35);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #17171a; --panel: #212126; --text: #f2f2f4; --muted: #b0b0b8; --line: #3a3a40;
+    --blue: #6aabff; --on-blue: #07203f; --green: #55cfa8; --shadow: 0 24px 60px -20px rgb(0 0 0 / .7);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--blue); }
+a:focus-visible, pre:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); font-weight: 750; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 700; }
+p { margin: 0; max-width: 62ch; }
+img { display: block; max-width: 100%; height: auto; }
+.top { display: flex; align-items: center; gap: 12px; padding-block: 20px; font-weight: 650; }
+.top img { width: 40px; height: 40px; }
+.top a { margin-left: auto; font-weight: 500; }
+.hero { padding-block: 48px 40px; display: grid; gap: 24px; }
+.hero h1 { max-width: 15ch; }
+.lead { font-size: 1.25rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.button { padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--text); }
+.button.main { background: var(--blue); color: var(--on-blue); border-color: var(--blue); }
+.button:hover { filter: brightness(1.08); }
+.shot { border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); width: 100%; }
+.note { font-size: .9375rem; color: var(--muted); margin-top: 14px; }
+.feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px; align-items: center; padding-block: 56px; }
+.feature > div { display: grid; gap: 14px; }
+.feature p { color: var(--muted); }
+.feature.turned > div { order: 2; }
+.feature.turned { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.band { background: var(--panel); padding-block: 72px; margin-block: 40px; }
+.rules { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; }
+.rules strong { display: block; color: var(--green); font-size: 1.125rem; }
+.rules span { color: var(--muted); }
+.build { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding-block: 40px 72px; }
+.build > div { display: grid; gap: 16px; align-content: start; }
+pre { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font: .9375rem/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
+footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: .9375rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+@media (max-width: 800px) {
+  .feature, .feature.turned, .build, .rules { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .feature { padding-block: 36px; }
+  .feature.turned > div { order: 0; }
+  .hero { padding-block: 24px; }
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <img src="images/icon.png" alt="" width="40" height="40"> Spacio
+  <a href="https://github.com/incedo/spacio">GitHub</a>
+</header>
+<main>
+  <section class="wrap hero">
+    <h1>See what fills your Mac</h1>
+    <p class="lead">Spacio shows where your disk space goes and what each item is. It tells you whether it can go and how to get it back, so you don’t need to know how macOS works.</p>
+    <div class="actions">
+      <a class="button main" href="#build">Build it yourself</a>
+      <a class="button" href="https://github.com/incedo/spacio">View the code</a>
+    </div>
+  </section>
+  <div class="wrap">
+    <picture>
+      <source srcset="images/overview-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img class="shot" src="images/overview.jpg" width="2400" height="1560" alt="The Spacio overview: 61 GB free of 494 GB, and 22 GB that can safely go, with a list of what takes up space.">
+    </picture>
+    <p class="note">All pictures on this page show made-up files.</p>
+  </div>
+
+  <section class="wrap feature">
+    <div>
+      <h2>Clean up what comes back by itself</h2>
+      <p>Packages, build results, caches, AI models and old installers. Spacio recognises them by what is around them, and says which ones you can download or build again.</p>
+    </div>
+    <picture>
+      <source srcset="images/cleanup-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img class="shot" loading="lazy" src="images/cleanup.jpg" width="2400" height="1560" alt="The Clean up screen with packages and build results per project, each marked as safe to remove.">
+    </picture>
+  </section>
+  <section class="wrap feature turned">
+    <div>
+      <h2>Look inside every folder</h2>
+      <p>As a map, as rings or as a list. Well-known folders come with an explanation, and folders that belong to macOS or an app are locked.</p>
+    </div>
+    <picture>
+      <source srcset="images/rings-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img class="shot" loading="lazy" src="images/rings.jpg" width="2400" height="1560" alt="The Disk space screen with the home folder drawn as rings, next to a list of folders by size.">
+    </picture>
+  </section>
+  <section class="wrap feature">
+    <div>
+      <h2>Find real duplicates</h2>
+      <p>Files only count as identical after every byte was compared. You choose which copy stays, or let the copies share their space and keep them all.</p>
+    </div>
+    <picture>
+      <source srcset="images/duplicates-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img class="shot" loading="lazy" src="images/duplicates.jpg" width="2400" height="1560" alt="The Duplicate files screen with three copies of one video and a suggestion for which copy to keep.">
+    </picture>
+  </section>
+  <section class="wrap feature turned">
+    <div>
+      <h2>Know what an app really takes</h2>
+      <p>An app often keeps more in the background than it weighs itself. Remove it with its data, or park both on your NAS and put them back later.</p>
+    </div>
+    <picture>
+      <source srcset="images/apps-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img class="shot" loading="lazy" src="images/apps.jpg" width="2400" height="1560" alt="The Apps screen showing an app of 3 GB with 4 GB of data and 2.5 GB of cache.">
+    </picture>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Careful with your files</h2>
+      <ul class="rules">
+        <li><strong>Cleaning up goes to the Trash</strong><span>Spacio never empties it, and nothing is selected in advance.</span></li>
+        <li><strong>Checked again at the last moment</strong><span>If something changed or a program is using it, it stays.</span></li>
+        <li><strong>Nothing goes to the internet</strong><span>Advice comes from fixed rules, or from an Ollama model on your own Mac.</span></li>
+        <li><strong>In doubt, it does nothing</strong><span>If macOS gives no clear answer, Spacio leaves the item alone and tells you why.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap build" id="build">
+    <div>
+      <h2>Build it yourself</h2>
+      <p>There is no ready-made download yet. You need a Mac with Apple Silicon and JDK 21. The last command puts Spacio in your Applications folder.</p>
+      <pre tabindex="0"><code>git clone https://github.com/incedo/spacio.git
+cd spacio
+scripts/build-app.sh</code></pre>
+    </div>
+    <div>
+      <h2>Help out</h2>
+      <p>Spacio speaks all 24 official languages of the EU, but so far only Dutch was checked by a native speaker. Corrections are very welcome, and so are bug reports and code.</p>
+      <p><a href="https://github.com/incedo/spacio/blob/main/CONTRIBUTING.md">How to contribute</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Free and open source under the Apache License 2.0</span>
+    <a href="https://github.com/incedo/spacio/blob/main/SECURITY.md">Report a security problem</a>
+  </div>
+</footer>
+</body>
+</html>

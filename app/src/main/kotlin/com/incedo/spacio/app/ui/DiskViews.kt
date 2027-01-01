@@ -33,7 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -58,6 +57,7 @@ import com.incedo.spacio.core.FileTree
 import com.incedo.spacio.core.Message
 import com.incedo.spacio.core.Node
 import com.incedo.spacio.core.ScanResult
+import com.incedo.spacio.core.Size
 import com.incedo.spacio.core.ViewFilter
 import com.incedo.spacio.core.msg
 import com.incedo.spacio.core.rings
@@ -67,6 +67,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlin.math.atan2
 import kotlin.math.hypot
+import androidx.compose.ui.geometry.Size as DrawSize
 
 private const val FOLDERS = 14
 private const val INSIDE = 12
@@ -388,7 +389,7 @@ fun Rings(
                         (arc.sweep - gap).toFloat(),
                         false,
                         topLeft = Offset(center.x - middle, center.y - middle),
-                        size = Size(middle * 2, middle * 2),
+                        size = DrawSize(middle * 2, middle * 2),
                         alpha = if (inside) 1f else .35f,
                         style = Stroke(width - 2 * density),
                     )

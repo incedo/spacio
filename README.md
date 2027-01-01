@@ -2,7 +2,9 @@
 
 A native Mac app that shows where your disk space goes and helps you clean up, even if you know little about how macOS
 works. For every item it explains what it is, whether it can go, and how to get it back. Built with Kotlin Multiplatform
-and Compose. [Nederlandse versie](README.nl.md)
+and Compose. [Website](https://incedo.github.io/spacio/) · [Nederlandse versie](README.nl.md)
+
+![The Spacio overview, with made-up files](docs/images/overview.jpg)
 
 ## What it does
 
@@ -37,6 +39,7 @@ You need a Mac with Apple Silicon and JDK 21.
 | `./gradlew :app:run` | Starts the app from source |
 | `scripts/build-app.sh` | Builds the app, signs it and puts it in `/Applications` |
 | `scripts/try.sh` | Starts the built app with made-up files, away from your own |
+| `scripts/site-screens.sh` | Makes the pictures for the website in `docs` again, with made-up files |
 | `scripts/check.sh` | Runs every check: style, tests, coverage and a scan for leaked secrets |
 
 Spacio asks for Full Disk Access when it starts. macOS ties that permission to the signature. With an Apple Development

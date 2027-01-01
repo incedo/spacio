@@ -91,4 +91,9 @@ class ArchitectureTest {
             screens.filter { file -> file.readLines().any(actions::matches) }.map { it.name }.toList(),
         )
     }
+
+    /** Compose heeft ook een Size. Die belandt anders ongemerkt als "Size(0.0, 0.0)" in een tekst. */
+    @Test
+    fun deGrootteVanComposeHeeftEenEigenNaam() =
+        assertEquals(emptySet(), filesWith("""^import androidx\.compose\.ui\.geometry\.(Size|\*)$"""))
 }

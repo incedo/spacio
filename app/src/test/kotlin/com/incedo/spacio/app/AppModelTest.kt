@@ -74,7 +74,8 @@ class AppModelTest {
     }
 
     private fun AppModel.await() {
-        val end = System.currentTimeMillis() + 10_000
+        // Ruim, want op een drukke Mac kan de eerste test lang op gang komen.
+        val end = System.currentTimeMillis() + 60_000
         while (isBusy) {
             check(System.currentTimeMillis() < end) { "Duurt te lang: ${tasks.progress}" }
             Thread.sleep(5)
@@ -233,7 +234,8 @@ class AppModelTest {
     }
 
     private fun until(what: String, done: () -> Boolean) {
-        val end = System.currentTimeMillis() + 10_000
+        // Ruim, want op een drukke Mac kan de eerste test lang op gang komen.
+        val end = System.currentTimeMillis() + 60_000
         while (!thread.submit<Boolean> { done() }.get()) {
             check(System.currentTimeMillis() < end) { "Duurt te lang: $what" }
             Thread.sleep(5)
