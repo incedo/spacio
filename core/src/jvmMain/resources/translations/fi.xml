@@ -259,6 +259,7 @@
     <string name="button.give_access">Anna käyttöoikeus</string>
     <string name="button.ignore">Ohita</string>
     <string name="button.in_finder">Finderissa</string>
+    <string name="button.in_finder.pc">Kansiossa</string>
     <string name="button.make_package">Tee paketti</string>
     <string name="button.move_to_trash">Siirrä roskakoriin</string>
     <string name="button.never">Älä koskaan siivoa</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Säilytä kaikki, jaa tila</string>
     <string name="button.show">Näytä</string>
     <string name="button.show_in_finder">Näytä Finderissa</string>
+    <string name="button.show_in_finder.pc">Näytä kansiossa</string>
     <string name="button.show_on_map">Näytä kartalla</string>
     <string name="button.stays_on_mac">Jää Maciin</string>
     <string name="button.stop">Lopeta</string>
@@ -720,6 +722,7 @@
     <string name="link.no_folder">Kohteeseen %1$s ei voi luoda kansiota. Tarkista, saatko kirjoittaa sinne.</string>
     <string name="link.other">Toinen kansio</string>
     <string name="link.password">macOS kysyy nimeä ja salasanaa ja voi tallentaa ne avainnippuun. %1$s ei näe niitä. Qsyncin kansio ei sovi, koska se jää myös Maciin.</string>
+    <string name="link.password.pc">Järjestelmä kysyy nimeä ja salasanaa ja voi tallentaa ne. %1$s ei näe niitä. Qsyncin kansio ei sovi, koska se jää myös tietokoneelle.</string>
     <string name="link.share">%1$s palvelimella %2$s</string>
     <string name="link.why">Tämä toimii jaetun kansion kautta. Sen jälkeen tiedosto on vain NASissa, joten Mac saa todella tilaa takaisin.</string>
 

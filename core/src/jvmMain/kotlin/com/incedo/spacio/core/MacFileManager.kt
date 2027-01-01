@@ -98,6 +98,7 @@ internal object MacClone {
      * niet weet.
      */
     fun privateBytes(path: String): Long? {
+        if (Os.current != Os.Mac) return null
         val wanted = Memory(24).apply {
             clear()
             setShort(0, 5)

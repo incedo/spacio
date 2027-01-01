@@ -259,6 +259,7 @@
     <string name="button.give_access">Donner l’accès</string>
     <string name="button.ignore">Ignorer</string>
     <string name="button.in_finder">Dans le Finder</string>
+    <string name="button.in_finder.pc">Dans le dossier</string>
     <string name="button.make_package">Créer le paquet</string>
     <string name="button.move_to_trash">Placer dans la corbeille</string>
     <string name="button.never">Ne jamais nettoyer</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Tout garder, partager l’espace</string>
     <string name="button.show">Afficher</string>
     <string name="button.show_in_finder">Afficher dans le Finder</string>
+    <string name="button.show_in_finder.pc">Afficher dans le dossier</string>
     <string name="button.show_on_map">Voir sur la carte</string>
     <string name="button.stays_on_mac">Reste sur le Mac</string>
     <string name="button.stop">Arrêter</string>
@@ -720,6 +722,7 @@
     <string name="link.no_folder">Impossible de créer un dossier sur %1$s. Vérifiez que vous avez le droit d’y écrire.</string>
     <string name="link.other">Autre dossier</string>
     <string name="link.password">macOS demande votre nom et votre mot de passe et peut les garder dans le trousseau. %1$s ne les voit pas. Un dossier de Qsync ne convient pas, car il reste aussi sur votre Mac.</string>
+    <string name="link.password.pc">Le système demande votre nom et votre mot de passe et peut les garder. %1$s ne les voit pas. Un dossier de Qsync ne convient pas, car il reste aussi sur votre ordinateur.</string>
     <string name="link.share">%1$s sur %2$s</string>
     <string name="link.why">Cela passe par un dossier partagé. Ensuite, un fichier n’est plus que sur le NAS, et votre Mac récupère vraiment de l’espace.</string>
 

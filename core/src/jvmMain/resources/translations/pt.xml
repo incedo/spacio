@@ -259,6 +259,7 @@
     <string name="button.give_access">Dar acesso</string>
     <string name="button.ignore">Ignorar</string>
     <string name="button.in_finder">No Finder</string>
+    <string name="button.in_finder.pc">Na pasta</string>
     <string name="button.make_package">Criar pacote</string>
     <string name="button.move_to_trash">Mover para o Lixo</string>
     <string name="button.never">Nunca limpar</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Manter tudo, partilhar o espaço</string>
     <string name="button.show">Mostrar</string>
     <string name="button.show_in_finder">Mostrar no Finder</string>
+    <string name="button.show_in_finder.pc">Mostrar na pasta</string>
     <string name="button.show_on_map">Mostrar no mapa</string>
     <string name="button.stays_on_mac">Fica no Mac</string>
     <string name="button.stop">Parar</string>
@@ -720,6 +722,7 @@
     <string name="link.no_folder">Não é possível criar uma pasta em %1$s. Verifique se tem permissão para escrever aí.</string>
     <string name="link.other">Outra pasta</string>
     <string name="link.password">O macOS pede o seu nome e palavra-passe e pode guardá-los no Porta-chaves. A app %1$s não os vê. Uma pasta do Qsync não serve, porque também fica no Mac.</string>
+    <string name="link.password.pc">O sistema pede o seu nome e palavra-passe e pode guardá-los. A app %1$s não os vê. Uma pasta do Qsync não serve, porque também fica no computador.</string>
     <string name="link.share">%1$s em %2$s</string>
     <string name="link.why">Funciona através de uma pasta partilhada. Depois, um ficheiro fica só no NAS, por isso o Mac recupera mesmo espaço.</string>
 

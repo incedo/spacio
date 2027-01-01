@@ -167,6 +167,7 @@ class SyncFoldersTest {
 
     @Test
     fun ruimteDelenStaatInHetOverzichtEnKanTerug() = runBlocking {
+        onlyOn(Os.Mac)
         val content = "x".repeat(400_000)
         val keep = folders.file(folders.mac, "a.bin", content)
         val extra = folders.file(folders.mac, "b.bin", content)
@@ -211,6 +212,7 @@ class SyncFoldersTest {
 
     @Test
     fun kenmerkenZijnOokOpEenIntelMacTeLezen() {
+        onlyOn(Os.Mac)
         assertEquals("lstat", MacStat.functionName("aarch64"))
         assertEquals("lstat\$INODE64", MacStat.functionName("x86_64"))
         assertFailsWith<java.io.IOException> { MacStat.read(Path.of("$home/bestaat-niet"), 0) }

@@ -37,8 +37,7 @@ class Scanner(
      * In deze mappen staat van alles door elkaar. Eén los projectbestand maakt ze nog geen project, anders zou je hele
      * thuismap op slot gaan.
      */
-    private val general =
-        setOf(home) + listOf("Desktop", "Documents", "Downloads", "Movies", "Music", "Pictures").map { "$home/$it" }
+    private val general = UserFolders(home).all
 
     private inner class Run(val scope: CoroutineScope, val root: String, val onProgress: (Int) -> Unit) {
         val files = ConcurrentLinkedQueue<FileEntry>()

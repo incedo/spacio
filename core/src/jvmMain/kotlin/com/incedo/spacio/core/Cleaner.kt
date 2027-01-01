@@ -172,8 +172,34 @@ class Cleaner(
                 "RustRover", "DataSpell", "Fleet",
             )
 
-        /** Namen van geopende apps, zoals ze in hun .app-map heten. */
+        /** Namen van geopende apps, zoals ze in [KnownPlace.app] heten. */
         fun runningApps(): Set<String> = ProcessHandle.allProcesses().map { it.info().command().orElse("") }.toList()
-            .filter { ".app/" in it }.mapTo(HashSet()) { it.substringBefore(".app/").substringAfterLast('/') }
+            .let { programs ->
+                if (Os.current == Os.Mac) {
+                    programs.filter { ".app/" in it }
+                        .mapTo(HashSet()) { it.substringBefore(".app/").substringAfterLast('/') }
+                } else {
+                    programs.mapNotNullTo(HashSet(), ::appOf)
+                }
+            }
+
+        /** Buiten de Mac heeft een programma geen app-map, dus daar zegt het pad welke app het is. */
+        internal fun appOf(program: String): String? {
+            val parts = program.replace('\\', '/').lowercase().split('/')
+            val name = parts.last().removeSuffix(".exe")
+            return programs[name] ?: when {
+                parts.any { it.startsWith("android-studio") } -> "Android Studio"
+                parts.any { it == "jetbrains" || it.startsWith("idea-") || it.startsWith("pycharm-") } -> "JetBrains"
+                else -> null
+            }
+        }
+
+        private val programs = mapOf(
+            "code" to "Visual Studio Code", "cursor" to "Cursor", "windsurf" to "Windsurf",
+            "antigravity" to "Antigravity", "lm-studio" to "LM Studio", "lm studio" to "LM Studio",
+            "idea" to "JetBrains", "pycharm" to "JetBrains", "webstorm" to "JetBrains", "goland" to "JetBrains",
+            "clion" to "JetBrains", "rider" to "JetBrains", "datagrip" to "JetBrains", "phpstorm" to "JetBrains",
+            "rubymine" to "JetBrains", "rustrover" to "JetBrains", "studio" to "Android Studio",
+        )
     }
 }

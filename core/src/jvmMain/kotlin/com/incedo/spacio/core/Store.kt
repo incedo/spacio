@@ -213,6 +213,7 @@ class Store(file: Path) :
             return removals().first { it.trashedPath == trashed.toString() }
         } catch (_: java.sql.SQLException) {
             val back = runCatching { java.nio.file.Files.move(trashed, path) }.isSuccess
+            if (back) trash.restored(trashed)
             throw CheckFailed(
                 if (back) {
                     msg("trash.no_register", title)

@@ -153,7 +153,9 @@ private fun Sidebar(model: AppModel, ui: UiState) {
             Modifier.weight(1f).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            for ((section, screens) in Screen.entries.groupBy { it.section }) {
+            for ((section, screens) in Screen.entries.filter { it != Screen.Apps || model.apps.isSupported }.groupBy {
+                it.section
+            }) {
                 Strong(
                     text(section),
                     Modifier.padding(start = 12.dp, top = 9.dp, bottom = 3.dp),

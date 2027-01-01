@@ -248,7 +248,7 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
             if (Files.exists(folder.resolve(".git"), LinkOption.NOFOLLOW_LINKS)) {
                 // Zonder fsmonitor, want die instelling kan een programma uit de map zelf starten.
                 val command = listOf(
-                    "/usr/bin/git",
+                    GitCheck.program,
                     "-c",
                     "core.fsmonitor=false",
                     "-C",

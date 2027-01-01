@@ -259,6 +259,7 @@
     <string name="button.give_access">Дай достъп</string>
     <string name="button.ignore">Пренебрегни</string>
     <string name="button.in_finder">Във Finder</string>
+    <string name="button.in_finder.pc">В папката</string>
     <string name="button.make_package">Направи пакет</string>
     <string name="button.move_to_trash">Премести в кошчето</string>
     <string name="button.never">Никога не почиствай</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Запази всичко, общо място</string>
     <string name="button.show">Покажи</string>
     <string name="button.show_in_finder">Покажи във Finder</string>
+    <string name="button.show_in_finder.pc">Покажи в папката</string>
     <string name="button.show_on_map">Покажи на картата</string>
     <string name="button.stays_on_mac">Остава на Mac</string>
     <string name="button.stop">Спри</string>
@@ -720,6 +722,7 @@
     <string name="link.no_folder">На %1$s не може да се създаде папка. Проверете дали имате право да пишете там.</string>
     <string name="link.other">Друга папка</string>
     <string name="link.password">macOS иска името и паролата ви и може да ги запази в Keychain. %1$s не ги вижда. Папка от Qsync не е подходяща, защото остава и на Mac.</string>
+    <string name="link.password.pc">Системата иска името и паролата ви и може да ги запази. %1$s не ги вижда. Папка от Qsync не е подходяща, защото остава и на компютъра.</string>
     <string name="link.share">%1$s на %2$s</string>
     <string name="link.why">Това работи чрез споделена папка. След това файлът е само на NAS, така че Mac наистина получава място обратно.</string>
 

@@ -295,6 +295,7 @@
     <string name="button.give_access">Agħti aċċess</string>
     <string name="button.ignore">Injora</string>
     <string name="button.in_finder">Fil-Finder</string>
+    <string name="button.in_finder.pc">Fil-folder</string>
     <string name="button.make_package">Agħmel pakkett</string>
     <string name="button.move_to_trash">Ċaqlaq għaż-Żibel</string>
     <string name="button.never">Qatt tnaddaf</string>
@@ -326,6 +327,7 @@
     <string name="button.share_space">Żomm kollox, aqsam l-ispazju</string>
     <string name="button.show">Uri</string>
     <string name="button.show_in_finder">Uri fil-Finder</string>
+    <string name="button.show_in_finder.pc">Uri fil-folder</string>
     <string name="button.show_on_map">Uri fuq il-mappa</string>
     <string name="button.stays_on_mac">Jibqa' fuq il-Mac</string>
     <string name="button.stop">Waqqaf</string>
@@ -810,6 +812,7 @@
     <string name="link.no_folder">Ma jistax jinħoloq folder f'%1$s. Iċċekkja jekk għandekx permess tikteb hemm.</string>
     <string name="link.other">Folder ieħor</string>
     <string name="link.password">macOS jitlob ismek u l-password u jista' jaħżinhom f'Keychain. %1$s ma tarahomx. Folder ta' Qsync mhux adattat, għax jibqa' wkoll fuq il-Mac.</string>
+    <string name="link.password.pc">Is-sistema titlob ismek u l-password u tista' taħżinhom. %1$s ma tarahomx. Folder ta' Qsync mhux adattat, għax jibqa' wkoll fuq il-kompjuter.</string>
     <string name="link.share">%1$s fuq %2$s</string>
     <string name="link.why">Dan jaħdem permezz ta' folder kondiviż. Wara, il-fajl jinsab biss fuq in-NAS, għalhekk il-Mac tassew jieħu lura l-ispazju.</string>
 

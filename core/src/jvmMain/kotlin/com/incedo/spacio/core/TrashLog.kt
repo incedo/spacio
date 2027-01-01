@@ -27,7 +27,10 @@ internal class TrashLog(
             try {
                 Files.move(source, target)
             } catch (failure: IOException) {
-                aside?.let { Files.move(it, target) }
+                aside?.let {
+                    Files.move(it, target)
+                    trash.restored(it)
+                }
                 throw failure
             }
         } catch (_: java.nio.file.NoSuchFileException) {
@@ -35,6 +38,7 @@ internal class TrashLog(
         } catch (_: IOException) {
             throw CheckFailed(msg("undo.refused", source.fileName))
         }
+        trash.restored(source)
         store.deleteRemoval(removal.id)
     }
 

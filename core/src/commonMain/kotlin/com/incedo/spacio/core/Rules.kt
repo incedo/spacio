@@ -88,11 +88,14 @@ object PathProtection {
         "Nextcloud",
     )
 
+    private val systemFolders = listOf(
+        "/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/private/var", "/opt",
+        "/etc", "/boot", "/lib", "/var", "/snap",
+    )
+
     fun of(path: String, home: String): Protection? {
-        if (listOf("/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/private/var", "/opt").any {
-                isWithin(path, it)
-            } &&
-            !isWithin(path, home) && !path.startsWith("/private/var/folders/")
+        if (systemFolders.any { isWithin(path, it) } && !isWithin(path, home) &&
+            !path.startsWith("/private/var/folders/")
         ) {
             return Protection.System
         }
@@ -102,7 +105,9 @@ object PathProtection {
         ) {
             return Protection.Synced
         }
-        if (isWithin(path, library) || isWithin(path, "$home/.Trash")) return Protection.System
+        if (listOf(library, "$home/.Trash", "$home/.local/share/Trash", "$home/snap").any { isWithin(path, it) }) {
+            return Protection.System
+        }
         for (part in path.split('/')) {
             if (part in projectInternals) return Protection.ProjectInternals
             if (part in synced || part.startsWith("OneDrive - ")) return Protection.Synced

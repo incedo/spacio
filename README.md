@@ -40,6 +40,7 @@ You need a Mac with Apple Silicon and JDK 21.
 | `scripts/build-app.sh` | Builds the app, signs it and puts it in `/Applications` |
 | `scripts/try.sh` | Starts the built app with made-up files, away from your own |
 | `scripts/site-screens.sh` | Makes the pictures for the website in `docs` again, with made-up files |
+| `./gradlew :app:packageDeb` | On Linux: makes an installation package. Linux support is still being tested |
 | `scripts/check.sh` | Runs every check: style, tests, coverage and a scan for leaked secrets |
 
 Spacio asks for Full Disk Access when it starts. macOS ties that permission to the signature. With an Apple Development

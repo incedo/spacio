@@ -283,6 +283,7 @@
     <string name="button.give_access">Przyznaj dostęp</string>
     <string name="button.ignore">Ignoruj</string>
     <string name="button.in_finder">W Finderze</string>
+    <string name="button.in_finder.pc">W folderze</string>
     <string name="button.make_package">Utwórz pakiet</string>
     <string name="button.move_to_trash">Przenieś do Kosza</string>
     <string name="button.never">Nigdy nie usuwaj</string>
@@ -314,6 +315,7 @@
     <string name="button.share_space">Zachowaj wszystko, współdziel miejsce</string>
     <string name="button.show">Pokaż</string>
     <string name="button.show_in_finder">Pokaż w Finderze</string>
+    <string name="button.show_in_finder.pc">Pokaż w folderze</string>
     <string name="button.show_on_map">Pokaż na mapie</string>
     <string name="button.stays_on_mac">Zostaje na Macu</string>
     <string name="button.stop">Zatrzymaj</string>
@@ -780,6 +782,7 @@
     <string name="link.no_folder">Nie można utworzyć folderu w %1$s. Sprawdź, czy masz tam prawo zapisu.</string>
     <string name="link.other">Inny folder</string>
     <string name="link.password">macOS pyta o nazwę i hasło i może je zachować w pęku kluczy. %1$s ich nie widzi. Folder Qsync się nie nadaje, bo zostaje też na Macu.</string>
+    <string name="link.password.pc">System pyta o nazwę i hasło i może je zachować. %1$s ich nie widzi. Folder Qsync się nie nadaje, bo zostaje też na komputerze.</string>
     <string name="link.share">%1$s na %2$s</string>
     <string name="link.why">Działa to przez folder udostępniony. Potem plik jest tylko na NAS, więc Mac naprawdę odzyskuje miejsce.</string>
 

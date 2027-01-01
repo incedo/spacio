@@ -28,8 +28,15 @@ object NasShares {
     /** Als [connected], maar stopt als macOS geen antwoord geeft. Voor controles waar "niets verbonden" iets toelaat. */
     fun connectedForSure(): List<NasShare> = read() ?: throw CheckFailed(msg("nas_no_answer"))
 
-    private fun read(): List<NasShare>? = Command.run("/sbin/mount", seconds = 5)?.takeIf { it.succeeded }
-        ?.output?.decodeToString()?.lines()?.mapNotNull(::parse)
+    private fun read(): List<NasShare>? = when (Os.current) {
+        Os.Mac -> Command.run("/sbin/mount", seconds = 5)?.takeIf { it.succeeded }
+            ?.output?.decodeToString()?.lines()?.mapNotNull(::parse)
+
+        Os.Linux -> LinuxShares.read()
+
+        // Nog niet gemaakt. Zonder antwoord gaat archiveren niet door.
+        Os.Windows -> null
+    }
 
     private val line = Regex("""^//(?:([^@/]*)@)?([^/]+)/(.+?) on (/.+) \((smbfs|afpfs)\b.*\)$""")
 
@@ -46,7 +53,7 @@ object NasShares {
         )
     }
 
-    private fun decode(text: String) =
+    internal fun decode(text: String) =
         runCatching { URLDecoder.decode(text.replace("+", "%2B"), Charsets.UTF_8) }.getOrDefault(text)
 
     /** Maakt van wat iemand intikt een adres dat Finder kan openen, of null als het geen servernaam is. */
@@ -93,6 +100,8 @@ object LastUse {
             view.read(OPENED, buffer)
             buffer.flip().getLong() * 1000
         }.getOrDefault(0L)
-        maxOf(times.lastModifiedTime().toMillis(), times.creationTime().toMillis(), opened)
+        // Op Linux krijgt een bestand bij elke kopie en na elke herinstallatie een nieuwe aanmaakdatum. Die zegt niets.
+        val placed = if (Os.current == Os.Linux) 0 else times.creationTime().toMillis()
+        maxOf(times.lastModifiedTime().toMillis(), placed, opened)
     }.getOrDefault(Long.MAX_VALUE / 2) // Niet te lezen betekent: niet voorstellen.
 }

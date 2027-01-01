@@ -33,7 +33,7 @@ internal object MacStat {
     class Info(val allocated: Long, val cloudOnly: Boolean)
 
     private val libC: LibC? =
-        if (System.getProperty("os.name").startsWith("Mac")) {
+        if (Os.current == Os.Mac) {
             val names = FunctionMapper { _, _ -> functionName(System.getProperty("os.arch")) }
             Native.load(
                 "c",
@@ -46,8 +46,11 @@ internal object MacStat {
     private val buffer = ThreadLocal.withInitial { Memory(STAT_BYTES) }
 
     fun read(path: Path, size: Long): Info {
+        if (libC == null) {
+            val item = if (LinuxStat.available) LinuxStat.item(path.toString(), "") else null
+            return Info(item?.allocated ?: size, cloudOnly = false)
+        }
         val stat = buffer.get()
-        if (libC == null) return Info(size, cloudOnly = false)
         // Niet te zien of het bestand op de Mac staat? Dan stopt het hier, want lezen kan een download starten.
         if (libC.lstat(path.toString(), stat) != 0) throw IOException("Geen kenmerken van $path")
         return Info(stat.getLong(BLOCKS_OFFSET) * 512, stat.getInt(FLAGS_OFFSET) and SF_DATALESS != 0)

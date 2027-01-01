@@ -13,6 +13,7 @@ class Translation internal constructor(
     val language: String,
     internal val entries: Map<String, Entry>,
     private val fallback: Translation?,
+    private val os: Os = Os.current,
 ) {
     /** Een vaste tekst, of een tekst per meervoudsvorm. Het eerste aantal in de argumenten kiest de vorm. */
     internal class Entry(val text: String?, val plurals: Map<Plural, String>)
@@ -29,7 +30,12 @@ class Translation internal constructor(
 
         else -> {
             val pattern = pattern(message)
-            if (pattern == null) fallback?.text(message) ?: message.key else fill(pattern, message.args)
+            if (pattern == null) {
+                fallback?.text(message) ?: message.key
+            } else {
+                // Eerst de woorden, dan pas de namen van bestanden, want daar mag niets aan veranderen.
+                fill(Wording.adapt(message.key, pattern, language, os), message.args)
+            }
         }
     }
 
@@ -61,7 +67,7 @@ class Translation internal constructor(
     }
 
     private fun pattern(message: Message): String? {
-        val entry = entries[message.key] ?: return null
+        val entry = entries[Wording.key(message.key, os)] ?: return null
         entry.text?.let { return it }
         val count = message.args.firstNotNullOfOrNull { it as? Long } ?: 0
         return entry.plurals[PluralRules.of(language, count)] ?: entry.plurals[Plural.Other]

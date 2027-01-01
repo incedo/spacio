@@ -259,6 +259,7 @@
     <string name="button.give_access">Ge åtkomst</string>
     <string name="button.ignore">Ignorera</string>
     <string name="button.in_finder">I Finder</string>
+    <string name="button.in_finder.pc">I mappen</string>
     <string name="button.make_package">Skapa paket</string>
     <string name="button.move_to_trash">Flytta till papperskorgen</string>
     <string name="button.never">Rensa aldrig</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Behåll allt, dela utrymmet</string>
     <string name="button.show">Visa</string>
     <string name="button.show_in_finder">Visa i Finder</string>
+    <string name="button.show_in_finder.pc">Visa i mappen</string>
     <string name="button.show_on_map">Visa på kartan</string>
     <string name="button.stays_on_mac">Stannar på Macen</string>
     <string name="button.stop">Stoppa</string>
@@ -720,6 +722,7 @@
     <string name="link.no_folder">Det går inte att skapa en mapp på %1$s. Kontrollera om du får skriva där.</string>
     <string name="link.other">En annan mapp</string>
     <string name="link.password">macOS frågar efter ditt namn och lösenord och kan spara dem i nyckelringen. %1$s ser dem inte. En mapp från Qsync passar inte, för den finns kvar på din Mac också.</string>
+    <string name="link.password.pc">Systemet frågar efter ditt namn och lösenord och kan spara dem. %1$s ser dem inte. En mapp från Qsync passar inte, för den finns kvar på din dator också.</string>
     <string name="link.share">%1$s på %2$s</string>
     <string name="link.why">Det här fungerar via en delad mapp. Efteråt finns en fil bara på NAS:en, så din Mac får verkligen tillbaka utrymme.</string>
 

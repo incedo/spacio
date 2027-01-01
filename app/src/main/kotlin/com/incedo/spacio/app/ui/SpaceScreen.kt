@@ -57,6 +57,7 @@ import com.incedo.spacio.core.FileEntry
 import com.incedo.spacio.core.FileTree
 import com.incedo.spacio.core.NasStatus
 import com.incedo.spacio.core.Node
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Size
 import com.incedo.spacio.core.ViewFilter
 import com.incedo.spacio.core.nasStatus
@@ -214,15 +215,21 @@ internal fun state(model: AppModel, node: Node): ToggleableState {
 private fun toggle(model: AppModel, node: Node) =
     model.select(node.selectableFiles().map { it.path }, state(model, node) != ToggleableState.On)
 
+// De letters van Linux en Windows zijn breder dan die van de Mac.
+private val searchWidth = if (Os.current == Os.Mac) 150.dp else 158.dp
+private val filterGap = if (Os.current == Os.Mac) 8.dp else 5.dp
+
 @Composable
 private fun Filters(root: Node?, folder: Node?, ui: UiState) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(filterGap)) {
         if (root != null && folder != null) {
             Crumbs(root, folder, ui, Modifier.weight(1f))
         } else {
             Spacer(Modifier.weight(1f))
         }
-        Input(ui.filter.query, tr("filter.name"), Modifier.width(150.dp)) { ui.filter = ui.filter.copy(query = it) }
+        Input(ui.filter.query, tr("filter.name"), Modifier.width(searchWidth)) {
+            ui.filter = ui.filter.copy(query = it)
+        }
         Choice(
             listOf(
                 0L to tr("filter.any_size"),

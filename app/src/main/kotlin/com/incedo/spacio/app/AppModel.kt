@@ -26,6 +26,7 @@ import com.incedo.spacio.core.NasShare
 import com.incedo.spacio.core.NasShares
 import com.incedo.spacio.core.NoAnswerException
 import com.incedo.spacio.core.OllamaModel
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Protection
 import com.incedo.spacio.core.Rules
 import com.incedo.spacio.core.SavedState
@@ -81,6 +82,7 @@ class AppModel(
     appFinder: AppFinder = AppFinder(Path(home)),
     freezer: Freezer = Freezer(store, archiver, Path(home), text = ::text),
     private val diskSpace: (String) -> DiskSpace = MacSpace::of,
+    countsApps: Boolean = Os.current.countsApps,
 ) {
     val settings = Settings(store, homeFolder, now)
     val tasks = Tasks(
@@ -111,6 +113,7 @@ class AppModel(
         removals = { cleaning.removals },
         onCounted = ::addApps,
         onFinished = ::save,
+        isSupported = countsApps,
     )
     val archive: ArchiveModel = ArchiveModel(
         scope,

@@ -9,6 +9,7 @@ import com.incedo.spacio.core.Fact
 import com.incedo.spacio.core.Group
 import com.incedo.spacio.core.LastScan
 import com.incedo.spacio.core.ModelAnswer
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Proposal
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Store
@@ -23,6 +24,7 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
+import org.junit.Assume.assumeTrue
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.FileTime
@@ -326,6 +328,7 @@ class AppModelTest {
     /** De knoppen bij een app mogen niet wachten tot de hele schijf is bijgewerkt en alle apps opnieuw zijn geteld. */
     @Test
     fun knoppenBijAppsStaanErMeteenNaHetStarten() {
+        assumeTrue("Alleen op de Mac", Os.current == Os.Mac)
         for (name in listOf("Een", "Twee")) {
             file(mac, "Applications/$name.app/Contents/MacOS/$name", "programma")
             file(

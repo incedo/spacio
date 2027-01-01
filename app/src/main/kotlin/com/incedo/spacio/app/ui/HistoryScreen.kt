@@ -91,7 +91,9 @@ fun ColumnScope.HistoryScreen(model: AppModel, ui: UiState, actions: FileActions
             Small(if (elsewhere == null) tr("history.outside.unknown") else tr("history.outside.why"))
         }
     }
-    Tabs(listOf(tr("history.folders"), tr("screen.apps"), tr("history.sorts")), ui.historyTab) { ui.historyTab = it }
+    val tabs = listOf(0 to tr("history.folders"), 1 to tr("screen.apps"), 2 to tr("history.sorts"))
+        .filter { (tab, _) -> tab != 1 || model.apps.isSupported }
+    Tabs(tabs.map { it.second }, tabs.indexOfFirst { it.first == ui.historyTab }) { ui.historyTab = tabs[it].first }
     LazyColumn(Modifier.weight(1f).padding(horizontal = 24.dp)) {
         when (ui.historyTab) {
             0 -> {

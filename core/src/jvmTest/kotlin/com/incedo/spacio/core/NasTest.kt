@@ -77,6 +77,7 @@ class NasTest {
 
     @Test
     fun onlangsGeopendBlijftStaan() {
+        onlyOn(Os.Mac)
         val film = folders.file(folders.mac, "Movies/oud.mov")
         assertEquals(1, propose().items.size)
         val view = Files.getFileAttributeView(film, UserDefinedFileAttributeView::class.java)

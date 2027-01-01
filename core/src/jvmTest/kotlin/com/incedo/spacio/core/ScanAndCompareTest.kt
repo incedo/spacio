@@ -189,6 +189,7 @@ class ScanAndCompareTest {
 
     @Test
     fun kloonLevertNietsOpEnRuimteDelenHoudtBeideBestanden() = runBlocking {
+        onlyOn(Os.Mac)
         val content = "x".repeat(400_000)
         val keep = folders.file(folders.mac, "a.bin", content)
         val extra = folders.file(folders.mac, "b.bin", content, ageDays = 50)
@@ -217,6 +218,7 @@ class ScanAndCompareTest {
 
     @Test
     fun macOSLeestHeicEnDeKleurenKloppen() {
+        onlyOn(Os.Mac)
         val image = java.awt.image.BufferedImage(400, 200, java.awt.image.BufferedImage.TYPE_INT_RGB)
         image.createGraphics().apply {
             color = java.awt.Color.RED
@@ -291,6 +293,7 @@ class ScanAndCompareTest {
 
     @Test
     fun delenWeigertAlsDeInhoudVerschilt() = runBlocking {
+        onlyOn(Os.Mac)
         folders.file(folders.mac, "a.bin", "AAAA")
         val extra = folders.file(folders.mac, "b.bin", "BBBB")
         val files = scanner.scan(folders.mac).files
@@ -307,6 +310,7 @@ class ScanAndCompareTest {
 
     @Test
     fun hangendeVideoHoudtNietsOp() = runBlocking {
+        onlyOn(Os.Mac)
         folders.file(folders.mac, "Movies/a.mov", "video een")
         folders.file(folders.mac, "Movies/b.mov", "video twee")
         folders.file(folders.mac, "Movies/c.bin", "gelijk")

@@ -37,7 +37,7 @@ internal object FolderReader {
     }
 
     private val libC: LibC? =
-        if (System.getProperty("os.name").startsWith("Mac")) {
+        if (Os.current == Os.Mac) {
             Native.load(
                 "c",
                 LibC::class.java,
@@ -57,7 +57,7 @@ internal object FolderReader {
 
     /** Gooit een [IOException] als de map niet leesbaar is. Volgt geen symbolische links. */
     fun read(folder: String): List<Item> {
-        val c = libC ?: return readSlowly(folder)
+        val c = libC ?: return if (LinuxStat.available) LinuxStat.read(folder) else readSlowly(folder)
         val descriptor = c.open(folder, OPEN_FLAGS)
         if (descriptor < 0) throw IOException(folder)
         try {

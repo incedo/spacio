@@ -259,6 +259,7 @@
     <string name="button.give_access">Dar acceso</string>
     <string name="button.ignore">Ignorar</string>
     <string name="button.in_finder">En el Finder</string>
+    <string name="button.in_finder.pc">En la carpeta</string>
     <string name="button.make_package">Crear paquete</string>
     <string name="button.move_to_trash">Trasladar a la papelera</string>
     <string name="button.never">No limpiar nunca</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Conservar todo, compartir espacio</string>
     <string name="button.show">Mostrar</string>
     <string name="button.show_in_finder">Mostrar en el Finder</string>
+    <string name="button.show_in_finder.pc">Mostrar en la carpeta</string>
     <string name="button.show_on_map">Mostrar en el mapa</string>
     <string name="button.stays_on_mac">Se queda en el Mac</string>
     <string name="button.stop">Detener</string>
@@ -720,6 +722,7 @@
     <string name="link.no_folder">No se puede crear una carpeta en %1$s. Comprueba si tienes permiso para escribir ahí.</string>
     <string name="link.other">Otra carpeta</string>
     <string name="link.password">macOS pide tu nombre y contraseña y puede guardarlos en el llavero. %1$s no los ve. Una carpeta de Qsync no sirve, porque también se queda en tu Mac.</string>
+    <string name="link.password.pc">El sistema pide tu nombre y contraseña y puede guardarlos. %1$s no los ve. Una carpeta de Qsync no sirve, porque también se queda en tu ordenador.</string>
     <string name="link.share">%1$s en %2$s</string>
     <string name="link.why">Funciona mediante una carpeta compartida. Después, un archivo solo está en el NAS, así que tu Mac recupera espacio de verdad.</string>
 

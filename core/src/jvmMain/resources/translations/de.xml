@@ -259,6 +259,7 @@
     <string name="button.give_access">Zugriff geben</string>
     <string name="button.ignore">Ignorieren</string>
     <string name="button.in_finder">Im Finder</string>
+    <string name="button.in_finder.pc">Im Ordner</string>
     <string name="button.make_package">Paket erstellen</string>
     <string name="button.move_to_trash">In den Papierkorb legen</string>
     <string name="button.never">Nie aufräumen</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Alles behalten, Platz teilen</string>
     <string name="button.show">Anzeigen</string>
     <string name="button.show_in_finder">Im Finder anzeigen</string>
+    <string name="button.show_in_finder.pc">Im Ordner anzeigen</string>
     <string name="button.show_on_map">Auf der Karte zeigen</string>
     <string name="button.stays_on_mac">Bleibt auf dem Mac</string>
     <string name="button.stop">Stopp</string>
@@ -720,6 +722,7 @@
     <string name="link.no_folder">Auf %1$s lässt sich kein Ordner anlegen. Prüfe, ob du dort schreiben darfst.</string>
     <string name="link.other">Anderer Ordner</string>
     <string name="link.password">macOS fragt nach deinem Namen und Passwort und kann sie im Schlüsselbund aufbewahren. %1$s sieht sie nicht. Ein Ordner von Qsync eignet sich nicht, denn der bleibt auch auf deinem Mac.</string>
+    <string name="link.password.pc">Das System fragt nach deinem Namen und Passwort und kann sie aufbewahren. %1$s sieht sie nicht. Ein Ordner von Qsync eignet sich nicht, denn der bleibt auch auf deinem Computer.</string>
     <string name="link.share">%1$s auf %2$s</string>
     <string name="link.why">Das läuft über einen freigegebenen Ordner. Danach liegt eine Datei nur noch auf dem NAS, dein Mac bekommt also wirklich Platz zurück.</string>
 

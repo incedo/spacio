@@ -36,6 +36,7 @@ import com.incedo.spacio.core.Cleaner
 import com.incedo.spacio.core.Comparer
 import com.incedo.spacio.core.DAY_MILLIS
 import com.incedo.spacio.core.NasShare
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.SimilarVideos
 import com.incedo.spacio.core.Store
@@ -48,6 +49,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
+import org.junit.Assume.assumeTrue
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
@@ -110,7 +112,7 @@ class ScreensTest {
 
     private val actions = object : FileActions {
         override fun chooseFolder(title: String): String? = when (title) {
-            "Kies de Mac-map" -> base.resolve("mac").toString()
+            "Kies de Mac-map", "Kies de PC-map" -> base.resolve("mac").toString()
             "Kies de NAS-map" -> base.resolve("nas").toString()
             "Kies de Back-upmap" -> base.resolve("backup").toString()
             else -> null
@@ -298,7 +300,7 @@ class ScreensTest {
         press("Terughalen")
         onNode(hasText("vakantie-noorwegen-definitief.mov") and hasClickAction()).performClick()
         shot("14-terughalen")
-        press("Haal terug naar de Mac")
+        press(if (Os.current == Os.Mac) "Haal terug naar de Mac" else "Haal terug naar de PC")
         await(model)
         assertTrue(old.exists())
 
@@ -390,7 +392,10 @@ class ScreensTest {
         assertTrue(model.cleaning.choice.isEmpty(), "Er mag niets vooraf gekozen zijn")
         runOnIdle { ui.openGroups = setOf(CleanGroup.Projects, CleanGroup.AiModels) }
         press("webshop: node_modules")
-        onNodeWithText("macOS liet de app niet overal kijken", substring = true).assertExists()
+        onNodeWithText(
+            "${if (Os.current == Os.Mac) "macOS" else "Linux"} liet de app niet overal kijken",
+            substring = true,
+        ).assertExists()
         shot("17-opruimen")
         press("Kopieer vraag voor je AI-assistent")
         assertTrue(opened.last().contains("node_modules"))
@@ -419,6 +424,8 @@ class ScreensTest {
             "Exact gelijk, ${model.comparison.duplicates.size} ${if (model.comparison.duplicates.size == 1) "groep" else "groepen"}",
         )
         press("Kies overal het voorstel")
+        // Ruimte delen kan alleen met het bestandssysteem van de Mac.
+        if (!Os.current.sharesSpace) return@runDesktopComposeUiTest
         press("Houd alles, deel de ruimte")
         shot("20-delen")
         onNode(hasText("ruimte delen", substring = true) and hasClickAction()).performClick()
@@ -504,6 +511,7 @@ class ScreensTest {
     /** Een video die blijft hangen: de exacte kopieën staan er al, en Stoppen werkt meteen. */
     @Test
     fun exacteKopieenStaanErVoorGelijkendeVideos() = runDesktopComposeUiTest(width = 1280, height = 820) {
+        assumeTrue("Alleen op de Mac", Os.current == Os.Mac)
         val asked = java.util.concurrent.CountDownLatch(1)
         val stuck = object : SimilarVideos.Answer {
             override fun seconds(path: String): Double? {
@@ -652,6 +660,7 @@ class ScreensTest {
     /** Nagemaakte apps, want de apps van de gebruiker horen niet in een test. */
     @Test
     fun appsEnBibliotheek() = runDesktopComposeUiTest(1280, 820) {
+        assumeTrue("Alleen op de Mac", Os.current == Os.Mac)
         val home = base.resolve("thuis").createDirectories()
         val now = System.currentTimeMillis()
         fun put(path: String, megabytes: Int, days: Long) = home.resolve(path).also { target ->
@@ -804,12 +813,12 @@ class ScreensTest {
         onAllNodesWithText("Parkeer op NAS").onFirst().performClick()
         shot("50-parkeren")
         press("Maak pakket")
-        ready("Haal van je Mac")
+        ready(if (Os.current == Os.Mac) "Haal van je Mac" else "Haal van je PC")
         assertTrue(home.resolve("Applications/Filmmaker.app").exists(), "Het pakket maken haalt niets weg")
-        press("Haal van je Mac")
+        press(if (Os.current == Os.Mac) "Haal van je Mac" else "Haal van je PC")
         assertTrue(home.resolve("Applications/Filmmaker.app").exists(), "Eerst nog een vraag")
         shot("51-van-mac-halen")
-        press("Haal van je Mac")
+        press(if (Os.current == Os.Mac) "Haal van je Mac" else "Haal van je PC")
         ready("Zet terug")
         waitUntil(timeoutMillis = 20_000) { !model.apps.isCounting }
         waitForIdle()

@@ -29,8 +29,20 @@ fun interface Trash {
      */
     fun move(path: Path): Path?
 
+    /** Het onderdeel op [trashed] staat weer op zijn oude plek. */
+    fun restored(trashed: Path) = Unit
+
     companion object {
-        val system = Trash(MacTrash::move)
+        val system: Trash by lazy {
+            when (Os.current) {
+                Os.Mac -> Trash(MacTrash::move)
+
+                Os.Linux -> LinuxTrash()
+
+                // Nog niet gemaakt. Weigeren is beter dan iets echt verwijderen.
+                Os.Windows -> Trash { null }
+            }
+        }
     }
 }
 
@@ -234,7 +246,9 @@ class Archiver(
         Content.requireLocal(extraPath)
         Content.requireLocal(keepPath)
         try {
-            if (!MacClone.clone(keepPath, temporary)) throw CheckFailed(msg("duplicate.only_apfs"))
+            if (!Os.current.sharesSpace || !MacClone.clone(keepPath, temporary)) {
+                throw CheckFailed(msg("duplicate.only_apfs"))
+            }
             // De kloon krijgt de datum, rechten en kenmerken van het bestand dat hij vervangt, niet die van het
             // origineel.
             attributeView(temporary)?.let { view -> view.list().forEach { name -> runCatching { view.delete(name) } } }
@@ -252,6 +266,7 @@ class Archiver(
                 Files.move(temporary, extraPath)
             } catch (failure: IOException) {
                 Files.move(Path(removal.trashedPath), extraPath)
+                trash.restored(Path(removal.trashedPath))
                 store.deleteRemoval(removal.id)
                 throw failure
             }

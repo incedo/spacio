@@ -152,6 +152,7 @@ class CleanerTest {
 
     @Test
     fun geopendeAppHoudtOpruimenTegen() = runBlocking {
+        onlyOn(Os.Mac)
         val build = file("Library/Developer/Xcode/DerivedData/Winkel-abcdef/a.o")
         val item = find().items.single()
         assertEquals("Xcode: Winkel", item.title.nl)
@@ -222,6 +223,7 @@ class CleanerTest {
 
     @Test
     fun cacheVanEenAppKrijgtEenLeesbareNaam() = runBlocking {
+        onlyOn(Os.Mac)
         val big = "x".repeat(1_000_000)
         file("Library/Caches/com.apple.Safari/a", big)
         repeat(51) { file("Library/Caches/com.spotify.client/a$it", big) }
@@ -343,14 +345,18 @@ class CleanerTest {
 
     @Test
     fun alleVastePlekkenHebbenUitlegEnWijzenNietNaarEigenWerk() {
-        for (place in knownPlaces) {
+        for (place in Os.entries.flatMap(::knownPlacesOn)) {
             assertTrue(place.what.nl.endsWith('.') && place.effect.nl.endsWith('.'), place.path)
             assertEquals(place.safety == Safety.Tool, place.toolCommand != null, place.path)
             assertTrue(
-                place.path.first() == '.' || place.path.startsWith("Library/") || place.path == "go/pkg/mod",
+                place.path.first() == '.' || place.path.startsWith("Library/") || place.path.startsWith("AppData/") ||
+                    place.path == "go/pkg/mod" || place.path == "Android/Sdk/system-images",
                 place.path,
             )
         }
-        assertEquals(knownPlaces.size, knownPlaces.map { it.path }.toSet().size)
+        for (os in Os.entries) {
+            val twice = knownPlacesOn(os).groupBy { it.path }.values.filter { it.size > 1 }
+            assertEquals(emptyList(), twice, "$os")
+        }
     }
 }

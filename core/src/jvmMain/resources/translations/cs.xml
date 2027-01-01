@@ -271,6 +271,7 @@
     <string name="button.give_access">Povolit přístup</string>
     <string name="button.ignore">Ignorovat</string>
     <string name="button.in_finder">Ve Finderu</string>
+    <string name="button.in_finder.pc">Ve složce</string>
     <string name="button.make_package">Vytvořit balíček</string>
     <string name="button.move_to_trash">Přesunout do koše</string>
     <string name="button.never">Nikdy neuklízet</string>
@@ -302,6 +303,7 @@
     <string name="button.share_space">Nechat vše, sdílet místo</string>
     <string name="button.show">Ukázat</string>
     <string name="button.show_in_finder">Zobrazit ve Finderu</string>
+    <string name="button.show_in_finder.pc">Zobrazit ve složce</string>
     <string name="button.show_on_map">Ukázat na mapě</string>
     <string name="button.stays_on_mac">Zůstává na Macu</string>
     <string name="button.stop">Zastavit</string>
@@ -750,6 +752,7 @@
     <string name="link.no_folder">V %1$s nejde vytvořit složku. Zkontrolujte, zda tam smíte zapisovat.</string>
     <string name="link.other">Jiná složka</string>
     <string name="link.password">macOS se zeptá na jméno a heslo a může je uložit do svazku klíčů. %1$s je nevidí. Složka z Qsyncu se nehodí, protože zůstává i na Macu.</string>
+    <string name="link.password.pc">Systém se zeptá na jméno a heslo a může je uložit. %1$s je nevidí. Složka z Qsyncu se nehodí, protože zůstává i v počítači.</string>
     <string name="link.share">%1$s na %2$s</string>
     <string name="link.why">Funguje to přes sdílenou složku. Potom je soubor jen na NAS, takže Mac opravdu získá místo zpět.</string>
 

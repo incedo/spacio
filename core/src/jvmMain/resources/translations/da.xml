@@ -259,6 +259,7 @@
     <string name="button.give_access">Giv adgang</string>
     <string name="button.ignore">Ignorer</string>
     <string name="button.in_finder">I Finder</string>
+    <string name="button.in_finder.pc">I mappen</string>
     <string name="button.make_package">Lav pakke</string>
     <string name="button.move_to_trash">Flyt til papirkurv</string>
     <string name="button.never">Ryd aldrig</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Behold alt, del pladsen</string>
     <string name="button.show">Vis</string>
     <string name="button.show_in_finder">Vis i Finder</string>
+    <string name="button.show_in_finder.pc">Vis i mappen</string>
     <string name="button.show_on_map">Vis på kortet</string>
     <string name="button.stays_on_mac">Bliver på Mac</string>
     <string name="button.stop">Stop</string>
@@ -720,6 +722,7 @@
     <string name="link.no_folder">Der kan ikke laves en mappe på %1$s. Kontrollér, om du må skrive der.</string>
     <string name="link.other">En anden mappe</string>
     <string name="link.password">macOS beder om dit navn og din adgangskode og kan gemme dem i nøgleringen. %1$s ser dem ikke. En mappe fra Qsync er ikke egnet, for den bliver også på din Mac.</string>
+    <string name="link.password.pc">Systemet beder om dit navn og din adgangskode og kan gemme dem. %1$s ser dem ikke. En mappe fra Qsync er ikke egnet, for den bliver også på din computer.</string>
     <string name="link.share">%1$s på %2$s</string>
     <string name="link.why">Dette virker via en delt mappe. Bagefter findes et arkiv kun på NAS, så din Mac får virkelig plads tilbage.</string>
 

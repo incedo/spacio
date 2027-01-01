@@ -9,7 +9,13 @@ import kotlin.io.path.name
 import kotlin.io.path.writeBytes
 
 /** De Nederlandse tekst van een melding. */
-val Message?.nl: String get() = this?.let { Translations.of("nl").text(it) }.orEmpty()
+val Message?.nl: String get() = this?.let { dutch.text(it) }.orEmpty()
+
+// Op elk systeem de tekst voor de Mac, zodat een test overal dezelfde woorden verwacht.
+private val dutch by lazy { Translations.of("nl").let { Translation("nl", it.entries, null, Os.Mac) } }
+
+/** Slaat de test over op een systeem waar dit onderdeel niet bestaat. */
+fun onlyOn(vararg systems: Os) = org.junit.Assume.assumeTrue("Alleen op ${systems.toList()}", Os.current in systems)
 
 /**
  * Losse mappen in een tijdelijke map. De tests raken nooit bestanden van de gebruiker en nooit de echte prullenmand.

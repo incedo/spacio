@@ -3,6 +3,7 @@ package com.incedo.spacio.core
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import org.w3c.dom.Node
+import java.nio.file.Files
 import java.nio.file.Path
 import javax.xml.parsers.DocumentBuilderFactory
 
@@ -19,6 +20,8 @@ internal fun parseXml(bytes: ByteArray): Document = DocumentBuilderFactory.newIn
 internal fun readPlist(file: Path): Document = parseXml(readPlistText(file))
 
 internal fun readPlistText(file: Path): ByteArray {
+    // Alleen macOS schrijft ook een binaire vorm.
+    if (Os.current != Os.Mac) return Files.readAllBytes(file)
     val answer = Command.run("/usr/bin/plutil", "-convert", "xml1", "-o", "-", file.toString(), seconds = 5)
     check(answer?.succeeded == true) { "Niet te lezen: $file" }
     return answer.output

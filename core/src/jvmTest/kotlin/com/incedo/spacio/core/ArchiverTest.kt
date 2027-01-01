@@ -208,6 +208,7 @@ class ArchiverTest {
 
     @Test
     fun finderLabelsGaanMee() {
+        onlyOn(Os.Mac)
         backUp()
         val name = "com.apple.metadata:_kMDItemUserTags"
         fun view(path: Path) = Files.getFileAttributeView(path, UserDefinedFileAttributeView::class.java)

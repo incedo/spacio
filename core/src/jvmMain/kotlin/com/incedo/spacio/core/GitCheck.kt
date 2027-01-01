@@ -18,9 +18,18 @@ internal class GitState(
 }
 
 internal object GitCheck {
+    /** Het volledige pad, zodat nooit een programma uit de map zelf start. */
+    val program: String = when (Os.current) {
+        Os.Windows -> "${System.getenv("ProgramFiles") ?: "C:\\Program Files"}\\Git\\cmd\\git.exe"
+        else -> "/usr/bin/git"
+    }
+
     /** Zonder de hulpmiddelen van Xcode opent /usr/bin/git een installatievenster. Dan blijft git buiten beeld. */
     val available: Boolean by lazy {
-        Command.run("/usr/bin/xcode-select", "-p", seconds = 5)?.succeeded == true
+        when (Os.current) {
+            Os.Mac -> Command.run("/usr/bin/xcode-select", "-p", seconds = 5)?.succeeded == true
+            else -> Files.isExecutable(Path.of(program))
+        }
     }
 
     private val rebuildable = setOf(
@@ -111,7 +120,7 @@ internal object GitCheck {
 
     /** Zonder fsmonitor en hooks, want die instellingen kunnen een programma uit de map zelf starten. */
     private fun git(repository: Path, vararg arguments: String): String? = Command.run(
-        "/usr/bin/git", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", repository.toString(),
+        program, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", repository.toString(),
         *arguments,
         environment = mapOf(
             "GIT_OPTIONAL_LOCKS" to "0",

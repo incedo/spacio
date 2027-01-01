@@ -295,6 +295,7 @@
     <string name="button.give_access">Tabhair rochtain</string>
     <string name="button.ignore">Déan neamhaird de</string>
     <string name="button.in_finder">In Finder</string>
+    <string name="button.in_finder.pc">San fhillteán</string>
     <string name="button.make_package">Déan pacáiste</string>
     <string name="button.move_to_trash">Bog go dtí an Bruscar</string>
     <string name="button.never">Ná glan riamh</string>
@@ -326,6 +327,7 @@
     <string name="button.share_space">Coinnigh gach rud, roinn an spás</string>
     <string name="button.show">Taispeáin</string>
     <string name="button.show_in_finder">Taispeáin in Finder</string>
+    <string name="button.show_in_finder.pc">Taispeáin san fhillteán</string>
     <string name="button.show_on_map">Taispeáin ar an léarscáil</string>
     <string name="button.stays_on_mac">Fanann ar an Mac</string>
     <string name="button.stop">Stop</string>
@@ -810,6 +812,7 @@
     <string name="link.no_folder">Ní féidir fillteán a dhéanamh in %1$s. Seiceáil an bhfuil cead scríofa agat ann.</string>
     <string name="link.other">Fillteán eile</string>
     <string name="link.password">Iarrann macOS d'ainm agus do phasfhocal agus is féidir leis iad a shábháil in Keychain. Ní fheiceann %1$s iad. Níl fillteán Qsync oiriúnach, mar fanann sé ar an Mac freisin.</string>
+    <string name="link.password.pc">Iarrann an córas d'ainm agus do phasfhocal agus is féidir leis iad a shábháil. Ní fheiceann %1$s iad. Níl fillteán Qsync oiriúnach, mar fanann sé ar an ríomhaire freisin.</string>
     <string name="link.share">%1$s ar %2$s</string>
     <string name="link.why">Oibríonn sé seo trí fhillteán roinnte. Ina dhiaidh sin níl an comhad ach ar an NAS, mar sin faigheann do Mac an spás ar ais i ndáiríre.</string>
 

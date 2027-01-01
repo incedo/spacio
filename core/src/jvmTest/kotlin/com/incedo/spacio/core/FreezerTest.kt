@@ -57,6 +57,7 @@ class FreezerTest {
     fun clean() {
         store.close()
         nas.deleteTree()
+        if (Os.current != Os.Mac) return base.deleteTree()
         ProcessBuilder("/usr/bin/chflags", "-R", "nouchg", base.toString()).start().waitFor()
         ProcessBuilder("/bin/chmod", "-R", "-N", base.toString()).start().waitFor()
         base.deleteTree()
@@ -110,6 +111,9 @@ class FreezerTest {
         home.resolve("Library/Caches/nl.proef.app").createDirectories().resolve("x").writeText("x".repeat(9000))
         return runBlocking { AppFinder(home, listOf(apps), facts).find() }.apps.single()
     }
+
+    @kotlin.test.BeforeTest
+    fun alleenOpDeMac() = onlyOn(Os.Mac)
 
     @Test
     fun heleReisHeenEnTerug() = runBlocking {

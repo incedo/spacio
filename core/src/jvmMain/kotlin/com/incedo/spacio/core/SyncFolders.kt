@@ -83,6 +83,8 @@ class SyncFolders private constructor(private val home: String, private val fold
         private fun nextcloud(home: String): Set<String> = listOf(
             "Library/Containers/com.nextcloud.desktopclient/Data/Library/Preferences",
             "Library/Preferences",
+            ".config",
+            "AppData/Roaming",
         ).flatMapTo(HashSet()) { place ->
             configured(Path(home, place, "Nextcloud", "nextcloud.cfg"), "$home/Nextcloud") { file ->
                 Files.readAllLines(file).filter { "localPath=" in it }.map {
@@ -95,12 +97,16 @@ class SyncFolders private constructor(private val home: String, private val fold
          * Alleen de mappen direct onder de hoofdmap. Onder 'defaults' staat een voorbeeld dat naar de hele thuismap
          * wijst.
          */
-        private fun syncthing(home: String): Set<String> = configured(
-            Path(home, "Library/Application Support/Syncthing/config.xml"),
-            "$home/Sync",
-        ) { file ->
-            parseXml(Files.readAllBytes(file)).documentElement.children("folder").map { it.getAttribute("path") }
-                .map { if (it == "~" || it.startsWith("~/")) home + it.drop(1) else it }
+        private fun syncthing(home: String): Set<String> = listOf(
+            "Library/Application Support/Syncthing",
+            ".local/state/syncthing",
+            ".config/syncthing",
+            "AppData/Local/Syncthing",
+        ).flatMapTo(HashSet()) { place ->
+            configured(Path(home, place, "config.xml"), "$home/Sync") { file ->
+                parseXml(Files.readAllBytes(file)).documentElement.children("folder").map { it.getAttribute("path") }
+                    .map { if (it == "~" || it.startsWith("~/")) home + it.drop(1) else it }
+            }
         }
 
         /** Zijn er instellingen maar zijn ze niet te lezen, dan geldt de map die het programma standaard gebruikt. */

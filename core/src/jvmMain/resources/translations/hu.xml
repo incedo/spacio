@@ -259,6 +259,7 @@
     <string name="button.give_access">Hozzáférés megadása</string>
     <string name="button.ignore">Figyelmen kívül hagyás</string>
     <string name="button.in_finder">A Finderben</string>
+    <string name="button.in_finder.pc">A mappában</string>
     <string name="button.make_package">Csomag készítése</string>
     <string name="button.move_to_trash">Áthelyezés a kukába</string>
     <string name="button.never">Soha ne takarítsa</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Minden megtartása, közös hely</string>
     <string name="button.show">Megjelenítés</string>
     <string name="button.show_in_finder">Megjelenítés a Finderben</string>
+    <string name="button.show_in_finder.pc">Megjelenítés a mappában</string>
     <string name="button.show_on_map">Megjelenítés a térképen</string>
     <string name="button.stays_on_mac">A Macen marad</string>
     <string name="button.stop">Leállítás</string>
@@ -720,6 +722,7 @@
     <string name="link.no_folder">Itt nem hozható létre mappa: %1$s. Ellenőrizze, hogy írhat-e oda.</string>
     <string name="link.other">Másik mappa</string>
     <string name="link.password">A macOS a nevét és a jelszavát kéri, és el is tárolhatja őket a kulcskarikában. A(z) %1$s nem látja ezeket. A Qsync mappája nem jó, mert az a Macen is megmarad.</string>
+    <string name="link.password.pc">A rendszer a nevét és a jelszavát kéri, és el is tárolhatja őket. A(z) %1$s nem látja ezeket. A Qsync mappája nem jó, mert az a számítógépen is megmarad.</string>
     <string name="link.share">%1$s itt: %2$s</string>
     <string name="link.why">Ez megosztott mappán keresztül működik. A fájl utána csak a NAS-on van, így a Mac valóban helyet kap vissza.</string>
 

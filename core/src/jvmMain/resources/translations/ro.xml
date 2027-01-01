@@ -271,6 +271,7 @@
     <string name="button.give_access">Acordă acces</string>
     <string name="button.ignore">Ignoră</string>
     <string name="button.in_finder">În Finder</string>
+    <string name="button.in_finder.pc">În dosar</string>
     <string name="button.make_package">Creează pachetul</string>
     <string name="button.move_to_trash">Mută în coș</string>
     <string name="button.never">Nu curăța niciodată</string>
@@ -302,6 +303,7 @@
     <string name="button.share_space">Păstrează tot, spațiu comun</string>
     <string name="button.show">Afișează</string>
     <string name="button.show_in_finder">Afișați în Finder</string>
+    <string name="button.show_in_finder.pc">Afișați în dosar</string>
     <string name="button.show_on_map">Afișează pe hartă</string>
     <string name="button.stays_on_mac">Rămâne pe Mac</string>
     <string name="button.stop">Oprește</string>
@@ -750,6 +752,7 @@
     <string name="link.no_folder">Pe %1$s nu se poate crea un dosar. Verificați dacă aveți voie să scrieți acolo.</string>
     <string name="link.other">Alt dosar</string>
     <string name="link.password">macOS vă cere numele și parola și le poate păstra în portchei. %1$s nu le vede. Un dosar din Qsync nu este potrivit, pentru că rămâne și pe Mac.</string>
+    <string name="link.password.pc">Sistemul vă cere numele și parola și le poate păstra. %1$s nu le vede. Un dosar din Qsync nu este potrivit, pentru că rămâne și pe calculator.</string>
     <string name="link.share">%1$s pe %2$s</string>
     <string name="link.why">Funcționează printr-un dosar partajat. După aceea, fișierul este doar pe NAS, deci Mac-ul recuperează cu adevărat spațiu.</string>
 

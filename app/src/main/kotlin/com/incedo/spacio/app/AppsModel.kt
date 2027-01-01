@@ -40,6 +40,8 @@ class AppsModel(
     private val removals: () -> List<Removal>,
     private val onCounted: suspend (AppsResult) -> Unit,
     private val onFinished: () -> Unit,
+    /** Op Windows en Linux kan de app nog geen apps tellen. */
+    val isSupported: Boolean,
 ) {
     /** Wat elke app inneemt, met wat er in Bibliotheek bij hoort. Null zolang er niet geteld is. */
     var result by mutableStateOf<AppsResult?>(null)
@@ -189,6 +191,7 @@ class AppsModel(
     /** Telt op de achtergrond. Er verandert niets op de schijf en de rest van de app blijft te gebruiken. */
     fun count() {
         // Wat tijdens het tellen verandert, bijvoorbeeld een app die weggaat, staat anders na afloop weer in de lijst.
+        if (!isSupported) return
         countAgain = isCounting
         if (isCounting) return
         isCounting = true

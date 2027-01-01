@@ -62,6 +62,7 @@ object MacImages {
     /** Null als macOS dit bestand niet als beeld kent. Elke aanroep van macOS kan null geven. */
     @Suppress("ReturnCount")
     fun read(path: String, maxPixels: Int): Picture? {
+        if (Os.current != Os.Mac) return JavaImages.read(path, maxPixels)
         val owned = ArrayList<Pointer>()
         fun Pointer?.own(): Pointer? = this?.also(owned::add)
         try {

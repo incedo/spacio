@@ -49,6 +49,7 @@ class AppsTest {
 
     @Test
     fun teltAllesBijDeJuisteApp() {
+        onlyOn(Os.Mac)
         app("Een", "com.a.een")
         app("Twee", "com.b.twee")
         app("Drie", "com.b.drie")

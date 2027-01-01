@@ -117,7 +117,12 @@ class GrowthTest {
             )}",
         )
         assertEquals(0, MacSpace.trashBytes(home.toString()))
-        Files.write(Files.createDirectories(home.resolve(".Trash/map")).resolve("x"), ByteArray(100_000))
+        Files.write(
+            Files.createDirectories(
+                home.resolve(if (Os.current == Os.Mac) ".Trash/map" else ".local/share/Trash/files/map"),
+            ).resolve("x"),
+            ByteArray(100_000),
+        )
         assertTrue(MacSpace.trashBytes(home.toString())!! >= 100_000)
         home.deleteTree()
     }
