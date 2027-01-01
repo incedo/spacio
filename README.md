@@ -32,7 +32,8 @@ connect. `TrustTest` replays the situations in which Spacio must refuse.
 
 ## Build and run
 
-You need a Mac with Apple Silicon and JDK 21.
+You need a Mac with Apple Silicon and JDK 21. Linux and Windows versions are being tested and are not ready for your own
+files yet. See [ROADMAP.md](ROADMAP.md).
 
 | Command | What it does |
 | --- | --- |
