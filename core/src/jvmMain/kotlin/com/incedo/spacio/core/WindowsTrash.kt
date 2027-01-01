@@ -53,6 +53,7 @@ internal object WindowsTrash : Trash {
         val started = WindowsApi.ole.CoInitializeEx(null, APARTMENT)
         if (started < 0) return null
         val open = ArrayList<Pointer>()
+        val watcher = Watcher()
         try {
             val operation = PointerByReference().also {
                 val type = WindowsApi.id("3AD05575-8857-4850-9277-11B85BDB8E09")
@@ -64,7 +65,6 @@ internal object WindowsTrash : Trash {
                 val name = WString(path.toAbsolutePath().toString())
                 check(WindowsApi.shell.SHCreateItemFromParsingName(name, null, id, it))
             }.value.also(open::add)
-            val watcher = Watcher()
             check(call(operation, SET_FLAGS, FLAGS))
             check(call(operation, DELETE_ITEM, item, watcher.pointer))
             val done = call(operation, PERFORM)
@@ -79,6 +79,8 @@ internal object WindowsTrash : Trash {
         } finally {
             open.asReversed().forEach { call(it, RELEASE) }
             WindowsApi.ole.CoUninitialize()
+            // Windows gebruikt de ontvanger tot en met het loslaten van de opdracht.
+            java.lang.ref.Reference.reachabilityFence(watcher)
         }
     }
 
