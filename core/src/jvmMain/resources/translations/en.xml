@@ -628,6 +628,7 @@
     <string name="huggingface.what">A model or dataset that a Python program downloaded.</string>
 
     <string name="in_use_by">%1$s is in use by %2$s. Quit that first.</string>
+    <string name="in_use_other">%1$s is in use by another program. Quit that first.</string>
 
     <string name="in_use_now">%1$s is in use by %2$s right now. Stop that first.</string>
 

@@ -629,6 +629,7 @@
     <string name="huggingface.what">En modell eller datauppsättning som ett Python-program har hämtat.</string>
 
     <string name="in_use_by">%1$s används av %2$s. Avsluta det först.</string>
+    <string name="in_use_other">%1$s används av ett annat program. Avsluta det först.</string>
 
     <string name="in_use_now">%1$s används just nu av %2$s. Stoppa det först.</string>
 

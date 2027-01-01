@@ -19,6 +19,7 @@ import kotlin.test.assertTrue
 class TrustTest {
     private val folders = TestFolders()
     private val home = folders.mac
+    private val root = home.slashed()
     private val cleaner = Cleaner(folders.store, home, folders.trash, runningApps = { emptySet() })
 
     @AfterTest
@@ -26,10 +27,10 @@ class TrustTest {
 
     private fun file(path: String, content: String = "inhoud van $path"): Path = folders.file(home, path, content, 100)
     private fun find() = runBlocking { cleaner.find(minimumBytes = 1) }
-    private fun CleanupResult.at(path: String) = items.find { it.path == "$home/$path" }
+    private fun CleanupResult.at(path: String) = items.find { it.path == "$root/$path" }
     private fun failure(block: suspend () -> Unit) =
         assertFailsWith<CheckFailed> { runBlocking { block() } }.explanation.nl
-    private fun entry(path: Path) = runBlocking { Scanner(home = home.toString()).scan(home) }.files.single {
+    private fun entry(path: Path) = runBlocking { Scanner(home = home.slashed()).scan(home) }.files.single {
         it.path ==
             path.toString()
     }
@@ -84,10 +85,11 @@ class TrustTest {
 
     @Test
     fun draaiendeServerEnOpenBestandHoudenOpruimenTegen() {
+        onlyOn(Os.Mac, Os.Linux)
         app()
         val item = find().items.single()
         // Een echt programma dat een bestand uit node_modules openhoudt.
-        val reader = ProcessBuilder("/usr/bin/tail", "-f", "$home/app/node_modules/a.js").start()
+        val reader = ProcessBuilder("/usr/bin/tail", "-f", "$root/app/node_modules/a.js").start()
         try {
             Thread.sleep(500)
             assertTrue("tail" in failure { cleaner.trash(item) })
@@ -100,7 +102,7 @@ class TrustTest {
             home,
             folders.trash,
             runningApps = { emptySet() },
-            openFiles = { listOf(OpenFile("node", "$home/app", folder = true)) },
+            openFiles = { listOf(OpenFile("node", "$root/app", folder = true)) },
         )
         assertTrue("node" in failure { busy.trash(item) })
         // Een Terminal die er alleen openstaat, is geen bezwaar.
@@ -109,7 +111,7 @@ class TrustTest {
             home,
             folders.trash,
             runningApps = { emptySet() },
-            openFiles = { listOf(OpenFile("zsh", "$home/app", folder = true)) },
+            openFiles = { listOf(OpenFile("zsh", "$root/app", folder = true)) },
         )
         runBlocking { shell.trash(item) }
         assertTrue(!home.resolve("app/node_modules").exists())
@@ -117,10 +119,11 @@ class TrustTest {
 
     @Test
     fun bestandWaarinNogGeschrevenWordtBlijftStaan() {
+        onlyOn(Os.Mac, Os.Linux)
         val film = file("Movies/opname.mov", "dezelfde film")
         val copy = file("Downloads/opname.mov", "dezelfde film")
         val extra = entry(copy)
-        val writer = ProcessBuilder("/bin/sh", "-c", "exec sleep 30 >> \"$1\"", "sh", copy.toString()).start()
+        val writer = ProcessBuilder("/bin/sh", "-c", "exec sleep 30 >> \"$1\"", "sh", copy.slashed()).start()
         try {
             Thread.sleep(500)
             assertTrue("in gebruik" in failure { cleaner.trashFile(extra, folders.rules) })
@@ -133,13 +136,14 @@ class TrustTest {
 
     @Test
     fun geweigerdeMappenWordenGemeld() {
+        onlyOn(Os.Mac, Os.Linux)
         app()
         val closed = home.resolve("Documents").createDirectories()
         val part = home.resolve("app/node_modules/dicht").createDirectories()
         for (folder in listOf(closed, part)) Files.setPosixFilePermissions(folder, emptySet())
         try {
             val result = find()
-            assertEquals(setOf(closed.toString(), part.toString()), result.unreadable.toSet())
+            assertEquals(setOf(closed.slashed(), part.slashed()), result.unreadable.toSet())
             assertEquals(Safety.Check, result.items.single().safety)
         } finally {
             for (folder in listOf(closed, part)) {
@@ -192,7 +196,7 @@ class TrustTest {
     fun koppelingInHetPadWordtGeweigerd() {
         val real = file("echt/foto.jpg")
         Files.createSymbolicLink(home.resolve("kort"), home.resolve("echt"))
-        val viaLink = entry(real).copy(path = "$home/kort/foto.jpg")
+        val viaLink = entry(real).copy(path = "$root/kort/foto.jpg")
         assertTrue("koppeling" in failure { cleaner.trashFile(viaLink, folders.rules) })
         failure { runBlocking { folders.archiver.trashDuplicate(viaLink, entry(real), folders.rules) } }
         assertTrue(real.exists())
@@ -218,14 +222,14 @@ class TrustTest {
         assertTrue(home.resolve("app/node_modules/a.js").exists() && copy.exists())
         assertTrue(folders.trashFolder.listDirectoryEntries().isEmpty())
         // Scannen gaat gewoon door, alleen zonder tussentijds onthouden.
-        val scan = runBlocking { Scanner(home = home.toString()).scan(home) }
+        val scan = runBlocking { Scanner(home = home.slashed()).scan(home) }
         assertEquals(1, runBlocking { Comparer(folders.store).compare(scan, null, folders.rules) }.duplicates.size)
     }
 
     @Test
     fun terughalenLaatRuimteOver() {
         val archived = folders.file(folders.nas, "film.mov")
-        val task = folders.task(file("film.mov")).copy(nasPath = archived.toString())
+        val task = folders.task(file("film.mov")).copy(nasPath = archived.slashed())
         val full = Archiver(folders.store, folders.trash, freeSpace = { 500_000_000 })
         val target = folders.base.resolve("terug").createDirectories()
         assertTrue("te weinig vrije ruimte" in failure { full.restore(task, target) })
@@ -234,6 +238,7 @@ class TrustTest {
 
     @Test
     fun prullenmandZonderToegangWordtNietVergeten() = runBlocking {
+        onlyOn(Os.Mac, Os.Linux)
         app()
         cleaner.trash(find().items.single())
         Files.setPosixFilePermissions(folders.trashFolder, emptySet())

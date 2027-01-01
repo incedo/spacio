@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicLong
 
 /** Leest een map met meerdere mappen tegelijk, zonder iets te wijzigen. Annuleren kan op elk moment. */
 class Scanner(
-    private val home: String = System.getProperty("user.home"),
+    private val home: String = Os.home,
     /**
      * Kleinere bestanden tellen wel mee in hun map, maar krijgen geen eigen regel. Dat houdt miljoenen bestanden
      * werkbaar.
@@ -129,7 +129,7 @@ class Scanner(
 
     suspend fun scan(root: Path, onProgress: (files: Int) -> Unit = {}): ScanResult = withContext(dispatcher) {
         coroutineContext.ensureActive()
-        val start = root.toString()
+        val start = root.slashed()
         val run: Run
         coroutineScope {
             run = Run(this, start, onProgress)

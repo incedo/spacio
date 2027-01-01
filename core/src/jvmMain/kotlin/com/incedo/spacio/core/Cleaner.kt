@@ -14,14 +14,14 @@ import kotlin.io.path.Path
 /** Vindt en ruimt op wat opnieuw te maken of te downloaden is. Alles gaat naar de prullenmand en kan terug. */
 class Cleaner(
     private val store: Store,
-    home: Path = Path(System.getProperty("user.home")),
+    home: Path = Path(Os.home),
     private val trash: Trash = Trash.system,
     private val now: () -> Long = System::currentTimeMillis,
     private val runningApps: () -> Set<String> = ::runningApps,
     private val openFiles: () -> List<OpenFile> = OpenFiles::now,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(Scanner.PARALLEL),
 ) {
-    private val home = home.toString()
+    private val home = home.slashed()
     private val meter = FolderMeter(this.home, dispatcher)
     private val places = CleanPlaces(this.home, meter)
     private val projects = ProjectFinder(this.home, meter)
@@ -116,8 +116,11 @@ class Cleaner(
         val user = open().find { file ->
             isWithin(file.path, item.path) ||
                 (project != null && file.folder && isWithin(file.path, project) && isRuntime(file.program))
-        } ?: return
-        throw CheckFailed(msg("in_use_now", item.title, user.program))
+        }
+        if (user != null) throw CheckFailed(msg("in_use_now", item.title, user.program))
+        if (Os.current == Os.Windows && listOfNotNull(item.path, project).any { WindowsOpenFiles.runsIn(it) }) {
+            throw CheckFailed(msg("in_use_other", item.title))
+        }
     }
 
     /** Verplaatst één bestand dat de gebruiker zelf aanwees, mits het sinds de scan niet is veranderd. */
@@ -127,7 +130,7 @@ class Cleaner(
         val path = Path(file.path)
         if (Fingerprint.of(path)?.matches(file) != true) throw CheckFailed(msg("changed_since_scan_rescan", file.name))
         if (path.toRealPath() != path) throw CheckFailed(msg("is_link", file.name))
-        OpenFiles.writer(file.path, openFiles())?.let { throw CheckFailed(msg("in_use_by", file.name, it)) }
+        OpenFiles.requireNoWriter(file.path, openFiles())
         store.moveToTrash(trash, plain(file.name), path, file.allocated, now())
     }
 

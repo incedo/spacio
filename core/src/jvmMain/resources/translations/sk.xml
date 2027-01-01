@@ -657,6 +657,7 @@
     <string name="huggingface.what">Model alebo dátová sada, ktorú stiahol program v Pythone.</string>
 
     <string name="in_use_by">%1$s používa %2$s. Najprv tento program ukončite.</string>
+    <string name="in_use_other">%1$s používa iný program. Najprv ho ukončite.</string>
 
     <string name="in_use_now">%1$s práve používa %2$s. Najprv ho zastavte.</string>
 

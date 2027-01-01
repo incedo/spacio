@@ -83,4 +83,56 @@ class OsTest {
             }
         }
     }
+
+    @Test
+    fun kenmerkenVanWindows() {
+        val folder = 0x10
+        val reparse = 0x400
+        assertEquals(Item.Type.File, WindowsStat.typeOf(0x20, 0))
+        assertEquals(Item.Type.Folder, WindowsStat.typeOf(folder, 0))
+        val junction = 0xA0000003.toInt()
+        val symbolic = 0xA000000C.toInt()
+        for (tag in listOf(junction, symbolic)) {
+            assertEquals(Item.Type.Link, WindowsStat.typeOf(folder or reparse, tag))
+        }
+        val oneDrive = 0x9000601A.toInt()
+        assertEquals(Item.Type.Folder, WindowsStat.typeOf(folder or reparse, oneDrive))
+        assertEquals(Item.Type.Other, WindowsStat.typeOf(reparse, 0x8000001B.toInt()))
+        assertTrue(
+            WindowsStat.isCloudOnly(0x400000) && WindowsStat.isCloudOnly(0x1000) && !WindowsStat.isCloudOnly(0x20),
+        )
+        assertEquals(0, WindowsStat.millis(116_444_736_000_000_000))
+        assertEquals("\\\\?\\C:\\Users\\jan", WindowsApi.extended("C:/Users/jan"))
+        assertEquals("\\\\?\\C:\\", WindowsApi.extended("C:"))
+        assertEquals("\\\\?\\UNC\\nas\\data\\x", WindowsApi.extended("//nas/data/x"))
+    }
+
+    @Test
+    fun nasOpWindows() {
+        assertEquals(
+            NasShare("nas", "Mijn map", "Z:/", "smb://nas/Mijn%20map"),
+            WindowsShares.parse("\\\\nas\\Mijn map", "Z:/"),
+        )
+        assertEquals("//nas/data", WindowsShares.of("//nas/data/oud/foto.jpg")?.path)
+        assertNull(WindowsShares.of("C:/Users/jan"))
+        assertNull(WindowsShares.of("//nas"))
+    }
+
+    @Test
+    fun windowsMappenZijnBeschermd() {
+        val home = "C:/Users/jan"
+        for (path in listOf(
+            "C:/Windows/System32/x.dll",
+            "c:/program files (x86)/Spel/a.exe",
+            "D:/\$RECYCLE.BIN/S-1/\$R1.jpg",
+            "$home/AppData/Roaming/x",
+            "$home/NTUSER.DAT",
+        )) {
+            assertEquals(Protection.System, PathProtection.of(path, home), path)
+        }
+        assertEquals(Protection.Synced, PathProtection.of("$home/OneDrive - Bedrijf/x.docx", home))
+        for (path in listOf("$home/Videos/film.mkv", "D:/Windowsfoto's/x.jpg")) {
+            assertNull(PathProtection.of(path, home), path)
+        }
+    }
 }

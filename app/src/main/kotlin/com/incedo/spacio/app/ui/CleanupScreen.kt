@@ -47,6 +47,7 @@ import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.CleanGroup
 import com.incedo.spacio.core.CleanItem
 import com.incedo.spacio.core.DAY_MILLIS
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Safety
 import com.incedo.spacio.core.Size
 import com.incedo.spacio.core.question
@@ -280,7 +281,7 @@ private fun ItemRow(item: CleanItem, model: AppModel, actions: FileActions) {
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     LinkText(tr("button.show_in_finder")) { actions.reveal(item.path) }
-                    CopyLink(tr("item.ask")) { actions.copy(item.question(System.getProperty("user.home"), ::text)) }
+                    CopyLink(tr("item.ask")) { actions.copy(item.question(Os.home, ::text)) }
                     if (item.safety != Safety.Tool) {
                         LinkText(
                             if (item.path in model.settings.pins) tr("button.unpin") else tr("button.never"),

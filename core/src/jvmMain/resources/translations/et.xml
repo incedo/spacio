@@ -629,6 +629,7 @@
     <string name="huggingface.what">Pythoni programmi alla laaditud mudel või andmekogum.</string>
 
     <string name="in_use_by">Üksust %1$s kasutab %2$s. Sulgege kõigepealt see programm.</string>
+    <string name="in_use_other">Üksust %1$s kasutab teine programm. Sulgege kõigepealt see programm.</string>
 
     <string name="in_use_now">Üksust %1$s kasutab praegu %2$s. Peatage see kõigepealt.</string>
 

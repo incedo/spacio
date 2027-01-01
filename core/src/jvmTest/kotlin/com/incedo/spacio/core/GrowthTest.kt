@@ -109,21 +109,21 @@ class GrowthTest {
     @Test
     fun vrijeRuimteEnPrullenmand() {
         val home = Files.createTempDirectory("spacio-ruimte").toRealPath()
-        val space = MacSpace.of(home.toString())
+        val space = MacSpace.of(home.slashed())
         assertTrue(space.total > 0 && space.free in 1..space.total && space.purgeable in 0..space.free)
         println(
             "vrij volgens Finder ${Translations.of("nl").bytes(space.free)}, waarvan wisbaar ${Translations.of("nl").bytes(
                 space.purgeable,
             )}",
         )
-        assertEquals(0, MacSpace.trashBytes(home.toString()))
+        assertEquals(0, MacSpace.trashBytes(home.slashed()))
         Files.write(
             Files.createDirectories(
                 home.resolve(if (Os.current == Os.Mac) ".Trash/map" else ".local/share/Trash/files/map"),
             ).resolve("x"),
             ByteArray(100_000),
         )
-        assertTrue(MacSpace.trashBytes(home.toString())!! >= 100_000)
+        assertTrue(MacSpace.trashBytes(home.slashed())!! >= 100_000)
         home.deleteTree()
     }
 }

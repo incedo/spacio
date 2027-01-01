@@ -17,6 +17,7 @@ import kotlin.test.assertTrue
 class CleanerTest {
     private val folders = TestFolders()
     private val home = folders.mac
+    private val root = home.slashed()
     private var open = emptySet<String>()
     private val cleaner = Cleaner(folders.store, home, folders.trash, runningApps = { open })
 
@@ -30,7 +31,7 @@ class CleanerTest {
         ageDays,
     )
     private fun find() = runBlocking { cleaner.find(minimumBytes = 1) }
-    private fun CleanupResult.at(path: String) = items.find { it.path == "$home/$path" }
+    private fun CleanupResult.at(path: String) = items.find { it.path == "$root/$path" }
 
     @Test
     fun herkentProjectmappenAlleenMetBewijs() {
@@ -47,7 +48,7 @@ class CleanerTest {
         val result = find()
         assertEquals(
             setOf("code/shop/node_modules", "code/shop/.next", "kotlin/build"),
-            result.items.map { it.path.removePrefix("$home/") }.toSet(),
+            result.items.map { it.path.removePrefix("$root/") }.toSet(),
         )
         assertEquals("pnpm install", result.at("code/shop/node_modules")!!.comeBack)
         assertEquals("shop: node_modules", result.at("code/shop/node_modules")!!.title.nl)
@@ -87,7 +88,7 @@ class CleanerTest {
         file("app/node_modules/a.js")
         fun git(vararg arguments: String) = assertEquals(
             0,
-            ProcessBuilder("git", "-C", "$home/app", *arguments).redirectErrorStream(true).start().apply {
+            ProcessBuilder("git", "-C", "$root/app", *arguments).redirectErrorStream(true).start().apply {
                 inputStream.readAllBytes()
             }.waitFor(),
         )
@@ -134,7 +135,7 @@ class CleanerTest {
         val marker = file("app/package.json")
         val module = file("app/node_modules/a.js")
         val item = find().items.single()
-        assertFailsWith<CheckFailed> { cleaner.trash(item, pins = setOf("$home/app")) }
+        assertFailsWith<CheckFailed> { cleaner.trash(item, pins = setOf("$root/app")) }
         Files.delete(marker)
         assertFailsWith<CheckFailed> { cleaner.trash(item) }
         assertTrue(module.exists())
@@ -145,8 +146,8 @@ class CleanerTest {
         Files.createSymbolicLink(home.resolve("app/node_modules"), elsewhere.resolve("echt"))
         assertFailsWith<CheckFailed> { cleaner.trash(item) }
         assertTrue(elsewhere.resolve("echt/a.js").exists())
-        assertFailsWith<CheckFailed> { cleaner.trash(item.copy(path = "$home")) }
-        assertFailsWith<CheckFailed> { cleaner.trash(item.copy(path = "$home/elders")) }
+        assertFailsWith<CheckFailed> { cleaner.trash(item.copy(path = "$root")) }
+        assertFailsWith<CheckFailed> { cleaner.trash(item.copy(path = "$root/elders")) }
         Unit
     }
 
@@ -199,7 +200,7 @@ class CleanerTest {
     fun werkkopieLooptViaGitEnZijnPakkettenApart() = runBlocking {
         fun git(vararg arguments: String) = assertEquals(
             0,
-            ProcessBuilder("git", "-C", "$home/app", "-c", "user.name=t", "-c", "user.email=t@example.com", *arguments).redirectErrorStream(
+            ProcessBuilder("git", "-C", "$root/app", "-c", "user.name=t", "-c", "user.email=t@example.com", *arguments).redirectErrorStream(
                 true,
             ).start().apply { inputStream.readAllBytes() }.waitFor(),
         )
@@ -207,7 +208,7 @@ class CleanerTest {
         git("init")
         git("add", ".")
         git("commit", "-m", "begin")
-        git("worktree", "add", "$home/app/.claude/worktrees/taak")
+        git("worktree", "add", "$root/app/.claude/worktrees/taak")
         file("app/.claude/worktrees/taak/node_modules/a.js")
         val result = find()
         val tree = result.items.single { it.group == CleanGroup.Worktrees }
@@ -215,7 +216,7 @@ class CleanerTest {
         assertEquals("git -C '$home/app' worktree remove '$home/app/.claude/worktrees/taak'", tree.toolCommand)
         assertNotNull(result.at("app/.claude/worktrees/taak/node_modules"))
         assertTrue(".env" in tree.caution.nl && "branch" !in tree.caution.nl)
-        git("-C", "$home/app/.claude/worktrees/taak", "checkout", "--detach")
+        git("-C", "$root/app/.claude/worktrees/taak", "checkout", "--detach")
         assertTrue("branch" in find().items.single { it.group == CleanGroup.Worktrees }.caution.nl)
         assertFailsWith<CheckFailed> { cleaner.trash(tree) }
         Unit
@@ -232,7 +233,7 @@ class CleanerTest {
         assertEquals(Safety.Check, item.safety)
         cleaner.trash(item)
         assertTrue(!home.resolve("Library/Caches/com.spotify.client").exists())
-        assertFailsWith<CheckFailed> { cleaner.trash(item.copy(path = "$home/Library/Caches/com.apple.Safari")) }
+        assertFailsWith<CheckFailed> { cleaner.trash(item.copy(path = "$root/Library/Caches/com.apple.Safari")) }
         Unit
     }
 
@@ -250,7 +251,7 @@ class CleanerTest {
             ProcessBuilder(
                 "git",
                 "-C",
-                "$home/$name",
+                "$root/$name",
                 "-c",
                 "user.name=t",
                 "-c",
@@ -317,7 +318,7 @@ class CleanerTest {
     fun losBestandKanWegEnTerug() = runBlocking {
         file("Pictures/a.jpg")
         val rules = Rules(emptySet(), ArchiveFilter(), 0)
-        val entry = Scanner(home = home.toString()).scan(home).files.single { it.name == "a.jpg" }
+        val entry = Scanner(home = home.slashed()).scan(home).files.single { it.name == "a.jpg" }
         assertFailsWith<CheckFailed> { cleaner.trashFile(entry, Rules(setOf(entry.path), ArchiveFilter(), 0)) }
         assertFailsWith<CheckFailed> { cleaner.trashFile(entry.copy(size = entry.size + 1), rules) }
         cleaner.trashFile(entry, rules)
@@ -329,9 +330,9 @@ class CleanerTest {
     @Test
     fun vraagVoorDeAssistentNoemtDeThuismapNiet() {
         val item =
-            CleanItem("$home/x", CleanGroup.Worktrees, plain("x"), plain("Een map."), plain("Weg is weg."), Safety.Tool, 5, 1, toolCommand = "git -C '$home/y' worktree remove '$home/x'")
-        val question = item.question(home.toString(), Translations.of("nl")::text)
-        assertTrue(home.toString() !in question && "~/x" in question && "verwijder niets" in question)
+            CleanItem("$root/x", CleanGroup.Worktrees, plain("x"), plain("Een map."), plain("Weg is weg."), Safety.Tool, 5, 1, toolCommand = "git -C '$home/y' worktree remove '$home/x'")
+        val question = item.question(home.slashed(), Translations.of("nl")::text)
+        assertTrue(home.slashed() !in question && "~/x" in question && "verwijder niets" in question)
     }
 
     @Test

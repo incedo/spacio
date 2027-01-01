@@ -41,7 +41,7 @@ class TestFolders : AutoCloseable {
     }
 
     fun task(source: Path): ArchiveTask {
-        store.addTask(source.toString(), Fingerprint.of(source)!!)
+        store.addTask(source.slashed(), Fingerprint.of(source)!!)
         return store.tasks().last()
     }
 

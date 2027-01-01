@@ -105,8 +105,8 @@ class ArchiverTest {
     fun bestaandeIdentiekeKopieWordtGebruikt() {
         backUp()
         val existing = folders.file(folders.nas, "Oud/andere naam.mov", "de film")
-        val task = runBlocking { archiver.prepare(folders.task(source), folders.places, nasCopy = existing.toString()) }
-        assertEquals(existing.toString(), task.nasPath)
+        val task = runBlocking { archiver.prepare(folders.task(source), folders.places, nasCopy = existing.slashed()) }
+        assertEquals(existing.slashed(), task.nasPath)
         assertEquals(TaskState.Ready, task.state)
         assertTrue(!folders.nas.resolve("Exports/film.mov").exists())
     }
@@ -184,7 +184,7 @@ class ArchiverTest {
         backUp()
         val ready = prepare()
         val pinned = Rules(
-            setOf(folders.mac.resolve("Exports").toString()),
+            setOf(folders.mac.resolve("Exports").slashed()),
             ArchiveFilter(1, 1),
             System.currentTimeMillis(),
         )
@@ -232,8 +232,8 @@ class ArchiverTest {
     fun dubbeleKopieAlleenWegAlsBeideNogGelijkZijn() = runBlocking {
         val copy = folders.file(folders.mac, "Downloads/film.mov", "de film")
         val scan = Scanner(home = "/nergens").scan(folders.mac)
-        val extra = scan.files.single { it.path == copy.toString() }
-        val keep = scan.files.single { it.path == source.toString() }
+        val extra = scan.files.single { it.path == copy.slashed() }
+        val keep = scan.files.single { it.path == source.slashed() }
 
         val modified: FileTime = Files.getLastModifiedTime(source)
         source.writeText("de filX")

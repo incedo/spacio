@@ -7,8 +7,8 @@ What we plan to work on, in this order. There are no dates, and the order can ch
 
 - [ ] Linux. Scanning, cleaning up, the Trash and duplicates work on a test machine. Still to do: try it on real desktops
       and with a real NAS. Parking apps, sharing space and finding similar videos stay Mac only for now.
-- [ ] Windows. The Trash, disk access, NAS connection and known folders have to be made and tested again. Until that is
-      done, Spacio refuses to move anything there.
+- [ ] Windows. The Recycle Bin, disk space, network drives and known folders are written but have not been tested on a
+      real Windows computer yet, so do not use it on your own files.
 - [ ] Try archiving, parking apps and putting them back on a real NAS. So far this was only tested with made-up files
       and disk images.
 - [ ] Have native speakers review the translations. Only Dutch has been checked, and Irish and Maltese need it most.

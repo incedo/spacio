@@ -30,6 +30,7 @@ import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.Change
 import com.incedo.spacio.core.Explain
 import com.incedo.spacio.core.Growth
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Size
 import com.incedo.spacio.core.Sort
 import com.incedo.spacio.core.ViewFilter
@@ -72,7 +73,7 @@ fun ColumnScope.HistoryScreen(model: AppModel, ui: UiState, actions: FileActions
         Panel(Modifier.weight(1f).fillMaxHeight()) {
             Strong(difference(growth.bytes), size = 30, color = tint(growth.bytes))
             Strong(
-                if (scan.root == System.getProperty("user.home")) {
+                if (scan.root == Os.home) {
                     tr("history.in_home")
                 } else {
                     tr("history.in_folder", shortPath(scan.root))
@@ -212,7 +213,7 @@ private fun FolderChange(change: Change, growth: Growth, model: AppModel, ui: Ui
     val gone = change.now == 0L
     val about = listOfNotNull(
         shortPath(path),
-        Explain.of(path, System.getProperty("user.home"))?.let(::text),
+        Explain.of(path, Os.home)?.let(::text),
         tr("history.gone").takeIf { gone },
     ).joinToString("  ")
     Line(

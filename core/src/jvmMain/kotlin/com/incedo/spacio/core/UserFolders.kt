@@ -3,9 +3,16 @@ package com.incedo.spacio.core
 import java.nio.file.Files
 import kotlin.io.path.Path
 
-/** De vaste mappen van de gebruiker. Op Linux heten die in elke taal anders, zoals Téléchargements. */
+/**
+ * De vaste mappen van de gebruiker. Op Linux heten die in elke taal anders, zoals Téléchargements, en op Windows
+ * kan de gebruiker ze verplaatsen.
+ */
 internal class UserFolders(private val home: String, os: Os = Os.current) {
-    private val named: Map<String, String> = if (os == Os.Linux) readNames() else emptyMap()
+    private val named: Map<String, String> = when {
+        os == Os.Linux -> readNames()
+        os == Os.Windows && Os.current == Os.Windows && home == Os.home -> WindowsFolders.read()
+        else -> emptyMap()
+    }
 
     val downloads: String = named["DOWNLOAD"] ?: "$home/Downloads"
 

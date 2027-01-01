@@ -45,7 +45,7 @@ internal class TrashLog(
     /** Gewone bestanden met dezelfde inhoud, waar op dit moment niemand in schrijft. */
     private suspend fun sameFile(source: Path, target: Path): Boolean {
         val before = Fingerprint.of(target) ?: return false
-        if (Fingerprint.of(source) == null || OpenFiles.writer(target.toString(), openFiles()) != null) return false
+        if (Fingerprint.of(source) == null || OpenFiles.isWritten(target.slashed(), openFiles())) return false
         val same = try {
             Content.sameBytes(source, target)
         } catch (_: IOException) {

@@ -657,6 +657,7 @@
     <string name="huggingface.what">Modelis vai datu kopa, ko lejupielādējusi Python programma.</string>
 
     <string name="in_use_by">%1$s lieto %2$s. Vispirms aizveriet šo programmu.</string>
+    <string name="in_use_other">%1$s lieto cita programma. Vispirms aizveriet to.</string>
 
     <string name="in_use_now">%1$s pašlaik lieto %2$s. Vispirms to apturiet.</string>
 

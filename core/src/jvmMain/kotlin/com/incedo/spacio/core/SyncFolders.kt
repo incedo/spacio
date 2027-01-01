@@ -63,7 +63,7 @@ class SyncFolders private constructor(private val home: String, private val fold
         /** Een programma kan een map via een koppeling kennen. De app werkt met het echte pad, dus dat telt ook. */
         private fun spellings(path: String): Set<String> {
             val plain = Path(path).normalize()
-            return setOfNotNull(plain.toString(), runCatching { plain.toRealPath().toString() }.getOrNull())
+            return setOfNotNull(plain.slashed(), runCatching { plain.toRealPath().slashed() }.getOrNull())
         }
 
         /** Dropbox noemt per account de gekozen map. */
@@ -113,7 +113,7 @@ class SyncFolders private constructor(private val home: String, private val fold
         private fun configured(file: Path, usual: String, read: (Path) -> List<String>): Set<String> {
             if (Files.notExists(file)) return emptySet()
             val found = runCatching { read(file) }.getOrNull() ?: return setOf(usual)
-            return found.filterTo(HashSet()) { it.startsWith("/") && it.length > 1 }
+            return found.filterTo(HashSet()) { Path(it).isAbsolute && it.length > 1 }
         }
 
         /** Nextcloud bewaart tekst zoals Qt dat doet: soms tussen aanhalingstekens, en een letter als é als \xe9. */

@@ -657,6 +657,7 @@
     <string name="huggingface.what">Un model sau un set de date descărcat de un program Python.</string>
 
     <string name="in_use_by">%1$s este folosit de %2$s. Închideți mai întâi acel program.</string>
+    <string name="in_use_other">%1$s este folosit de alt program. Închideți mai întâi acel program.</string>
 
     <string name="in_use_now">%1$s este folosit chiar acum de %2$s. Opriți-l mai întâi.</string>
 

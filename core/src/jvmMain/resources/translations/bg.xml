@@ -629,6 +629,7 @@
     <string name="huggingface.what">Модел или набор от данни, изтеглен от програма на Python.</string>
 
     <string name="in_use_by">%1$s се използва от %2$s. Първо затворете тази програма.</string>
+    <string name="in_use_other">%1$s се използва от друга програма. Първо я затворете.</string>
 
     <string name="in_use_now">%1$s в момента се използва от %2$s. Първо го спрете.</string>
 

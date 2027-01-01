@@ -16,8 +16,8 @@ object OpenFiles {
 
         Os.Linux -> LinuxOpenFiles.now() ?: throw CheckFailed(msg("open_files.unknown"))
 
-        // Nog niet gemaakt. Zonder antwoord blijft alles staan.
-        Os.Windows -> throw CheckFailed(msg("open_files.unknown"))
+        // Windows geeft geen lijst. Daar vraagt de app het per onderdeel, zie [requireNoWriter] en [WindowsOpenFiles].
+        Os.Windows -> emptyList()
     }
 
     private fun fromLsof(): List<OpenFile> {
@@ -76,4 +76,17 @@ object OpenFiles {
 
     /** Een programma dat dit ene bestand nu kan wijzigen. Alleen lezen, zoals een film afspelen, is geen bezwaar. */
     fun writer(path: String, open: List<OpenFile>): String? = open.find { it.path == path && it.writing }?.program
+
+    /** Of een programma dit bestand nu kan wijzigen. */
+    internal fun isWritten(path: String, open: List<OpenFile>): Boolean =
+        writer(path, open) != null || (Os.current == Os.Windows && WindowsOpenFiles.writer(path) != null)
+
+    /** Stopt als een programma dit bestand nu kan wijzigen. */
+    internal fun requireNoWriter(path: String, open: List<OpenFile>) {
+        val name = path.substringAfterLast('/')
+        writer(path, open)?.let { throw CheckFailed(msg("in_use_by", name, it)) }
+        if (Os.current != Os.Windows) return
+        val program = WindowsOpenFiles.writer(path) ?: return
+        throw CheckFailed(program.name?.let { msg("in_use_by", name, it) } ?: msg("in_use_other", name))
+    }
 }

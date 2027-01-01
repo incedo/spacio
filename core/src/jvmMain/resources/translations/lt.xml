@@ -657,6 +657,7 @@
     <string name="huggingface.what">„Python“ programos atsisiųstas modelis arba duomenų rinkinys.</string>
 
     <string name="in_use_by">%1$s naudoja %2$s. Pirma užverkite tą programą.</string>
+    <string name="in_use_other">%1$s naudoja kita programa. Pirma ją užverkite.</string>
 
     <string name="in_use_now">%1$s dabar naudoja %2$s. Pirma ją sustabdykite.</string>
 

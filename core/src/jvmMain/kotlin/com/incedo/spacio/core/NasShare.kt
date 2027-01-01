@@ -34,8 +34,7 @@ object NasShares {
 
         Os.Linux -> LinuxShares.read()
 
-        // Nog niet gemaakt. Zonder antwoord gaat archiveren niet door.
-        Os.Windows -> null
+        Os.Windows -> WindowsShares.read()
     }
 
     private val line = Regex("""^//(?:([^@/]*)@)?([^/]+)/(.+?) on (/.+) \((smbfs|afpfs)\b.*\)$""")
@@ -69,12 +68,13 @@ object NasShares {
 
     /** Waarom [folder] niet geschikt is voor het archief of de back-up, of null als er niets op tegen is. */
     fun syncProblem(folder: Path, home: String, shares: List<NasShare> = connected()): Message? {
-        val path = folder.toString()
+        val path = folder.slashed()
         if (SyncFolders.read(home).touching(path) != null) {
             return msg("sync.not_a_copy")
         }
-        val share = shares.filter { isWithin(path, it.path) }.maxByOrNull { it.path.length } ?: return null
-        val remote = "/" + share.share.trim('/') + path.removePrefix(share.path)
+        val share = shares.filter { isWithin(path, it.path) }.maxByOrNull { it.path.length } ?: WindowsShares.of(path)
+            ?: return null
+        val remote = "/" + share.share.trim('/') + path.removePrefix(share.path.trimEnd('/'))
         // Hoofdletters maken voor een gedeelde map niet uit.
         if (Qsync.remoteFolders(home).any {
                 isWithin(remote.lowercase(), it.lowercase()) || isWithin(it.lowercase(), remote.lowercase())

@@ -629,6 +629,7 @@
     <string name="huggingface.what">Egy Python-program által letöltött modell vagy adatkészlet.</string>
 
     <string name="in_use_by">Ezt: %1$s, használja: %2$s. Előbb lépjen ki a programból.</string>
+    <string name="in_use_other">Ezt: %1$s, egy másik program használja. Előbb lépjen ki abból a programból.</string>
 
     <string name="in_use_now">Ezt: %1$s, éppen használja: %2$s. Előbb állítsa le.</string>
 

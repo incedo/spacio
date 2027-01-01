@@ -20,7 +20,7 @@ internal class CleanPlaces(private val home: String, private val meter: FolderMe
         val folder = "$home/${place.path}"
         // Staat deze plek via een koppeling ergens anders, dan is niet zeker wat er staat.
         if (!Path(folder).isPlainDirectory() ||
-            runCatching { Path(folder).toRealPath().toString() }.getOrNull() != folder
+            runCatching { Path(folder).toRealPath().slashed() }.getOrNull() != folder
         ) {
             return emptyList()
         }
@@ -72,7 +72,7 @@ internal class CleanPlaces(private val home: String, private val meter: FolderMe
                 }
             }.getOrNull() ?: return@mapNotNull null
             CleanItem(
-                path = file.toString(), group = CleanGroup.AiModels, title = plain(name), what = msg("ollama.what"),
+                path = file.slashed(), group = CleanGroup.AiModels, title = plain(name), what = msg("ollama.what"),
                 effect = msg("ollama.effect", name), safety = Safety.Tool, bytes = bytes, fileCount = 1,
                 lastUsedMillis = Files.getLastModifiedTime(file).toMillis(),
                 toolCommand = "ollama rm $name", comeBack = "ollama pull $name",

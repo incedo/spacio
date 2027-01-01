@@ -657,6 +657,7 @@
     <string name="huggingface.what">Model ili skup podataka koji je preuzeo Python program.</string>
 
     <string name="in_use_by">%1$s koristi %2$s. Prvo zatvorite taj program.</string>
+    <string name="in_use_other">%1$s koristi drugi program. Prvo ga zatvorite.</string>
 
     <string name="in_use_now">%1$s upravo koristi %2$s. Prvo ga zaustavite.</string>
 

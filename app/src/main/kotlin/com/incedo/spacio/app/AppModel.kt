@@ -76,7 +76,7 @@ class AppModel(
     homeFolder: String? = null,
     val access: AccessModel = AccessModel(store),
     private val comparer: (Store) -> Comparer = { Comparer(it) },
-    private val home: String = homeFolder ?: System.getProperty("user.home"),
+    private val home: String = homeFolder ?: Os.home,
     val nasLink: NasModel = NasModel(store, home),
     private val lastScan: LastScan? = null,
     appFinder: AppFinder = AppFinder(Path(home)),

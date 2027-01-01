@@ -713,6 +713,7 @@
     <string name="huggingface.what">Mudell jew sett ta' data mniżżel minn programm Python.</string>
 
     <string name="in_use_by">%1$s qed jintuża minn %2$s. L-ewwel agħlaq dak il-programm.</string>
+    <string name="in_use_other">%1$s qed jintuża minn programm ieħor. L-ewwel agħlaq dak il-programm.</string>
 
     <string name="in_use_now">%1$s qed jintuża bħalissa minn %2$s. L-ewwel waqqfu.</string>
 

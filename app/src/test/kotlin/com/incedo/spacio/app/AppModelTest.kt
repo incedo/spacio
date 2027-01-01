@@ -18,6 +18,7 @@ import com.incedo.spacio.core.TaskState
 import com.incedo.spacio.core.Trash
 import com.incedo.spacio.core.deleteTree
 import com.incedo.spacio.core.plain
+import com.incedo.spacio.core.slashed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -86,9 +87,9 @@ class AppModelTest {
     }
 
     private fun AppModel.setUp() {
-        chooseFolder(Folder.Mac, mac.toString())
-        chooseFolder(Folder.Nas, this@AppModelTest.nas.toString())
-        chooseFolder(Folder.Backup, backup.toString())
+        chooseFolder(Folder.Mac, mac.slashed())
+        chooseFolder(Folder.Nas, this@AppModelTest.nas.slashed())
+        chooseFolder(Folder.Backup, backup.slashed())
         changeFilter(ArchiveFilter(minBytes = 5, minAgeDays = 180))
         startScan()
         await()
@@ -109,9 +110,9 @@ class AppModelTest {
         val model = model()
         model.setUp()
         assertNull(model.tasks.message)
-        assertEquals(Group.Nas, model.groups[old.toString()])
+        assertEquals(Group.Nas, model.groups[old.slashed()])
 
-        model.prepareArchive(listOf(old.toString()))
+        model.prepareArchive(listOf(old.slashed()))
         model.await()
         assertEquals(
             TaskState.Ready,
@@ -138,11 +139,11 @@ class AppModelTest {
         val model = model()
         model.setUp()
         val group = model.comparison.duplicates.single()
-        assertEquals(project.toString(), group.suggestedKeep.path)
+        assertEquals(project.slashed(), group.suggestedKeep.path)
 
         assertTrue(model.duplicates.chosen().isEmpty())
-        model.duplicates.choose(group, download.toString())
-        assertEquals(listOf(project.toString()), model.duplicates.chosen().map { it.first.path })
+        model.duplicates.choose(group, download.slashed())
+        assertEquals(listOf(project.slashed()), model.duplicates.chosen().map { it.first.path })
         model.duplicates.trash(model.duplicates.chosen())
         model.await()
         assertTrue(download.exists() && !project.exists())
@@ -154,9 +155,9 @@ class AppModelTest {
         val old = file(mac, "Exports/oud.mov", "oude export")
         val model = model()
         model.setUp()
-        model.setPinned(old.parent.toString(), true)
-        assertEquals(Group.Keep, model.groups[old.toString()])
-        model.prepareArchive(listOf(old.toString()))
+        model.setPinned(old.parent.slashed(), true)
+        assertEquals(Group.Keep, model.groups[old.slashed()])
+        model.prepareArchive(listOf(old.slashed()))
         model.await()
         assertTrue(model.archive.list.isEmpty())
     }
@@ -219,7 +220,7 @@ class AppModelTest {
             archiver,
             Scanner(home = "/nergens"),
             cleaner = Cleaner(store, mac, stopping, runningApps = { emptySet() }, openFiles = { emptyList() }),
-            homeFolder = mac.toString(),
+            homeFolder = mac.slashed(),
         )
         model.cleaning.find()
         model.await()
@@ -255,7 +256,7 @@ class AppModelTest {
         cleaner = Cleaner(store, mac, bin, now = now, runningApps = {
             emptySet()
         }, openFiles = { emptyList() }),
-        homeFolder = mac.toString(),
+        homeFolder = mac.slashed(),
         lastScan = LastScan(base.resolve("last-scan.bin")),
         appFinder = com.incedo.spacio.core.AppFinder(
             mac,
@@ -293,12 +294,14 @@ class AppModelTest {
         first.startScan()
         first.await()
         until("bewaren") { base.resolve("last-scan.bin").exists() }
-        assertEquals(
-            "rw-------",
-            java.nio.file.attribute.PosixFilePermissions.toString(
-                Files.getPosixFilePermissions(base.resolve("last-scan.bin")),
-            ),
-        )
+        if (Os.current != Os.Windows) {
+            assertEquals(
+                "rw-------",
+                java.nio.file.attribute.PosixFilePermissions.toString(
+                    Files.getPosixFilePermissions(base.resolve("last-scan.bin")),
+                ),
+            )
+        }
         val done = java.util.concurrent.CountDownLatch(1)
         thread.submit { first.stop { done.countDown() } }
         assertTrue(done.await(5, java.util.concurrent.TimeUnit.SECONDS))

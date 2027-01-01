@@ -628,6 +628,7 @@
     <string name="huggingface.what">Een model of dataset die een Python-programma heeft gedownload.</string>
 
     <string name="in_use_by">%1$s is in gebruik door %2$s. Sluit dat eerst.</string>
+    <string name="in_use_other">%1$s is in gebruik door een ander programma. Sluit dat eerst.</string>
 
     <string name="in_use_now">%1$s is nu in gebruik door %2$s. Stop dat eerst.</string>
 

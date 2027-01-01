@@ -13,6 +13,7 @@ import com.incedo.spacio.core.Store
 import com.incedo.spacio.core.TimeLimit
 import com.incedo.spacio.core.isWithin
 import com.incedo.spacio.core.msg
+import com.incedo.spacio.core.slashed
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -66,7 +67,7 @@ class NasModel(
     /** Maakt op verzoek van de gebruiker een eigen map op de gedeelde map en geeft het pad terug. */
     suspend fun prepareFolder(share: NasShare): String {
         withContext(Dispatchers.IO) { problem(share) }?.let { throw CheckFailed(it) }
-        val folder = ask(share.path) { NasShares.archiveFolder(Path(share.path)).toString() } ?: throw CheckFailed(
+        val folder = ask(share.path) { NasShares.archiveFolder(Path(share.path)).slashed() } ?: throw CheckFailed(
             msg("link.no_folder", share.share),
         )
         val made = ask(folder) {

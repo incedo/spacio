@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.incedo.spacio.app.Language
 import com.incedo.spacio.app.tr
+import com.incedo.spacio.core.Os
 import kotlinx.coroutines.delay
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -299,7 +300,7 @@ fun TableHead(vararg columns: Pair<String, Float>) {
     HorizontalDivider(color = Palette.line)
 }
 
-fun shortPath(path: String, home: String = System.getProperty("user.home")): String = if (path == home) {
+fun shortPath(path: String, home: String = Os.home): String = if (path == home) {
     tr("home_folder")
 } else if (path.startsWith("$home/")) {
     "~" + path.removePrefix(home)

@@ -685,6 +685,7 @@
     <string name="huggingface.what">Model lub zbiór danych pobrany przez program w Pythonie.</string>
 
     <string name="in_use_by">%1$s jest w użyciu przez %2$s. Najpierw zakończ ten program.</string>
+    <string name="in_use_other">%1$s jest w użyciu przez inny program. Najpierw go zakończ.</string>
 
     <string name="in_use_now">%1$s jest właśnie w użyciu przez %2$s. Najpierw go zatrzymaj.</string>
 

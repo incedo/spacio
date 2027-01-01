@@ -25,6 +25,7 @@ import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Store
 import com.incedo.spacio.core.Trash
 import com.incedo.spacio.core.deleteTree
+import com.incedo.spacio.core.slashed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -86,11 +87,11 @@ class SiteScreensTest {
     private fun model(home: Path) = AppModel(
         store,
         CoroutineScope(work + Dispatchers.Main),
-        scanner = Scanner(home = home.toString(), freeSpace = { FREE }),
+        scanner = Scanner(home = home.slashed(), freeSpace = { FREE }),
         cleaner = Cleaner(store, home, Trash { null }, runningApps = { emptySet() }),
         findModel = { null },
-        homeFolder = home.toString(),
-        nasLink = NasModel(store, home.toString()) { emptyList() },
+        homeFolder = home.slashed(),
+        nasLink = NasModel(store, home.slashed()) { emptyList() },
         appFinder = AppFinder(home, listOf(home.resolve("Applications")), facts),
         diskSpace = { DiskSpace(total = 494_000_000_000, free = FREE) },
     )
@@ -99,7 +100,7 @@ class SiteScreensTest {
     fun beeldenVoorDeSite() {
         if (home == null || shots == null) return
         shots.mkdirs()
-        System.setProperty("user.home", home.toString())
+        System.setProperty("user.home", home.slashed())
         Language.show("en")
         runDesktopComposeUiTest(width = 2400, height = 1560) {
             lateinit var model: AppModel

@@ -46,6 +46,10 @@ internal object MacStat {
     private val buffer = ThreadLocal.withInitial { Memory(STAT_BYTES) }
 
     fun read(path: Path, size: Long): Info {
+        if (Os.current == Os.Windows) {
+            val item = WindowsStat.item(path.slashed()) ?: throw IOException("Geen kenmerken van $path")
+            return Info(item.allocated, item.cloudOnly)
+        }
         if (libC == null) {
             val item = if (LinuxStat.available) LinuxStat.item(path.toString(), "") else null
             return Info(item?.allocated ?: size, cloudOnly = false)
@@ -67,15 +71,17 @@ data class Fingerprint(val size: Long, val modifiedNanos: Long, val fileId: Stri
     fun matches(file: FileEntry): Boolean = size == file.size && modifiedNanos / 1_000_000 == file.modifiedMillis
 
     companion object {
+        private val wanted = if (Os.current == Os.Windows) "size,lastModifiedTime" else "unix:size,lastModifiedTime,ino"
+
         /** Null als er geen gewoon bestand op dit pad staat. Volgt geen symbolische links. */
         fun of(path: Path): Fingerprint? {
             if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) return null
-            val values = Files.readAttributes(path, "unix:size,lastModifiedTime,ino", LinkOption.NOFOLLOW_LINKS)
+            val values = Files.readAttributes(path, wanted, LinkOption.NOFOLLOW_LINKS)
             return Fingerprint(
                 values["size"] as Long,
                 (values["lastModifiedTime"] as FileTime).to(TimeUnit.NANOSECONDS),
                 // Zonder schijfnummer, want dat kan na een herstart veranderen.
-                values["ino"].toString(),
+                (if (Os.current == Os.Windows) WindowsStat.item(path.slashed())?.inode else values["ino"]).toString(),
             )
         }
     }

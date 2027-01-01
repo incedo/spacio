@@ -713,6 +713,7 @@
     <string name="huggingface.what">Samhail nó tacar sonraí a d'íoslódáil clár Python.</string>
 
     <string name="in_use_by">Tá %1$s in úsáid ag %2$s. Dún an clár sin ar dtús.</string>
+    <string name="in_use_other">Tá %1$s in úsáid ag clár eile. Dún an clár sin ar dtús.</string>
 
     <string name="in_use_now">Tá %1$s in úsáid ag %2$s faoi láthair. Stop é ar dtús.</string>
 

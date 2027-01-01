@@ -629,6 +629,7 @@
     <string name="huggingface.what">Un modelo o conjunto de datos que descargó un programa de Python.</string>
 
     <string name="in_use_by">%2$s está usando %1$s. Ciérralo primero.</string>
+    <string name="in_use_other">Otro programa está usando %1$s. Ciérralo primero.</string>
 
     <string name="in_use_now">%2$s está usando %1$s ahora mismo. Detenlo primero.</string>
 

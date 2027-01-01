@@ -69,7 +69,7 @@ class FreezerTest {
             store,
             trash,
             storageOf = { if (it.startsWith(nas)) "nas" else base.relativize(it).getName(0).toString() },
-            home = home.toString(),
+            home = home.slashed(),
             shares = { emptyList() },
             openFiles = { emptyList() },
         ),
@@ -161,7 +161,7 @@ class FreezerTest {
             0,
             ProcessBuilder("/usr/bin/codesign", "--verify", "--deep", "--strict", app.toString()).start().waitFor(),
         )
-        assertEquals(0, ProcessBuilder(app.resolve("Contents/MacOS/Proefapp").toString()).start().waitFor())
+        assertEquals(0, ProcessBuilder(app.resolve("Contents/MacOS/Proefapp").slashed()).start().waitFor())
         assertTrue(home.toFile().walk().none { it.name.startsWith(".spacio-") })
     }
 
@@ -237,7 +237,7 @@ class FreezerTest {
         assertFailsWith<CheckFailed> { freezer().undelete(store.removals().reversed()) }
         Files.delete(app)
         freezer().undelete(store.removals().reversed())
-        assertEquals(0, ProcessBuilder(app.resolve("Contents/MacOS/Proefapp").toString()).start().waitFor())
+        assertEquals(0, ProcessBuilder(app.resolve("Contents/MacOS/Proefapp").slashed()).start().waitFor())
         assertTrue(home.resolve("Library/Caches/nl.proef.app/x").exists() && store.removals().isEmpty())
 
         freezer().delete(found, withCache = false, withData = true, rules)

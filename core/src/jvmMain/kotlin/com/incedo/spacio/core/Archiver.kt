@@ -36,11 +36,8 @@ fun interface Trash {
         val system: Trash by lazy {
             when (Os.current) {
                 Os.Mac -> Trash(MacTrash::move)
-
                 Os.Linux -> LinuxTrash()
-
-                // Nog niet gemaakt. Weigeren is beter dan iets echt verwijderen.
-                Os.Windows -> Trash { null }
+                Os.Windows -> WindowsTrash
             }
         }
     }
@@ -69,7 +66,7 @@ class Archiver(
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val openFiles: () -> List<OpenFile> = OpenFiles::now,
     private val freeSpace: (Path) -> Long = { Files.getFileStore(it).usableSpace },
-    private val home: String = System.getProperty("user.home"),
+    private val home: String = Os.home,
     /** Zo lang mag een NAS niets van zich laten horen. Een schijf in rust heeft soms een halve minuut nodig. */
     private val patienceMillis: Long = 120_000,
     private val shares: () -> List<NasShare> = NasShares::connectedForSure,
@@ -121,7 +118,7 @@ class Archiver(
                         throw CheckFailed(msg("archive.other_file"))
                     }
                     requireRequiredAttributes(source, existing)
-                    record(current.copy(nasPath = existing.toString(), hash = hash))
+                    record(current.copy(nasPath = existing.slashed(), hash = hash))
                 } else {
                     val hash = copyVerified(
                         source,
@@ -130,7 +127,7 @@ class Archiver(
                         places,
                         onCopied = { record(current.copy(stepsDone = 2, message = msg("archive.checking_copy"))) },
                     )
-                    record(current.copy(nasPath = target.toString(), hash = hash))
+                    record(current.copy(nasPath = target.slashed(), hash = hash))
                 }
                 requireUnchanged(source, task)
                 checkDestination(places, bytes = 0, creating = false)
@@ -138,7 +135,7 @@ class Archiver(
 
                 val backup = findBackup(current, places)
                 record(
-                    current.copy(stepsDone = 4, state = TaskState.Ready, backupPath = backup.toString(), message = null),
+                    current.copy(stepsDone = 4, state = TaskState.Ready, backupPath = backup.slashed(), message = null),
                 )
             }
         } catch (missing: BackupMissing) {
@@ -277,14 +274,14 @@ class Archiver(
 
     /** Een programma dat het bestand nog kan wijzigen, zou daarna in de prullenmand verder schrijven. */
     private fun requireNoWriter(path: Path) {
-        OpenFiles.writer(path.toString(), openFiles())?.let { throw CheckFailed(msg("in_use_by", path.fileName, it)) }
+        OpenFiles.requireNoWriter(path.slashed(), openFiles())
     }
 
     private fun moveToTrash(path: Path): Boolean = trash.move(path) != null && !Files.exists(path)
 
     /** Een map kan na de scan nog aan een andere plek gekoppeld zijn. Dan verdwijnt het bestand daar misschien ook. */
     private fun requireNotSynced(source: Path) {
-        SyncFolders.read(home).serviceOf(source.toString())?.let {
+        SyncFolders.read(home).serviceOf(source.slashed())?.let {
             throw CheckFailed(msg("stays", source.fileName, it.caution))
         }
     }
@@ -510,6 +507,7 @@ class Archiver(
         )
 
         fun storageId(path: Path): String {
+            if (Os.current == Os.Windows) return WindowsShares.storageId(path)
             val name = Files.getFileStore(path).name()
             // Netwerkschijven heten //gebruiker@server/share of server:/pad.
             return when {

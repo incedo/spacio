@@ -93,7 +93,20 @@ object PathProtection {
         "/etc", "/boot", "/lib", "/var", "/snap",
     )
 
+    /** Op elke schijf van Windows, zoals C:/Program Files (x86). Hoofdletters maken daar niet uit. */
+    private val windowsFolders = Regex(
+        "[a-z]:/(windows|program files|program files \\(x86\\)|programdata|recovery|system volume information|" +
+            "\\${'$'}recycle\\.bin|\\${'$'}winreagent|windows\\.old)(/.*)?",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /** Hierin bewaart Windows het register en de gegevens van alle programma's van deze gebruiker. */
+    private fun isWindowsData(path: String, home: String) =
+        isWithin(path, "$home/AppData") || path.startsWith("$home/ntuser.", ignoreCase = true)
+
     fun of(path: String, home: String): Protection? {
+        if (windowsFolders.matches(path) && !isWithin(path, home)) return Protection.System
+        if (isWindowsData(path, home)) return Protection.System
         if (systemFolders.any { isWithin(path, it) } && !isWithin(path, home) &&
             !path.startsWith("/private/var/folders/")
         ) {

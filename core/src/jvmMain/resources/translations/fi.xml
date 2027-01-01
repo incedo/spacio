@@ -629,6 +629,7 @@
     <string name="huggingface.what">Python-ohjelman lataama malli tai tietojoukko.</string>
 
     <string name="in_use_by">%1$s on käytössä: %2$s. Lopeta se ensin.</string>
+    <string name="in_use_other">%1$s on toisen ohjelman käytössä. Lopeta se ensin.</string>
 
     <string name="in_use_now">%1$s on juuri nyt käytössä: %2$s. Pysäytä se ensin.</string>
 

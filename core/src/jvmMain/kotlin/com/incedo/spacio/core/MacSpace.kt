@@ -22,7 +22,7 @@ object MacSpace {
         val trash = when (Os.current) {
             Os.Mac -> Path(home, ".Trash")
             Os.Linux -> LinuxTrash.homeTrash(home).resolve("files")
-            Os.Windows -> return null
+            Os.Windows -> return if (home == Os.home) WindowsTrash.bytes() else null
         }
         if (!Files.isDirectory(trash, LinkOption.NOFOLLOW_LINKS)) return 0
         var bytes = 0L

@@ -209,8 +209,8 @@ class Store(file: Path) :
             throw CheckFailed(msg("trash.refused", title))
         }
         try {
-            addRemoval(title, path.toString(), trashed.toString(), bytes, atMillis)
-            return removals().first { it.trashedPath == trashed.toString() }
+            addRemoval(title, path.slashed(), trashed.slashed(), bytes, atMillis)
+            return removals().first { it.trashedPath == trashed.slashed() }
         } catch (_: java.sql.SQLException) {
             val back = runCatching { java.nio.file.Files.move(trashed, path) }.isSuccess
             if (back) trash.restored(trashed)

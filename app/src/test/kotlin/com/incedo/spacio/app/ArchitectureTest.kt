@@ -31,7 +31,7 @@ class ArchitectureTest {
     /** Van de gebruiker gaat alles naar de prullenmand. Echt verwijderen mag alleen bij eigen, tijdelijke bestanden. */
     @Test
     fun verwijderenGebeurtAlleenBijEigenTijdelijkeBestanden() = assertEquals(
-        setOf("AppPackage", "Archiver", "DeleteTree", "Freezer", "LastScan", "LinuxTrash"),
+        setOf("AppPackage", "Archiver", "DeleteTree", "Freezer", "LastScan", "LinuxTrash", "WindowsTrash"),
         filesWith(
             """Files\.delete\(|\.delete\(\)|\.(deleteIfExists|deleteOnExit|deleteExisting|deleteRecursively|deleteTree)\(""",
         ),

@@ -25,6 +25,7 @@ import com.incedo.spacio.core.LastScan
 import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Store
+import com.incedo.spacio.core.slashed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -40,12 +41,12 @@ import kotlin.io.path.Path
 fun main() {
     // De map heet naar het project en niet naar de app, zodat een andere app-naam geen gegevens kwijtmaakt.
     val data = System.getenv("SPACIO_DATA_DIR")?.let(::Path)
-        ?: Os.dataFolder(System.getProperty("user.home"))
+        ?: Os.dataFolder(Os.home)
     // Met SPACIO_HOME kijkt de app in een nagebootste thuismap, zodat testen eigen bestanden nooit raakt.
-    val home = System.getenv("SPACIO_HOME")?.let(::Path) ?: Path(System.getProperty("user.home"))
+    val home = System.getenv("SPACIO_HOME")?.let(::Path) ?: Path(Os.home)
     // De toegang hoort bij de app zelf, dus die controle gaat ook bij testen over de echte thuismap. Er wordt niets
     // gelezen.
-    val userHome = Path(System.getProperty("user.home"))
+    val userHome = Path(Os.home)
     val store = openStore(data.resolve("index.sqlite")) ?: return
     Language.load(store)
     application {
@@ -53,9 +54,9 @@ fun main() {
             AppModel(
                 store,
                 CoroutineScope(SupervisorJob() + Dispatchers.Main),
-                scanner = Scanner(home.toString(), Scanner.SMALL_FILE_BYTES),
+                scanner = Scanner(home.slashed(), Scanner.SMALL_FILE_BYTES),
                 cleaner = Cleaner(store, home),
-                homeFolder = home.toString(),
+                homeFolder = home.slashed(),
                 lastScan = LastScan(data.resolve("last-scan.bin")),
                 access = AccessModel(
                     store,
@@ -168,13 +169,19 @@ private fun pickFolder(parent: Frame, title: String): String? {
             dialogTitle = title
             fileSelectionMode = JFileChooser.DIRECTORIES_ONLY
         }
-        return if (chooser.showOpenDialog(parent) == JFileChooser.APPROVE_OPTION) chooser.selectedFile.path else null
+        return if (chooser.showOpenDialog(parent) ==
+            JFileChooser.APPROVE_OPTION
+        ) {
+            chooser.selectedFile.toPath().slashed()
+        } else {
+            null
+        }
     }
     System.setProperty("apple.awt.fileDialogForDirectories", "true")
     try {
         val dialog = FileDialog(parent, title, FileDialog.LOAD)
         dialog.isVisible = true
-        return dialog.file?.let { Path(dialog.directory, it).toString() }
+        return dialog.file?.let { Path(dialog.directory, it).slashed() }
     } finally {
         System.setProperty("apple.awt.fileDialogForDirectories", "false")
     }
