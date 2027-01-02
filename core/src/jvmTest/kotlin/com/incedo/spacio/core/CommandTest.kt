@@ -11,6 +11,7 @@ import kotlin.time.measureTime
 class CommandTest {
     @Test
     fun geeftUitvoerEnUitkomst() {
+        onlyOn(Os.Mac, Os.Linux)
         val answer = assertNotNull(Command.run("/bin/sh", "-c", "echo hallo; echo fout >&2; exit 3"))
         assertEquals("hallo\n", answer.output.decodeToString())
         assertEquals(3, answer.exitCode)
@@ -21,6 +22,7 @@ class CommandTest {
 
     @Test
     fun stoptEenOpdrachtDieBlijftHangen() {
+        onlyOn(Os.Mac, Os.Linux)
         val time = measureTime { assertNull(Command.run("/bin/sleep", "20", seconds = 1)) }
         assertTrue(time < 10.seconds, "Duurde $time")
     }

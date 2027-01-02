@@ -259,6 +259,7 @@
     <string name="button.give_access">Anna juurdepääs</string>
     <string name="button.ignore">Eira</string>
     <string name="button.in_finder">Finderis</string>
+    <string name="button.in_finder.pc">Kaustas</string>
     <string name="button.make_package">Loo pakett</string>
     <string name="button.move_to_trash">Teisalda prügikasti</string>
     <string name="button.never">Ära kunagi korista</string>
@@ -290,6 +291,7 @@
     <string name="button.share_space">Säilita kõik, jaga ruumi</string>
     <string name="button.show">Näita</string>
     <string name="button.show_in_finder">Näita Finderis</string>
+    <string name="button.show_in_finder.pc">Näita kaustas</string>
     <string name="button.show_on_map">Näita kaardil</string>
     <string name="button.stays_on_mac">Jääb Maci</string>
     <string name="button.stop">Peata</string>
@@ -627,6 +629,7 @@
     <string name="huggingface.what">Pythoni programmi alla laaditud mudel või andmekogum.</string>
 
     <string name="in_use_by">Üksust %1$s kasutab %2$s. Sulgege kõigepealt see programm.</string>
+    <string name="in_use_other">Üksust %1$s kasutab teine programm. Sulgege kõigepealt see programm.</string>
 
     <string name="in_use_now">Üksust %1$s kasutab praegu %2$s. Peatage see kõigepealt.</string>
 
@@ -720,6 +723,7 @@
     <string name="link.no_folder">Asukohta %1$s ei saa kausta luua. Kontrollige, kas teil on seal kirjutusõigus.</string>
     <string name="link.other">Teine kaust</string>
     <string name="link.password">macOS küsib teie nime ja parooli ning võib need Keychaini salvestada. %1$s neid ei näe. Qsynci kaust ei sobi, sest see jääb ka Maci.</string>
+    <string name="link.password.pc">Süsteem küsib teie nime ja parooli ning võib need salvestada. %1$s neid ei näe. Qsynci kaust ei sobi, sest see jääb ka arvutisse.</string>
     <string name="link.share">%1$s serveris %2$s</string>
     <string name="link.why">See töötab jagatud kausta kaudu. Seejärel on fail ainult NASis, seega saab Mac tõesti ruumi tagasi.</string>
 

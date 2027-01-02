@@ -88,11 +88,27 @@ object PathProtection {
         "Nextcloud",
     )
 
+    private val systemFolders = listOf(
+        "/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/private/var", "/opt",
+        "/etc", "/boot", "/lib", "/var", "/snap",
+    )
+
+    /** Op elke schijf van Windows, zoals C:/Program Files (x86). Hoofdletters maken daar niet uit. */
+    private val windowsFolders = Regex(
+        "[a-z]:/(windows|program files|program files \\(x86\\)|programdata|recovery|system volume information|" +
+            "\\${'$'}recycle\\.bin|\\${'$'}winreagent|windows\\.old)(/.*)?",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /** Hierin bewaart Windows het register en de gegevens van alle programma's van deze gebruiker. */
+    private fun isWindowsData(path: String, home: String) =
+        isWithin(path, "$home/AppData") || path.startsWith("$home/ntuser.", ignoreCase = true)
+
     fun of(path: String, home: String): Protection? {
-        if (listOf("/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/private/var", "/opt").any {
-                isWithin(path, it)
-            } &&
-            !isWithin(path, home) && !path.startsWith("/private/var/folders/")
+        if (windowsFolders.matches(path) && !isWithin(path, home)) return Protection.System
+        if (isWindowsData(path, home)) return Protection.System
+        if (systemFolders.any { isWithin(path, it) } && !isWithin(path, home) &&
+            !path.startsWith("/private/var/folders/")
         ) {
             return Protection.System
         }
@@ -102,7 +118,9 @@ object PathProtection {
         ) {
             return Protection.Synced
         }
-        if (isWithin(path, library) || isWithin(path, "$home/.Trash")) return Protection.System
+        if (listOf(library, "$home/.Trash", "$home/.local/share/Trash", "$home/snap").any { isWithin(path, it) }) {
+            return Protection.System
+        }
         for (part in path.split('/')) {
             if (part in projectInternals) return Protection.ProjectInternals
             if (part in synced || part.startsWith("OneDrive - ")) return Protection.Synced

@@ -38,7 +38,7 @@ object SimilarVideos {
         answer: Answer = Mac,
     ): List<SimilarPair> = coroutineScope {
         // De aanroepen naar AVFoundation gaan uit van Apple Silicon.
-        if (System.getProperty("os.arch") != "aarch64") return@coroutineScope emptyList()
+        if (Os.current != Os.Mac || System.getProperty("os.arch") != "aarch64") return@coroutineScope emptyList()
         val extras = duplicates.flatMapTo(HashSet()) { group -> group.files.drop(1).map { it.path } }
         val chosen = files
             .filter { it.name.substringAfterLast('.', "").lowercase() in readable && it.path !in extras }

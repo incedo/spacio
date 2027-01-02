@@ -22,6 +22,9 @@ class DiskAccessTest {
         home.deleteTree()
     }
 
+    @kotlin.test.BeforeTest
+    fun alleenOpDeMac() = onlyOn(Os.Mac)
+
     @Test
     fun eenLeesbarePlekIsGenoeg() {
         assertEquals(null, DiskAccess.granted(home))

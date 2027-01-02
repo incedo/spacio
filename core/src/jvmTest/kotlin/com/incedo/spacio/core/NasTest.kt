@@ -25,7 +25,7 @@ import kotlin.test.assertTrue
 
 class NasTest {
     private val folders = TestFolders()
-    private val home = folders.mac.toString()
+    private val home = folders.mac.slashed()
     private val storage: (Path) -> String = { folders.base.relativize(it).getName(0).toString() }
 
     @AfterTest
@@ -77,6 +77,7 @@ class NasTest {
 
     @Test
     fun onlangsGeopendBlijftStaan() {
+        onlyOn(Os.Mac)
         val film = folders.file(folders.mac, "Movies/oud.mov")
         assertEquals(1, propose().items.size)
         val view = Files.getFileAttributeView(film, UserDefinedFileAttributeView::class.java)
@@ -94,7 +95,7 @@ class NasTest {
         val a = folders.file(folders.mac, "Movies/a.mov", "zelfde")
         folders.file(folders.mac, "Movies/map/b.mov", "zelfde")
         val files = scan().files
-        val keep = files.single { it.path == a.toString() }
+        val keep = files.single { it.path == a.slashed() }
         assertEquals(
             listOf(keep),
             propose(Comparison(duplicates = listOf(DuplicateGroup("h", files, keep, plain(""))))).items.map { it.file },
@@ -114,7 +115,7 @@ class NasTest {
             runBlocking { archiver.confirm(task, folders.places, rules) }.also { assertTrue(source.exists()) }
         }
         assertEquals(TaskState.Failed, ready.state)
-        val file = scan().files.single { it.path == inside.toString() }
+        val file = scan().files.single { it.path == inside.slashed() }
         assertEquals(Protection.Synced, file.protection)
         assertNotNull(rules.cleanupBlocker(file))
         val cleaner = Cleaner(folders.store, folders.mac, folders.trash, runningApps = { emptySet() })

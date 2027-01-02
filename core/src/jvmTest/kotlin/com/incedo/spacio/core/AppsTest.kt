@@ -49,6 +49,7 @@ class AppsTest {
 
     @Test
     fun teltAllesBijDeJuisteApp() {
+        onlyOn(Os.Mac)
         app("Een", "com.a.een")
         app("Twee", "com.b.twee")
         app("Drie", "com.b.drie")
@@ -97,7 +98,7 @@ class AppsTest {
 
     @Test
     fun bewarenMetApps() {
-        val scan = ScanResult(home.toString(), emptyList(), emptyMap(), emptyList(), 0, emptyList(), 1, 2)
+        val scan = ScanResult(home.slashed(), emptyList(), emptyMap(), emptyList(), 0, emptyList(), 1, 2)
         val state = SavedState(
             scan,
             Comparison(),
@@ -120,7 +121,7 @@ class AppsTest {
     @Test
     fun resultaatVanVersie19BlijftLeesbaar() {
         val path = home.resolve("oud.bin")
-        val scan = ScanResult(home.toString(), emptyList(), emptyMap(), emptyList(), 0, emptyList(), 1, 2)
+        val scan = ScanResult(home.slashed(), emptyList(), emptyMap(), emptyList(), 0, emptyList(), 1, 2)
         val item = CleanItem(
             path = "/x/node_modules",
             group = CleanGroup.Projects,

@@ -20,7 +20,7 @@ internal class CleanPlaces(private val home: String, private val meter: FolderMe
         val folder = "$home/${place.path}"
         // Staat deze plek via een koppeling ergens anders, dan is niet zeker wat er staat.
         if (!Path(folder).isPlainDirectory() ||
-            runCatching { Path(folder).toRealPath().toString() }.getOrNull() != folder
+            runCatching { Path(folder).toRealPath().slashed() }.getOrNull() != folder
         ) {
             return emptyList()
         }
@@ -72,7 +72,7 @@ internal class CleanPlaces(private val home: String, private val meter: FolderMe
                 }
             }.getOrNull() ?: return@mapNotNull null
             CleanItem(
-                path = file.toString(), group = CleanGroup.AiModels, title = plain(name), what = msg("ollama.what"),
+                path = file.slashed(), group = CleanGroup.AiModels, title = plain(name), what = msg("ollama.what"),
                 effect = msg("ollama.effect", name), safety = Safety.Tool, bytes = bytes, fileCount = 1,
                 lastUsedMillis = Files.getLastModifiedTime(file).toMillis(),
                 toolCommand = "ollama rm $name", comeBack = "ollama pull $name",
@@ -80,21 +80,34 @@ internal class CleanPlaces(private val home: String, private val meter: FolderMe
         }
     }
 
-    private val cacheFolder = "$home/Library/Caches"
+    /** Waar elke app zijn eigen cachemap heeft. Windows heeft zo'n vaste plek niet. */
+    private val cacheFolder: String? = when (Os.current) {
+        Os.Mac -> "$home/Library/Caches"
+        Os.Linux -> "$home/.cache"
+        Os.Windows -> null
+    }
+    private val downloads = UserFolders(home).downloads
 
     /** Caches van gewone apps. Die van macOS zelf en de mappen die al een eigen uitleg hebben, blijven buiten beeld. */
-    private fun isAppCache(path: String): Boolean = depthBelow(cacheFolder, path) == 1 &&
+    private fun isAppCache(path: String): Boolean = cacheFolder != null && depthBelow(cacheFolder, path) == 1 &&
         !path.substringAfterLast('/').let {
             it.startsWith(".") || it.startsWith("com.apple.") || it in setOf(
                 "CloudKit",
                 "FamilyCircle",
                 "GeoServices",
                 "PassKit",
-            )
+            ) || (Os.current == Os.Linux && isFromDesktop(it))
         } &&
         knownPlaces.none { isWithin("$home/${it.path}", path) }
 
+    /** Hierin werkt de bureaubladomgeving zelf, of er staat meer in dan een cache, zoals post van Evolution. */
+    private fun isFromDesktop(name: String) = name in setOf(
+        "dconf", "evolution", "fontconfig", "gnome-desktop-thumbnailer", "gnome-software", "gstreamer-1.0", "gvfs", "ibus",
+        "flatpak", "ksycoca6", "pypoetry", "tracker3", "localsearch3",
+    ) || name.startsWith("keyring-") || name.startsWith("mesa_shader_cache")
+
     suspend fun appCaches(): List<CleanItem> = coroutineScope {
+        if (cacheFolder == null) return@coroutineScope emptyList()
         val caches = meter.list(cacheFolder)
             .filter { it.type == Item.Type.Folder && isAppCache("$cacheFolder/${it.name}") }
         caches.map { item ->
@@ -129,14 +142,14 @@ internal class CleanPlaces(private val home: String, private val meter: FolderMe
         "xip",
         "iso",
         "ipsw",
-    )
+    ) + if (Os.current == Os.Mac) emptySet() else setOf("msi", "deb", "rpm")
 
-    fun installers(): List<CleanItem> = meter.list("$home/Downloads").filter {
+    fun installers(): List<CleanItem> = meter.list(downloads).filter {
         it.type == Item.Type.File &&
             isInstaller(it.name) && !it.cloudOnly
     }.map {
         CleanItem(
-            path = "$home/Downloads/${it.name}", group = CleanGroup.Installers, title = plain(it.name),
+            path = "$downloads/${it.name}", group = CleanGroup.Installers, title = plain(it.name),
             what = msg("installer.what"), effect = msg("installer.effect"),
             // Een schijfkopie kan ook eigen gegevens bevatten, dus hier beslist de gebruiker altijd zelf.
             safety = Safety.Check, bytes = it.allocated, fileCount = 1, lastUsedMillis = it.modifiedMillis,
@@ -156,7 +169,7 @@ internal class CleanPlaces(private val home: String, private val meter: FolderMe
     /** Of [path] nog steeds een plek van [group] is waar de app iets mag weghalen. */
     fun stillFits(group: CleanGroup, path: String): Boolean = when (group) {
         CleanGroup.Installers -> isInstaller(path.substringAfterLast('/')) &&
-            path.substringBeforeLast('/') == "$home/Downloads"
+            path.substringBeforeLast('/') == downloads
 
         CleanGroup.Caches -> isAppCache(path)
 

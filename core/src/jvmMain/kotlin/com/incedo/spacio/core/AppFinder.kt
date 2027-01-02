@@ -77,7 +77,7 @@ object MacAppFacts : AppFacts {
 
 /** Telt per app op wat hij inneemt, met alles wat er in Bibliotheek bij hoort. Wijzigt niets. */
 class AppFinder(
-    home: Path = Path(System.getProperty("user.home")),
+    home: Path = Path(Os.home),
     private val appFolders: List<Path> = listOf(Path("/Applications"), home.resolve("Applications")),
     private val facts: AppFacts = MacAppFacts,
     private val now: () -> Long = System::currentTimeMillis,

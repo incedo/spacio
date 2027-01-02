@@ -57,6 +57,7 @@ class FreezerTest {
     fun clean() {
         store.close()
         nas.deleteTree()
+        if (Os.current != Os.Mac) return base.deleteTree()
         ProcessBuilder("/usr/bin/chflags", "-R", "nouchg", base.toString()).start().waitFor()
         ProcessBuilder("/bin/chmod", "-R", "-N", base.toString()).start().waitFor()
         base.deleteTree()
@@ -68,7 +69,7 @@ class FreezerTest {
             store,
             trash,
             storageOf = { if (it.startsWith(nas)) "nas" else base.relativize(it).getName(0).toString() },
-            home = home.toString(),
+            home = home.slashed(),
             shares = { emptyList() },
             openFiles = { emptyList() },
         ),
@@ -110,6 +111,9 @@ class FreezerTest {
         home.resolve("Library/Caches/nl.proef.app").createDirectories().resolve("x").writeText("x".repeat(9000))
         return runBlocking { AppFinder(home, listOf(apps), facts).find() }.apps.single()
     }
+
+    @kotlin.test.BeforeTest
+    fun alleenOpDeMac() = onlyOn(Os.Mac)
 
     @Test
     fun heleReisHeenEnTerug() = runBlocking {
@@ -157,7 +161,7 @@ class FreezerTest {
             0,
             ProcessBuilder("/usr/bin/codesign", "--verify", "--deep", "--strict", app.toString()).start().waitFor(),
         )
-        assertEquals(0, ProcessBuilder(app.resolve("Contents/MacOS/Proefapp").toString()).start().waitFor())
+        assertEquals(0, ProcessBuilder(app.resolve("Contents/MacOS/Proefapp").slashed()).start().waitFor())
         assertTrue(home.toFile().walk().none { it.name.startsWith(".spacio-") })
     }
 
@@ -233,7 +237,7 @@ class FreezerTest {
         assertFailsWith<CheckFailed> { freezer().undelete(store.removals().reversed()) }
         Files.delete(app)
         freezer().undelete(store.removals().reversed())
-        assertEquals(0, ProcessBuilder(app.resolve("Contents/MacOS/Proefapp").toString()).start().waitFor())
+        assertEquals(0, ProcessBuilder(app.resolve("Contents/MacOS/Proefapp").slashed()).start().waitFor())
         assertTrue(home.resolve("Library/Caches/nl.proef.app/x").exists() && store.removals().isEmpty())
 
         freezer().delete(found, withCache = false, withData = true, rules)

@@ -50,6 +50,7 @@ import com.incedo.spacio.core.FileEntry
 import com.incedo.spacio.core.FileKind
 import com.incedo.spacio.core.MacImages
 import com.incedo.spacio.core.MacVideos
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.SimilarPair
 import com.incedo.spacio.core.Size
 import kotlinx.coroutines.Dispatchers
@@ -172,10 +173,12 @@ fun ColumnScope.DuplicatesScreen(model: AppModel, ui: UiState, actions: FileActi
             )
         },
     ) {
-        PlainButton(tr("button.share_space"), enabled = extras.isNotEmpty() && !model.isBusy) {
-            sharing = true
-            confirming =
-                extras
+        if (Os.current.sharesSpace) {
+            PlainButton(tr("button.share_space"), enabled = extras.isNotEmpty() && !model.isBusy) {
+                sharing = true
+                confirming =
+                    extras
+            }
         }
         PrimaryButton(tr("button.prepare_clean"), enabled = extras.isNotEmpty() && !model.isBusy) {
             sharing = false

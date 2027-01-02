@@ -30,7 +30,7 @@ import kotlin.io.path.name
 class Freezer(
     private val store: Store,
     private val archiver: Archiver,
-    home: Path = Path(System.getProperty("user.home")),
+    home: Path = Path(Os.home),
     private val trash: Trash = Trash.system,
     private val facts: AppFacts = MacAppFacts,
     appFolders: List<Path> = listOf(Path("/Applications"), home.resolve("Applications")),

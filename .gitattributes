@@ -1,0 +1,3 @@
+# Op elk systeem dezelfde regeleinden, anders weigert gradlew op Windows en klaagt de stijlcontrole.
+* text=auto eol=lf
+*.bat text eol=crlf

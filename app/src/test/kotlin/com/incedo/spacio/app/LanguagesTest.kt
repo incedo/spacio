@@ -30,12 +30,14 @@ import com.incedo.spacio.core.Archiver
 import com.incedo.spacio.core.CleanGroup
 import com.incedo.spacio.core.Cleaner
 import com.incedo.spacio.core.DAY_MILLIS
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Sizes
 import com.incedo.spacio.core.Store
 import com.incedo.spacio.core.Translations
 import com.incedo.spacio.core.Trash
 import com.incedo.spacio.core.deleteTree
+import com.incedo.spacio.core.slashed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -117,7 +119,7 @@ class LanguagesTest {
 
     @Test
     fun elkeTaalPastOpElkScherm() = runDesktopComposeUiTest(width = 1080, height = 680) {
-        System.setProperty("user.home", home.toString())
+        System.setProperty("user.home", home.slashed())
         file("Movies/a.mov", "zelfde inhoud")
         file("Downloads/a.mov", "zelfde inhoud")
         file("Downloads/b.dmg", "schijfkopie")
@@ -135,14 +137,15 @@ class LanguagesTest {
         runOnIdle {
             model = AppModel(
                 store, CoroutineScope(work + Dispatchers.Main), Archiver(store, Trash { null }),
-                Scanner(home = home.toString(), smallFileBytes = 0),
+                Scanner(home = home.slashed(), smallFileBytes = 0),
                 cleaner = Cleaner(store, home, Trash { null }, runningApps = { emptySet() }), findModel = { null },
-                homeFolder = home.toString(), nasLink = NasModel(store, home.toString()) { emptyList() },
+                homeFolder = home.slashed(), nasLink = NasModel(store, home.slashed()) { emptyList() },
                 appFinder = AppFinder(
                     home,
                     listOf(home.resolve("Applications")),
                     facts,
                 ),
+                countsApps = true,
             )
             model.changeFilter(ArchiveFilter(minBytes = 1, minAgeDays = 180))
         }
@@ -168,7 +171,7 @@ class LanguagesTest {
         // Een meting van drie dagen terug, zodat Historie iets te vertellen heeft.
         val scan = model.scan!!
         store.saveSizes(
-            home.toString(),
+            home.slashed(),
             Sizes.of(scan, model.apps.result).let { it.copy(atMillis = it.atMillis - 3 * DAY_MILLIS) },
         )
         file("Downloads/nieuw.mov", "nieuw".repeat(3_000_000))
@@ -179,7 +182,7 @@ class LanguagesTest {
         val asking = AppModel(
             store,
             CoroutineScope(work + Dispatchers.Main),
-            homeFolder = home.toString(),
+            homeFolder = home.slashed(),
             findModel = { null },
             access = AccessModel(store, { false }, { false }),
         )
@@ -252,8 +255,21 @@ class LanguagesTest {
         }
         // Lange bestandsnamen mogen afbreken. Die zijn in elke taal gelijk.
         val names = look("nl")
+        // Deze schermen zijn er alleen op de Mac, dus ergens anders hoeven ze niet te passen.
+        val onlyMac = setOf(
+            "Apps",
+            "Eén app",
+            "App weghalen",
+            "Bibliotheek",
+            "Historie van apps",
+            "Toegang",
+            "Hulpvenster",
+        )
+        val skipped = if (Os.current == Os.Mac) emptySet() else onlyMac
         val problems = (Translations.languages - "nl").flatMap { language ->
-            look(language).flatMap { (view, texts) -> (texts - names.getValue(view)).map { "$language, $view: $it" } }
+            (look(language) - skipped).flatMap { (view, texts) ->
+                (texts - names.getValue(view)).map { "$language, $view: $it" }
+            }
         }
         println("Afgebroken in het Nederlands: ${names.filterValues { it.isNotEmpty() }}")
         assertTrue(problems.isEmpty(), problems.joinToString("\n"))

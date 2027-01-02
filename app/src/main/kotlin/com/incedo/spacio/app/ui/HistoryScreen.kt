@@ -30,6 +30,7 @@ import com.incedo.spacio.app.tr
 import com.incedo.spacio.core.Change
 import com.incedo.spacio.core.Explain
 import com.incedo.spacio.core.Growth
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Size
 import com.incedo.spacio.core.Sort
 import com.incedo.spacio.core.ViewFilter
@@ -72,7 +73,7 @@ fun ColumnScope.HistoryScreen(model: AppModel, ui: UiState, actions: FileActions
         Panel(Modifier.weight(1f).fillMaxHeight()) {
             Strong(difference(growth.bytes), size = 30, color = tint(growth.bytes))
             Strong(
-                if (scan.root == System.getProperty("user.home")) {
+                if (scan.root == Os.home) {
                     tr("history.in_home")
                 } else {
                     tr("history.in_folder", shortPath(scan.root))
@@ -91,7 +92,9 @@ fun ColumnScope.HistoryScreen(model: AppModel, ui: UiState, actions: FileActions
             Small(if (elsewhere == null) tr("history.outside.unknown") else tr("history.outside.why"))
         }
     }
-    Tabs(listOf(tr("history.folders"), tr("screen.apps"), tr("history.sorts")), ui.historyTab) { ui.historyTab = it }
+    val tabs = listOf(0 to tr("history.folders"), 1 to tr("screen.apps"), 2 to tr("history.sorts"))
+        .filter { (tab, _) -> tab != 1 || model.apps.isSupported }
+    Tabs(tabs.map { it.second }, tabs.indexOfFirst { it.first == ui.historyTab }) { ui.historyTab = tabs[it].first }
     LazyColumn(Modifier.weight(1f).padding(horizontal = 24.dp)) {
         when (ui.historyTab) {
             0 -> {
@@ -210,7 +213,7 @@ private fun FolderChange(change: Change, growth: Growth, model: AppModel, ui: Ui
     val gone = change.now == 0L
     val about = listOfNotNull(
         shortPath(path),
-        Explain.of(path, System.getProperty("user.home"))?.let(::text),
+        Explain.of(path, Os.home)?.let(::text),
         tr("history.gone").takeIf { gone },
     ).joinToString("  ")
     Line(

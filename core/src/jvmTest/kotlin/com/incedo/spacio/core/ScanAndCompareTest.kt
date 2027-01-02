@@ -39,6 +39,8 @@ class ScanAndCompareTest {
 
     @Test
     fun toegewezenRuimteStaatLosVanGrootte() = runBlocking {
+        // Windows laat zulke lege stukken alleen weg als een programma daarom vraagt. Zie WindowsTest.
+        onlyOn(Os.Mac, Os.Linux)
         java.io.RandomAccessFile(folders.mac.resolve("ijl.bin").toFile(), "rw").use { it.setLength(50_000_000) }
         val file = scanner.scan(folders.mac).files.single()
         assertEquals(50_000_000, file.size)
@@ -47,12 +49,13 @@ class ScanAndCompareTest {
 
     @Test
     fun onleesbareMapWordtGemeld() = runBlocking {
+        onlyOn(Os.Mac, Os.Linux)
         val closed = Files.createDirectory(folders.mac.resolve("dicht"))
         folders.file(folders.mac, "open.txt")
         Files.setPosixFilePermissions(closed, PosixFilePermissions.fromString("---------"))
         try {
             val scan = scanner.scan(folders.mac)
-            assertEquals(listOf(closed.toString()), scan.unreadable)
+            assertEquals(listOf(closed.slashed()), scan.unreadable)
             assertEquals(1, scan.files.size)
         } finally {
             Files.setPosixFilePermissions(closed, PosixFilePermissions.fromString("rwx------"))
@@ -107,7 +110,7 @@ class ScanAndCompareTest {
         Files.delete(gone)
         val result = Comparer().compare(scan, null, folders.rules)
         assertTrue(result.duplicates.isEmpty())
-        assertEquals(gone.toString(), result.uncertain.single().path)
+        assertEquals(gone.slashed(), result.uncertain.single().path)
     }
 
     @Test
@@ -135,6 +138,7 @@ class ScanAndCompareTest {
 
     @Test
     fun snelleLezerZietHetzelfdeAlsJava() {
+        onlyOn(Os.Mac, Os.Linux)
         folders.file(folders.mac, "map/ünïcode bestand.txt", "x".repeat(9000))
         folders.file(folders.mac, "leeg.txt", "")
         Files.createSymbolicLink(folders.mac.resolve("link"), folders.mac)
@@ -156,7 +160,7 @@ class ScanAndCompareTest {
                     )
                 }
             }
-            val actual = FolderReader.read(folder.toString()).map {
+            val actual = FolderReader.read(folder.slashed()).map {
                 val file = it.type == Item.Type.File
                 listOf(
                     it.name,
@@ -183,12 +187,13 @@ class ScanAndCompareTest {
         assertEquals(3, scan.fileCount)
         val tree = FileTree.build(scan, Comparison(), folders.rules)
         assertEquals(scan.totalAllocated, tree.bytes)
-        assertFalse(tree.find("${folders.mac}/app/node_modules")!!.selectable)
-        assertTrue(tree.find("${folders.mac}/map")!!.selectable)
+        assertFalse(tree.find("${folders.mac.slashed()}/app/node_modules")!!.selectable)
+        assertTrue(tree.find("${folders.mac.slashed()}/map")!!.selectable)
     }
 
     @Test
     fun kloonLevertNietsOpEnRuimteDelenHoudtBeideBestanden() = runBlocking {
+        onlyOn(Os.Mac)
         val content = "x".repeat(400_000)
         val keep = folders.file(folders.mac, "a.bin", content)
         val extra = folders.file(folders.mac, "b.bin", content, ageDays = 50)
@@ -217,6 +222,7 @@ class ScanAndCompareTest {
 
     @Test
     fun macOSLeestHeicEnDeKleurenKloppen() {
+        onlyOn(Os.Mac)
         val image = java.awt.image.BufferedImage(400, 200, java.awt.image.BufferedImage.TYPE_INT_RGB)
         image.createGraphics().apply {
             color = java.awt.Color.RED
@@ -232,7 +238,7 @@ class ScanAndCompareTest {
         }
         val png = folders.mac.resolve("a.png").toFile()
         javax.imageio.ImageIO.write(image, "png", png)
-        val heic = folders.mac.resolve("a.heic").toString()
+        val heic = folders.mac.resolve("a.heic").slashed()
         assertEquals(
             0,
             ProcessBuilder("sips", "-s", "format", "heic", "$png", "--out", heic).redirectErrorStream(true).start().apply {
@@ -256,7 +262,7 @@ class ScanAndCompareTest {
         folders.file(folders.mac, "Movies/nieuw.mov", "nieuw", ageDays = 1)
         folders.file(folders.mac, "Projecten/a/package.json", "{}")
         folders.file(folders.mac, "Projecten/a/b.txt", "b", ageDays = 1)
-        val files = Scanner(home = folders.mac.toString(), smallFileBytes = 0).scan(folders.mac).files.associateBy {
+        val files = Scanner(home = folders.mac.slashed(), smallFileBytes = 0).scan(folders.mac).files.associateBy {
             it.name
         }
         assertEquals(false, files.getValue("nieuw.mov").inActiveProject)
@@ -270,7 +276,7 @@ class ScanAndCompareTest {
             listOf("/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg").find { java.io.File(it).exists() }
                 ?: return@runBlocking
         fun make(name: String, source: String, vararg options: String) {
-            val target = folders.mac.resolve(name).toString()
+            val target = folders.mac.resolve(name).slashed()
             assertEquals(
                 0,
                 ProcessBuilder(ffmpeg, "-loglevel", "error", "-f", "lavfi", "-i", source, *options, "-pix_fmt", "yuv420p", target).redirectErrorStream(
@@ -281,7 +287,7 @@ class ScanAndCompareTest {
         make("opname é.mov", "mandelbrot=size=1280x720:rate=25", "-t", "4", "-c:v", "libx264")
         make("export.mp4", "mandelbrot=size=1280x720:rate=25", "-t", "4", "-vf", "scale=640:360", "-c:v", "libx264", "-crf", "32", "-g", "13")
         make("anders.mp4", "testsrc2=size=640x360:rate=25", "-t", "4", "-c:v", "libx264")
-        assertEquals(4.0, MacVideos.duration(folders.mac.resolve("export.mp4").toString())!!, .1)
+        assertEquals(4.0, MacVideos.duration(folders.mac.resolve("export.mp4").slashed())!!, .1)
         assertEquals(null, MacVideos.duration(folders.file(folders.mac, "nep.mp4", "geen video").toString()))
         val scan = Scanner(home = "/nergens").scan(folders.mac)
         val pair = Comparer().compare(scan, null, Rules(emptySet(), ArchiveFilter(), 0)).similar.single()
@@ -291,6 +297,7 @@ class ScanAndCompareTest {
 
     @Test
     fun delenWeigertAlsDeInhoudVerschilt() = runBlocking {
+        onlyOn(Os.Mac)
         folders.file(folders.mac, "a.bin", "AAAA")
         val extra = folders.file(folders.mac, "b.bin", "BBBB")
         val files = scanner.scan(folders.mac).files
@@ -307,6 +314,7 @@ class ScanAndCompareTest {
 
     @Test
     fun hangendeVideoHoudtNietsOp() = runBlocking {
+        onlyOn(Os.Mac)
         folders.file(folders.mac, "Movies/a.mov", "video een")
         folders.file(folders.mac, "Movies/b.mov", "video twee")
         folders.file(folders.mac, "Movies/c.bin", "gelijk")

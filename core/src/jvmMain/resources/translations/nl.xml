@@ -258,6 +258,7 @@
     <string name="button.give_access">Geef toegang</string>
     <string name="button.ignore">Negeer</string>
     <string name="button.in_finder">In Finder</string>
+    <string name="button.in_finder.pc">In de map</string>
     <string name="button.make_package">Maak pakket</string>
     <string name="button.move_to_trash">Verplaats naar prullenmand</string>
     <string name="button.never">Nooit opruimen</string>
@@ -289,6 +290,7 @@
     <string name="button.share_space">Houd alles, deel de ruimte</string>
     <string name="button.show">Toon</string>
     <string name="button.show_in_finder">Toon in Finder</string>
+    <string name="button.show_in_finder.pc">Toon in de map</string>
     <string name="button.show_on_map">Toon op kaart</string>
     <string name="button.stays_on_mac">Blijft op Mac</string>
     <string name="button.stop">Stoppen</string>
@@ -626,6 +628,7 @@
     <string name="huggingface.what">Een model of dataset die een Python-programma heeft gedownload.</string>
 
     <string name="in_use_by">%1$s is in gebruik door %2$s. Sluit dat eerst.</string>
+    <string name="in_use_other">%1$s is in gebruik door een ander programma. Sluit dat eerst.</string>
 
     <string name="in_use_now">%1$s is nu in gebruik door %2$s. Stop dat eerst.</string>
 
@@ -719,6 +722,7 @@
     <string name="link.no_folder">Op %1$s kan geen map gemaakt worden. Controleer of je daar mag schrijven.</string>
     <string name="link.other">Een andere map</string>
     <string name="link.password">macOS vraagt je naam en wachtwoord en kan ze in je Sleutelhanger bewaren. %1$s ziet ze niet. Een map van Qsync is niet geschikt, want die blijft ook op je Mac staan.</string>
+    <string name="link.password.pc">Je systeem vraagt je naam en wachtwoord en kan ze bewaren. %1$s ziet ze niet. Een map van Qsync is niet geschikt, want die blijft ook op je computer staan.</string>
     <string name="link.share">%1$s op %2$s</string>
     <string name="link.why">Dit gaat via een gedeelde map. Een bestand staat daarna alleen op de NAS, dus je Mac krijgt echt ruimte terug.</string>
 

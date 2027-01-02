@@ -26,9 +26,9 @@ exceptions:
 
 naming:
   FunctionNaming:
-    # Compose schrijft schermonderdelen met een hoofdletter, en Apple's eigen functies houden hun naam.
+    # Compose schrijft schermonderdelen met een hoofdletter, en functies van Apple en Windows houden hun naam.
     ignoreAnnotated: ['Composable']
-    excludes: ['**/MacImages.kt']
+    excludes: ['**/MacImages.kt', '**/WindowsApi.kt']
   MatchingDeclarationName:
     excludes: ['**/Theme.kt']
 

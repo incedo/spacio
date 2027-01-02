@@ -19,7 +19,7 @@ internal class FolderMeter(home: String, private val dispatcher: CoroutineDispat
     var reader: (String) -> List<Item> = FolderReader::read
 
     /** Schijven die ergens in de thuismap gekoppeld zijn, zoals een NAS of de map van OrbStack, horen er niet bij. */
-    private val device = runCatching { (Files.getAttribute(Path(home), "unix:dev") as Number).toInt() }.getOrNull()
+    private val device = FolderReader.device(home)
 
     /** De mappen waar de app niet in mocht kijken. */
     val unreadable: MutableSet<String> = ConcurrentHashMap.newKeySet()

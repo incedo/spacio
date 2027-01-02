@@ -50,7 +50,9 @@ class LastScan(private val file: Path) {
         Files.createDirectories(file.parent)
         Files.deleteIfExists(part)
         // Er staan bestandsnamen in, dus alleen deze gebruiker mag het lezen.
-        Files.createFile(part, PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")))
+        // Op Windows is de map met gegevens van apps al afgeschermd.
+        val private = PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------"))
+        if (Os.current == Os.Windows) Files.createFile(part) else Files.createFile(part, private)
         val zip = object : GZIPOutputStream(Files.newOutputStream(part), BUFFER) {
             init {
                 def.setLevel(Deflater.BEST_SPEED)

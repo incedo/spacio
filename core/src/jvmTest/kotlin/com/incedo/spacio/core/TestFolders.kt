@@ -9,7 +9,13 @@ import kotlin.io.path.name
 import kotlin.io.path.writeBytes
 
 /** De Nederlandse tekst van een melding. */
-val Message?.nl: String get() = this?.let { Translations.of("nl").text(it) }.orEmpty()
+val Message?.nl: String get() = this?.let { dutch.text(it) }.orEmpty()
+
+// Op elk systeem de tekst voor de Mac, zodat een test overal dezelfde woorden verwacht.
+private val dutch by lazy { Translations.of("nl").let { Translation("nl", it.entries, null, Os.Mac) } }
+
+/** Slaat de test over op een systeem waar dit onderdeel niet bestaat. */
+fun onlyOn(vararg systems: Os) = org.junit.Assume.assumeTrue("Alleen op ${systems.toList()}", Os.current in systems)
 
 /**
  * Losse mappen in een tijdelijke map. De tests raken nooit bestanden van de gebruiker en nooit de echte prullenmand.
@@ -30,12 +36,12 @@ class TestFolders : AutoCloseable {
         val file = folder.resolve(path)
         file.parent.createDirectories()
         file.writeBytes(content.toByteArray())
-        Files.setLastModifiedTime(file, FileTime.fromMillis(System.currentTimeMillis() - ageDays * DAY_MILLIS))
+        file.setAge(System.currentTimeMillis() - ageDays * DAY_MILLIS)
         return file
     }
 
     fun task(source: Path): ArchiveTask {
-        store.addTask(source.toString(), Fingerprint.of(source)!!)
+        store.addTask(source.slashed(), Fingerprint.of(source)!!)
         return store.tasks().last()
     }
 
@@ -43,4 +49,11 @@ class TestFolders : AutoCloseable {
         store.close()
         base.deleteTree()
     }
+}
+
+/** Maakt een bestand ouder. De Mac zet de aanmaakdatum dan zelf terug, maar Windows niet. */
+fun Path.setAge(millis: Long) {
+    val time = FileTime.fromMillis(millis)
+    Files.getFileAttributeView(this, java.nio.file.attribute.BasicFileAttributeView::class.java)
+        .setTimes(time, null, if (Os.current == Os.Windows) time else null)
 }

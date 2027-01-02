@@ -32,6 +32,7 @@ import com.incedo.spacio.app.Folder
 import com.incedo.spacio.app.Language
 import com.incedo.spacio.app.text
 import com.incedo.spacio.app.tr
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Size
 import com.incedo.spacio.core.Translations
@@ -130,14 +131,15 @@ fun ColumnScope.SettingsScreen(model: AppModel, actions: FileActions, onAskAcces
             }
         }
 
-        Strong(tr("settings.access"), Modifier.padding(top = 12.dp), size = 18)
+        // Alleen macOS heeft een schakelaar voor toegang tot de schijf.
+        if (Os.current == Os.Mac) Strong(tr("settings.access"), Modifier.padding(top = 12.dp), size = 18)
         if (model.access.granted == false) {
             Text(tr("settings.access.per_folder", AppInfo.name))
             PlainButton(tr("button.arrange_access")) {
                 model.access.ask()
                 onAskAccess()
             }
-        } else {
+        } else if (Os.current == Os.Mac) {
             Text(tr("settings.access.full", AppInfo.name))
         }
         Strong(tr("small_files"), Modifier.padding(top = 12.dp), size = 18)

@@ -63,7 +63,7 @@ class SyncFolders private constructor(private val home: String, private val fold
         /** Een programma kan een map via een koppeling kennen. De app werkt met het echte pad, dus dat telt ook. */
         private fun spellings(path: String): Set<String> {
             val plain = Path(path).normalize()
-            return setOfNotNull(plain.toString(), runCatching { plain.toRealPath().toString() }.getOrNull())
+            return setOfNotNull(plain.slashed(), runCatching { plain.toRealPath().slashed() }.getOrNull())
         }
 
         /** Dropbox noemt per account de gekozen map. */
@@ -83,6 +83,8 @@ class SyncFolders private constructor(private val home: String, private val fold
         private fun nextcloud(home: String): Set<String> = listOf(
             "Library/Containers/com.nextcloud.desktopclient/Data/Library/Preferences",
             "Library/Preferences",
+            ".config",
+            "AppData/Roaming",
         ).flatMapTo(HashSet()) { place ->
             configured(Path(home, place, "Nextcloud", "nextcloud.cfg"), "$home/Nextcloud") { file ->
                 Files.readAllLines(file).filter { "localPath=" in it }.map {
@@ -95,19 +97,23 @@ class SyncFolders private constructor(private val home: String, private val fold
          * Alleen de mappen direct onder de hoofdmap. Onder 'defaults' staat een voorbeeld dat naar de hele thuismap
          * wijst.
          */
-        private fun syncthing(home: String): Set<String> = configured(
-            Path(home, "Library/Application Support/Syncthing/config.xml"),
-            "$home/Sync",
-        ) { file ->
-            parseXml(Files.readAllBytes(file)).documentElement.children("folder").map { it.getAttribute("path") }
-                .map { if (it == "~" || it.startsWith("~/")) home + it.drop(1) else it }
+        private fun syncthing(home: String): Set<String> = listOf(
+            "Library/Application Support/Syncthing",
+            ".local/state/syncthing",
+            ".config/syncthing",
+            "AppData/Local/Syncthing",
+        ).flatMapTo(HashSet()) { place ->
+            configured(Path(home, place, "config.xml"), "$home/Sync") { file ->
+                parseXml(Files.readAllBytes(file)).documentElement.children("folder").map { it.getAttribute("path") }
+                    .map { if (it == "~" || it.startsWith("~/")) home + it.drop(1) else it }
+            }
         }
 
         /** Zijn er instellingen maar zijn ze niet te lezen, dan geldt de map die het programma standaard gebruikt. */
         private fun configured(file: Path, usual: String, read: (Path) -> List<String>): Set<String> {
             if (Files.notExists(file)) return emptySet()
             val found = runCatching { read(file) }.getOrNull() ?: return setOf(usual)
-            return found.filterTo(HashSet()) { it.startsWith("/") && it.length > 1 }
+            return found.filterTo(HashSet()) { Path(it).isAbsolute && it.length > 1 }
         }
 
         /** Nextcloud bewaart tekst zoals Qt dat doet: soms tussen aanhalingstekens, en een letter als é als \xe9. */

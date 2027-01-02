@@ -27,7 +27,10 @@ internal class TrashLog(
             try {
                 Files.move(source, target)
             } catch (failure: IOException) {
-                aside?.let { Files.move(it, target) }
+                aside?.let {
+                    Files.move(it, target)
+                    trash.restored(it)
+                }
                 throw failure
             }
         } catch (_: java.nio.file.NoSuchFileException) {
@@ -35,13 +38,14 @@ internal class TrashLog(
         } catch (_: IOException) {
             throw CheckFailed(msg("undo.refused", source.fileName))
         }
+        trash.restored(source)
         store.deleteRemoval(removal.id)
     }
 
     /** Gewone bestanden met dezelfde inhoud, waar op dit moment niemand in schrijft. */
     private suspend fun sameFile(source: Path, target: Path): Boolean {
         val before = Fingerprint.of(target) ?: return false
-        if (Fingerprint.of(source) == null || OpenFiles.writer(target.toString(), openFiles()) != null) return false
+        if (Fingerprint.of(source) == null || OpenFiles.isWritten(target.slashed(), openFiles())) return false
         val same = try {
             Content.sameBytes(source, target)
         } catch (_: IOException) {

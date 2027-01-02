@@ -21,7 +21,7 @@ import kotlin.test.assertTrue
  */
 class SyncFoldersTest {
     private val folders = TestFolders()
-    private val home = folders.mac.toString()
+    private val home = folders.mac.slashed()
     private val later = { System.currentTimeMillis() + 200 * DAY_MILLIS }
     private val cleaner = Cleaner(
         folders.store,
@@ -96,8 +96,8 @@ class SyncFoldersTest {
         val film = folders.file(folders.mac, "Documents/film.mov")
         val copy = folders.file(folders.mac, "Movies/film.mov", film.readText())
         val files = runBlocking { Scanner(home = home).scan(folders.mac) }.files
-        val entry = files.single { it.path == film.toString() }
-        val keep = files.single { it.path == copy.toString() }
+        val entry = files.single { it.path == film.slashed() }
+        val keep = files.single { it.path == copy.slashed() }
         assertNull(entry.protection)
         iCloud()
         val archiver = Archiver(folders.store, folders.trash, home = home, openFiles = { emptyList() })
@@ -167,6 +167,7 @@ class SyncFoldersTest {
 
     @Test
     fun ruimteDelenStaatInHetOverzichtEnKanTerug() = runBlocking {
+        onlyOn(Os.Mac)
         val content = "x".repeat(400_000)
         val keep = folders.file(folders.mac, "a.bin", content)
         val extra = folders.file(folders.mac, "b.bin", content)
@@ -189,7 +190,7 @@ class SyncFoldersTest {
         )
         archiver.shareDuplicate(files.single { it.name == "b.bin" }, files.single { it.name == "a.bin" }, folders.rules)
         val removal = cleaner.removals().single()
-        assertEquals(extra.toString(), removal.path)
+        assertEquals(extra.slashed(), removal.path)
         assertTrue(Path(removal.trashedPath).exists() && Fingerprint.of(extra)!!.fileId != old)
 
         // Is het bestand intussen aangepast, dan blijft de nieuwe inhoud staan.
@@ -211,6 +212,7 @@ class SyncFoldersTest {
 
     @Test
     fun kenmerkenZijnOokOpEenIntelMacTeLezen() {
+        onlyOn(Os.Mac)
         assertEquals("lstat", MacStat.functionName("aarch64"))
         assertEquals("lstat\$INODE64", MacStat.functionName("x86_64"))
         assertFailsWith<java.io.IOException> { MacStat.read(Path.of("$home/bestaat-niet"), 0) }

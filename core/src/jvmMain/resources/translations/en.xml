@@ -258,6 +258,7 @@
     <string name="button.give_access">Give access</string>
     <string name="button.ignore">Ignore</string>
     <string name="button.in_finder">In Finder</string>
+    <string name="button.in_finder.pc">In folder</string>
     <string name="button.make_package">Make package</string>
     <string name="button.move_to_trash">Move to Trash</string>
     <string name="button.never">Never clean up</string>
@@ -289,6 +290,7 @@
     <string name="button.share_space">Keep everything, share the space</string>
     <string name="button.show">Show</string>
     <string name="button.show_in_finder">Show in Finder</string>
+    <string name="button.show_in_finder.pc">Show in folder</string>
     <string name="button.show_on_map">Show on map</string>
     <string name="button.stays_on_mac">Stays on Mac</string>
     <string name="button.stop">Stop</string>
@@ -626,6 +628,7 @@
     <string name="huggingface.what">A model or dataset that a Python program downloaded.</string>
 
     <string name="in_use_by">%1$s is in use by %2$s. Quit that first.</string>
+    <string name="in_use_other">%1$s is in use by another program. Quit that first.</string>
 
     <string name="in_use_now">%1$s is in use by %2$s right now. Stop that first.</string>
 
@@ -719,6 +722,7 @@
     <string name="link.no_folder">No folder can be made on %1$s. Check whether you are allowed to write there.</string>
     <string name="link.other">Another folder</string>
     <string name="link.password">macOS asks for your name and password and can keep them in Keychain. %1$s does not see them. A folder of Qsync is not suitable, because it also stays on your Mac.</string>
+    <string name="link.password.pc">Your system asks for your name and password and can keep them. %1$s does not see them. A folder of Qsync is not suitable, because it also stays on your computer.</string>
     <string name="link.share">%1$s on %2$s</string>
     <string name="link.why">This works through a shared folder. After that a file is only on the NAS, so your Mac really gets space back.</string>
 

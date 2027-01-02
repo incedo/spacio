@@ -86,7 +86,7 @@ class TranslationTest {
             it.resolve("settings.gradle.kts").toFile().exists()
         }
         val code = listOf("core/src", "app/src/main").flatMap { root.resolve(it).walk().toList() }
-            .filter { it.extension == "kt" && "Test/" !in it.toString() }.joinToString("\n") { it.readText() } +
+            .filter { it.extension == "kt" && "Test/" !in it.slashed() }.joinToString("\n") { it.readText() } +
             root.resolve("app/build.gradle.kts").readText()
         val used =
             Regex("""\b(?:msg|tr)\(\s*(?:if \([^"]*\) )?"([^"$]+)"""").findAll(code).map { it.groupValues[1] }.toSet()

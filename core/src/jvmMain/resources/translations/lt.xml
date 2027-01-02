@@ -271,6 +271,7 @@
     <string name="button.give_access">Suteikti prieigą</string>
     <string name="button.ignore">Ignoruoti</string>
     <string name="button.in_finder">Rodyti „Finder“</string>
+    <string name="button.in_finder.pc">Rodyti aplanke</string>
     <string name="button.make_package">Sukurti paketą</string>
     <string name="button.move_to_trash">Perkelti į šiukšlinę</string>
     <string name="button.never">Niekada nevalyti</string>
@@ -302,6 +303,7 @@
     <string name="button.share_space">Palikti viską, dalytis vieta</string>
     <string name="button.show">Rodyti</string>
     <string name="button.show_in_finder">Rodyti programoje „Finder“</string>
+    <string name="button.show_in_finder.pc">Rodyti aplanke</string>
     <string name="button.show_on_map">Rodyti žemėlapyje</string>
     <string name="button.stays_on_mac">Lieka „Mac“</string>
     <string name="button.stop">Stabdyti</string>
@@ -655,6 +657,7 @@
     <string name="huggingface.what">„Python“ programos atsisiųstas modelis arba duomenų rinkinys.</string>
 
     <string name="in_use_by">%1$s naudoja %2$s. Pirma užverkite tą programą.</string>
+    <string name="in_use_other">%1$s naudoja kita programa. Pirma ją užverkite.</string>
 
     <string name="in_use_now">%1$s dabar naudoja %2$s. Pirma ją sustabdykite.</string>
 
@@ -750,6 +753,7 @@
     <string name="link.no_folder">Vietoje %1$s negalima sukurti aplanko. Patikrinkite, ar turite teisę ten rašyti.</string>
     <string name="link.other">Kitas aplankas</string>
     <string name="link.password">„macOS“ prašo jūsų vardo ir slaptažodžio ir gali juos išsaugoti „Keychain“. %1$s jų nemato. „Qsync“ aplankas netinka, nes jis lieka ir „Mac“.</string>
+    <string name="link.password.pc">Sistema prašo jūsų vardo ir slaptažodžio ir gali juos išsaugoti. %1$s jų nemato. „Qsync“ aplankas netinka, nes jis lieka ir kompiuteryje.</string>
     <string name="link.share">%1$s serveryje %2$s</string>
     <string name="link.why">Tai veikia per bendrinamą aplanką. Po to failas yra tik NAS, todėl „Mac“ tikrai atgauna vietą.</string>
 

@@ -271,6 +271,7 @@
     <string name="button.give_access">Povoliť prístup</string>
     <string name="button.ignore">Ignorovať</string>
     <string name="button.in_finder">Vo Finderi</string>
+    <string name="button.in_finder.pc">V priečinku</string>
     <string name="button.make_package">Vytvoriť balík</string>
     <string name="button.move_to_trash">Presunúť do koša</string>
     <string name="button.never">Nikdy neupratovať</string>
@@ -302,6 +303,7 @@
     <string name="button.share_space">Nechať všetko, zdieľať miesto</string>
     <string name="button.show">Ukázať</string>
     <string name="button.show_in_finder">Zobraziť vo Finderi</string>
+    <string name="button.show_in_finder.pc">Zobraziť v priečinku</string>
     <string name="button.show_on_map">Ukázať na mape</string>
     <string name="button.stays_on_mac">Zostáva na Macu</string>
     <string name="button.stop">Zastaviť</string>
@@ -655,6 +657,7 @@
     <string name="huggingface.what">Model alebo dátová sada, ktorú stiahol program v Pythone.</string>
 
     <string name="in_use_by">%1$s používa %2$s. Najprv tento program ukončite.</string>
+    <string name="in_use_other">%1$s používa iný program. Najprv ho ukončite.</string>
 
     <string name="in_use_now">%1$s práve používa %2$s. Najprv ho zastavte.</string>
 
@@ -750,6 +753,7 @@
     <string name="link.no_folder">V %1$s sa nedá vytvoriť priečinok. Skontrolujte, či tam smiete zapisovať.</string>
     <string name="link.other">Iný priečinok</string>
     <string name="link.password">macOS sa opýta na meno a heslo a môže ich uložiť do kľúčenky. %1$s ich nevidí. Priečinok z Qsyncu sa nehodí, pretože zostáva aj na Macu.</string>
+    <string name="link.password.pc">Systém sa opýta na meno a heslo a môže ich uložiť. %1$s ich nevidí. Priečinok z Qsyncu sa nehodí, pretože zostáva aj v počítači.</string>
     <string name="link.share">%1$s na %2$s</string>
     <string name="link.why">Funguje to cez zdieľaný priečinok. Potom je súbor len na NAS, takže Mac naozaj získa miesto späť.</string>
 

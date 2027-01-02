@@ -13,13 +13,17 @@ object MacSpace {
      */
     fun of(folder: String): DiskSpace {
         val direct = File(folder).let { DiskSpace(it.totalSpace, it.usableSpace) }
-        val shown = runCatching { MacTrash.shownAsFree(folder) }.getOrNull() ?: 0
+        val shown = if (Os.current == Os.Mac) runCatching { MacTrash.shownAsFree(folder) }.getOrNull() ?: 0 else 0
         return if (shown in direct.free..direct.total) DiskSpace(direct.total, shown, shown - direct.free) else direct
     }
 
-    /** Null als macOS de app niet in de prullenmand laat kijken. */
+    /** Null als het systeem de app niet in de prullenmand laat kijken. */
     fun trashBytes(home: String): Long? {
-        val trash = Path(home, ".Trash")
+        val trash = when (Os.current) {
+            Os.Mac -> Path(home, ".Trash")
+            Os.Linux -> LinuxTrash.homeTrash(home).resolve("files")
+            Os.Windows -> return if (home == Os.home) WindowsTrash.bytes() else null
+        }
         if (!Files.isDirectory(trash, LinkOption.NOFOLLOW_LINKS)) return 0
         var bytes = 0L
         val folders = ArrayDeque(listOf(trash.toString()))

@@ -271,6 +271,7 @@
     <string name="button.give_access">Piešķirt piekļuvi</string>
     <string name="button.ignore">Ignorēt</string>
     <string name="button.in_finder">Programmā Finder</string>
+    <string name="button.in_finder.pc">Mapē</string>
     <string name="button.make_package">Izveidot pakotni</string>
     <string name="button.move_to_trash">Pārvietot uz atkritni</string>
     <string name="button.never">Nekad netīrīt</string>
@@ -302,6 +303,7 @@
     <string name="button.share_space">Paturēt visu, dalīt vietu</string>
     <string name="button.show">Rādīt</string>
     <string name="button.show_in_finder">Rādīt programmā Finder</string>
+    <string name="button.show_in_finder.pc">Rādīt mapē</string>
     <string name="button.show_on_map">Rādīt kartē</string>
     <string name="button.stays_on_mac">Paliek Mac datorā</string>
     <string name="button.stop">Apturēt</string>
@@ -655,6 +657,7 @@
     <string name="huggingface.what">Modelis vai datu kopa, ko lejupielādējusi Python programma.</string>
 
     <string name="in_use_by">%1$s lieto %2$s. Vispirms aizveriet šo programmu.</string>
+    <string name="in_use_other">%1$s lieto cita programma. Vispirms aizveriet to.</string>
 
     <string name="in_use_now">%1$s pašlaik lieto %2$s. Vispirms to apturiet.</string>
 
@@ -750,6 +753,7 @@
     <string name="link.no_folder">Vietā %1$s nevar izveidot mapi. Pārbaudiet, vai jums tur ir rakstīšanas tiesības.</string>
     <string name="link.other">Cita mape</string>
     <string name="link.password">macOS pieprasa jūsu vārdu un paroli un var tos saglabāt Keychain krātuvē. %1$s tos neredz. Qsync mape nav piemērota, jo tā paliek arī Mac datorā.</string>
+    <string name="link.password.pc">Sistēma pieprasa jūsu vārdu un paroli un var tos saglabāt. %1$s tos neredz. Qsync mape nav piemērota, jo tā paliek arī datorā.</string>
     <string name="link.share">%1$s serverī %2$s</string>
     <string name="link.why">Tas darbojas ar koplietotu mapi. Pēc tam fails ir tikai NAS, tāpēc Mac patiešām atgūst vietu.</string>
 

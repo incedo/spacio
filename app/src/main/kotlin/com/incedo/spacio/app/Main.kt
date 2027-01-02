@@ -9,19 +9,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.toPainter
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.application
+import androidx.compose.ui.window.isTraySupported
 import androidx.compose.ui.window.rememberWindowState
 import com.incedo.spacio.app.ui.AccessHelper
 import com.incedo.spacio.app.ui.AppScreen
 import com.incedo.spacio.core.Cleaner
 import com.incedo.spacio.core.DiskAccess
 import com.incedo.spacio.core.LastScan
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.Store
+import com.incedo.spacio.core.slashed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -30,18 +34,19 @@ import java.awt.FileDialog
 import java.awt.Frame
 import java.io.File
 import java.nio.file.Path
+import javax.swing.JFileChooser
 import javax.swing.JOptionPane
 import kotlin.io.path.Path
 
 fun main() {
     // De map heet naar het project en niet naar de app, zodat een andere app-naam geen gegevens kwijtmaakt.
     val data = System.getenv("SPACIO_DATA_DIR")?.let(::Path)
-        ?: Path(System.getProperty("user.home"), "Library", "Application Support", "com.incedo.spacio")
+        ?: Os.dataFolder(Os.home)
     // Met SPACIO_HOME kijkt de app in een nagebootste thuismap, zodat testen eigen bestanden nooit raakt.
-    val home = System.getenv("SPACIO_HOME")?.let(::Path) ?: Path(System.getProperty("user.home"))
+    val home = System.getenv("SPACIO_HOME")?.let(::Path) ?: Path(Os.home)
     // De toegang hoort bij de app zelf, dus die controle gaat ook bij testen over de echte thuismap. Er wordt niets
     // gelezen.
-    val userHome = Path(System.getProperty("user.home"))
+    val userHome = Path(Os.home)
     val store = openStore(data.resolve("index.sqlite")) ?: return
     Language.load(store)
     application {
@@ -49,9 +54,9 @@ fun main() {
             AppModel(
                 store,
                 CoroutineScope(SupervisorJob() + Dispatchers.Main),
-                scanner = Scanner(home.toString(), Scanner.SMALL_FILE_BYTES),
+                scanner = Scanner(home.slashed(), Scanner.SMALL_FILE_BYTES),
                 cleaner = Cleaner(store, home),
-                homeFolder = home.toString(),
+                homeFolder = home.slashed(),
                 lastScan = LastScan(data.resolve("last-scan.bin")),
                 access = AccessModel(
                     store,
@@ -65,10 +70,14 @@ fun main() {
             // Een klik op het icoon in het Dock opent een gesloten venster weer.
             val desktop = java.awt.Desktop.getDesktop()
             val reopen = java.awt.desktop.AppReopenedListener { open = true }
-            desktop.addAppEventListener(reopen)
+            // Windows en Linux kennen deze twee niet. Daar sluit de app via het venster of het icoon in de balk.
+            val reopens = desktop.isSupported(java.awt.Desktop.Action.APP_EVENT_REOPENED)
+            if (reopens) desktop.addAppEventListener(reopen)
             // Stoppen midden in een kopie of verplaatsing wacht tot dat ene onderdeel netjes is afgerond.
-            desktop.setQuitHandler { _, response -> model.stop { response.performQuit() } }
-            onDispose { desktop.removeAppEventListener(reopen) }
+            if (desktop.isSupported(java.awt.Desktop.Action.APP_QUIT_HANDLER)) {
+                desktop.setQuitHandler { _, response -> model.stop { response.performQuit() } }
+            }
+            onDispose { if (reopens) desktop.removeAppEventListener(reopen) }
         }
         LaunchedEffect(Unit) {
             while (true) {
@@ -93,11 +102,14 @@ fun main() {
         } ?: WindowPosition(Alignment.Center)
         if (model.access.isHelping) AccessWindow(model.access, helperPosition)
         // In de menubalk blijft de app ook na het sluiten van het venster draaien.
-        if (model.settings.watchSpace) MenuBar(model.space) { open = true }
+        val inMenuBar = model.settings.watchSpace && isTraySupported
+        if (inMenuBar) MenuBar(model.space) { open = true }
         if (open) {
             Window(
-                onCloseRequest = { if (model.settings.watchSpace) open = false else model.stop(::exitApplication) },
+                onCloseRequest = { if (inMenuBar) open = false else model.stop(::exitApplication) },
                 title = AppInfo.name,
+                // Op de Mac komt het icoon uit de app zelf.
+                icon = remember { if (Os.current == Os.Mac) null else AppInfo.icon.toPainter() },
                 state = mainWindow,
             ) {
                 LaunchedEffect(Unit) { window.toFront() }
@@ -106,7 +118,7 @@ fun main() {
                 window.rootPane.putClientProperty("apple.awt.transparentTitleBar", true)
                 window.rootPane.putClientProperty("apple.awt.windowTitleVisible", false)
                 window.minimumSize = java.awt.Dimension(1080, 680)
-                AppScreen(model, remember { MacFileActions(::restart) { title -> pickFolder(window, title) } })
+                AppScreen(model, remember { fileActions(::restart) { title -> pickFolder(window, title) } })
             }
         }
     }
@@ -149,13 +161,27 @@ private fun openAfterExit(app: File) {
         .redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD).start()
 }
 
-/** De gewone macOS-kiezer, ingesteld op mappen. */
+/** De gewone kiezer van het systeem, ingesteld op mappen. */
 private fun pickFolder(parent: Frame, title: String): String? {
+    // Alleen op de Mac kan dat venster mappen kiezen.
+    if (Os.current != Os.Mac) {
+        val chooser = JFileChooser().apply {
+            dialogTitle = title
+            fileSelectionMode = JFileChooser.DIRECTORIES_ONLY
+        }
+        return if (chooser.showOpenDialog(parent) ==
+            JFileChooser.APPROVE_OPTION
+        ) {
+            chooser.selectedFile.toPath().slashed()
+        } else {
+            null
+        }
+    }
     System.setProperty("apple.awt.fileDialogForDirectories", "true")
     try {
         val dialog = FileDialog(parent, title, FileDialog.LOAD)
         dialog.isVisible = true
-        return dialog.file?.let { Path(dialog.directory, it).toString() }
+        return dialog.file?.let { Path(dialog.directory, it).slashed() }
     } finally {
         System.setProperty("apple.awt.fileDialogForDirectories", "false")
     }

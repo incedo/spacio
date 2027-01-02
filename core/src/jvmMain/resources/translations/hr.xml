@@ -271,6 +271,7 @@
     <string name="button.give_access">Daj pristup</string>
     <string name="button.ignore">Zanemari</string>
     <string name="button.in_finder">U Finderu</string>
+    <string name="button.in_finder.pc">U mapi</string>
     <string name="button.make_package">Napravi paket</string>
     <string name="button.move_to_trash">Premjesti u smeće</string>
     <string name="button.never">Nikad ne čisti</string>
@@ -302,6 +303,7 @@
     <string name="button.share_space">Zadrži sve, dijeli prostor</string>
     <string name="button.show">Prikaži</string>
     <string name="button.show_in_finder">Prikaži u Finderu</string>
+    <string name="button.show_in_finder.pc">Prikaži u mapi</string>
     <string name="button.show_on_map">Prikaži na karti</string>
     <string name="button.stays_on_mac">Ostaje na Macu</string>
     <string name="button.stop">Zaustavi</string>
@@ -655,6 +657,7 @@
     <string name="huggingface.what">Model ili skup podataka koji je preuzeo Python program.</string>
 
     <string name="in_use_by">%1$s koristi %2$s. Prvo zatvorite taj program.</string>
+    <string name="in_use_other">%1$s koristi drugi program. Prvo ga zatvorite.</string>
 
     <string name="in_use_now">%1$s upravo koristi %2$s. Prvo ga zaustavite.</string>
 
@@ -750,6 +753,7 @@
     <string name="link.no_folder">Na %1$s nije moguće stvoriti mapu. Provjerite smijete li ondje pisati.</string>
     <string name="link.other">Druga mapa</string>
     <string name="link.password">macOS traži vaše ime i lozinku i može ih spremiti u privjesak ključeva. %1$s ih ne vidi. Mapa iz Qsynca nije pogodna jer ostaje i na Macu.</string>
+    <string name="link.password.pc">Sustav traži vaše ime i lozinku i može ih spremiti. %1$s ih ne vidi. Mapa iz Qsynca nije pogodna jer ostaje i na računalu.</string>
     <string name="link.share">%1$s na %2$s</string>
     <string name="link.why">Ovo radi preko dijeljene mape. Nakon toga datoteka je samo na NAS-u, pa Mac zaista dobiva prostor natrag.</string>
 

@@ -95,7 +95,7 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
     }
 
     private fun noteLink(path: String, folder: String, walk: Walk) {
-        val target = runCatching { Path(path).toRealPath().toString() }.getOrNull() ?: return
+        val target = runCatching { Path(path).toRealPath().slashed() }.getOrNull() ?: return
         walk.links[target] = folder.substringAfterLast('/')
     }
 
@@ -135,7 +135,8 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
      * openstaat.
      */
     fun worktreeItem(project: Project): CleanItem {
-        fun quote(path: String) = "'" + path.replace("'", "'\\''") + "'"
+        // De opdrachtprompt van Windows kent alleen dubbele aanhalingstekens, en die kunnen daar niet in een pad staan.
+        fun quote(path: String) = if (Os.current == Os.Windows) "\"$path\"" else "'" + path.replace("'", "'\\''") + "'"
         val main = project.worktreeOf!!
         return CleanItem(
             path = project.path, group = CleanGroup.Worktrees, title = plain(project.path.substringAfterLast('/')),
@@ -162,9 +163,9 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
     /** Beoordeelt een map met pakketten of bouwresultaten opnieuw. Null als het project eromheen veranderd is. */
     suspend fun recognize(item: CleanItem): CleanItem? {
         val path = Path(item.path)
-        val siblings = FolderReader.read(path.parent.toString()).mapTo(HashSet()) { it.name }
+        val siblings = FolderReader.read(path.parent.slashed()).mapTo(HashSet()) { it.name }
         val rule = projectRules.find { it.folder == path.fileName.toString() && it.evidence(siblings) } ?: return null
-        val project = Project(path.parent.toString()).apply { touch(item.lastUsedMillis ?: 0) }
+        val project = Project(path.parent.slashed()).apply { touch(item.lastUsedMillis ?: 0) }
         return item(Found(item.path, rule, siblings, project))
     }
 
@@ -176,7 +177,7 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
         val comeBack = rule.comeBack(found.siblings)
         val caution = doubt(found, size, comeBack, linkedBy)
         val projectName = found.project.path.substringAfterLast('/')
-        val inside = Path(found.path).parent.toString().removePrefix(found.project.path).trim('/')
+        val inside = Path(found.path).parent.slashed().removePrefix(found.project.path).trim('/')
         return CleanItem(
             path = found.path, group = CleanGroup.Projects,
             title = joined(listOf(plain(projectName + if (inside.isEmpty()) "" else "/$inside"), rule.title), ": ")!!,
@@ -209,7 +210,7 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
     /** Of een lockbestand of een lijst met vaste versies zegt wat er precies terugkomt. */
     private fun versionsKnown(folder: String, project: Path, found: Found): Boolean = when (folder) {
         "node_modules" -> generateSequence(project) { it.parent }.takeWhile {
-            it.toString() != home && isWithin(it.toString(), home)
+            it.slashed() != home && isWithin(it.slashed(), home)
         }
             .any { parent ->
                 listOf(
@@ -244,15 +245,15 @@ internal class ProjectFinder(private val home: String, private val meter: Folder
     private fun trackedByGit(path: String): Boolean {
         if (!GitCheck.available) return true
         var folder: Path? = Path(path).parent
-        while (folder != null && isWithin(folder.toString(), home)) {
+        while (folder != null && isWithin(folder.slashed(), home)) {
             if (Files.exists(folder.resolve(".git"), LinkOption.NOFOLLOW_LINKS)) {
                 // Zonder fsmonitor, want die instelling kan een programma uit de map zelf starten.
                 val command = listOf(
-                    "/usr/bin/git",
+                    GitCheck.program,
                     "-c",
                     "core.fsmonitor=false",
                     "-C",
-                    folder.toString(),
+                    folder.slashed(),
                     "ls-files",
                     "--",
                     path,

@@ -36,18 +36,21 @@ import com.incedo.spacio.core.Cleaner
 import com.incedo.spacio.core.Comparer
 import com.incedo.spacio.core.DAY_MILLIS
 import com.incedo.spacio.core.NasShare
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.Scanner
 import com.incedo.spacio.core.SimilarVideos
 import com.incedo.spacio.core.Store
 import com.incedo.spacio.core.TaskState
 import com.incedo.spacio.core.Trash
 import com.incedo.spacio.core.deleteTree
+import com.incedo.spacio.core.slashed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
+import org.junit.Assume.assumeTrue
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
@@ -83,7 +86,7 @@ class ScreensTest {
     init {
         Language.show("nl")
         // Zo staan paden in de beelden net zo kort als bij een echte gebruiker.
-        System.setProperty("user.home", base.resolve("mac").toString())
+        System.setProperty("user.home", base.resolve("mac").slashed())
         if (demo != null) {
             for (name in listOf("mac", "nas", "backup")) {
                 check(ProcessBuilder("cp", "-pR", "$demo/$name", base.resolve(name).toString()).start().waitFor() == 0)
@@ -99,20 +102,24 @@ class ScreensTest {
             file("mac/Projecten/webshop/package-lock.json", "{}")
         }
         // Een map waar macOS de app niet in laat, zodat ook die melding in beeld komt.
-        Files.setPosixFilePermissions(base.resolve("mac/Afgeschermd").createDirectory(), emptySet())
+        val closed = base.resolve("mac/Afgeschermd").createDirectory()
+        if (Os.current != Os.Windows) Files.setPosixFilePermissions(closed, emptySet())
     }
 
     private fun file(path: String, text: String) = base.resolve(path).let {
         it.parent.createDirectories()
         it.writeText(text)
-        Files.setLastModifiedTime(it, FileTime.fromMillis(System.currentTimeMillis() - 400 * DAY_MILLIS))
+        val time = FileTime.fromMillis(System.currentTimeMillis() - 400 * DAY_MILLIS)
+        // De Mac zet de aanmaakdatum zelf terug, maar Windows niet.
+        Files.getFileAttributeView(it, java.nio.file.attribute.BasicFileAttributeView::class.java)
+            .setTimes(time, null, if (Os.current == Os.Windows) time else null)
     }
 
     private val actions = object : FileActions {
         override fun chooseFolder(title: String): String? = when (title) {
-            "Kies de Mac-map" -> base.resolve("mac").toString()
-            "Kies de NAS-map" -> base.resolve("nas").toString()
-            "Kies de Back-upmap" -> base.resolve("backup").toString()
+            "Kies de Mac-map", "Kies de PC-map" -> base.resolve("mac").slashed()
+            "Kies de NAS-map" -> base.resolve("nas").slashed()
+            "Kies de Back-upmap" -> base.resolve("backup").slashed()
             else -> null
         }
 
@@ -162,10 +169,12 @@ class ScreensTest {
         // Werk op de achtergrond mag de index niet meer nodig hebben als die dichtgaat.
         runBlocking { withTimeoutOrNull(5_000) { work.cancelAndJoin() } }
         store.close()
-        Files.setPosixFilePermissions(
-            base.resolve("mac/Afgeschermd"),
-            java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"),
-        )
+        if (Os.current != Os.Windows) {
+            Files.setPosixFilePermissions(
+                base.resolve("mac/Afgeschermd"),
+                java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"),
+            )
+        }
         base.deleteTree()
     }
 
@@ -180,13 +189,13 @@ class ScreensTest {
                 CoroutineScope(work + Dispatchers.Main),
                 archiver,
                 Scanner(
-                    home = base.resolve("mac").toString(),
+                    home = base.resolve("mac").slashed(),
                     smallFileBytes = if (demo != null) Scanner.SMALL_FILE_BYTES else 0,
                 ),
                 cleaner = Cleaner(store, base.resolve("mac"), bin, runningApps = { emptySet() }),
                 findModel = { null },
                 homeFolder = null,
-                nasLink = NasModel(store, base.resolve("mac").toString()) { emptyList() },
+                nasLink = NasModel(store, base.resolve("mac").slashed()) { emptyList() },
             )
         }
         var dark by mutableStateOf(false)
@@ -281,7 +290,7 @@ class ScreensTest {
 
         val old = base.resolve("mac/Movies/Exports/vakantie-noorwegen-definitief.mov")
         val copied = base.resolve("mac/Movies/Exports/verjaardag-opa-1080p.mp4")
-        runOnIdle { model.replaceSelection(listOf(old.toString(), copied.toString())) }
+        runOnIdle { model.replaceSelection(listOf(old.slashed(), copied.slashed())) }
         press("Archiveren")
         shot("12-naast-elkaar")
         press("Kopieer naar NAS")
@@ -298,7 +307,7 @@ class ScreensTest {
         press("Terughalen")
         onNode(hasText("vakantie-noorwegen-definitief.mov") and hasClickAction()).performClick()
         shot("14-terughalen")
-        press("Haal terug naar de Mac")
+        press(if (Os.current == Os.Mac) "Haal terug naar de Mac" else "Haal terug naar de PC")
         await(model)
         assertTrue(old.exists())
 
@@ -316,7 +325,7 @@ class ScreensTest {
         press("Mappen")
         press("model")
         waitForIdle()
-        assertEquals(base.resolve("mac/Downloads/model").toString(), ui.folder)
+        assertEquals(base.resolve("mac/Downloads/model").slashed(), ui.folder)
         assertEquals(Screen.Space, ui.screen)
         shot("54-van-historie-naar-kaart")
         runOnIdle { ui.folder = null }
@@ -390,7 +399,13 @@ class ScreensTest {
         assertTrue(model.cleaning.choice.isEmpty(), "Er mag niets vooraf gekozen zijn")
         runOnIdle { ui.openGroups = setOf(CleanGroup.Projects, CleanGroup.AiModels) }
         press("webshop: node_modules")
-        onNodeWithText("macOS liet de app niet overal kijken", substring = true).assertExists()
+        // Op Windows maakt deze test geen afgeschermde map.
+        if (Os.current != Os.Windows) {
+            onNodeWithText(
+                "${if (Os.current == Os.Mac) "macOS" else "Linux"} liet de app niet overal kijken",
+                substring = true,
+            ).assertExists()
+        }
         shot("17-opruimen")
         press("Kopieer vraag voor je AI-assistent")
         assertTrue(opened.last().contains("node_modules"))
@@ -419,6 +434,8 @@ class ScreensTest {
             "Exact gelijk, ${model.comparison.duplicates.size} ${if (model.comparison.duplicates.size == 1) "groep" else "groepen"}",
         )
         press("Kies overal het voorstel")
+        // Ruimte delen kan alleen met het bestandssysteem van de Mac.
+        if (!Os.current.sharesSpace) return@runDesktopComposeUiTest
         press("Houd alles, deel de ruimte")
         shot("20-delen")
         onNode(hasText("ruimte delen", substring = true) and hasClickAction()).performClick()
@@ -436,7 +453,7 @@ class ScreensTest {
         fun model(access: AccessModel) = AppModel(
             store,
             CoroutineScope(work + Dispatchers.Main),
-            scanner = Scanner(home = base.resolve("mac").toString()),
+            scanner = Scanner(home = base.resolve("mac").slashed()),
             cleaner = Cleaner(store, base.resolve("mac"), bin, runningApps = { emptySet() }),
             findModel = { null },
             access = access,
@@ -504,6 +521,7 @@ class ScreensTest {
     /** Een video die blijft hangen: de exacte kopieën staan er al, en Stoppen werkt meteen. */
     @Test
     fun exacteKopieenStaanErVoorGelijkendeVideos() = runDesktopComposeUiTest(width = 1280, height = 820) {
+        assumeTrue("Alleen op de Mac", Os.current == Os.Mac)
         val asked = java.util.concurrent.CountDownLatch(1)
         val stuck = object : SimilarVideos.Answer {
             override fun seconds(path: String): Double? {
@@ -522,10 +540,10 @@ class ScreensTest {
             model = AppModel(
                 store,
                 CoroutineScope(work + Dispatchers.Main),
-                scanner = Scanner(home = base.resolve("mac").toString()),
+                scanner = Scanner(home = base.resolve("mac").slashed()),
                 cleaner = Cleaner(store, base.resolve("mac"), bin, runningApps = { emptySet() }),
                 findModel = { null },
-                homeFolder = base.resolve("mac").toString(),
+                homeFolder = base.resolve("mac").slashed(),
                 comparer = { Comparer(it, videos = stuck) },
             )
         }
@@ -551,11 +569,11 @@ class ScreensTest {
         home.resolve(".Qsync/NAS").createDirectories().resolve("qsNASPairListInfo").writeText(
             """<plist version="1.0"><array><string>$home/Documents/klant</string><string>/werk</string></array></plist>""",
         )
-        val share = NasShare("nas.local", "Archief", base.resolve("nas").toString(), "smb://nas.local/Archief")
+        val share = NasShare("nas.local", "Archief", base.resolve("nas").slashed(), "smb://nas.local/Archief")
         val synced = NasShare(
             "nas.local",
             "werk",
-            base.resolve("werk").createDirectory().toString(),
+            base.resolve("werk").createDirectory().slashed(),
             "smb://nas.local/werk",
         )
         var connected by mutableStateOf(emptyList<NasShare>())
@@ -567,11 +585,11 @@ class ScreensTest {
                 store,
                 CoroutineScope(work + Dispatchers.Main),
                 archiver,
-                Scanner(home.toString(), if (demo != null) Scanner.SMALL_FILE_BYTES else 0),
+                Scanner(home.slashed(), if (demo != null) Scanner.SMALL_FILE_BYTES else 0),
                 cleaner = Cleaner(store, home, bin, runningApps = { emptySet() }),
                 findModel = { null },
-                homeFolder = home.toString(),
-                nasLink = NasModel(store, home.toString()) { connected },
+                homeFolder = home.slashed(),
+                nasLink = NasModel(store, home.slashed()) { connected },
             )
             model.changeFilter(ArchiveFilter(minBytes = if (demo != null) 20_000_000 else 1, minAgeDays = 180))
         }
@@ -652,6 +670,7 @@ class ScreensTest {
     /** Nagemaakte apps, want de apps van de gebruiker horen niet in een test. */
     @Test
     fun appsEnBibliotheek() = runDesktopComposeUiTest(1280, 820) {
+        assumeTrue("Alleen op de Mac", Os.current == Os.Mac)
         val home = base.resolve("thuis").createDirectories()
         val now = System.currentTimeMillis()
         fun put(path: String, megabytes: Int, days: Long) = home.resolve(path).also { target ->
@@ -704,7 +723,7 @@ class ScreensTest {
         lateinit var model: AppModel
         runOnIdle {
             model = AppModel(
-                store, CoroutineScope(work + Dispatchers.Main), scanner = Scanner(home.toString()),
+                store, CoroutineScope(work + Dispatchers.Main), scanner = Scanner(home.slashed()),
                 cleaner = Cleaner(
                     store,
                     home,
@@ -712,7 +731,7 @@ class ScreensTest {
                     runningApps = { emptySet() },
                 ),
                 findModel = { null },
-                homeFolder = home.toString(), nasLink = NasModel(store, home.toString()) { emptyList() },
+                homeFolder = home.slashed(), nasLink = NasModel(store, home.slashed()) { emptyList() },
                 appFinder = com.incedo.spacio.core.AppFinder(home, listOf(home.resolve("Applications")), facts),
                 freezer = com.incedo.spacio.core.Freezer(
                     store,
@@ -720,7 +739,7 @@ class ScreensTest {
                         store,
                         bin,
                         storageOf = { if (it.startsWith(home)) "mac" else it.name },
-                        home = home.toString(),
+                        home = home.slashed(),
                         shares = { emptyList() },
                     ),
                     home,
@@ -790,7 +809,7 @@ class ScreensTest {
 
         dark = false
         // Zonder back-upmap, want bij apps is het gecontroleerde pakket op de NAS genoeg.
-        runOnIdle { model.chooseFolder(Folder.Nas, base.resolve("nas").createDirectories().toString()) }
+        runOnIdle { model.chooseFolder(Folder.Nas, base.resolve("nas").createDirectories().slashed()) }
         await(model)
         press("Apps, 5")
         press("Minst gebruikt")
@@ -804,12 +823,12 @@ class ScreensTest {
         onAllNodesWithText("Parkeer op NAS").onFirst().performClick()
         shot("50-parkeren")
         press("Maak pakket")
-        ready("Haal van je Mac")
+        ready(if (Os.current == Os.Mac) "Haal van je Mac" else "Haal van je PC")
         assertTrue(home.resolve("Applications/Filmmaker.app").exists(), "Het pakket maken haalt niets weg")
-        press("Haal van je Mac")
+        press(if (Os.current == Os.Mac) "Haal van je Mac" else "Haal van je PC")
         assertTrue(home.resolve("Applications/Filmmaker.app").exists(), "Eerst nog een vraag")
         shot("51-van-mac-halen")
-        press("Haal van je Mac")
+        press(if (Os.current == Os.Mac) "Haal van je Mac" else "Haal van je PC")
         ready("Zet terug")
         waitUntil(timeoutMillis = 20_000) { !model.apps.isCounting }
         waitForIdle()

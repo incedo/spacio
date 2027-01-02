@@ -54,6 +54,7 @@ Tsjechisch en Zweeds. Verbeteringen zijn welkom, vooral voor Iers en Maltees.
 
 ## Testen
 
+- `./gradlew :app:packageDeb` maakt op Linux een installatiepakket. Linux wordt nog getest.
 - `scripts/check.sh` doet alle controles: stijl, tests, hoeveel van de code de tests raken en een zoektocht naar sleutels.
 - `./gradlew :core:jvmTest :app:test` draait alle tests op tijdelijke bestanden.
 - `scripts/test-volumes.sh` test archiveren en een verbroken verbinding op drie tijdelijke schijfkopieën.

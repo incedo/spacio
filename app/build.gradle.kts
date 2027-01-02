@@ -102,7 +102,8 @@ compose.desktop {
         // Het icoon in de menubalk volgt zo de lichte of donkere balk.
         jvmArgs += "-Dapple.awt.enableTemplateImages=true"
         nativeDistributions {
-            targetFormats(TargetFormat.Dmg)
+            // Elk systeem bouwt alleen zijn eigen vorm.
+            targetFormats(TargetFormat.Dmg, TargetFormat.Deb, TargetFormat.Msi)
             packageName = appName
             // Niet in de standaardmap: daar kan nog een exemplaar uit draaien, en dat mag niet onder de gebruiker
             // veranderen.
@@ -120,6 +121,21 @@ compose.desktop {
                     }
                 }
                 iconFile.set(project.file("icon/icon.icns"))
+            }
+            linux {
+                packageName = appName.lowercase()
+                appCategory = "utils"
+                menuGroup = "System;Utility"
+                shortcut = true
+                iconFile.set(project.file("icon/icon.png"))
+            }
+            windows {
+                // Hieraan herkent Windows een nieuwere versie van dezelfde app, dus dit verandert nooit.
+                upgradeUuid = "e4ea2f13-21d1-4b2b-ba15-698c54fef7ff"
+                menu = true
+                shortcut = true
+                perUserInstall = true
+                iconFile.set(project.file("icon/icon.ico"))
             }
         }
     }

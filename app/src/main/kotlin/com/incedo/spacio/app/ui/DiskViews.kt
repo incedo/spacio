@@ -56,6 +56,7 @@ import com.incedo.spacio.core.Comparison
 import com.incedo.spacio.core.FileTree
 import com.incedo.spacio.core.Message
 import com.incedo.spacio.core.Node
+import com.incedo.spacio.core.Os
 import com.incedo.spacio.core.ScanResult
 import com.incedo.spacio.core.Size
 import com.incedo.spacio.core.ViewFilter
@@ -225,7 +226,7 @@ fun Crumbs(root: Node, folder: Node, ui: UiState, modifier: Modifier) = Row(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(6.dp),
 ) {
-    val home = if (root.path == System.getProperty("user.home")) tr("home_folder") else root.name
+    val home = if (root.path == Os.home) tr("home_folder") else root.name
     if (folder !== root) {
         LinkText(home) { ui.folder = null }
         Text("›")

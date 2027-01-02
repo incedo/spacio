@@ -28,90 +28,243 @@ internal class KnownPlace(
 
 private val sharing = setOf("pnpm", "uv", "Bun")
 
-internal val knownPlaces: List<KnownPlace> = buildList {
-    fun packages(path: String, tool: String, title: Message = plain(tool)) {
+internal val knownPlaces: List<KnownPlace> = knownPlacesOn(Os.current)
+
+internal fun knownPlacesOn(os: Os): List<KnownPlace> = with(KnownPlaces(os)) {
+    packages()
+    models()
+    appBuilding()
+    containers()
+    editors()
+    list
+}
+
+private class KnownPlaces(private val os: Os) {
+    val list = mutableListOf<KnownPlace>()
+
+    private fun add(place: KnownPlace) = list.add(place)
+
+    /** De plek op dit systeem. Null als het programma er daar niet is, of als niet zeker is wat er staat. */
+    private fun on(mac: String?, linux: String?, windows: String?): String? = when (os) {
+        Os.Mac -> mac
+        Os.Linux -> linux
+        Os.Windows -> windows
+    }
+
+    private fun packages(path: String?, tool: String, title: Message = plain(tool)) {
+        if (path == null) return
         val effect = joined(listOfNotNull(msg("packages.effect"), msg("packages.shared").takeIf { tool in sharing }))!!
         add(KnownPlace(path, Packages, title, msg("packages.what", tool), effect))
     }
 
-    packages(".npm/_cacache", "npm")
-    packages(".npm/_npx", "npx")
-    packages("Library/Caches/Yarn", "Yarn")
-    packages(".bun/install/cache", "Bun")
-    packages("Library/pnpm/store", "pnpm")
-    packages("Library/Caches/pip", "pip")
-    packages(".cache/uv", "uv")
-    packages("Library/Caches/pypoetry", "Poetry")
-    packages(".cargo/registry/cache", "Cargo")
-    packages(".cargo/registry/src", "Cargo", msg("packages.unpacked", "Cargo"))
-    packages("go/pkg/mod", "Go", msg("packages.modules", "Go"))
-    packages("Library/Caches/go-build", "Go", msg("packages.built", "Go"))
-    packages(".gradle/caches", "Gradle")
-    packages(".gradle/wrapper/dists", "Gradle", msg("packages.versions", "Gradle"))
-    packages("Library/Caches/CocoaPods", "CocoaPods")
-    packages("Library/Caches/Homebrew", "Homebrew")
-    packages(".pub-cache/hosted", "Flutter", msg("packages.dart"))
-    packages("Library/Caches/ms-playwright", "Playwright")
-    packages(".cache/puppeteer", "Puppeteer")
-    packages("Library/Caches/Cypress", "Cypress")
-    packages("Library/Caches/electron", "Electron")
-    packages("Library/Caches/node-gyp", "node-gyp")
-    packages(".composer/cache", "Composer")
-    add(KnownPlace(".m2/repository", Packages, plain("Maven"), msg("maven.what"), msg("maven.effect"), Check))
-    add(
-        KnownPlace(
-            ".nvm/versions/node",
-            Packages,
-            plain("Node.js"),
-            msg("node.what"),
-            msg("node.effect"),
-            Check,
-            each = 1,
-            name = { plain("Node.js $it") },
-        ),
-    )
-    add(KnownPlace(".konan", Packages, plain("Kotlin/Native"), msg("konan.what"), msg("konan.effect")))
+    fun packages() {
+        packages(on(".npm/_cacache", ".npm/_cacache", "AppData/Local/npm-cache/_cacache"), "npm")
+        packages(on(".npm/_npx", ".npm/_npx", "AppData/Local/npm-cache/_npx"), "npx")
+        packages(on("Library/Caches/Yarn", ".cache/yarn", "AppData/Local/Yarn/Cache"), "Yarn")
+        packages(".bun/install/cache", "Bun")
+        packages(on("Library/pnpm/store", ".local/share/pnpm/store", "AppData/Local/pnpm/store"), "pnpm")
+        packages(on("Library/Caches/pip", ".cache/pip", "AppData/Local/pip/Cache"), "pip")
+        packages(on(".cache/uv", ".cache/uv", "AppData/Local/uv/cache"), "uv")
+        packages(on("Library/Caches/pypoetry", ".cache/pypoetry/cache", "AppData/Local/pypoetry/Cache/cache"), "Poetry")
+        packages(".cargo/registry/cache", "Cargo")
+        packages(".cargo/registry/src", "Cargo", msg("packages.unpacked", "Cargo"))
+        packages("go/pkg/mod", "Go", msg("packages.modules", "Go"))
+        packages(
+            on("Library/Caches/go-build", ".cache/go-build", "AppData/Local/go-build"),
+            "Go",
+            msg("packages.built", "Go"),
+        )
+        packages(".gradle/caches", "Gradle")
+        packages(".gradle/wrapper/dists", "Gradle", msg("packages.versions", "Gradle"))
+        packages(on("Library/Caches/CocoaPods", null, null), "CocoaPods")
+        packages(on("Library/Caches/Homebrew", ".cache/Homebrew", null), "Homebrew")
+        packages(".pub-cache/hosted", "Flutter", msg("packages.dart"))
+        packages(
+            on("Library/Caches/ms-playwright", ".cache/ms-playwright", "AppData/Local/ms-playwright"),
+            "Playwright",
+        )
+        packages(".cache/puppeteer", "Puppeteer")
+        packages(on("Library/Caches/Cypress", ".cache/Cypress", "AppData/Local/Cypress/Cache"), "Cypress")
+        packages(on("Library/Caches/electron", ".cache/electron", "AppData/Local/electron/Cache"), "Electron")
+        packages(on("Library/Caches/node-gyp", ".cache/node-gyp", "AppData/Local/node-gyp/Cache"), "node-gyp")
+        packages(on(".composer/cache", ".cache/composer", "AppData/Local/Composer"), "Composer")
+        if (os != Os.Mac) packages(".nuget/packages", "NuGet")
+        add(KnownPlace(".m2/repository", Packages, plain("Maven"), msg("maven.what"), msg("maven.effect"), Check))
+        add(
+            KnownPlace(
+                ".nvm/versions/node",
+                Packages,
+                plain("Node.js"),
+                msg("node.what"),
+                msg("node.effect"),
+                Check,
+                each = 1,
+                name = { plain("Node.js $it") },
+            ),
+        )
+        add(KnownPlace(".konan", Packages, plain("Kotlin/Native"), msg("konan.what"), msg("konan.effect")))
+    }
 
-    val again = msg("model.effect")
-    add(
-        KnownPlace(
-            ".lmstudio/models",
-            AiModels,
-            plain("LM Studio"),
-            msg("lmstudio.what"),
-            again,
-            Check,
-            app = "LM Studio",
-            each = 2,
-        ),
-    )
-    add(
-        KnownPlace(
-            ".cache/lm-studio/models",
-            AiModels,
-            plain("LM Studio"),
-            msg("lmstudio.what"),
-            again,
-            Check,
-            app = "LM Studio",
-            each = 2,
-        ),
-    )
-    add(
-        KnownPlace(
-            ".cache/huggingface/hub",
-            AiModels,
-            plain("Hugging Face"),
-            msg("huggingface.what"),
-            again,
-            Check,
-            each = 1,
-            name = { plain(it.removePrefix("models--").removePrefix("datasets--").replace("--", "/")) },
-        ),
-    )
-    add(KnownPlace(".cache/whisper", AiModels, plain("Whisper"), msg("whisper.what"), msg("whisper.effect")))
-    add(KnownPlace(".cache/torch/hub", AiModels, plain("PyTorch"), msg("torch.what"), msg("torch.effect"), Check))
+    fun models() {
+        val again = msg("model.effect")
+        add(
+            KnownPlace(
+                ".lmstudio/models",
+                AiModels,
+                plain("LM Studio"),
+                msg("lmstudio.what"),
+                again,
+                Check,
+                app = "LM Studio",
+                each = 2,
+            ),
+        )
+        add(
+            KnownPlace(
+                ".cache/lm-studio/models",
+                AiModels,
+                plain("LM Studio"),
+                msg("lmstudio.what"),
+                again,
+                Check,
+                app = "LM Studio",
+                each = 2,
+            ),
+        )
+        add(
+            KnownPlace(
+                ".cache/huggingface/hub",
+                AiModels,
+                plain("Hugging Face"),
+                msg("huggingface.what"),
+                again,
+                Check,
+                each = 1,
+                name = { plain(it.removePrefix("models--").removePrefix("datasets--").replace("--", "/")) },
+            ),
+        )
+        add(KnownPlace(".cache/whisper", AiModels, plain("Whisper"), msg("whisper.what"), msg("whisper.effect")))
+        add(KnownPlace(".cache/torch/hub", AiModels, plain("PyTorch"), msg("torch.what"), msg("torch.effect"), Check))
+    }
 
+    fun appBuilding() {
+        if (os == Os.Mac) list.addAll(xcodePlaces)
+        add(
+            KnownPlace(
+                ".android/avd",
+                AppBuilding,
+                msg("emulator.title"),
+                msg("emulator.what"),
+                msg("emulator.effect"),
+                Check,
+                app = "Android Studio",
+                each = 1,
+                name = { msg("emulator.name", it.removeSuffix(".avd").replace('_', ' ')) },
+            ),
+        )
+        add(
+            KnownPlace(
+                on(
+                    "Library/Android/sdk/system-images",
+                    "Android/Sdk/system-images",
+                    "AppData/Local/Android/Sdk/system-images",
+                )!!,
+                AppBuilding,
+                msg("system_images.title"),
+                msg("system_images.what"),
+                msg("system_images.effect"),
+                Check,
+                app = "Android Studio",
+            ),
+        )
+    }
+
+    private fun containers(path: String?, title: String, tool: String = "docker") {
+        if (path == null) return
+        val command = "$tool system prune"
+        add(
+            KnownPlace(
+                path,
+                Containers,
+                plain(title),
+                msg("docker.what"),
+                msg("docker.effect"),
+                Tool,
+                toolCommand = command,
+            ),
+        )
+    }
+
+    fun containers() {
+        containers(
+            on(
+                "Library/Containers/com.docker.docker/Data/vms/0/data",
+                ".docker/desktop/vms/0/data",
+                "AppData/Local/Docker/wsl",
+            ),
+            "Docker Desktop",
+        )
+        containers(on("Library/Group Containers/HUAQ24HBR6.dev.orbstack/data", null, null), "OrbStack")
+        containers(
+            on("Library/Application Support/rancher-desktop/lima", ".local/share/rancher-desktop/lima", null),
+            "Rancher Desktop",
+        )
+        containers(on(".colima", ".colima", null), "Colima")
+        containers(on(null, ".local/share/containers/storage", null), "Podman", "podman")
+    }
+
+    fun editors() {
+        for ((folder, app) in listOf(
+            "Cursor" to "Cursor",
+            "Code" to "Visual Studio Code",
+            "Windsurf" to "Windsurf",
+            "Antigravity" to "Antigravity",
+        )) {
+            for ((part, title) in listOf(
+                "CachedExtensionVSIXs" to "editor.extensions",
+                "CachedData" to "editor.code",
+                "Cache" to "editor.cache",
+                "Code Cache" to "editor.code_cache",
+            )) {
+                add(
+                    KnownPlace(
+                        on("Library/Application Support", ".config", "AppData/Roaming") + "/$folder/$part",
+                        Editors,
+                        msg(title, app),
+                        msg("editor.what", app),
+                        msg("editor.effect", app),
+                        app = app,
+                    ),
+                )
+            }
+        }
+        // Op Windows staat hier ook JetBrains Toolbox met de programma's zelf, dus daar blijft deze plek buiten beeld.
+        on("Library/Caches/JetBrains", ".cache/JetBrains", null)?.let { path ->
+            add(
+                KnownPlace(
+                    path, Editors, plain("JetBrains"), msg("jetbrains.what"),
+                    msg("jetbrains.effect"),
+                    Check, app = "JetBrains", each = 1, name = { msg("jetbrains.name", it) },
+                ),
+            )
+        }
+        if (os == Os.Mac) {
+            add(
+                KnownPlace(
+                    "Library/Caches/Google/AndroidStudio",
+                    Editors,
+                    plain("Android Studio"),
+                    msg("android_studio.what"),
+                    msg("android_studio.effect"),
+                    Check,
+                    app = "Android Studio",
+                ),
+            )
+        }
+    }
+}
+
+private val xcodePlaces: List<KnownPlace> get() = buildList {
     add(
         KnownPlace(
             "Library/Developer/Xcode/DerivedData",
@@ -168,120 +321,6 @@ internal val knownPlaces: List<KnownPlace> = buildList {
             msg("xcode_archives.effect"),
             Check,
             app = "Xcode",
-        ),
-    )
-    add(
-        KnownPlace(
-            ".android/avd",
-            AppBuilding,
-            msg("emulator.title"),
-            msg("emulator.what"),
-            msg("emulator.effect"),
-            Check,
-            app = "Android Studio",
-            each = 1,
-            name = { msg("emulator.name", it.removeSuffix(".avd").replace('_', ' ')) },
-        ),
-    )
-    add(
-        KnownPlace(
-            "Library/Android/sdk/system-images",
-            AppBuilding,
-            msg("system_images.title"),
-            msg("system_images.what"),
-            msg("system_images.effect"),
-            Check,
-            app = "Android Studio",
-        ),
-    )
-
-    val docker = msg("docker.what")
-    val dockerEffect = msg("docker.effect")
-    add(
-        KnownPlace(
-            "Library/Containers/com.docker.docker/Data/vms/0/data",
-            Containers,
-            plain("Docker Desktop"),
-            docker,
-            dockerEffect,
-            Tool,
-            toolCommand = "docker system prune",
-        ),
-    )
-    add(
-        KnownPlace(
-            "Library/Group Containers/HUAQ24HBR6.dev.orbstack/data",
-            Containers,
-            plain("OrbStack"),
-            docker,
-            dockerEffect,
-            Tool,
-            toolCommand = "docker system prune",
-        ),
-    )
-    add(
-        KnownPlace(
-            "Library/Application Support/rancher-desktop/lima",
-            Containers,
-            plain("Rancher Desktop"),
-            docker,
-            dockerEffect,
-            Tool,
-            toolCommand = "docker system prune",
-        ),
-    )
-    add(
-        KnownPlace(
-            ".colima",
-            Containers,
-            plain("Colima"),
-            docker,
-            dockerEffect,
-            Tool,
-            toolCommand = "docker system prune",
-        ),
-    )
-
-    for ((folder, app) in listOf(
-        "Cursor" to "Cursor",
-        "Code" to "Visual Studio Code",
-        "Windsurf" to "Windsurf",
-        "Antigravity" to "Antigravity",
-    )) {
-        for ((part, title) in listOf(
-            "CachedExtensionVSIXs" to "editor.extensions",
-            "CachedData" to "editor.code",
-            "Cache" to "editor.cache",
-            "Code Cache" to "editor.code_cache",
-        )) {
-            add(
-                KnownPlace(
-                    "Library/Application Support/$folder/$part",
-                    Editors,
-                    msg(title, app),
-                    msg("editor.what", app),
-                    msg("editor.effect", app),
-                    app = app,
-                ),
-            )
-        }
-    }
-    add(
-        KnownPlace(
-            "Library/Caches/JetBrains", Editors, plain("JetBrains"), msg("jetbrains.what"),
-            msg("jetbrains.effect"),
-            Check, app = "JetBrains", each = 1, name = { msg("jetbrains.name", it) },
-        ),
-    )
-    add(
-        KnownPlace(
-            "Library/Caches/Google/AndroidStudio",
-            Editors,
-            plain("Android Studio"),
-            msg("android_studio.what"),
-            msg("android_studio.effect"),
-            Check,
-            app = "Android Studio",
         ),
     )
 }
